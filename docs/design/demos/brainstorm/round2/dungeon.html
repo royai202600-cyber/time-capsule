@@ -2,226 +2,346 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>隨機地城</title>
 <link rel="icon" href="../../../../../public/art/game/ball-wax.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
 <style>
+/* Same fight as production, simplified: no buttons under the stage, constant throwing,
+   small health bars next to the capsule and the player, a progress column for Today's Hunt. */
 :root {
-  --blue:#2F5D8A; --plum:#6E2B3F; --brass:#C9A15A; --wax:#A3364F; --navy:#16263F; --paper:#F6F8FB;
-  --line:#D8E1EC; --muted:#536881; --serif:"Noto Serif TC",Georgia,serif; --sans:"Noto Sans TC",system-ui,sans-serif;
+  --paper: #F6F8FB; --card: #FFFFFF; --ink: #16263F; --muted: #5B6B82; --line: #DCE3EC;
+  --blue: #2F5D8A; --plum: #6E2B3F; --brass: #C9A15A; --wax: #A3364F;
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
 }
-* { box-sizing:border-box; }
-[hidden] { display:none!important; }
-body { margin:0; color:var(--navy); background:var(--paper); font:500 14px/1.4 var(--sans); }
-main { width:min(100% - 24px,430px); margin:12px auto 20px; }
-header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
-h1,h2,p { margin:0; } h1,h2 { font-family:var(--serif); } h1 { font-size:clamp(22px,6vw,30px); } h2 { font-size:21px; }
-button { font:inherit; color:inherit; cursor:pointer; }
-button:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
-.icon-btn,.lang { min-width:44px; min-height:44px; border:1px solid var(--line); background:white; border-radius:11px; color:var(--blue); font-weight:700; }
-.lang { border-radius:999px; padding:6px 12px; }
-.icon-btn[aria-pressed=true],.chip[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue); }
-.layout { display:grid; gap:12px; align-items:start; }
-.stage { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:7/10; min-height:430px; max-height:660px;
-  border-radius:19px; background:#C5D4D1 url(../../../../../public/art/game/catch-background.webp) center / cover; box-shadow:0 10px 28px #16263F2B; outline:none; }
-.stage.playing { touch-action:none; user-select:none; -webkit-user-select:none; }
-.stage img { -webkit-user-drag:none; user-select:none; pointer-events:none; }
-.shade,.flash { position:absolute; inset:0; pointer-events:none; }
-.shade { background:linear-gradient(#16263F45,transparent 77%); z-index:-1; }
-.flash { opacity:0; box-shadow:inset 0 0 55px 15px #A3364FCA; z-index:12; }
-.hud { position:absolute; inset:8px 8px auto; z-index:15; display:flex; align-items:center; gap:5px; justify-content:space-between; pointer-events:none; }
-.hud button { pointer-events:auto; min-width:42px; min-height:42px; border:0; background:#16263FE8; color:#fff; }
-.hud button[aria-pressed=true] { background:#2F5D8A; }
-.hud .buttons { display:flex; gap:4px; }
-.rounds { display:flex; gap:5px; padding:7px 8px; border-radius:20px; background:#16263FBF; }
-.rounds i { display:block; width:11px; height:11px; border:1px solid #D8E4F0; border-radius:3px; opacity:.65; }
-.rounds i.done { background:#93B6D7; opacity:1; } .rounds i.now { border:2px solid #F6E4AB; opacity:1; }
-.centered { position:absolute; left:0; top:0; transform:translate(-50%,-50%); }
-.actor { width:clamp(48px,19%,83px); aspect-ratio:1; pointer-events:none; }
-.actor[data-row="2"] { width:clamp(49px,17%,73px); } .actor[data-row="0"] { width:clamp(54px,21%,91px); }
-.actor.summoned { width:clamp(41px,14%,61px); }
-.actor[data-tier="1"] { --elite:#397CC0; --halo:#6CC6FF; } .actor[data-tier="2"] { --elite:#99701C; --halo:#FFD75A; }
-.actor .sprite { position:absolute; inset:0; }
-.actor img { width:100%; height:100%; object-fit:contain; position:absolute; inset:0; }
-.actor[data-tier="1"] .vessel,.actor[data-tier="2"] .vessel {
-  filter:drop-shadow(1px 0 0 var(--elite)) drop-shadow(-1px 0 0 var(--elite)) drop-shadow(0 1px 0 var(--elite)) drop-shadow(0 0 7px var(--halo));
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0F1A2C; --card: #16263F; --ink: #EEF2F7; --muted: #A5B2C4; --line: #2A3B57; --blue: #7FA8D4; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #0F1A2C; --card: #16263F; --ink: #EEF2F7; --muted: #A5B2C4; --line: #2A3B57; --blue: #7FA8D4; color-scheme: dark }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow-x: hidden; }
+header { width: min(100%, 420px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header h1 { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0; }
+header small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; font-family: var(--sans); }
+.lang { font: 500 13px var(--sans); color: var(--blue); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+/* Demo-only pickers (not part of the fight screen) */
+.pick { width: min(100%, 420px); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.pick > span { min-width: 3.5em; }
+.pick button { font: 500 12px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+.pick button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+.stage { position: relative; width: min(100%, 420px, calc((100dvh - 150px) * .6)); min-width: 240px; aspect-ratio: 3 / 5; border-radius: 22px; overflow: hidden; background: #DDEBD3 url(../../../../../public/art/game/catch-background.webp) center / cover; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 8px 28px rgba(22,38,63,.18); flex: none; }
+.stage img { -webkit-user-drag: none; pointer-events: none; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform; }
+.dim { position: absolute; inset: 0; background: #16263F; opacity: .12; pointer-events: none; }
+.vign { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 80px 20px rgba(163,54,79,.85); transition: opacity .12s; }
+
+/* Top corners: pause on the left, timer in the middle (Landmark), balls left on the right */
+.top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none; }
+.chip { pointer-events: auto; display: flex; align-items: center; gap: 4px; font: 700 13px var(--sans); color: #F6F8FB; background: rgba(22,38,63,.78); border-radius: 999px; padding: 4px 10px 4px 5px; font-variant-numeric: tabular-nums; }
+.chip img { width: 20px; height: 20px; }
+.pause { pointer-events: auto; width: 34px; height: 34px; border-radius: 12px; border: 0; background: rgba(22,38,63,.78); color: #fff; font: 700 14px var(--sans); cursor: pointer; }
+.timer { font: 700 15px var(--serif); color: #F6F8FB; background: rgba(22,38,63,.78); border-radius: 999px; padding: 3px 12px; font-variant-numeric: tabular-nums; }
+
+/* Small boss bar right under the capsule */
+.bossbar { width: 34%; display: flex; align-items: center; gap: 5px; z-index: 6; }
+.bossbar .hp { position: relative; flex: 1; height: 9px; border-radius: 5px; background: #0B1424; overflow: hidden; box-shadow: inset 0 0 0 1.5px #C9A15A; }
+.bossbar .hp i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.bossbar .lag { background: #F3E2BB; transition: width .5s .25s ease-out; }
+.bossbar .now { background: linear-gradient(#C24A63, #A3364F 55%, #6E2B3F); transition: width .12s ease-out; }
+.bossbar b { font: 700 11px var(--sans); color: #fff; text-shadow: 0 1px 2px rgba(22,38,63,.9); font-variant-numeric: tabular-nums; min-width: 1.4em; }
+
+/* Player health bar right under the feet, same shape as the capsule's, in ink blue */
+.lives { width: 24%; display: flex; align-items: center; gap: 4px; z-index: 6; }
+.lives .hp { flex: 1; }
+.lives b { font: 700 11px var(--sans); color: #fff; text-shadow: 0 1px 2px rgba(22,38,63,.9); font-variant-numeric: tabular-nums; }
+.lives .hp { position: relative; height: 8px; border-radius: 4px; background: #0B1424; overflow: hidden; box-shadow: inset 0 0 0 1.5px #F6F8FB; }
+.lives .hp i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.lives .lag { background: #F3E2BB; transition: width .5s .25s ease-out; }
+.lives .now { background: linear-gradient(#5C8DBE, #2F5D8A 55%, #1F4266); transition: width .12s ease-out; }
+
+/* Today's Hunt: the three capsules down the left side, numbered; grey until restored, blue once restored */
+.track { position: absolute; left: 10px; top: 56px; z-index: 20; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.step { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px var(--serif); background: #C9D1DC; color: #5B6B82; box-shadow: 0 1px 3px rgba(22,38,63,.25); }
+.step.now { box-shadow: 0 0 0 3px #2F5D8A, 0 1px 3px rgba(22,38,63,.25); color: #16263F; background: #F6F8FB; }
+.step.done { background: #2F5D8A; color: #fff; }
+.link { width: 3px; height: 12px; background: #C9D1DC; }
+.link.done { background: #2F5D8A; }
+
+/* Capsule */
+.capsule { width: 36%; aspect-ratio: 1; }
+.capsule img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capsule .glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(110,43,63,.75), rgba(22,38,63,0) 70%); opacity: 0; transform: scale(1.2); }
+.cshadow { width: 30%; height: 4%; border-radius: 50%; background: rgba(22,38,63,.16); }
+
+/* Player (production back-view figure) */
+.player { width: 34%; aspect-ratio: 1; transform-origin: 50% 88%; }
+.player img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.upper, #tLower, #tUpper { position: absolute; inset: 0; }
+/* All throw poses stay loaded and decoded in the page; only the current one is visible. */
+#tLower img, #tUpper img { visibility: hidden; }
+#tLower img.on, #tUpper img.on { visibility: visible; }
+#arm { transform-origin: 55.3% 38.4%; }
+#legL { transform-origin: 46% 62%; } #legR { transform-origin: 54% 62%; }
+.pshadow { width: 15%; height: 3%; border-radius: 50%; background: rgba(22,38,63,.2); }
+.held { width: 10%; aspect-ratio: 1; }
+.held img { width: 100%; height: 100%; }
+
+/* Attacks */
+.reticle { width: 26%; aspect-ratio: 2.6; border-radius: 50%; border: 3px dashed #A3364F; background: rgba(163,54,79,.18); box-sizing: border-box; display: grid; place-items: center; }
+.reticle b { font: 700 12px var(--sans); color: #fff; background: #A3364F; padding: 2px 8px; border-radius: 999px; transform: translateY(-160%); white-space: nowrap; }
+.shard { width: 9%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8C5B8F, #3B1E3D 45%, #16263F 70%); box-shadow: 0 0 0 2px rgba(22,38,63,.6), 0 0 18px 6px rgba(110,43,63,.55); }
+.band { left: 0; width: 100%; height: 11%; display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(22,38,63,.22) 0 10px, rgba(22,38,63,.08) 10px 20px); border-block: 2px dashed rgba(22,38,63,.55); }
+.band b { font: 700 14px var(--sans); color: #fff; background: #16263F; padding: 3px 12px; border-radius: 999px; }
+/* Jump attack (Codex art, PR #188): spikes burst up from the ground at the feet */
+.jwrap { overflow: hidden; }
+.jwrap img { position: absolute; left: 0; max-width: none; }
+
+.ball { width: 10%; aspect-ratio: 1; }
+.ball img, .fx img { width: 100%; height: 100%; }
+.fx { width: 40%; aspect-ratio: 1; }
+.praise { font: 700 26px var(--serif); color: #A3364F; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9); white-space: nowrap; }
+.dmg { font: 700 17px var(--serif); color: #F6F8FB; text-shadow: 0 1px 0 #6E2B3F, 0 0 6px rgba(110,43,63,.9); }
+.hint { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; z-index: 5; font: 700 12px var(--sans); color: rgba(22,38,63,.55); transition: opacity .6s; }
+
+/* Overlays */
+.overlay { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; background: rgba(22,38,63,.38); }
+.card { background: #F6F8FB; color: #16263F; border-radius: 18px; padding: 18px; width: 100%; max-width: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(22,38,63,.3); }
+.card h2 { margin: 0; font: 700 20px var(--serif); text-align: center; text-wrap: balance; }
+.card p { margin: 0; font-size: 13px; color: #5B6B82; text-align: center; line-height: 1.55; }
+.rule { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.45; }
+.ico { width: 52px; height: 40px; border-radius: 10px; background: #E7EEF5; display: grid; place-items: center; font: 700 16px var(--sans); color: #2F5D8A; }
+.btn { font: 700 16px var(--serif); color: #fff; background: #A3364F; border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.result-img { width: 46%; margin: 0 auto; position: relative; aspect-ratio: 1; }
+.result-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.legend { width: min(100%, 420px); font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .vign, .bossbar .hp i { transition: none; } }
+/* Demo controls and overlays. Arena dimensions and inherited battle styles above stay intact. */
+.demo-buttons { display:flex; gap:6px; }
+.stage { outline:none; }
+#enemyField,#gateField { position:absolute; inset:0; pointer-events:none; }
+.enemy { position:absolute; inset:0; isolation:isolate; }
+.bossbar .skill-icons { display:flex; gap:2px; }
+.bossbar .skill-icons:empty { display:none; }
+.bossbar .skill-icons button,.build button { pointer-events:auto; border:1px solid #DCE3EC; border-radius:7px; padding:2px 4px; min-width:23px; min-height:23px; font:700 15px var(--sans); color:#16263F; background:#F6F8FB; cursor:pointer; }
+[data-skill="poison"],[data-skill="heal"] { color:#176043!important; }
+[data-skill="haste"] { color:#A3364F!important; }
+[data-skill="summon"] { color:#6E2B3F!important; }
+.enemy[data-tier="1"] { --elite:#468CD0; --outline:#57B5F6; }
+.enemy[data-tier="2"] { --elite:#E7B72F; --outline:#FFD65C; }
+.enemy[data-tier="1"] .vessel,.enemy[data-tier="2"] .vessel { animation:elite-glow 3s ease-in-out infinite alternate; }
+@keyframes elite-glow { from { filter:var(--condition) drop-shadow(0 0 4px var(--outline)); } to { filter:var(--condition) drop-shadow(0 0 9px var(--outline)); } }
+.elite-tint,.haste-trail { position:absolute; inset:0; mask:var(--shape) center/contain no-repeat; background:var(--elite); opacity:.4; }
+.haste-trail { background:#A3364F; transform:translate(-13%,3%) skewX(-13deg); opacity:.42; z-index:-1; }
+.shield-bubble { position:absolute; inset:6%; border-radius:50%; border:2px solid #CFF7FF; background:radial-gradient(ellipse at 27% 22%,#F7FDFFC0,transparent 30%),#67C5FA25; box-shadow:inset 0 0 13px #6ABBEB,0 0 12px #C9F4FF; }
+.enemy.healing .elite-tint { background:#51DB91; opacity:.6; }
+.puddle { width:25%; aspect-ratio:2.5; border-radius:50%; background:radial-gradient(ellipse,#2F8B48,#75CC69AB 57%,#24925338 73%); box-shadow:0 0 9px #69C263A3; }
+.puddle.warning { border:2px dashed #225F42; background:#76BA694D; }
+.gate-tile { width:22%; min-height:31px; display:grid; place-items:center; border-radius:8px; box-sizing:border-box; color:#F6F8FB; border:2px solid #C9A15A; background:#2F5D8A; box-shadow:0 0 12px #C9A15A99; font:700 clamp(16px,5vw,23px)/1.15 var(--serif); }
+.gate-tile.faded { background:#6E2B3F; border-color:#9DA3AA; box-shadow:0 0 8px #73788788; }
+.introHelp { align-self:center; min-width:39px; font-weight:700; }
+#instructions { display:grid; gap:8px; }
+#intro .card { max-height:100%; overflow:auto; }
+.choices,.loot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.loot:empty { display:none; }
+.choice,.item-box { display:grid; justify-items:center; align-content:center; gap:4px; min-height:86px; border:1px solid #BACCE0; border-radius:8px; background:#E7EEF5; color:#16263F; padding:5px 2px; font:700 12px/1.2 var(--sans); cursor:pointer; }
+.choice b { font:700 23px var(--serif); color:#2F5D8A; }
+.choice[aria-pressed=true] { border:2px solid #2F5D8A; }
+.item-box[data-tier="0"] { background:#E9EDF1; border-color:#8896A7; } .item-box[data-tier="1"] { background:#E5EFF9; border-color:#5684AA; }
+.item-box[data-tier="2"] { background:#FBF2D5; border-color:#B59736; }
+.item-box img { width:100%; height:50px; object-fit:contain; }
+.build { display:flex; flex-wrap:wrap; gap:5px; width:min(100%,420px); justify-content:center; }
+.build:empty { display:none; }
+.build button { min-height:32px; font-size:12px; }
+#sidebar:empty { display:none; }
+#sidebar,.options { border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); padding:10px; }
+#sidebar .options { padding:0; border:0; }
+.options { display:grid; gap:8px; }
+.options h2,dialog h2 { margin:0; font:700 17px var(--serif); }
+.options .pick { width:auto; }
+dialog { width:min(330px,calc(100% - 30px)); color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px; }
+dialog::backdrop { background:#16263F80; }
+#sheet { clear:both; }
+.close { float:right; margin:0 0 5px 5px; }
+#settingsDialog { margin:auto auto 10px; }
+@media(min-width:970px) {
+  body.sandbox #sidebar { position:absolute; left:calc(50% + min(210px,(100dvh - 150px)*.3) + 14px); top:46px; width:214px; }
+  body.sandbox #settingsButton { display:none; }
 }
-.actor .crack { opacity:.63; }
-.actor .bubble { position:absolute; inset:3%; border-radius:50%; border:2px solid #E0FBFF; background:radial-gradient(ellipse at 31% 24%,#ECFAFFAA,transparent 24%),#6CCEFC2E; box-shadow:inset 0 0 11px #4A9ED0,0 0 11px #A9EBFF; }
-.actor.haste .sprite::before { position:absolute; content:""; inset:30% 10% 22% -12%; background:repeating-linear-gradient(168deg,transparent 0 7px,#B8294070 7px 10px,transparent 10px 13px); filter:blur(1px); transform:skewX(-19deg); }
-.actor.healing .vessel { animation:healing .62s ease-out; }
-@keyframes healing { 30% { filter:drop-shadow(0 0 6px #54E59C) drop-shadow(0 0 14px #138050); } }
-.actor.hit .sprite { animation:hit .19s ease-out; } @keyframes hit { 45% { transform:translateX(3px) scale(.94); } }
-.actor-stats { position:absolute; top:86%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:2px; padding:2px 4px; background:#16263FE8; border-radius:8px; min-width:36px; }
-.actor-stats .bar { min-width:20px; height:4px; }
-.actor-stats b { color:#fff; font:700 10px var(--sans); }
-.actor .skill { pointer-events:auto; border:0; }
-.skill { display:inline-grid; place-items:center; border-radius:7px; width:22px; height:22px; font:700 16px/1 var(--sans); background:#E4ECF5; color:var(--blue); }
-[data-skill="poison"],[data-skill="heal"] { color:#115D3F; background:#DDF4E2; }
-[data-skill="haste"] { color:#92283C; background:#F7DFE4; }
-[data-skill="summon"] { color:#652B5B; background:#F1E1F0; }
-.player { width:28%; aspect-ratio:1; pointer-events:none; z-index:8; }
-.player img { position:absolute; inset:0; width:100%; height:100%; }
-.player .guard { position:absolute; inset:15% 22% 4%; border:2px solid #BFEAFE; border-radius:50%; box-shadow:0 0 13px #AADAF3; }
-.life { position:absolute; left:50%; bottom:7%; transform:translateX(-50%); z-index:9; display:flex; align-items:center; gap:6px; padding:4px 8px; color:white; background:#16263FE8; border-radius:10px; font-variant-numeric:tabular-nums; pointer-events:none; }
-.life .bar { width:56px; height:6px; } .life span { color:#FFE1E9; }
-.bar { position:relative; overflow:hidden; background:#41536A; border-radius:10px; }
-.bar i { display:block; height:100%; border-radius:inherit; background:#7DC391; transition:width .13s linear; }
-.hazards,.troops,.shots,.effects,.gates { position:absolute; inset:0; pointer-events:none; }
-.gates { z-index:4; }.hazards { z-index:5; }.shots { z-index:6; }.effects { z-index:11; }
-.gate { display:grid; place-items:center; width:16%; min-height:24px; border:2px solid #E8FAFF; border-radius:6px; color:white; background:#2F5D8AE0; box-shadow:0 0 8px #2F5D8A; font:700 14px/1 var(--sans); }
-.gate.jackpot { background:#6E2B3FEC; border-color:#FBE6A6; box-shadow:0 0 11px #C9A15A; } .gate.penalty { background:#343F52E8; border-color:#F1CBD4; }
-.ball { width:9%; aspect-ratio:1; } .ball img { width:100%; height:100%; } .ball.power { filter:drop-shadow(0 0 5px #F5D17A); }
-.ball.zero { opacity:.55; filter:grayscale(1); }
-.lane-mark,.pool { width:23%; height:8%; border-radius:50%; border:2px dashed #A3364F; background:#A3364F44; box-shadow:0 0 0 1px #FFF8; }
-.lane-mark::after { content:"⌁"; position:absolute; color:white; background:#A3364F; border-radius:10px; padding:0 6px; bottom:92%; left:50%; transform:translateX(-50%); }
-.lane-mark.poison-mark { background:#4AA85E57; border-color:#176748; } .lane-mark.poison-mark::after { content:"☠"; background:#176748; }
-.pool { border:2px solid #46AB62; background:radial-gradient(ellipse,#23874AD9 25%,#6CC759A8 54%,#2D724554 72%); box-shadow:inset 0 0 8px #134F2F,0 0 7px #76E188; }
-.pool::after { position:absolute; content:"·  •  ·"; color:#E0FFD3; font-size:21px; left:22%; top:5%; }
-.enemy-shot { width:6%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 34% 30%,#BC83AF,#552C53 61%,#16263F); box-shadow:0 0 11px #6E2B3F; }
-.enemy-shot.haste { box-shadow:0 -7px 8px 3px #A3364F; }
-.band { position:absolute; left:0; width:100%; height:10%; transform:translateY(-50%); display:grid; place-items:center; color:white; font:700 23px/1 var(--sans); border-block:2px dashed #16263F; background:repeating-linear-gradient(135deg,#16263F62 0 8px,#16263F2A 8px 16px); }
-.band b { padding:2px 10px; border-radius:10px; background:#16263F; }
-.band::after { content:""; width:calc(var(--charge,0)*100%); background:#F8E1A2; height:3px; position:absolute; left:0; bottom:0; }
-.spikes { position:absolute; left:-3%; width:106%; aspect-ratio:1536/176; overflow:hidden; pointer-events:none; transform:translateY(-94%); }
-.spikes img { position:absolute; width:100%; top:0; transform:translateY(-45.9%); }
-.fx-text { font:700 17px/1 var(--serif); color:white; text-shadow:0 1px 4px #16263F,0 0 5px #16263F; }
-.fx-text.green { color:#BCFFD5; } .fx-text.gold { color:#FFE2A1; }
-.overlay { position:absolute; inset:0; background:#16263F71; z-index:14; display:grid; place-items:center; padding:12px; }
-.panel { width:min(100%,340px); border:1px solid #FFFFFF70; background:var(--paper); padding:15px; border-radius:16px; display:grid; justify-items:center; gap:10px; text-align:center; box-shadow:0 9px 24px #16263F63; }
-.panel .start { min-width:125px; min-height:44px; border:0; border-radius:12px; padding:5px 12px; background:var(--wax); color:white; font-weight:700; }
-.panel .start:disabled { opacity:.5; cursor:default; }
-.hero-art { width:108px; height:94px; object-fit:contain; }
-.card-grid,.loot-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:5px; }
-.card-choice { display:grid; grid-template-rows:32px minmax(38px,auto) auto; justify-items:center; align-items:center; gap:3px; min-height:91px; padding:5px 2px; font:700 12px/1.15 var(--sans); background:#E8EEF5; border:1px solid #A4BBD0; border-radius:9px; }
-.card-choice[aria-pressed=true] { border:2px solid var(--blue); background:#DDEAF7; }
-.card-choice .skill { width:29px; height:29px; font-size:21px; }
-.item-box[data-tier="0"] { --rim:#8896A7; --fill:#E9EDF1; } .item-box[data-tier="1"] { --rim:#5684AA; --fill:#E5EFF9; }
-.item-box[data-tier="2"] { --rim:#B59736; --fill:#FBF2D5; } .item-box[data-tier="3"] { --rim:#C37A41; --fill:#F9E7DB; }
-.item-box { color:var(--navy); background:var(--fill); border:1.5px solid var(--rim); border-radius:8px; display:grid; justify-items:center; padding:5px; min-width:0; font-weight:700; }
-.item-box img { width:100%; height:52px; object-fit:contain; }
-.bar-actions { display:flex; justify-content:space-between; gap:6px; align-items:center; margin-top:8px; }
-.build { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
-.build button { display:flex; align-items:center; gap:2px; min-height:36px; padding:2px 4px; border:1px solid var(--line); border-radius:8px; background:white; font-size:11px; }
-.settings { display:grid; gap:12px; padding:13px; background:white; border:1px solid var(--line); border-radius:14px; }
-.settings h2 { font-size:18px; } .settings fieldset { margin:0; padding:0; border:0; min-width:0; display:flex; gap:5px; flex-wrap:wrap; }
-.settings legend { margin-bottom:5px; color:var(--muted); font-size:12px; }
-.chip { min-height:42px; min-width:44px; border:1px solid var(--line); border-radius:9px; background:var(--paper); padding:5px 8px; }
-.chip[data-mode="1"] { border-color:#5684AA; } .chip[data-mode="2"] { border-color:#B59736; } .chip[data-mode="2"][aria-pressed=true] { color:var(--navy); background:#FBF2D5; }
-.chip[data-mode="0"][aria-pressed=true] { background:#66768B; border-color:#66768B; }
-dialog { width:min(355px,calc(100% - 24px)); max-height:calc(100dvh - 25px); border:1px solid var(--line); border-radius:16px; background:var(--paper); color:var(--navy); padding:10px; }
-dialog::backdrop { background:#16263F8C; } dialog .close { float:right; margin:0 0 8px 8px; }
-dialog .description { padding:11px; clear:both; } .description p { margin-top:7px; }
-.mobile-options { display:none; }
-@media (min-width:760px) {
-  main { margin-top:19px; }
-  main.sandbox { width:700px; } .sandbox .layout { grid-template-columns:430px 248px; }
-  .sandbox header { max-width:430px; }
+@media(prefers-reduced-motion:reduce) {
+  .enemy[data-tier="1"] .vessel,.enemy[data-tier="2"] .vessel { animation:none; filter:var(--condition) drop-shadow(0 0 6px var(--outline)); }
 }
-@media (max-width:759px) {
-  .desktop { display:none; } .mobile-options { display:block; }
-  dialog#menu { margin:auto auto 10px; }
-}
-@media (max-width:370px) { .stage { min-height:400px; } .actor-stats { gap:1px; padding:2px; } .actor-stats .skill { width:19px; } }
-@media (prefers-reduced-motion:reduce) { *,*::after { animation:none!important; transition:none!important; } }
+.ball.gated { filter:drop-shadow(0 0 5px #E7C96A); }
+.enemy.healing .elite-tint { animation:heal-pulse .62s ease-out; }
+@keyframes heal-pulse { from { opacity:.38; } 35% { opacity:.73; } to { opacity:.4; } }
+@media(prefers-reduced-motion:reduce) { .enemy.healing .elite-tint { animation:none; } }
+
 </style>
 </head>
 <body>
-<!-- Shared arena adapted from dodge-fight-simple.html: park, wax balls, throw rig and three-lane input. -->
-<main id="main">
-  <header><h1 id="title"></h1><button id="lang" class="lang" type="button"></button></header>
-  <div class="layout">
-    <div>
-      <div id="stage" class="stage" tabindex="-1">
-        <div class="shade"></div><div id="flash" class="flash"></div>
-        <div class="hud">
-          <div class="buttons"><button id="pause" class="icon-btn" type="button" hidden>Ⅱ</button></div>
-          <div class="rounds" id="rounds" hidden></div>
-          <div class="buttons"><button id="fast" class="icon-btn" type="button" aria-pressed="false">»</button></div>
-        </div>
-        <div class="troops" id="troops"></div>
-        <div class="gates" id="gates"></div>
-        <div class="hazards" id="hazards"></div>
-        <div class="shots" id="shots"></div>
-        <div class="effects" id="effects"></div>
-        <div class="player centered" id="player">
-          <img id="legL" alt=""><img id="legR" alt=""><img id="legsJump" alt="">
-          <img id="arm" alt=""><img id="bodyImg" alt="">
-          <img id="throwLower" alt="" hidden><img id="throwUpper" alt="" hidden>
-          <div class="guard" id="guard" hidden></div>
-        </div>
-        <div id="life" class="life"><span aria-hidden="true">♥</span><div class="bar"><i id="lifeFill"></i></div><b id="lifeN"></b></div>
-        <div class="overlay" id="overlay"><section class="panel" id="panel" aria-live="polite"></section></div>
-      </div>
-      <div class="bar-actions">
-        <button id="help" class="icon-btn" type="button">?</button>
-        <div class="build" id="build"></div>
-        <button id="openMenu" class="icon-btn mobile-options" type="button" hidden>☷</button>
-        <button id="restart" class="icon-btn" type="button">↺</button>
-      </div>
-    </div>
-    <aside id="sidebar" class="desktop"></aside>
+<!-- Arena copied from ../../dodge-fight-simple.html. Round 2 adds encounter, gate and run state. -->
+
+<header>
+  <h1 id="tTitle">閃避戰</h1>
+  <div class="demo-buttons">
+    <button class="lang" id="settingsButton" type="button">☷</button>
+    <button class="lang" id="lang" type="button">EN</button>
   </div>
-</main>
-<dialog id="menu"><button class="close icon-btn" data-close="menu" type="button">×</button><div id="sheet"></div></dialog>
-<dialog id="detail"><button class="close icon-btn" data-close="detail" type="button">×</button><div class="description"><h2 id="detailTitle"></h2><p id="detailText"></p></div></dialog>
+</header>
+<aside id="sidebar"></aside>
+<dialog id="settingsDialog"><button class="lang close" data-close="settingsDialog" type="button">×</button><div id="sheet"></div></dialog>
+<dialog id="skillDialog"><button class="lang close" data-close="skillDialog" type="button">×</button><h2 id="skillTitle"></h2><p id="skillText"></p></dialog>
+<div class="stage" id="stage" tabindex="-1" aria-label="Dodge fight">
+  <div class="dim"></div>
+  <div class="top">
+    <button class="pause" type="button" id="pause" aria-label="Pause">❚❚</button>
+    <button class="pause" type="button" id="fast" aria-pressed="false">»</button>
+    <span class="chip" id="stock"><img id="stockImg" src="../../../../../public/art/game/ball-wax.webp" alt=""><span id="stockN">24</span></span>
+  </div>
+  <div class="track" id="track" hidden></div>
+  <div id="enemyField"></div>
+  <template id="enemyTemplate">
+    <div class="enemy">
+      <div class="abs cshadow"></div>
+      <div class="abs capsule">
+        <div class="glow"></div><img class="vessel" alt=""><img class="crack" alt="">
+        <div class="elite-tint" hidden></div><div class="haste-trail" hidden></div><div class="shield-bubble" hidden></div>
+      </div>
+      <div class="abs bossbar"><div class="hp"><i class="lag"></i><i class="now"></i></div><b></b><div class="skill-icons"></div></div>
+    </div>
+  </template>
+  <div id="gateField"></div>
+  <div class="abs band" id="band" hidden><b id="tJump">↑ 往上跳！</b></div>
+  <div id="layer"></div>
+  <div class="abs pshadow" id="pshadow"></div>
+  <!-- Back-view rig 01: legs, jump legs, one throwing-arm layer that swaps pose, body on top (same order as the app) -->
+  <div class="abs player" id="player">
+    <img id="legL" src="../../../../../public/art/characters/fight-01-leg-left.webp" alt="">
+    <img id="legR" src="../../../../../public/art/characters/fight-01-leg-right.webp" alt="">
+    <img id="legsJump" src="../../../../../public/art/characters/fight-01-legs-jump.webp" alt="" hidden>
+    <div id="tLower"></div>
+    <div id="upper" class="upper">
+      <img id="arm" src="../../../../../public/art/characters/fight-01-arm-down.webp" alt="">
+      <img id="bodyImg" src="../../../../../public/art/characters/fight-01-body.webp" alt="">
+    </div>
+    <div id="tUpper"></div>
+  </div>
+  <div class="abs jwrap" id="jwrap" hidden><img id="jspikes" src="../../../../../public/art/game/jump-spikes.webp" alt=""></div>
+  <div class="abs held" id="held"><img id="heldImg" src="../../../../../public/art/game/ball-wax.webp" alt=""></div>
+  <div class="abs lives" id="lives" aria-label="lives"><div class="hp"><i class="lag" id="lifeLag"></i><i class="now" id="lifeNow"></i></div><b id="lifeText"></b></div>
+  <div class="hint" id="hint"><span id="tHL">‹ 按住拖動 ›</span></div>
+  <div class="vign" id="vign"></div>
+
+  <div class="overlay" id="intro">
+    <div class="card">
+      <button class="lang introHelp" id="help" type="button">?</button>
+      <div id="instructions" hidden>
+      <h2 id="tIntroH">打敗破損膠囊</h2>
+      <div class="rule"><div class="ico">‹ ›</div><div id="tR1">按住畫面任何地方，左右拖動人物。</div></div>
+      <div class="rule"><div class="ico">↑</div><div id="tR2">腳下出現黑色斜紋帶時，手指往上一撥跳起來，躲開冒出的尖刺。</div></div>
+      <div class="rule"><div class="ico"><img src="../../../../../public/art/game/ball-wax.webp" alt="" style="width:26px;height:26px"></div><div id="tR3">蠟球會一直自動丟出去，你只管閃。</div></div>
+      <p id="tKeys">電腦：方向鍵移動，空白鍵跳。</p>
+      </div>
+      <button class="btn" id="start" type="button">開始</button>
+    </div>
+  </div>
+  <div class="overlay" id="end" hidden>
+    <div class="card">
+      <div class="result-img"><img id="endVessel" src="" alt=""><img id="endCrack" src="" alt=""></div>
+      <h2 id="endH"></h2>
+      <p id="endP"></p>
+      <div id="loot" class="loot"></div>
+      <button class="btn" id="again" type="button"></button>
+    </div>
+  </div>
+  <div class="overlay" id="draft" hidden>
+    <div class="card">
+      <h2 id="draftTitle"></h2><div id="choices" class="choices"></div>
+      <p id="cardDetail" hidden></p><button class="btn" id="take" type="button" hidden></button>
+    </div>
+  </div>
+</div>
+<div id="build" class="build"></div>
+
 <script>
 (() => {
-  const SANDBOX = false;
   const ART = "../../../../../public/art/";
-  const vesselArt = id => ART+"vessels/vessel-"+id+".webp";
-  const crackArt = id => ART+"game/cracks/"+id+".webp";
-  const waxArt = ART+"game/ball-wax.webp";
-  const $ = id => document.getElementById(id);
-  const stage = $("stage");
-  const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const desktop = matchMedia("(min-width:760px)");
-  const STR = [
-    { sandbox:"戰鬥沙盒", dungeon:"隨機地城", lang:"EN", options:"設定", enemies:"敵人", skills:"技能", gates:"閘門", mode:["普通","藍色","黃色","陣形"],
-      play:"開始", again:"重玩", won:"勝利", lost:"落敗", reward:"獎勵", pick:"選卡", take:"選擇", max:"滿級",
-      pause:"暫停", resume:"繼續", fast:"快轉", help:"操作", restart:"重設", close:"關閉", health:"生命",
-      controls:"左右拖曳換道，上撥跳躍。鍵盤可用方向鍵和空白鍵。蠟球自動直射前方，先打中同道最近的敵人。橫紋出現時，等進度接近尾端再跳。",
-      enemy:{poison:["毒池","綠色毒池會留在一道。站在裡面會持續受傷。"],shield:["護盾","先打破防護泡泡。"],summon:["召喚","叫出兩個小膠囊。"],haste:["加速","留下紅色殘影，攻擊更快。"],heal:["回復","綠色脈衝會回復敵人的生命。"]},
-      card:{aim:["易瞄準",v=>`換道後 ${v} 秒可投擲。原本需 ${AIM[0]} 秒。`],speed:["快投",v=>`每 ${v} 秒自動投出一球。`],power:["重擊",v=>`每球傷害 +${v}。`],restore:["回復",v=>`從下一場起，每場回復 ${v} 點生命。`],guard:["護身",v=>`每場先抵擋 ${v} 次傷害。`]},
-      gate:{"2":["倍增","蠟球傷害 ×2。"],"10":["十倍","蠟球傷害 ×10。"],"-1":["扣減","蠟球傷害 −1，降到 0 就無效。"]}, wax:"蠟球" },
-    { sandbox:"Fight Sandbox", dungeon:"Dungeon", lang:"中文", options:"Settings", enemies:"Enemies", skills:"Skills", gates:"Gates", mode:["Normal","Blue","Yellow","Formation"],
-      play:"Start", again:"Replay", won:"Victory", lost:"Defeat", reward:"Rewards", pick:"Choose Card", take:"Pick", max:"Max Level",
-      pause:"Pause", resume:"Resume", fast:"Fast Forward", help:"Controls", restart:"Reset", close:"Close", health:"Health",
-      controls:"Drag left or right to change lanes. Flick up to jump. Arrow keys and Space also work. Automatic throws go straight up your lane and hit its nearest enemy. Jump when the striped warning bar is nearly full.",
-      enemy:{poison:["Poison","A green pool lingers in one lane and hurts while you stand in it."],shield:["Shield","Break its bubble before dealing damage."],summon:["Summon","Calls two small Capsules onto the field."],haste:["Haste","A red trail signals faster attacks."],heal:["Heal","Green pulses restore enemy health."]},
-      card:{aim:["Easy Aim",v=>`Throw ${v}s after changing lanes. The base delay is ${AIM[0]}s.`],speed:["Frequent Hit",v=>`Automatically throw once every ${v}s.`],power:["Hard Hit",v=>`Add ${v} damage per ball.`],restore:["Restore",v=>`Recover ${v} health at the start of each remaining fight.`],guard:["Shield",v=>`Block the first ${v} hits each fight.`]},
-      gate:{"2":["Double","Multiplies ball damage by 2."],"10":["Tenfold","Multiplies ball damage by 10."],"-1":["Subtract","Removes 1 damage. A ball at 0 does nothing."]}, wax:"Wax Balls" }
-  ];
-
+  const STR = {
+    zh: { title: "閃避戰 · 簡化試玩", sub: "按住拖動，往上一撥跳，會一直自動投擲", lang: "EN", mode: "戰鬥", hball: "手上的球",
+      mC: "破損膠囊", mH: "今日尋寶 ×3", mL: "地標",
+      jump: "↑ 往上跳！", dodge: "← 閃開 →", brace: "撐住！", hl: "‹ 按住拖動 ›", keys: "電腦：方向鍵移動，空白鍵跳。",
+      introH: { corrupted: "打敗破損膠囊", hunt: "修復三個破損膠囊", landmark: "挑戰地標" },
+      r1: "按住畫面任何地方，左右拖動人物。", r2: "腳下出現黑色斜紋帶時，手指往上一撥跳起來，躲開冒出的尖刺。", r3: "蠟球會一直自動丟出去，你只管閃。", start: "開始",
+      hit: ["命中了！", "很好！", "漂亮！"], ouch: "被打中了", next: "下一個！",
+      winH: { corrupted: "已修復 · 珍珠奶茶", landmark: "地標挑戰成功" },
+      winP: "破損膠囊恢復原樣，加入你的收藏。", loseH: "膠囊逃走了", loseP: "三次被擊中。看到紅圈就換一格，看到黑帶就跳。",
+      timeH: "時間到了", again: "再玩一次", huntH: (n) => `修好 ${n}/3 個`, huntP: "修好的數量會交給今日尋寶計分。",
+      legend: "比較：按鈕與球的面板拿掉了，改成按住拖動；不用站著聚光；血條移到膠囊和人物旁邊。上面一排只是試玩用的切換，不會出現在 app 裡。" },
+    en: { title: "Dodge fight · simpler demo", sub: "Hold and drag to move, flick up to jump, throwing never stops", lang: "中文", mode: "Fight", hball: "Ball in hand",
+      mC: "Corrupted", mH: "Today's Hunt ×3", mL: "Landmark",
+      jump: "↑ Jump!", dodge: "← Move →", brace: "Brace!", hl: "‹ Hold and drag ›", keys: "On a computer: arrow keys to move, Space to jump.",
+      introH: { corrupted: "Restore the Corrupted Capsule", hunt: "Restore three Corrupted Capsules", landmark: "Landmark challenge" },
+      r1: "Hold anywhere on the screen and drag to move.", r2: "When the striped band shows at your feet, flick up to jump over the spikes.", r3: "Your wax balls fly on their own. You just dodge.", start: "Start",
+      hit: ["Hit!", "Good!", "Lovely!"], ouch: "Ouch", next: "Next one!",
+      winH: { corrupted: "Restored · Bubble tea", landmark: "Landmark won" },
+      winP: "The capsule is whole again and joins your collection.", loseH: "The capsule got away", loseP: "You were hit three times. Step aside on a red circle, jump on a dark band.",
+      timeH: "Time's up", again: "Play again", huntH: (n) => `Restored ${n} of 3`, huntP: "Today's Hunt scores the capsules you restored.",
+      legend: "Compared with now: no buttons or ball panel (hold and drag instead), no standing still to gather, and the health bars sit next to the capsule and the player. The row above is a demo switch only." },
+  };
+  const store = { get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const SANDBOX = false;
+  let lang = store.get("tc-round2-lang", "zh");
+  const $ = (id) => document.getElementById(id);
+  const T = () => STR[lang];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stage = $("stage"), layer = $("layer");
+  const LANES = [.2, .5, .8], GROUND = .86, CAP_Y = .3, LIVES = 3, JUMP = .7, FLIGHT = .62, FIRE = 1.0;
+  // Rig 01 geometry from design/art/manifest.json (fractions of the 1024 canvas): feet at y 900, ball points from PR #189.
+  const RIG_FEET = 900 / 1024, WINDUP = .32;
+  // Whole-body throw from PR #189 (waist-split upper/lower layers): cock 140 ms before the ball leaves,
+  // then release 80, follow-through 150 and recover 130, then the rest pose.
+  const BALL_WINDUP = [658 / 1024, 264 / 1024], BALL_RELEASE = [530 / 1024, 219 / 1024];
+  const THROW_POSES = [["cock", -.14, 0, 1], ["release", 0, .08, 2], ["follow", .08, .23, 3], ["recover", .23, .36, 4]];
+  // Load every throw pose once at start. Swapping one <img>'s src four times in half a second made the
+  // browser skip frames that hadn't decoded yet, so some throws looked complete and some didn't.
+  for (const part of ["upper", "lower"]) for (let k = 1; k <= 4; k++) {
+    const im = new Image(); im.alt = ""; im.decoding = "sync"; im.src = `${ART}characters/fight-01-throw-${k}-${part}.webp`;
+    $(part === "upper" ? "tUpper" : "tLower").appendChild(im);
+  }
+  // Demo-only: size of the ball held in the hand before it's thrown (100%, 20% or 30% smaller).
+  let bsz = Number(store.get("tc-round2-bsz", "1"));
+  // Jump art from PR #188 on its 1536-wide canvas: the ground line is row ~632, the spikes fill rows 470–645.
+  const SPIKE_SPAN = 1.06, CRACK_ROW = 632, SPIKE_TOP = 470, SPIKE_BASE = 645, SPIKE_UP = .12, SPIKE_HOLD = .2, SPIKE_DOWN = .18;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const place = (el, x, y, extra = "") => { el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) ${extra}`; };
+  const X = {
+    zh:{sandbox:"戰鬥沙盒",dungeon:"隨機地城",settings:"設定",mode:["普通","藍色","黃色","陣形"],foes:"敵人",gates:"閘門",skills:"技能",
+      pick:"選卡",take:"選擇",win:"勝利",lose:"落敗",help:"操作",fast:"快轉",close:"關閉",wax:"蠟球",
+      enemy:{poison:["毒池","綠色毒池留在一道，站在裡面會持續受傷。"],shield:["護盾","先打破防護泡泡。"],summon:["召喚","叫出兩個小膠囊。"],haste:["加速","紅色殘影表示攻擊加快。"],heal:["回復","綠色脈衝回復生命。"]},
+      card:{aim:["易瞄準","更快到達選定的跑道。"],speed:["快投","縮短兩次投擲的間隔。"],power:["重擊","提升每球傷害。"],restore:["回復","每場開打時回復生命。"],guard:["護身","每場抵擋最先受到的傷害。"]}},
+    en:{sandbox:"Fight Sandbox",dungeon:"Dungeon",settings:"Settings",mode:["Normal","Blue","Yellow","Formation"],foes:"Enemies",gates:"Gates",skills:"Skills",
+      pick:"Choose Card",take:"Pick",win:"Victory",lose:"Defeat",help:"Controls",fast:"Fast Forward",close:"Close",wax:"Wax Balls",
+      enemy:{poison:["Poison","A green pool lingers in one lane and hurts while you stand in it."],shield:["Shield","Break the bubble before dealing damage."],summon:["Summon","Calls two smaller Corrupted Capsules."],haste:["Haste","A red trail signals faster attacks."],heal:["Heal","Green pulses restore enemy health."]},
+      card:{aim:["Easy Aim","Reach the chosen lane faster."],speed:["Frequent Hit","Shortens the time between throws."],power:["Hard Hit","Adds damage to each ball."],restore:["Restore","Recovers health at the start of each fight."],guard:["Shield","Blocks the first hits in each fight."]}}
+  };
   const ENEMY = {poison:"☠",shield:"⬡",summon:"♟",haste:"»",heal:"✚"};
   const CARD = {aim:"⌖",speed:"»",power:"◆",restore:"✚",guard:"⬡"};
   const NAMES = {
-    "egg-tart":["葡撻","Egg Tart"], "bento":["便當","Bento"], "bubble-tea":["珍珠奶茶","Bubble Tea"],
-    "pedicab":["澳門三輪車","Macau Pedicab"], "rooster":["葡國公雞","Ceramic Rooster"],
-    "pocket-watch":["懷錶","Pocket Watch"], "musicbox":["音樂盒","Music Box"]
+    "egg-tart":["葡撻","Egg Tart"],"bento":["便當","Bento"],"bubble-tea":["珍珠奶茶","Bubble Tea"],
+    "pedicab":["澳門三輪車","Macau Pedicab"],"rooster":["葡國公雞","Ceramic Rooster"],
+    "pocket-watch":["懷錶","Pocket Watch"],"musicbox":["音樂盒","Music Box"]
   };
-  const POOL = Object.keys(NAMES);
-  const LANES = [20,50,80], ROWS = [58,42,26], GROUND = 83;
-  const HP = [9,14,21], TOTAL_HP = 6, MINION_HP = 3, FORM_HP = [4,5,6], SHIELD_HP = 4;
-  const FIRE = [.92,.76,.63,.52], AIM = [.42,.25,.14,.06], JUMP = .72, FLIGHT = 101, IFRAME = .78;
-  // Gate speed is measured in complete left-to-right crossings per second.
-  const GATES = {"2":{speed:.84,label:"×2"},"10":{speed:1.1,label:"×10"},"-1":{speed:.29,label:"−1"}};
-  const GATE_ODDS = .60, DOUBLE_ODDS = .66, TEN_ODDS = .04, GATE_OFFSET = 8, GATE_REACH = 12;
-  const GATE_STEP = .35;
-  const TRANSITION = .45, WARN_SHOT = .79, WARN_WAVE = 1.02, SHOT_FLIGHT = .53, WAVE_ODDS = .30;
-  const HASTE_WARN = .72, HASTE_FLIGHT = .72, HASTE_GAP = .65;
-  const POISON_DELAY = 2.9, POISON_INTERVAL = 5.6, POISON_WARN = .83, POOL_TIME = 2.45;
-  const HEAL_INTERVAL = 3.8, HEAL_HP = 2, SUMMON_AT = 2.45, MAX_CARD = 3;
-  const SKILL_KEYS = Object.keys(ENEMY), CARD_KEYS = Object.keys(CARD);
-
-  let lang = 0, fast = false, phase = "ready", paused = false, g, plan, round = 0, picks, selectedCard, build, pending;
-  let sandboxMode = 0, sandboxSkills = ["poison","shield"], sandboxGates = false, debugVessel = "egg-tart";
-  let drag, last = performance.now();
-  try { lang = localStorage.getItem("tc-round2-lang") === "en" ? 1 : 0; } catch {}
-  const t = () => STR[lang];
-  const random = (min,max) => min+Math.random()*(max-min);
-  const sample = values => values[Math.floor(Math.random()*values.length)];
+  const ROWS = [.66,.48,CAP_Y], FORM_SIZE = [.34,.30,.26];
+  const GATES = [{label:"×10",speed:1.10,factor:10},{label:"×2",speed:.84,factor:2},{label:"−1",speed:.29,factor:0}];
+  const GATE_HALF = .11, GATE_DEPTH = .045;
+  const GAME_LIVES = SANDBOX ? LIVES : 6;
+  const UI = () => X[lang];
+  const art = id => `${ART}vessels/vessel-${id}.webp`;
+  const skillIds = Object.keys(ENEMY), cardIds = Object.keys(CARD), vessels = Object.keys(NAMES);
+  const sample = values => values.length===1 ? values[0] : values[Math.floor(Math.random()*values.length)];
   function shuffled(values) {
     const bag = values.slice();
     for (let i=bag.length-1; i>0; i--) {
@@ -230,556 +350,621 @@ dialog .description { padding:11px; clear:both; } .description p { margin-top:7p
     }
     return bag;
   }
-  const sprite = path => ART+"characters/fight-01-"+path+".webp";
-  const rig = {legL:"leg-left",legR:"leg-right",legsJump:"legs-jump",arm:"arm-down",bodyImg:"body"};
-  for (const [id,img] of Object.entries(rig)) $(id).src = sprite(img);
-  for (let i=1;i<=4;i++) for (const side of ["upper","lower"]) {
-    const pre = new Image();
-    pre.src = sprite("throw-"+i+"-"+side);
-  }
-  const isDialog = () => $("menu").open || $("detail").open;
-  const canPlay = () => phase === "fight" && !paused && !pending && !isDialog();
-  const cardLevel = id => build[id] ?? 0;
-  const place = (node,x,y) => { node.style.left=x+"%"; node.style.top=y+"%"; };
-  function node(parent,classes,x,y) {
-    const el = document.createElement("div");
-    el.className = classes;
-    if (x!==undefined) place(el,x,y);
-    $(parent).appendChild(el);
-    return el;
-  }
+  let G, fast = false, fightMode = 0, selectedSkills = ["poison","shield"], gatesEnabled = false;
+  let plan, build, offers, selectedCard, sandboxVessel = "bubble-tea";
+  const level = id => build[id] ?? 0;
+  const desktop = matchMedia("(min-width:970px)");
+  const options = document.createElement("div");
+  options.className = "options";
+  const dialogOpen = () => $("settingsDialog").open || $("skillDialog").open;
 
-  function makeNormal(row=2,lane=1,id=sample(POOL)) { return {id,row,lane,tier:0,skills:[],hp:HP[0]}; }
-  function makeElite(tier,skills,id=sample(POOL)) { return {id,row:2,lane:1,tier,skills,hp:HP[tier]}; }
+  function normal(id, lane=1, row=2) { return {id,lane,row,tier:0,hp:10,size:.36,skills:[]}; }
+  function elite(id,tier,skills) { return {...normal(id),tier,skills,hp:tier===1 ? 14 : 21}; }
   function formation(count) {
-    const cells = [[0,0],[1,0],[2,2]];
-    const other = shuffled([[1,1],[2,0],[2,1],[0,1],[0,2],[1,2]]);
-    return cells.concat(other).slice(0,count).map(([row,lane]) => ({...makeNormal(row,lane),hp:FORM_HP[row]}));
+    const cells = [[0,0],[1,0],[2,2],...shuffled([[1,1],[2,0],[2,1],[0,1],[0,2],[1,2]])];
+    return cells.slice(0,count).map(([row,lane])=>({...normal(sample(vessels),lane,row),hp:[4,5,6][row],size:FORM_SIZE[row]}));
   }
-  function dungeonPlan() {
-    const vessels = shuffled(POOL);
-    const middle = shuffled([formation(4),[makeElite(1,shuffled(SKILL_KEYS).slice(0,1),vessels[1])],[makeNormal(2,1,vessels[2])]]);
-    if (Math.random()<.5) middle.splice(middle.findIndex(foes=>foes.length===1 && !foes[0].tier),1);
-    return [[makeNormal(2,1,vessels[0])],...middle,[makeElite(2,shuffled(SKILL_KEYS).slice(0,2),vessels[3])]];
-  }
-  function sandboxPlan() {
-    if (sandboxMode===0) return [[makeNormal(2,1,debugVessel)]];
-    if (sandboxMode===3) return [formation(5)];
-    const skills = sandboxSkills.slice(0,sandboxMode);
-    for (const id of SKILL_KEYS) if (skills.length<sandboxMode && !skills.includes(id)) skills.push(id);
-    sandboxSkills = skills;
-    return [[makeElite(sandboxMode,skills,debugVessel)]];
-  }
-  function resetPlan() {
-    plan = SANDBOX ? sandboxPlan() : dungeonPlan();
-    round = 0;
-    build = {};
-    picks = [];
-    selectedCard = null;
-    phase = "ready";
-    fightSetup(TOTAL_HP);
-    drawUI();
-  }
-  function getGates() {
-    if (SANDBOX) return sandboxGates ? [["2",0],["10",1],["-1",2]] : [];
-    if (Math.random()>=GATE_ODDS) return [];
-    const r = Math.random();
-    return [[r<TEN_ODDS ? "10" : r<TEN_ODDS+DOUBLE_ODDS ? "2" : "-1",Math.floor(Math.random()*3)]];
-  }
-  function fightSetup(health) {
-    for (const id of ["troops","gates","hazards","shots","effects"]) $(id).replaceChildren();
-    g = {t:0,lane:1,x:50,from:50,shift:-1,jump:-2,throwAt:.7,lastThrow:-2,health,guard:cardLevel("guard"),hurt:-2,flash:-2,nextAttack:1.65,
-      enemies:[],gates:[],balls:[],warnings:[],pools:[],fx:[]};
-    paused = false;
-    pending = null;
-    for (const unit of plan[round]) addEnemy(unit);
-    for (const [id,row] of getGates()) {
-      const el = node("gates","gate centered"+(id==="10" ? " jackpot" : id==="-1" ? " penalty" : ""),0,ROWS[row]+GATE_OFFSET);
-      el.dataset.gate=id;
-      el.textContent=GATES[id].label;
-      const gate={id,row,el,offset:random(0,2),x:50};
-      g.gates.push(gate);
-      moveGate(gate);
+  function makePlan() {
+    if (SANDBOX) {
+      if (fightMode===3) return [formation(5)];
+      if (fightMode) return [[elite(sandboxVessel,fightMode,selectedSkills.slice(0,fightMode))]];
+      return [[normal(sandboxVessel)]];
     }
-    drawStats();
-    drawFrame();
+    const names=shuffled(vessels);
+    const middle=[formation(4),[elite(names[1],1,shuffled(skillIds).slice(0,1))]];
+    if (Math.random()<.5) middle.push([normal(names[2])]);
+    return [[normal(names[0])],...shuffled(middle),[elite(names[3],2,shuffled(skillIds).slice(0,2))]];
+  }
+  function reset(round=0,lives=GAME_LIVES) {
+    layer.innerHTML = "";
+    $("enemyField").replaceChildren();
+    $("gateField").replaceChildren();
+    G = { t: 0, lane: 1, x: .5, tx: .5, speed: 0, jumpT: -1, lives, hurtT: -9, throwT: -9,
+      nextThrow: .8, balls: [], attacks: [], fx: [], nextAttack: 1.8, running: false, paused: false, result: null,
+      round, stock:{wax:24,gold:4}, triples: 0, recent: [], dropT: round > 0 ? 0 : -1, spikeDoneT: -9,
+      enemies:[], gate:null, nextGate:Infinity, pools:[], guard:level("guard") };
+    if (SANDBOX ? gatesEnabled : Math.random() < .60) G.nextGate=rand(1.4,3.3);
+    $("band").hidden = true;
+    $("stock").hidden = !SANDBOX;
+    $("draft").hidden = true;
+    $("pause").textContent = "❚❚";
+    for (const spec of plan[round]) addEnemy(spec);
+    drawHud();
+  }
+  const tint = (f) => `linear-gradient(hsl(${lerp(4, 128, f)} 52% 52%), hsl(${lerp(4, 128, f)} 55% 38%))`;
+  function drawHud() {
+    $("lifeNow").style.width = $("lifeLag").style.width = G.lives / GAME_LIVES * 100 + "%";
+    $("lifeNow").style.background = tint(G.lives / GAME_LIVES); $("lifeText").textContent = String(G.lives);
+    const ball = G.stock.wax > 0 ? "wax" : "gold";
+    $("stockImg").src = $("heldImg").src = `${ART}game/ball-${SANDBOX ? ball : "wax"}.webp`;
+    $("stockN").textContent = String(G.stock.wax + G.stock.gold);
+    const track = $("track");
+    track.hidden=SANDBOX;
+    if (!SANDBOX) track.innerHTML=plan.map((_,i)=>{
+      const cls = i<G.round || i===G.round && G.result==="won" ? "done" : i===G.round && !G.result ? "now" : "";
+      return (i ? `<div class="link ${cls==="done" ? "done" : ""}"></div>` : "") + `<div class="step ${cls}">${i + 1}</div>`;
+    }).join("");
   }
   function addEnemy(spec) {
-    const el = node("troops","actor centered"+(spec.summoned ? " summoned" : ""),LANES[spec.lane],ROWS[spec.row]);
-    el.dataset.row=spec.row; el.dataset.lane=spec.lane; el.dataset.tier=spec.tier;
-    el.classList.toggle("haste",spec.skills.includes("haste"));
-    el.innerHTML = `<div class="sprite"><img class="vessel" src="${vesselArt(spec.id)}" alt=""><img class="crack" src="${crackArt(spec.id)}" alt=""><span class="bubble" hidden></span></div>
-      <div class="actor-stats"><div class="bar"><i></i></div><b></b>${spec.skills.map(id=>`<button class="skill" type="button" data-enemy-skill="${id}" data-skill="${id}">${ENEMY[id]}</button>`).join("")}</div>`;
-    const unit = {...spec,el,max:spec.hp,shield:spec.skills.includes("shield") ? SHIELD_HP : 0,effectsAt:{poison:POISON_DELAY,heal:HEAL_INTERVAL,summon:SUMMON_AT}};
-    g.enemies.push(unit);
-    updateEnemy(unit);
-    updateTips();
+    const node=$("enemyTemplate").content.firstElementChild.cloneNode(true);
+    const get = name => node.querySelector("."+name);
+    const enemy={...spec,node,max:spec.hp,capsule:get("capsule"),bar:get("bossbar"),shadow:get("cshadow"),image:get("vessel"),cracks:get("crack"),
+      glow:get("glow"),shield:spec.skills.includes("shield") ? 4 : 0,bubble:get("shield-bubble"),shakeT:-9,healUntil:-1,
+      nextPoison:G.t+2.9,nextHeal:G.t+3.8,summonAt:G.t+2.45};
+    node.dataset.lane=spec.lane; node.dataset.row=spec.row; node.dataset.tier=spec.tier;
+    node.style.setProperty("--shape",`url("${art(spec.id)}")`);
+    enemy.capsule.style.width = spec.size * 100 + "%";
+    enemy.shadow.style.width = (spec.size/.36)*30+"%";
+    enemy.bar.style.width = (spec.size/.36)*34+"%";
+    enemy.image.src=art(spec.id);
+    enemy.cracks.src=`${ART}game/cracks/${spec.id}.webp`;
+    get("elite-tint").hidden=!spec.tier;
+    get("haste-trail").hidden=!spec.skills.includes("haste");
+    get("skill-icons").innerHTML=spec.skills.map(id=>`<button type="button" data-skill="${id}">${ENEMY[id]}</button>`).join("");
+    G.enemies.push(enemy);
+    G.enemies.sort((a,b)=>a.row-b.row);
+    for (const unit of G.enemies.slice().reverse()) $("enemyField").appendChild(unit.node);
+    updateEnemy(enemy);
+    skillLabels();
   }
   function updateEnemy(enemy) {
-    enemy.el.querySelector(".bar i").style.width = (100*enemy.hp/enemy.max)+"%";
-    enemy.el.querySelector(".actor-stats b").textContent = enemy.hp;
-    enemy.el.querySelector(".bubble").hidden = enemy.shield<=0;
+    const p = enemy.hp / enemy.max;
+    enemy.bar.querySelector(".now").style.width = enemy.bar.querySelector(".lag").style.width = p * 100 + "%";
+    enemy.bar.querySelector("b").textContent = String(enemy.hp);
+    enemy.bar.querySelector(".now").style.background = tint(p);
+    enemy.cracks.style.opacity = String(.15 + p * .85);
+    const filter = `saturate(${lerp(1, .55, p)}) brightness(${lerp(1, .8, p)})`;
+    if (enemy.tier) enemy.node.style.setProperty("--condition",filter);
+    else enemy.image.style.filter = filter;
+    enemy.bubble.hidden=!enemy.shield;
   }
-  function updateTips() {
-    for (const button of stage.querySelectorAll("[data-enemy-skill]")) {
-      const [name,detail] = t().enemy[button.dataset.enemySkill];
+  function skillLabels() {
+    for (const button of $("enemyField").querySelectorAll("[data-skill]")) {
+      const [name,detail] = UI().enemy[button.dataset.skill];
       button.setAttribute("aria-label",name);
       button.title=name+" · "+detail;
     }
   }
-  function drawStats() {
-    $("lifeFill").style.width = (100*g.health/TOTAL_HP)+"%";
-    $("lifeN").textContent=g.health;
-    $("life").setAttribute("aria-label",t().health+" "+g.health);
-    $("guard").hidden=g.guard===0;
-  }
-  function fx(label,x,y,kind="") {
-    const el = node("effects","fx-text centered "+kind,x,y);
-    el.textContent=label;
-    g.fx.push({el,x,y,t:g.t});
-  }
-  function hurt() {
-    if (g.t-g.hurt<IFRAME || pending) return;
-    g.hurt=g.t;
-    if (g.guard>0) {
-      g.guard--;
-      fx("⬡",g.x,GROUND-17);
-    } else {
-      g.health--;
-      g.flash=g.t;
+  function renderEnemies(W,H,t,drop) {
+    const visible=G.enemies.length ? G.enemies : G.defeated ? [G.defeated] : [];
+    for (const enemy of visible) {
+      const warning = G.attacks.some(a=>a.origin===enemy && a.t<a.warn);
+      let cx = LANES[enemy.lane] * W, cy = ROWS[enemy.row] * H + (reduce ? 0 : Math.sin(t * 2.2) * H * .008) - drop * drop * H * .4;
+      if (!reduce && t - enemy.shakeT < .25) { cx += rand(-1, 1) * W * .015; cy += rand(-1, 1) * W * .01; }
+      enemy.cx=cx; enemy.cy=cy;
+      enemy.glow.style.opacity = String(warning ? .55 + .45 * Math.sin(t * 18) : 0);
+      place(enemy.capsule,cx,cy,warning && !reduce ? `scale(${1 + .03 * Math.sin(t * 18)})` : "");
+      const ratio=enemy.size/.36;
+      place(enemy.shadow,LANES[enemy.lane]*W,(ROWS[enemy.row]+.115*ratio)*H);
+      place(enemy.bar,LANES[enemy.lane]*W+W*.035*ratio,(ROWS[enemy.row]+.145*ratio)*H);
+      enemy.node.classList.toggle("healing",t<enemy.healUntil);
     }
-    drawStats();
-    if (g.health<=0) settle(false);
-  }
-  function strike(enemy,amount) {
-    if (!amount) { fx("0",LANES[enemy.lane],ROWS[enemy.row]); return; }
-    if (enemy.shield>0) {
-      enemy.shield=Math.max(0,enemy.shield-amount);
-      fx("⬡ −"+amount,LANES[enemy.lane],ROWS[enemy.row]-5);
-    } else {
-      enemy.hp=Math.max(0,enemy.hp-amount);
-      fx("−"+amount,LANES[enemy.lane],ROWS[enemy.row]-5,amount>2 ? "gold" : "");
-    }
-    updateEnemy(enemy);
-    enemy.el.classList.remove("hit");
-    void enemy.el.offsetWidth;
-    enemy.el.classList.add("hit");
-    if (!enemy.hp) {
-      enemy.el.remove();
-      g.enemies=g.enemies.filter(e=>e!==enemy);
-      if (!g.enemies.length) settle(true);
-    }
-  }
-  function summon(caller) {
-    const occupied = (row,lane) => g.enemies.some(e=>e.row===row && e.lane===lane);
-    const cells = [[1,0],[1,2],[1,1],[0,0],[0,2],[0,1],[2,0],[2,2]];
-    const places = cells.filter(([row,lane])=>!occupied(row,lane)).slice(0,2);
-    for (const [row,lane] of places) addEnemy({...makeNormal(row,lane,caller.id),hp:MINION_HP,summoned:true});
-    fx("♟ ×"+places.length,LANES[caller.lane],ROWS[caller.row]-8);
-  }
-  function runSkills() {
-    for (const enemy of g.enemies.slice()) {
-      const at = enemy.effectsAt;
-      if (enemy.skills.includes("summon") && g.t>=at.summon) {
-        at.summon=Infinity;
-        summon(enemy);
-      }
-      if (enemy.skills.includes("heal") && g.t>=at.heal) {
-        at.heal+=HEAL_INTERVAL;
-        const gain = Math.min(HEAL_HP,enemy.max-enemy.hp);
-        if (gain) {
-          enemy.hp+=gain;
-          updateEnemy(enemy);
-          enemy.el.classList.remove("healing");
-          void enemy.el.offsetWidth;
-          enemy.el.classList.add("healing");
-          fx("+"+gain,LANES[enemy.lane],ROWS[enemy.row]-7,"green");
-        }
-      }
-      if (enemy.skills.includes("poison") && g.t>=at.poison) {
-        if (g.warnings.length) continue;
-        at.poison=g.t+POISON_INTERVAL;
-        warn("poison",enemy,g.lane,POISON_WARN,0);
-        g.nextAttack=Math.max(g.nextAttack,g.t+POISON_WARN+.35);
-      }
-    }
-  }
-  function warn(kind,enemy,lane,warning,flight) {
-    const y = GROUND+2;
-    const mark = kind==="wave" ? node("hazards","band",0,y) : node("hazards","centered lane-mark"+(kind==="poison" ? " poison-mark" : ""),LANES[lane],y);
-    if (kind==="wave") mark.innerHTML="<b>↑</b>";
-    g.warnings.push({kind,enemy,lane,mark,start:g.t,warning,flight,hit:g.t+warning+flight,projectile:null});
-  }
-  function attack() {
-    const elite = g.enemies.find(e=>e.tier>0);
-    const source = elite && Math.random()<.65 ? elite : sample(g.enemies);
-    const haste = source.skills.includes("haste");
-    const wave = Math.random()<WAVE_ODDS;
-    const warning = (wave ? WARN_WAVE : WARN_SHOT)*(haste ? HASTE_WARN : 1);
-    const flight = wave ? 0 : SHOT_FLIGHT*(haste ? HASTE_FLIGHT : 1);
-    warn(wave ? "wave" : "shot",source,g.lane,warning,flight);
-    g.nextAttack=g.t+warning+flight+random(.72,1.1)*(haste ? HASTE_GAP : 1);
-  }
-  function warningFrame(w) {
-    if (w.kind==="wave") w.mark.style.setProperty("--charge",Math.min(1,(g.t-w.start)/w.warning));
-    if (w.kind!=="shot" || g.t<w.start+w.warning) return;
-    if (!w.projectile) w.projectile=node("shots","enemy-shot centered"+(w.enemy.skills.includes("haste") ? " haste" : ""),LANES[w.enemy.lane],ROWS[w.enemy.row]);
-    const k=Math.min(1,(g.t-w.start-w.warning)/w.flight);
-    const x=LANES[w.enemy.lane]+(LANES[w.lane]-LANES[w.enemy.lane])*k;
-    place(w.projectile,x,ROWS[w.enemy.row]+(GROUND-ROWS[w.enemy.row])*k);
-  }
-  const inAir = () => g.t-g.jump<JUMP;
-  const jumpHeight = () => inAir() ? Math.sin(Math.PI*(g.t-g.jump)/JUMP)*13 : 0;
-  function resolveWarning(w) {
-    w.projectile?.remove();
-    w.mark.remove();
-    if (w.kind==="poison") {
-      const el=node("hazards","centered pool",LANES[w.lane],GROUND+2);
-      g.pools.push({el,lane:w.lane,end:g.t+POOL_TIME});
-    } else if (w.kind==="wave") {
-      const el=node("hazards","spikes",0,GROUND);
-      el.style.left="-3%";
-      el.innerHTML=`<img src="${ART}game/jump-spikes.webp" alt="">`;
-      g.pools.push({el,lane:-1,end:g.t+.24});
-      if (jumpHeight()<2.5) hurt();
-    } else if (Math.abs(g.x-LANES[w.lane])<12) hurt();
-  }
-  function shift(lane) {
-    if (!canPlay()) return;
-    const next = Math.max(0,Math.min(2,lane));
-    if (next===g.lane) return;
-    g.from=g.x;
-    g.lane=next;
-    g.shift=g.t;
-  }
-  function jump() { if (canPlay() && !inAir()) g.jump=g.t; }
-  function throwBall() {
-    const ball = {lane:g.lane,y:GROUND-10,lift:jumpHeight(),damage:1+cardLevel("power"),gated:new Set()};
-    ball.el = node("shots","ball centered",LANES[ball.lane],ball.y-ball.lift);
-    ball.el.innerHTML=`<img src="${waxArt}" alt="">`;
-    g.balls.push(ball);
-    g.lastThrow=g.t;
-    g.throwAt=g.t+FIRE[cardLevel("speed")];
-  }
-  function moveGate(gate) {
-    const phase=(gate.offset+g.t*GATES[gate.id].speed)%2;
-    const position=phase<=1 ? phase : 2-phase;
-    gate.x=LANES[0]+(LANES[2]-LANES[0])*position;
-    place(gate.el,gate.x,ROWS[gate.row]+GATE_OFFSET);
-  }
-  function moveBall(ball,dt) {
-    const next=ball.y-FLIGHT*dt;
-    const crossing = y => ball.y>=y && next<y;
-    for (let row=0;row<ROWS.length;row++) {
-      const y=ROWS[row];
-      for (const gate of g.gates) {
-        if (gate.row!==row || Math.abs(gate.x-LANES[ball.lane])>GATE_REACH || !crossing(y+GATE_OFFSET) || ball.gated.has(gate)) continue;
-        ball.gated.add(gate);
-        ball.damage=gate.id==="-1" ? Math.max(0,ball.damage-1) : ball.damage*Number(gate.id);
-        ball.el.classList.toggle("power",ball.damage>1);
-        ball.el.classList.toggle("zero",ball.damage===0);
-        fx(GATES[gate.id].label,LANES[ball.lane],y+GATE_OFFSET-2,"gold");
-      }
-      if (!crossing(y)) continue;
-      const enemy=g.enemies.find(unit=>unit.row===row && unit.lane===ball.lane);
-      if (enemy) {
-        strike(enemy,ball.damage);
-        ball.el.remove();
-        return false;
-      }
-    }
-    ball.y=next;
-    ball.lift=Math.max(0,ball.lift-115*dt);
-    place(ball.el,LANES[ball.lane],next-ball.lift);
-    if (next>3) return true;
-    ball.el.remove();
-    return false;
-  }
-  function settle(won) {
-    if (pending) return;
-    pending={won,at:performance.now()+TRANSITION*1000/(fast ? 2 : 1)};
-    paused=false;
-  }
-  function afterFight() {
-    const {won}=pending;
-    pending=null;
-    for (const id of ["hazards","shots","effects"]) $(id).replaceChildren();
-    g.warnings=[]; g.pools=[]; g.balls=[]; g.fx=[];
-    if (!won) phase="lost";
-    else if (round===plan.length-1) phase="won";
-    else {
-      phase="cards";
-      picks=shuffled(CARD_KEYS.filter(id=>cardLevel(id)<MAX_CARD)).slice(0,3);
-      selectedCard=null;
-    }
-    drawUI();
-    $("panel").querySelector("button")?.focus({preventScroll:true});
-  }
-  function begin() {
-    if (phase!=="ready") resetPlan();
-    phase="fight";
-    drawUI();
-    stage.focus({preventScroll:true});
-  }
-  function applyCard() {
-    if (phase!=="cards" || !picks.includes(selectedCard)) return;
-    build[selectedCard]=cardLevel(selectedCard)+1;
-    const health=Math.min(TOTAL_HP,g.health+cardLevel("restore"));
-    round++;
-    phase="fight";
-    fightSetup(health);
-    drawUI();
-    stage.focus({preventScroll:true});
+    for (const pool of G.pools) place(pool.el,LANES[pool.lane]*W,GROUND*H);
   }
 
-  function tick(dt) {
-    g.t+=dt;
-    const movement=Math.min(1,(g.t-g.shift)/.18);
-    g.x=g.from+(LANES[g.lane]-g.from)*(1-Math.pow(1-movement,3));
-    for (const gate of g.gates) moveGate(gate);
-    if (g.t>=g.throwAt && g.t-g.shift>=AIM[cardLevel("aim")]) throwBall();
-    g.balls=g.balls.filter(ball=>!pending && moveBall(ball,dt));
-    if (pending) return;
-    runSkills();
-    if (!g.warnings.length && g.t>=g.nextAttack) attack();
-    g.warnings=g.warnings.filter(w=>{
-      warningFrame(w);
-      if (g.t<w.hit) return true;
-      resolveWarning(w);
-      return false;
-    });
-    g.pools=g.pools.filter(pool=>{
-      if (g.t>=pool.end) { pool.el.remove(); return false; }
-      if (pool.lane>=0 && Math.abs(g.x-LANES[pool.lane])<12 && jumpHeight()<2.5) hurt();
-      return true;
-    });
-  }
-  function drawFrame() {
-    place($("player"),g.x,GROUND-6-jumpHeight());
-    $("flash").style.opacity=g.t-g.flash<.2 ? ".85" : "0";
-    const since=g.t-g.lastThrow;
-    const pose=since<.08 ? 2 : since<.23 ? 3 : since<.36 ? 4 : g.throwAt-g.t<.14 && g.t-g.shift>=AIM[cardLevel("aim")]-.14 ? 1 : 0;
-    const air=inAir();
-    const throwing=phase==="fight" && !!pose;
-    if (throwing && $("throwUpper").dataset.pose!==String(pose)) {
-      $("throwUpper").dataset.pose=pose;
-      $("throwUpper").src=sprite("throw-"+pose+"-upper");
-      $("throwLower").src=sprite("throw-"+pose+"-lower");
-    }
-    $("throwUpper").hidden=!throwing;
-    $("throwLower").hidden=!throwing || air;
-    $("arm").hidden=$("bodyImg").hidden=throwing;
-    $("legL").hidden=$("legR").hidden=air || throwing;
-    $("legsJump").hidden=!air;
-    $("player").style.opacity=!reduced && g.t-g.hurt<.45 && Math.floor(g.t*22)%2 ? ".45" : "1";
-    g.fx=g.fx.filter(f=>{
-      const age=g.t-f.t;
-      if (age>=.69) { f.el.remove(); return false; }
-      place(f.el,f.x,f.y-age*7);
-      f.el.style.opacity=1-age/.84;
-      return true;
-    });
-  }
-  function animation(now) {
-    const dt=Math.min(.045,(now-last)/1000);
-    last=now;
-    if (canPlay()) {
-      tick(dt);
-      if (fast && canPlay()) tick(dt);
-    }
-    if (pending && now>=pending.at && !isDialog()) afterFight();
-    drawFrame();
-    requestAnimationFrame(animation);
-  }
-
-  function cardDescription(id,level) {
-    const amount = id==="aim" ? AIM[level] : id==="speed" ? FIRE[level] : level;
-    return t().card[id][1](amount);
-  }
-  const titleFor = () => SANDBOX ? t().sandbox : t().dungeon;
-  function updateHeader() {
-    const s=t();
-    document.documentElement.lang=lang ? "en" : "zh-Hant";
-    document.title=$("title").textContent=titleFor();
+  function applyLang() {
+    const s=T(), ui=UI();
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title=$("tTitle").textContent=SANDBOX ? ui.sandbox : ui.dungeon;
     $("lang").textContent=s.lang;
-    stage.setAttribute("aria-label",titleFor());
-    for (const [id,label] of Object.entries({fast:s.fast,pause:paused ? s.resume : s.pause,help:s.help,openMenu:s.options,restart:s.restart})) {
-      $(id).title=label;
-      $(id).setAttribute("aria-label",label);
+    $("tJump").textContent=s.jump; $("tHL").textContent=s.hl; $("tKeys").textContent=s.keys;
+    $("tIntroH").textContent=s.introH.corrupted; $("tR1").textContent=s.r1; $("tR2").textContent=s.r2; $("tR3").textContent=s.r3;
+    $("start").textContent=s.start;
+    for (const [id,label] of Object.entries({help:ui.help,fast:ui.fast,settingsButton:ui.settings})) {
+      $(id).title=label; $(id).setAttribute("aria-label",label);
     }
-    for (const close of document.querySelectorAll("[data-close]")) { close.title=s.close; close.setAttribute("aria-label",s.close); }
-    $("pause").textContent=paused ? "▶" : "Ⅱ";
-    $("pause").hidden=phase!=="fight";
-    $("rounds").hidden=SANDBOX;
-    $("rounds").innerHTML=plan.map((_,i)=>`<i class="${i<round || phase==="won" || (i===round && phase==="cards") ? "done" : i===round ? "now" : ""}"></i>`).join("");
-    $("rounds").setAttribute("aria-label",(round+1)+" / "+plan.length);
-    $("openMenu").hidden=!SANDBOX;
-    $("restart").hidden=phase==="ready";
+    for (const close of document.querySelectorAll("[data-close]")) close.setAttribute("aria-label",ui.close);
+    skillLabels();
+    drawSettings();
+    drawBuild();
+    if (!$("draft").hidden) drawChoices();
+    if (!$("end").hidden) showEnd(G.result);
   }
-  function panelHTML() {
-    const s=t();
-    if (phase==="fight") return "";
-    if (phase==="ready") {
-      const specimen=plan[0][0].id;
-      return `<img class="hero-art" src="${vesselArt(specimen)}" alt=""><button data-action="start" class="start" type="button">${s.play}</button>`;
-    }
-    if (phase==="cards") {
-      const cards=picks.map(id=>{
-        const lv=cardLevel(id)+1,title=s.card[id][0],desc=cardDescription(id,lv);
-        return `<button class="card-choice" type="button" data-card="${id}" title="${desc}" aria-pressed="${selectedCard===id}">
-          <span class="skill" aria-hidden="true">${CARD[id]}</span><span>${title}</span><span>Lv ${lv}</span></button>`;
-      }).join("");
-      const detail=selectedCard ? `<p>${cardDescription(selectedCard,cardLevel(selectedCard)+1)}</p><button class="start" data-action="take" type="button">${s.take}</button>` : "";
-      return `<h2>${s.pick}</h2><div class="card-grid">${cards}</div>${detail}`;
-    }
-    const won=phase==="won";
-    let loot="";
-    if (won && !SANDBOX) {
-      const blue=plan.find(units=>units[0].tier===1)[0].id;
-      const yellow=plan.at(-1)[0].id;
-      loot=`<div class="loot-grid">${lootBox(waxArt,0,8,s.wax)}${lootBox(vesselArt(blue),1,1,NAMES[blue][lang])}${lootBox(vesselArt(yellow),2,2,NAMES[yellow][lang])}</div>`;
-    }
-    return `<h2>${won ? "✓ "+s.won : s.lost}</h2>${loot}<button data-action="start" class="start" type="button">${s.again}</button>`;
-  }
-  function lootBox(src,tier,n,label) {
-    return `<button type="button" class="item-box" data-tier="${tier}" data-loot="${label}" data-count="${n}" title="${label}">
-      <img src="${src}" alt=""><span>×${n}</span></button>`;
-  }
-  function drawUI() {
-    updateHeader();
-    updateTips();
-    drawStats();
-    const focus=document.activeElement?.dataset.card;
-    $("overlay").hidden=phase==="fight";
-    stage.classList.toggle("playing",phase==="fight");
-    $("panel").innerHTML=panelHTML();
-    if (focus) $("panel").querySelector(`[data-card="${focus}"]`)?.focus({preventScroll:true});
-    $("build").innerHTML=Object.entries(build).map(([id,lv])=>`<button type="button" data-build="${id}" title="${t().card[id][0]} · ${cardDescription(id,lv)}">
-      <span class="skill" aria-hidden="true">${CARD[id]}</span> Lv ${lv}</button>`).join("");
-    if (SANDBOX) drawSettings();
-  }
-  function showDetail(name,description) {
-    $("detailTitle").textContent=name;
-    $("detailText").textContent=description;
-    $("detail").showModal();
-  }
-  $("panel").onclick=e=>{
-    const choice=e.target.closest("[data-card]");
-    const loot=e.target.closest("[data-loot]");
-    if (choice) { selectedCard=choice.dataset.card; drawUI(); }
-    else if (loot) showDetail(loot.dataset.loot,"×"+loot.dataset.count);
-    else if (e.target.closest("[data-action='take']")) applyCard();
-    else if (e.target.closest("[data-action='start']")) begin();
-  };
-  $("troops").onclick=e=>{
-    const skill=e.target.closest("[data-enemy-skill]");
-    if (skill) showDetail(...t().enemy[skill.dataset.enemySkill]);
-  };
-  $("build").onclick=e=>{
-    const card=e.target.closest("[data-build]");
-    if (card) { const id=card.dataset.build; showDetail(t().card[id][0],cardDescription(id,cardLevel(id))); }
-  };
-  $("help").onclick=()=>showDetail(t().help,t().controls);
-  for (const close of document.querySelectorAll("[data-close]")) close.onclick=()=>$(close.dataset.close).close();
-  for (const id of ["menu","detail"]) $(id).addEventListener("close",()=>{ if (canPlay()) stage.focus({preventScroll:true}); });
-  $("pause").onclick=()=>{
-    paused=!paused;
-    updateHeader();
-    if (!paused) stage.focus({preventScroll:true});
-  };
-  $("fast").onclick=()=>{
-    fast=!fast;
-    $("fast").setAttribute("aria-pressed",String(fast));
-    if (canPlay()) stage.focus({preventScroll:true});
-  };
-  $("restart").onclick=resetPlan;
-  $("lang").onclick=()=>{
-    lang=1-lang;
-    try { localStorage.setItem("tc-round2-lang",lang ? "en" : "zh"); } catch {}
-    drawUI();
-  };
-
-  const settings=document.createElement("section");
-  settings.className="settings";
-  function mountSettings() {
-    if (desktop.matches) {
-      if ($("menu").open) $("menu").close();
-      $("sidebar").appendChild(settings);
-    } else $("sheet").appendChild(settings);
+  function mountOptions() {
+    const side=SANDBOX && desktop.matches;
+    if (side && $("settingsDialog").open) $("settingsDialog").close();
+    $(side ? "sidebar" : "sheet").appendChild(options);
   }
   function drawSettings() {
-    const s=t(), cap=[0,1,2,0][sandboxMode];
-    const focus=document.activeElement?.dataset;
-    settings.innerHTML=`<h2>${s.options}</h2>
-      <fieldset><legend>${s.enemies}</legend>${s.mode.map((label,i)=>`<button class="chip" type="button" data-mode="${i}" aria-pressed="${sandboxMode===i}">${label}</button>`).join("")}</fieldset>
-      ${cap ? `<fieldset><legend>${s.skills} · ${cap}</legend>${SKILL_KEYS.map(id=>`<button class="chip" type="button" data-setting-skill="${id}" aria-label="${s.enemy[id][0]}" title="${s.enemy[id][0]} · ${s.enemy[id][1]}" aria-pressed="${sandboxSkills.includes(id)}"><span class="skill" data-skill="${id}" aria-hidden="true">${ENEMY[id]}</span></button>`).join("")}</fieldset>` : ""}
-      <fieldset><legend>${s.gates}</legend><button class="chip" type="button" data-gates aria-label="${s.gates}" title="${Object.values(s.gate).map(([,description])=>description).join(" ")}" aria-pressed="${sandboxGates}">×2 · ×10 · −1</button></fieldset>`;
-    if (focus?.mode!==undefined) settings.querySelector(`[data-mode="${focus.mode}"]`)?.focus();
-    else if (focus?.settingSkill) settings.querySelector(`[data-setting-skill="${focus.settingSkill}"]`)?.focus();
-    else if (focus?.gates!==undefined) settings.querySelector("[data-gates]")?.focus();
+    const ui=UI(), cap=[0,1,2,0][fightMode], focus=document.activeElement?.dataset;
+    options.innerHTML=`<h2>${ui.settings}</h2>
+      ${SANDBOX ? `<div class="pick"><span>${ui.foes}</span>${ui.mode.map((label,i)=>`<button type="button" data-mode="${i}" aria-pressed="${i===fightMode}">${label}</button>`).join("")}</div>
+      ${cap ? `<div class="pick"><span>${ui.skills}</span>${skillIds.map(id=>`<button type="button" data-option-skill="${id}" aria-label="${ui.enemy[id][0]}" title="${ui.enemy[id].join(" · ")}" aria-pressed="${selectedSkills.slice(0,cap).includes(id)}">${ENEMY[id]}</button>`).join("")}</div>` : ""}
+      <div class="pick"><button type="button" data-gates aria-pressed="${gatesEnabled}">${ui.gates}</button></div>` : ""}
+      <div class="pick"><span>${T().hball}</span>${[[1,"100%"],[.8,"−20%"],[.7,"−30%"]].map(([size,label])=>`<button type="button" data-bsz="${size}" aria-pressed="${size===bsz}">${label}</button>`).join("")}</div>`;
+    if (focus?.mode!==undefined) options.querySelector(`[data-mode="${focus.mode}"]`)?.focus();
+    if (focus?.optionSkill) options.querySelector(`[data-option-skill="${focus.optionSkill}"]`)?.focus();
+    if (focus?.gates!==undefined) options.querySelector("[data-gates]")?.focus();
+    if (focus?.bsz) options.querySelector(`[data-bsz="${focus.bsz}"]`)?.focus();
   }
-  function applySetting() {
-    const running=phase==="fight";
-    resetPlan();
-    if (running) begin();
-  }
-  settings.onclick=e=>{
+  options.onclick=e=>{
     const button=e.target.closest("button");
     if (!button) return;
+    if (button.dataset.bsz) {
+      bsz=Number(button.dataset.bsz); store.set("tc-round2-bsz",String(bsz)); drawSettings(); return;
+    }
     if (button.dataset.mode!==undefined) {
       const next=Number(button.dataset.mode);
-      if (next===sandboxMode) return;
-      sandboxMode=next;
-      debugVessel=sample(POOL);
-      if (next===1 || next===2) {
-        sandboxSkills=sandboxSkills.slice(0,next);
-        for (const id of SKILL_KEYS) if (sandboxSkills.length<next && !sandboxSkills.includes(id)) sandboxSkills.push(id);
-      }
-    } else if (button.dataset.settingSkill) {
-      const id=button.dataset.settingSkill;
-      if (sandboxSkills.includes(id)) return;
-      sandboxSkills=[...sandboxSkills.slice(1),id];
-    } else if (button.hasAttribute("data-gates")) sandboxGates=!sandboxGates;
-    applySetting();
+      if (next===fightMode) return;
+      fightMode=next;
+      sandboxVessel=next===0 ? "bubble-tea" : sample(vessels);
+      selectedSkills=[...new Set([...selectedSkills,...skillIds])].slice(0,next===1 ? 1 : 2);
+    } else if (button.dataset.optionSkill) {
+      const id=button.dataset.optionSkill;
+      if (selectedSkills.slice(0,fightMode).includes(id)) return;
+      selectedSkills=[...selectedSkills.slice(0,fightMode).slice(1),id];
+    } else gatesEnabled=!gatesEnabled;
+    const running=G.running;
+    toIntro();
+    if (running) startFight();
   };
-  if (SANDBOX) {
-    $("main").classList.add("sandbox");
-    desktop.addEventListener("change",mountSettings);
-    mountSettings();
-    $("openMenu").onclick=()=>$("menu").showModal();
+  function showSkill(name,detail) {
+    $("skillTitle").textContent=name;
+    $("skillText").textContent=detail;
+    $("skillDialog").showModal();
   }
-  stage.addEventListener("pointerdown",e=>{
-    if (!canPlay() || e.target.closest("button,.overlay")) return;
-    drag={id:e.pointerId,x:e.clientX,lane:g.lane,history:[{y:e.clientY,t:e.timeStamp}]};
-    stage.setPointerCapture(e.pointerId);
-  });
-  stage.addEventListener("pointermove",e=>{
-    if (!canPlay() || drag?.id!==e.pointerId) return;
-    shift(drag.lane+Math.round((e.clientX-drag.x)/(stage.clientWidth*.24)));
-    drag.history=drag.history.filter(p=>e.timeStamp-p.t<=160);
-    drag.history.push({y:e.clientY,t:e.timeStamp});
-    if (Math.max(...drag.history.map(p=>p.y))-e.clientY>30) {
-      jump();
-      drag.history=[{y:e.clientY,t:e.timeStamp}];
-    }
-  });
-  for (const event of ["pointerup","pointercancel","lostpointercapture"]) stage.addEventListener(event,e=>{ if (drag?.id===e.pointerId) drag=null; });
-  addEventListener("keydown",e=>{
-    if (!canPlay() || e.repeat || (e.key===" " && e.target.closest("button"))) return;
-    const key=e.key.toLowerCase();
-    if (key==="arrowleft" || key==="a") shift(g.lane-1);
-    else if (key==="arrowright" || key==="d") shift(g.lane+1);
-    else if (["arrowup"," ","w"].includes(key)) jump();
+  $("enemyField").onclick=e=>{
+    const button=e.target.closest("[data-skill]");
+    if (button) showSkill(...UI().enemy[button.dataset.skill]);
+  };
+  $("settingsButton").onclick=()=>$("settingsDialog").showModal();
+  $("help").onclick=()=>$("instructions").hidden=!$("instructions").hidden;
+  $("lang").onclick=()=>{ lang=lang==="zh" ? "en" : "zh"; store.set("tc-round2-lang",lang); applyLang(); };
+  $("fast").onclick=()=>{
+    fast=!fast; $("fast").setAttribute("aria-pressed",String(fast));
+    if (canAct()) stage.focus({preventScroll:true});
+  };
+  for (const close of document.querySelectorAll("[data-close]")) close.onclick=()=>$(close.dataset.close).close();
+  for (const id of ["settingsDialog","skillDialog"]) $(id).addEventListener("close",()=>{ if (canAct()) stage.focus({preventScroll:true}); });
+  desktop.addEventListener("change",mountOptions);
+  mountOptions();
+
+  // Input: hold anywhere and drag to move between the three areas,
+  // flick up to jump. On a computer: each arrow press moves one area, Space or ↑ jumps.
+  const airborne = () => G.jumpT >= 0;
+  // Three areas, as in the app. Dragging about a quarter of the screen sideways moves one area; the figure snaps to it.
+  const LANE_DRAG = .24, FLICK_PX = 30, FLICK_MS = 160;
+  function toLane(lane) { if (!canAct()) return; G.lane = Math.max(0, Math.min(2, lane)); G.tx = LANES[G.lane]; }
+  const canAct = () => G.running && !G.paused && !dialogOpen();
+  function jump() { if (!canAct() || airborne()) return; G.jumpT = 0; }
+    function setKey(e, down) {
+    if (dialogOpen()) return;
+    if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a") { if (down && !e.repeat) toLane(G.lane - 1); }
+    else if (k === "arrowright" || k === "d") { if (down && !e.repeat) toLane(G.lane + 1); }
+    else if (k === "arrowup" || k === "w" || k === " ") { if (down && !e.repeat) jump(); }
     else return;
     e.preventDefault();
+  }
+  addEventListener("keydown", (e) => setKey(e, true));
+  addEventListener("keyup", (e) => setKey(e, false));
+  let drag = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, .overlay") || !canAct()) return;
+    stage.setPointerCapture?.(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, from: G.lane, hist: [{ y: e.clientY, t: e.timeStamp }] };
+    $("hint").style.opacity = "0";
   });
-  document.addEventListener("visibilitychange",()=>{
-    last=performance.now();
-    if (document.hidden && phase==="fight") { paused=true; updateHeader(); }
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id || !canAct()) return;
+    const lane = drag.from + Math.round((e.clientX - drag.x) / stage.clientWidth / LANE_DRAG);
+    if (Math.max(0, Math.min(2, lane)) !== G.lane) toLane(lane);
+    // A quick upward flick jumps: the finger rose FLICK_PX within the last FLICK_MS. A slow drift does nothing.
+    drag.hist = drag.hist.filter((p) => e.timeStamp - p.t <= FLICK_MS);
+    drag.hist.push({ y: e.clientY, t: e.timeStamp });
+    if (Math.max(...drag.hist.map((p) => p.y)) - e.clientY > FLICK_PX) { jump(); drag.hist = [{ y: e.clientY, t: e.timeStamp }]; }
   });
-  resetPlan();
-  requestAnimationFrame(animation);
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  $("pause").onclick = () => { if (G.running) G.paused = !G.paused; $("pause").textContent = G.paused ? "▶" : "❚❚"; };
+
+  // Spawning
+  function el(cls, html = "") { const d = document.createElement("div"); d.className = "abs " + cls; d.innerHTML = html; layer.appendChild(d); return d; }
+  function attack() {
+    const elite = G.enemies.find(enemy => enemy.tier);
+    const origin = elite && Math.random() < .65 ? elite : sample(G.enemies);
+    const haste = origin.skills.includes("haste");
+    const tough = 1 - origin.hp / origin.max;
+    const [a, b] = G.recent.slice(-2);
+    const table = tough >= .4 ? { shot: 35, double: 25, wave: 25, triple: 15 } : { shot: 50, double: 20, wave: 25, triple: 5 };
+    const allowTriple = G.lives >= 2 && G.triples < 1;
+    const opts = Object.keys(table).filter((k) => (k !== "triple" || allowTriple) && !(a === k && b === k));
+    let roll = Math.random() * opts.reduce((s, k) => s + table[k], 0), kind = opts[opts.length - 1];
+    for (const k of opts) { roll -= table[k]; if (roll < 0) { kind = k; break; } }
+    if (kind === "triple") G.triples++;
+    G.recent = [...G.recent.slice(-1), kind];
+    const warn = (.85 - .23 * tough + (kind === "triple" ? .3 : 0)) * (haste ? .72 : 1);
+    if (kind === "wave") {
+      G.attacks.push({ kind: "wave", t: 0, warn, fly: .62 * (haste ? .72 : 1), origin });
+    } else {
+      // Shots aim at your area. A double also hits one other area and always leaves one safe.
+      const others = [0, 1, 2].filter((l) => l !== G.lane);
+      const lanes = kind === "triple" ? [0, 1, 2] : kind === "double" ? [G.lane, others[Math.random() < .5 ? 0 : 1]] : [G.lane];
+      const spots = lanes.map((l) => LANES[l]);
+      spots.forEach((ax, i) => {
+        const label = kind === "triple" ? (i === 1 ? T().brace : "") : T().dodge; // every dodgeable circle gets its own pill, like the app
+        G.attacks.push({ kind: kind === "triple" ? "triple" : "shot", ax, mid: i === 1, t: 0, warn, fly: (.7 - .15 * tough) * (haste ? .72 : 1), origin, ret: el("reticle", label ? `<b>${label}</b>` : "") });
+      });
+    }
+    const jitter = Math.random() * .85;
+    G.nextAttack = haste ? G.t + warn + (1.25 + jitter - tough * .5) * .65 : G.t + warn + 1.25 + jitter - tough * .5;
+  }
+  function popFx(src, x, y, size, life) { const d = el("fx", `<img src="${src}" alt="">`); d.style.width = size * 100 + "%"; G.fx.push({ el: d, x, y, t: 0, life, kind: "img" }); }
+  function floatText(cls, text, x, y, life, color) { const d = el(cls); d.textContent = text; if (color) d.style.color = color; G.fx.push({ el: d, x, y, t: 0, life, kind: "text" }); }
+  const removeAttack = (a) => { a.el?.remove(); a.ret?.remove(); };
+
+  function hurt(unavoidable) {
+    if (!G.running || G.t - G.hurtT < 1) return;
+    if (unavoidable && G.lives <= 1) return; // a triple never takes the last life
+    G.hurtT = G.t;
+    if (G.guard) { G.guard--; floatText("praise", "⬡", G.x, GROUND - .28, .8, "#2F5D8A"); drawHud(); return; }
+    G.lives--; drawHud();
+    floatText("praise", T().ouch, G.x, GROUND - .28, .8, "#16263F");
+    $("vign").style.opacity = "1"; setTimeout(() => ($("vign").style.opacity = "0"), 220);
+    if (G.lives <= 0) finish("lost");
+  }
+  function gateX(gate,t) { return -GATE_HALF + (t-gate.start)*gate.speed; }
+  function gateY(row) { return ROWS[row]+GATE_DEPTH; }
+  function tickGate() {
+    if (G.gate && gateX(G.gate,G.t)>1+GATE_HALF) {
+      G.gate.el.remove();
+      G.gate=null;
+      G.nextGate=G.t+rand(2,4);
+    }
+    if (G.gate || G.t<G.nextGate) return;
+    const roll=Math.random(), spec=GATES[roll<.04 ? 0 : roll<.70 ? 1 : 2];
+    const tile=el("gate-tile"+(spec.factor ? "" : " faded"),spec.label);
+    tile.dataset.gate=spec.label;
+    $("gateField").appendChild(tile);
+    G.gate={...spec,el:tile,start:G.t,row:Math.floor(Math.random()*ROWS.length)};
+  }
+
+  function ballPoint(ball,k,W,H) {
+    const pw = .34 * W, feetY = GROUND * H;
+    const sxp = ball.x * W + (BALL_RELEASE[0] - .5) * pw, syp = feetY - pw * RIG_FEET + BALL_RELEASE[1] * pw - ball.y * H * .15;
+    const cx = ball.target?.cx ?? LANES[ball.lane]*W, cy = ball.target?.cy ?? CAP_Y*H;
+    return {x:lerp(sxp,cx,k),y:lerp(syp,cy,k)-Math.sin(Math.PI*k)*H*.14};
+  }
+  function checkGate(ball,previous,dt) {
+    const gate=G.gate;
+    if (!gate || gate===ball.lastGate || dt===0) return;
+    const W=stage.clientWidth,H=stage.clientHeight,y=gateY(gate.row)*H;
+    // Solve for the crossing on the original lob, then sample the moving tile there.
+    const height=k=>ballPoint(ball,k,W,H).y-y;
+    let lo=previous, hi=ball.t;
+    const rising=height(lo)>0;
+    if (rising===(height(hi)>0)) return;
+    for (let i=0;i<8;i++) {
+      const middle=(lo+hi)/2;
+      if ((height(middle)>0)===rising) lo=middle;
+      else hi=middle;
+    }
+    const k=(lo+hi)/2, t=G.t-dt+(k-previous)*FLIGHT;
+    if (t<gate.start || Math.abs(ballPoint(ball,k,W,H).x/W-gateX(gate,t))>GATE_HALF) return;
+    ball.lastGate=gate;
+    ball.damage=gate.factor ? ball.damage*gate.factor : Math.max(0,ball.damage-1);
+    ball.el.classList.toggle("gated",!!gate.factor);
+  }
+  function tickSkills() {
+    for (const enemy of G.enemies.slice()) {
+      if (enemy.skills.includes("summon") && G.t>=enemy.summonAt) {
+        enemy.summonAt=Infinity;
+        const cells=[[1,0],[1,2],[0,1],[0,0],[0,2],[2,0],[2,2],[1,1]];
+        const free=cells.filter(([row,lane])=>!G.enemies.some(unit=>unit.row===row && unit.lane===lane));
+        for (const [row,lane] of free.slice(0,2)) addEnemy({...normal(enemy.id,lane,row),hp:3,size:.18});
+      }
+      if (enemy.skills.includes("heal") && G.t>=enemy.nextHeal) {
+        enemy.nextHeal+=3.8;
+        const gain=Math.min(2,enemy.max-enemy.hp);
+        if (gain) {
+          enemy.hp+=gain;
+          enemy.healUntil=G.t+.62;
+          updateEnemy(enemy);
+          floatText("praise","+"+gain,LANES[enemy.lane],ROWS[enemy.row]-.12,.65,"#2D9C5D");
+        }
+      }
+      if (enemy.skills.includes("poison") && G.t>=enemy.nextPoison && !G.attacks.length) {
+        enemy.nextPoison=G.t+5.6;
+        const start=G.t+.83;
+        G.nextAttack=Math.max(G.nextAttack,start+.35);
+        G.pools.push({el:el("puddle warning"),lane:G.lane,start,end:start+2.45});
+      }
+    }
+    G.pools=G.pools.filter(pool=>{
+      if (G.t>=pool.end) { pool.el.remove(); return false; }
+      if (G.t>=pool.start) {
+        pool.el.classList.remove("warning");
+        if (!airborne() && Math.abs(G.x-LANES[pool.lane])<.14) hurt(false);
+      }
+      return true;
+    });
+  }
+
+  function landHit(ball) {
+    const enemy=ball.target;
+    if (!enemy || !enemy.hp) return;
+    const dmg=ball.damage, x=LANES[enemy.lane], y=ROWS[enemy.row];
+    if (!dmg) { floatText("dmg","0",x,y-.06,.7); return; }
+    if (enemy.shield) {
+      enemy.shield=Math.max(0,enemy.shield-dmg);
+      updateEnemy(enemy);
+      floatText("dmg","⬡ −"+dmg,x,y-.06,.7);
+      return;
+    }
+    enemy.hp = Math.max(0, enemy.hp - dmg); enemy.shakeT = G.t; updateEnemy(enemy);
+    popFx(`${ART}game/hit-dust.webp`, x, y, .3, .5);
+    floatText("dmg", `-${dmg}`, x + rand(-.08, .08), y - .06, .7);
+    if (Math.random() < .4) { const w = T().hit; floatText("praise", w[Math.floor(Math.random() * w.length)], x, y - .15, .8); }
+    if (enemy.hp<=0) {
+      popFx(`${ART}fx/fx-light-burst.webp`,x,y,.8,1.2);
+      G.defeated=enemy;
+      G.enemies=G.enemies.filter(unit=>unit!==enemy);
+      if (!G.enemies.length) finish("won");
+      else {
+        enemy.node.remove();
+        G.attacks=G.attacks.filter(a=>{ if (a.origin!==enemy) return true; removeAttack(a); return false; });
+      }
+    }
+  }
+  function finish(result) {
+    G.running = false; G.result = result;
+    for (const a of G.attacks) removeAttack(a);
+    for (const ball of G.balls) ball.el.remove();
+    for (const pool of G.pools) pool.el.remove();
+    if (G.gate) G.gate.el.remove();
+    G.attacks = []; G.balls=[]; G.pools=[]; G.gate=null;
+    $("band").hidden = true; drawHud();
+    G.revealAt=performance.now()+(result==="won" ? 1000 : 500);
+  }
+  function showOutcome() {
+    G.revealAt=null;
+    if (G.result==="won" && !SANDBOX && G.round<plan.length-1) {
+      offers=shuffled(cardIds.filter(id=>level(id)<3)).slice(0,3);
+      selectedCard=null;
+      $("draft").hidden=false;
+      drawChoices();
+      $("choices").firstElementChild.focus({preventScroll:true});
+    } else showEnd(G.result);
+  }
+  function showEnd(result) {
+    const won=result==="won";
+    const vessel=(G.defeated ?? G.enemies[0])?.id ?? plan[G.round][0].id;
+    $("endVessel").src=art(vessel);
+    $("endCrack").src=`${ART}game/cracks/${vessel}.webp`;
+    $("endCrack").style.opacity = won ? "0" : "1";
+    $("endVessel").style.filter = won ? "none" : "saturate(.55) brightness(.8)";
+    $("endH").textContent=won ? "✓ "+UI().win : UI().lose;
+    $("endP").hidden=true;
+    $("again").textContent=T().again;
+    $("loot").innerHTML="";
+    $("endVessel").parentElement.hidden=won && !SANDBOX;
+    if (won && !SANDBOX) {
+      const [wax,blue,yellow]=[null,plan.find(f=>f[0].tier===1)[0].id,plan.at(-1)[0].id];
+      $("loot").innerHTML=[wax,blue,yellow].map((id,i)=>{
+        const name=id ? NAMES[id][lang==="zh" ? 0 : 1] : UI().wax, count=[8,1,2][i];
+        return `<button class="item-box" data-tier="${i}" data-loot="${name}" data-count="${count}" title="${name}"><img src="${id ? art(id) : ART+"game/ball-wax.webp"}" alt="">×${count}</button>`;
+      }).join("");
+    }
+    $("end").hidden=false;
+  }
+  function drawChoices() {
+    $("draftTitle").textContent=UI().pick;
+    $("choices").innerHTML=offers.map(id=>{
+      const [name,detail]=UI().card[id];
+      return `<button type="button" class="choice" data-card="${id}" aria-pressed="${id===selectedCard}" title="${detail}"><b aria-hidden="true">${CARD[id]}</b><span>${name}</span><span>Lv ${level(id)+1}</span></button>`;
+    }).join("");
+    $("cardDetail").hidden=$("take").hidden=!selectedCard;
+    $("cardDetail").textContent=selectedCard ? UI().card[selectedCard][1] : "";
+    $("take").textContent=UI().take;
+  }
+  function drawBuild() {
+    $("build").innerHTML=Object.entries(build).map(([id,lv])=>`<button type="button" data-build="${id}" title="${UI().card[id][0]} · ${UI().card[id][1]}">${CARD[id]} Lv ${lv}</button>`).join("");
+  }
+  $("choices").onclick=e=>{
+    const choice=e.target.closest("[data-card]");
+    if (!choice) return;
+    selectedCard=choice.dataset.card;
+    drawChoices();
+    $("choices").querySelector(`[data-card="${selectedCard}"]`).focus({preventScroll:true});
+  };
+  $("take").onclick=()=>{
+    if (!selectedCard || $("draft").hidden) return;
+    build[selectedCard]=level(selectedCard)+1;
+    reset(G.round+1,Math.min(GAME_LIVES,G.lives+level("restore")));
+    drawBuild();
+    startFight();
+  };
+  $("build").onclick=e=>{
+    const button=e.target.closest("[data-build]");
+    if (button) showSkill(...UI().card[button.dataset.build]);
+  };
+  $("loot").onclick=e=>{
+    const button=e.target.closest("[data-loot]");
+    if (button) showSkill(button.dataset.loot,"×"+button.dataset.count);
+  };
+  function toIntro() {
+    $("end").hidden=true; $("intro").hidden=false; $("instructions").hidden=true;
+    $("hint").style.opacity = "1";
+    plan=makePlan(); build={}; offers=[];
+    reset(); applyLang();
+  }
+  function startFight() {
+    $("intro").hidden=true;
+    G.running=true;
+    stage.focus({preventScroll:true});
+  }
+  $("start").onclick=startFight;
+  $("again").onclick=()=>{ toIntro(); startFight(); };
+
+  // Loop
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (canAct()) {
+      update(dt);
+      if (fast && canAct()) update(dt);
+    }
+    if (G.revealAt && now >= G.revealAt && !dialogOpen()) showOutcome();
+    render(stage.clientWidth, stage.clientHeight);
+    requestAnimationFrame(frame);
+  }
+  function update(dt) {
+    G.t += dt;
+    if (G.dropT >= 0) { G.dropT += dt; if (G.dropT > .5) G.dropT = -1; }
+    const before = G.x;
+    G.x += (G.tx - G.x) * Math.min(1, dt * (18 + 4 * level("aim"))); // the figure slides into its area in a blink
+    G.speed = Math.abs(G.x - before) / Math.max(dt, .001);
+    if (airborne()) { G.jumpT += dt; if (G.jumpT >= JUMP) G.jumpT = -1; }
+
+    G.hasBall = !SANDBOX || G.stock.wax + G.stock.gold > 0;
+    // Throwing never stops: one ball every FIRE seconds, moving or not.
+    if (G.t >= G.nextThrow) {
+      const ball = !SANDBOX ? "wax" : G.stock.wax > 0 ? "wax" : G.stock.gold > 0 ? "gold" : null;
+      if (ball) {
+        if (SANDBOX) G.stock[ball]--;
+        const target = G.enemies.find(enemy => enemy.lane === G.lane);
+        G.balls.push({ t: 0, x: G.x, y: airborne() ? Math.sin(Math.PI * G.jumpT / JUMP) : 0, lane:G.lane, target,
+          damage:(ball === "gold" ? 2 : 1) + level("power"), el:el("ball", `<img src="${ART}game/ball-${ball}.webp" alt="">`) });
+        G.throwT = G.t; drawHud();
+      } else if (!G.balls.length) return finish("lost");
+      G.nextThrow = G.t + [FIRE,.76,.63,.52][level("speed")];
+    }
+    tickGate();
+    tickSkills();
+    if (G.running && G.t >= G.nextAttack) attack();
+
+    for (const b of G.balls) {
+      const previous = b.t;
+      b.t = Math.min(1,b.t + dt / FLIGHT);
+      checkGate(b,previous,dt);
+      if (b.t === 1) { b.el.remove(); if (G.running) landHit(b); }
+    }
+    G.balls = G.balls.filter(b => b.t < 1);
+    for (const a of G.attacks) {
+      a.t += dt;
+      if (a.t >= a.warn && !a.el && a.kind !== "wave") a.el = el("shard");
+      if (a.t >= a.warn + a.fly && !a.done) {
+        a.done = true;
+        if (a.kind === "triple") { if (a.mid) hurt(true); }
+        else if (a.kind === "shot") { if (Math.abs(G.x - a.ax) < .14) hurt(false); }
+        else { G.spikeDoneT = G.t; if (!airborne() || G.jumpT > JUMP - .06) hurt(false); }
+      }
+    }
+    for (const a of G.attacks.filter((a) => a.done)) removeAttack(a);
+    G.attacks = G.attacks.filter((a) => !a.done);
+    $("band").hidden = !G.attacks.some((a) => a.kind === "wave");
+    for (const f of G.fx) { f.t += dt; if (f.t >= f.life) f.el.remove(); }
+    G.fx = G.fx.filter((f) => f.t < f.life);
+  }
+
+  function render(W, H) {
+    const t = G.t;
+    const drop = G.dropT >= 0 ? 1 - G.dropT / .5 : 0;
+    renderEnemies(W,H,t,drop);
+    if (G.gate) {
+      const x=gateX(G.gate,G.t);
+      place(G.gate.el,x*W,gateY(G.gate.row)*H);
+      G.gate.el.style.opacity=String(Math.min(1,(1+GATE_HALF-x)/(2*GATE_HALF)));
+    }
+
+    const jumpOff = airborne() ? Math.sin(Math.PI * G.jumpT / JUMP) * H * .15 : 0;
+    const feetY = GROUND * H, px = G.x * W, pw = .34 * W;
+    const since = t - G.throwT;
+    let sx = 1, sy = 1;
+    if (!reduce) {
+      if (since < .18) { const k = since / .18; sy = lerp(1.06, 1, k); sx = lerp(.97, 1, k); }
+      sx *= 1 + Math.min(.06, G.speed * .03);
+    }
+    const pEl = $("player");
+    place(pEl, px, feetY - pw * .38 - jumpOff, `scale(${sx}, ${sy})`);
+    pEl.style.opacity = t - G.hurtT < 1 ? (Math.floor(t * 14) % 2 ? ".35" : "1") : "1";
+    place($("pshadow"), px, feetY, `scale(${1 - (jumpOff / (H * .15)) * .45})`);
+    place($("lives"), px, feetY + H * .04);
+    // The next ball sits in the hand and swells just before it flies.
+    // Throw cycle on the rig's arm layer: rest → windup (ball behind the head) → release → follow-through → rest.
+    const top = feetY - pw * RIG_FEET - jumpOff, at = (u, v) => [px + (u - .5) * pw, top + v * pw];
+    const until = G.nextThrow - t, after = t - G.throwT;
+    const tp = G.running ? THROW_POSES.find(([, a, b]) => (a < 0 ? until <= -a && G.hasBall : after >= a && after < b)) : null;
+    const pose = tp ? tp[0] : "rest", air = airborne();
+    if ($("player").dataset.pose !== pose) {
+      $("player").dataset.pose = pose;
+      for (const part of ["tUpper", "tLower"]) [...$(part).children].forEach((im, k) => im.classList.toggle("on", !!tp && k === tp[3] - 1));
+    }
+    $("upper").hidden = !!tp; $("tLower").hidden = air;
+    $("legsJump").hidden = !air; $("legL").hidden = $("legR").hidden = air || !!tp;
+    const ready = pose === "cock" ? 1 : 0;
+    $("held").style.opacity = String(ready);
+    const [hx, hy] = at(...BALL_WINDUP);
+    place($("held"), hx, hy, `scale(${bsz})`);
+    // Jump attack: during the warning only the striped band shows; the spikes shoot up at the hit moment, hold, then sink back.
+    const wave = G.attacks.find((a) => a.kind === "wave");
+    const sinceDone = t - G.spikeDoneT;
+    const rise = wave ? Math.max(0, Math.min(1, (wave.t - (wave.warn + wave.fly - SPIKE_UP)) / SPIKE_UP))
+      : sinceDone < SPIKE_HOLD ? 1 : Math.max(0, 1 - (sinceDone - SPIKE_HOLD) / SPIKE_DOWN);
+    const spikesOn = rise > 0;
+    $("jwrap").hidden = rise <= 0;
+    if (spikesOn) {
+      const cw = W * SPIKE_SPAN, sc = cw / 1536, left = (W - cw) / 2, canvasTop = feetY - CRACK_ROW * sc;
+      const wrap = $("jwrap"), img = $("jspikes"), hgt = (SPIKE_BASE - SPIKE_TOP) * sc;
+      wrap.style.width = cw + "px"; wrap.style.height = hgt + "px";
+      wrap.style.transform = `translate(${left}px, ${canvasTop + SPIKE_TOP * sc}px)`;
+      img.style.width = cw + "px"; img.style.top = (-SPIKE_TOP * sc + (1 - rise) * hgt) + "px";
+    }
+
+    for (const b of G.balls) {
+      const k = Math.min(1, b.t);
+      const {x,y} = ballPoint(b,k,W,H);
+      place(b.el, x, y, `scale(${lerp(1, .45, Math.pow(k, .8))}) rotate(${reduce ? 0 : k * 720}deg)`);
+    }
+    const band = $("band");
+    band.style.transform = `translate(0, ${feetY}px) translateY(-50%)`;
+    band.style.opacity = String(reduce ? 1 : .75 + .25 * Math.sin(t * 16));
+    for (const a of G.attacks) {
+      if (a.kind !== "wave") {
+        const lx = a.ax * W;
+        place(a.ret, lx, feetY, reduce ? "" : `scale(${1 + .08 * Math.sin(t * 16)})`);
+        a.ret.style.opacity = a.t < a.warn ? "1" : ".7";
+        if (a.el) {
+          const k = Math.min(1, (a.t - a.warn) / a.fly);
+          const { cx,cy } = a.origin;
+          place(a.el, lerp(cx, lx, k), lerp(cy, feetY - pw * .3, k) - Math.sin(Math.PI * k) * H * .06, `scale(${lerp(.6, 1.9, k * k)})`);
+        }
+        continue;
+      }
+    }
+    for (const f of G.fx) {
+      const k = f.t / f.life;
+      if (f.kind === "text") { place(f.el, f.x * W, f.y * H - k * H * .06, `scale(${k < .15 ? .6 + k * 2.7 : 1})`); f.el.style.opacity = String(k > .7 ? (1 - k) / .3 : 1); }
+      else { place(f.el, f.x * W, f.y * H, `scale(${.7 + k * .6})`); f.el.style.opacity = String(1 - k); }
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => { last = performance.now(); if (document.hidden && G.running) { G.paused = true; $("pause").textContent = "▶"; } });
+  toIntro(); requestAnimationFrame(frame);
 })();
 </script>
+
 </body>
 </html>
