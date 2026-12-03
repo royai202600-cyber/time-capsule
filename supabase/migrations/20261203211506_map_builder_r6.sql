@@ -27,7 +27,7 @@ begin
  perform private.require_game_editor();
  select * into strict h from public.hunts where id=p_id and kind='private';
  perform private.admin_log('hunt.answers_view','private_hunt_answers',p_id,h.name_en,null,null);
- return (select coalesce(jsonb_object_agg(q.id,jsonb_strip_nulls(jsonb_build_object('answer',coalesce(r.correct_answer,to_jsonb(s.answer)),'aliases',r.typed_aliases))),'{}')
+ return (select coalesce(jsonb_object_agg(q.id,jsonb_strip_nulls(jsonb_build_object('answer',coalesce(r.correct_answer,to_jsonb(s.answer)),'aliases',r.typed_aliases,'currency',r.price->>'currency','label',case when r.correct_answer ? 'choice' then r.question->'choices'->((r.correct_answer->>'choice')::integer) end))),'{}')
  from public.private_hunt_quests q left join private.quest_rules r on r.id=q.rule_id left join private.private_hunt_quest_secrets s on s.quest_id=q.id
  where q.hunt_id=h.id and (r.correct_answer is not null or s.answer is not null));
 end $$;

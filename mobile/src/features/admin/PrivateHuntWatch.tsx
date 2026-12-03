@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Text, View, ScrollView } from "react-native";
 import { router } from "expo-router";
 import { Avatar } from "../../components/Avatar";
+import {useLanguage} from "../../i18n";
 import { watch } from "../../services/adminWatch";
 import { can } from "../../services/admin";
 import { useAdmin } from "./AdminShell";
@@ -56,10 +57,19 @@ export function PrivateHunts({ id }: { id?: string }) {
     </View>
   );
 }
+function answerLabel(raw:unknown, language:"zh"|"en") {
+  const value=raw as {answer?:string|{text?:string;choice?:number;local_amount?:number;usd?:number};label?:Record<string,string>;currency?:string;aliases?:string[]};
+  if(typeof value.answer==="string") return value.answer;
+  if(value.label?.[language])return value.label[language];
+  if(value.answer?.text)return [value.answer.text,...(value.aliases??[])].join(" · ");
+  if(value.answer?.local_amount!=null)return [value.currency,value.answer.local_amount].filter(Boolean).join(" ");
+  return value.answer?.choice!=null?String(value.answer.choice+1):"—";
+}
 function Detail({ id }: { id: string }) {
   const { role } = useAdmin(),
     t = useWatchText(),
     d = useLoad(() => watch.detail(id, role), [id, role]);
+  const {language}=useLanguage();
   const [answers, setAnswers] = useState<Record<string, unknown> | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -130,7 +140,7 @@ function Detail({ id }: { id: string }) {
             {q.ordinal}. {q.name}
           </Text>
           {answers?.[q.id] != null && (
-            <Text>{JSON.stringify(answers[q.id])}</Text>
+            <Text>{answerLabel(answers[q.id],language)}</Text>
           )}
         </View>
       ))}

@@ -17,3 +17,18 @@ Real local admin, moderator, viewer and regular player sessions exercised the li
 |---|---|---|
 | Traditional Chinese | ![Chinese mobile detail](map-builder-r6/hunt-zh-375.png) | ![Chinese desktop detail](map-builder-r6/hunt-zh-1440.png) |
 | English | ![English mobile detail](map-builder-r6/hunt-en-375.png) | ![English desktop detail](map-builder-r6/hunt-en-1440.png) |
+
+## Located questions on the map
+
+At both widths in each language, opening ＋ Question and tapping the city map opened the question editor with coordinates and the Chinese and English place names read from the tiles. The desktop tap returned 桂竹仔林 / Kuizhutsailin and the phone tap returned 內湖科技園區 / Neihu Technology Park.
+
+| Language | 375 px | 1440 px |
+|---|---|---|
+| Traditional Chinese | ![Traditional Chinese mobile](map-builder-r6/bank-map-zh-375.png) | ![Traditional Chinese desktop](map-builder-r6/bank-map-zh-1440.png) |
+| English | ![English mobile](map-builder-r6/bank-map-en-375.png) | ![English desktop](map-builder-r6/bank-map-en-1440.png) |
+
+## Verification
+
+`npm run typecheck`, `npm test` and `npx expo export --platform web` passed. Vitest reported 340 passing and nine skipped. All three held migrations applied in order in a disposable local database. Each also passed on its own locally and in a separate hosted transaction ending in `ROLLBACK`. A hosted read found zero recorded versions, zero release RPCs and zero new buckets.
+
+With the production switch off, Chrome compared the candidate export with main `98da492` at 375 and 1440 px in both languages. The 36 comparisons covered Overview, city map, Hunts, Corrupted Capsules, Levels, Review queue, Members, Activity and Journey. Visible text, button counts and iframe counts matched after normalizing the live wave and relative Activity times. The browser reported zero page errors.
