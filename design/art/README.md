@@ -31,14 +31,14 @@ The standard Crack A generator produced `public/art/game/cracks/landmark-keepsak
 
 ## Generic troop review
 
-The Wax Mite is the first generic Corrupted Capsule troop test. The target frame for this set is 1024×1024 with the ground anchor at (512, 860), and both layers export at 512×512. The base includes the small brass seal crack. The optional damage overlay is the approved Crack A clipped to the mite’s silhouette. Wax Shard and Wax Brute wait for Roy’s approval of this test.
+The Wax Crab is the current generic troop test. Roy asked for a simpler, recognizable creature. Two raised claws, bead eyes and a smooth wax shell define its silhouette. A small nicked brass seal belongs to the base sprite. The matching Crack A overlay is separate. Both layers share a 1024×1024 master canvas with a ground anchor at (512, 860), and both export at 512×512.
 
 | PNG master | WebP | Design |
 |---|---|---|
-| `game/troops/wax-mite.png` | `public/art/game/troops/wax-mite.webp` | Front-view plum and navy wax blob with cream eyes and a cracked brass seal |
-| `game/troops/wax-mite-crack.png` | `public/art/game/troops/wax-mite-crack.webp` | Silhouette-clipped Crack A damage overlay, aligned to the sprite |
+| `game/troops/wax-crab.png` | `public/art/game/troops/wax-crab.webp` | Front-facing crab with a plum shell, navy claws and a small brass seal |
+| `game/troops/wax-crab-crack.png` | `public/art/game/troops/wax-crab-crack.webp` | Crack A damage overlay clipped and aligned to the crab |
 
-[80–130 px review](_checks/wax-mite-review.png) · [Asset audit](_checks/wax-mite-assets.json)
+[80–130 px review](_checks/wax-crab-review.png) · [Asset audit](_checks/wax-crab-assets.json)
 
 ## Corrupted Capsule fight review
 

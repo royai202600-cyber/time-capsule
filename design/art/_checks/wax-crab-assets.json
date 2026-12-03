@@ -4,7 +4,7 @@
   "failed": [],
   "assets": [
     {
-      "path": "game/troops/wax-mite-crack.png",
+      "path": "game/troops/wax-crab-crack.png",
       "size": [
         1024,
         1024
@@ -23,7 +23,7 @@
       "pass": true
     },
     {
-      "path": "game/troops/wax-mite.png",
+      "path": "game/troops/wax-crab.png",
       "size": [
         1024,
         1024

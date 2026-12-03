@@ -17077,8 +17077,8 @@
     "web_export": "public/art/vessels/vessel-landmark-keepsake-lid-reverse.webp"
   },
   {
-    "path": "design/art/game/troops/wax-mite.png",
-    "what": "Wax Mite, front-view generic Corrupted Capsule troop",
+    "path": "design/art/game/troops/wax-crab.png",
+    "what": "Wax Crab, front-facing generic enemy in the Corrupted Capsule fight",
     "size_px": [
       1024,
       1024
@@ -17088,7 +17088,7 @@
       "x": 512,
       "y": 860
     },
-    "prompt": "Use case: stylized-concept\nAsset type: one production 2D enemy sprite for a three-lane dodge fight.\nReference image: design/art/style-sheet.png, the approved style reference.\nCreate only the Wax Mite. A small animated creature made of corrupted wax, with a rounded jelly-like silhouette and three blunt, irregular wax drips along the foot. Plum upper wax and deep navy lower wax. Give it two bright warm-cream eyes in slightly angled navy eye sockets, a small crooked mouth, and one small cracked brass seal pressed low onto its lower-right flank. Give it a menacing but cute expression. The face and drips must read when the whole image is only 80 px wide. Keep it plainly a creature: no vessel shape, container, hollow opening, lid, handle, wrapping, armor, limbs, or props. The small crack in the brass seal is the only crack in the base sprite; a game overlay will add body cracks later.\nUse a straight-on front view for this enemy sprite, with the face pointed at the player. Preserve the style block's top-left light and all other style cues. Center the creature horizontally on a square canvas. Approximate starting framing: x 16–84%, y 20–84%, with the bottommost wax drip at y 84% as the shared ground line. One isolated sprite, true alpha transparency throughout the surroundings, no drop shadow, ground plane, scenery, or text.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: stylized-concept\nAsset type: a single tiny front-facing enemy sprite for a phone dodge fight.\nInput image: design/art/style-sheet.png is the approved reference for linework, palette and finish.\nDesign one small wax crab that reads immediately as a crab at 80 px. Use one smooth, broad, low plum shell, exactly two bold navy crescent pinchers held up on either side, and two small cream bead eyes on top of the shell. Show two short ground-touching feet per side as simple navy strokes or pads. Think of the compact, familiar silhouette of a picture-book shore crab. Let the claws and eyes do the work. The whole face is the two eyes and a tiny determined frown. Add a single small brass wax-seal spot with one simple nick low on the shell. Use flat dark plum and navy shapes, one restrained wax highlight, minimal interior lines and only a hint of paper grain. The crab is alive and made of hand-worked wax. Keep the shapes exceptionally easy to read. Avoid segmented armor, textures on the legs, extra shell plates, spikes, gradients, realism, or elaborate detailing.\nFace the camera directly for the enemy sprite, with the feet clearly on one ground line. The straight-on view is specific to this sprite. Keep the soft top-left light. One isolated original character on a square canvas with true alpha around it, including the open pincers and the gaps under its body. No ground or drop shadow, no decoration outside the creature. Center horizontally, silhouette about 70% of the canvas width, bottommost foot near y=84%.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
     "references": [
       "design/art/style-sheet.png"
@@ -17097,19 +17097,19 @@
       1254,
       1254
     ],
-    "native_sha256": "a1f3b22c6e778676769416b8d79d03f758d2caee7493ea8c26d19f2a4ca0dbb0",
+    "native_sha256": "79d76af53ea1a5625503de8d3c60e51b864834860ee54026983ca89419260995",
     "alpha_bbox_px": [
       162,
-      174,
+      441,
       862,
       861
     ],
-    "postprocess": "Removed source alpha below 8, shifted the red-wax midtones towards plum while preserving grain and other palette areas, cropped to the silhouette, downscaled to 700 px wide without upscaling, and aligned the bottom visible pixel to y=860 on the centered 1024 px canvas.",
-    "web_export": "public/art/game/troops/wax-mite.webp"
+    "postprocess": "Removed source alpha below 8, shifted red-wax midtones towards plum, downscaled the silhouette to 700 px wide without upscaling, and aligned the feet to y=860 on a centered 1024 px canvas.",
+    "web_export": "public/art/game/troops/wax-crab.webp"
   },
   {
-    "path": "design/art/game/troops/wax-mite-crack.png",
-    "what": "Wax Mite matching Crack A overlay",
+    "path": "design/art/game/troops/wax-crab-crack.png",
+    "what": "Wax Crab matching Crack A overlay",
     "size_px": [
       1024,
       1024
@@ -17123,15 +17123,15 @@
     "model": null,
     "derived_from": [
       "design/art/game/crack-overlay.png",
-      "design/art/game/troops/wax-mite.png"
+      "design/art/game/troops/wax-crab.png"
     ],
     "alpha_bbox_px": [
-      166,
-      285,
-      856,
-      857
+      181,
+      445,
+      795,
+      833
     ],
-    "postprocess": "Deterministic alpha mask at 1024 px: multiply the approved Crack A alpha by the Wax Mite alpha inset 3 px to keep downsampled edges inside the sprite. Both layers share the same canvas. The 512 px WebP overlay alpha is capped by the matching WebP sprite alpha to remove resampling fringe. The source art was preserved.",
-    "web_export": "public/art/game/troops/wax-mite-crack.webp"
+    "postprocess": "Multiplied approved Crack A alpha by the crab alpha inset 3 px on the shared 1024 px canvas. The 512 px WebP overlay alpha is capped by the matching WebP sprite alpha to contain resampling fringe.",
+    "web_export": "public/art/game/troops/wax-crab-crack.webp"
   }
 ]
