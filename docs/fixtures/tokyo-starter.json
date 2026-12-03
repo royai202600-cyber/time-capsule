@@ -1,0 +1,597 @@
+{
+  "city": "tokyo",
+  "items": [
+    {
+      "type": "waypost",
+      "name_zh": "隅田公園河畔步道",
+      "name_en": "Sumida Park riverside walk",
+      "lat": 35.712,
+      "lng": 139.801,
+      "scene": "waterfront"
+    },
+    {
+      "type": "spot",
+      "name_zh": "隅田河畔",
+      "name_en": "Sumida riverbank",
+      "lat": 35.7117,
+      "lng": 139.8004,
+      "habitat": "water"
+    },
+    {
+      "type": "landmark",
+      "name_zh": "隅田公園",
+      "name_en": "Sumida Park",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "scene": "park"
+    },
+    {
+      "type": "vessel",
+      "name_zh": "風鈴",
+      "name_en": "Furin wind chime",
+      "lat": 35.7112,
+      "lng": 139.7984,
+      "kind": "craft",
+      "tier": "uncommon",
+      "reference_url": "https://en.wikipedia.org/wiki/Wind_chime",
+      "description": "A clear summer wind chime",
+      "opening": "Bell lifts",
+      "idle": "Paper strip sways"
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "公園旁是哪條河？",
+      "prompt_en": "Which river runs past this park?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "隅田川",
+          "en": "Sumida"
+        },
+        {
+          "zh": "多摩川",
+          "en": "Tama"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "春天沿岸最著名的花是甚麼？",
+      "prompt_en": "Which blossoms draw visitors here in spring?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "向日葵",
+          "en": "Sunflowers"
+        },
+        {
+          "zh": "櫻花",
+          "en": "Cherry blossoms"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "隔岸可看到哪一座塔？",
+      "prompt_en": "Which tower can you see across the river?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "東京晴空塔",
+          "en": "Tokyo Skytree"
+        },
+        {
+          "zh": "京都塔",
+          "en": "Kyoto Tower"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "隅田公園著名的夜間夏季活動是甚麼？",
+      "prompt_en": "Which annual evening event lights up this river?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "雪燈節",
+          "en": "Snow lantern festival"
+        },
+        {
+          "zh": "煙花大會",
+          "en": "Fireworks display"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "想從水上賞櫻，可以乘坐甚麼？",
+      "prompt_en": "How can visitors see the blossoms from the water?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "水上巴士",
+          "en": "Water bus"
+        },
+        {
+          "zh": "纜車",
+          "en": "Cable car"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "隅田公園河畔",
+      "name_en": "Sumida Park riverside",
+      "lat": 35.7134,
+      "lng": 139.8004,
+      "prompt_zh": "東京官方旅遊指南列出哪一站為公園的步行起點？",
+      "prompt_en": "Which station does the city guide recommend for walking to this park?",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "澀谷",
+          "en": "Shibuya"
+        },
+        {
+          "zh": "淺草",
+          "en": "Asakusa"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "都營淺草線的淺草站編號是？",
+      "prompt_en": "Which number identifies Asakusa on the Toei Asakusa Line?",
+      "source_url": "https://www.kotsu.metro.tokyo.jp/eng/subway_stations/asakusa.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "A18",
+          "en": "A18"
+        },
+        {
+          "zh": "A08",
+          "en": "A08"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "從淺草往押上方向的下一站是？",
+      "prompt_en": "Which station follows Asakusa toward Oshiage?",
+      "source_url": "https://www.kotsu.metro.tokyo.jp/eng/subway_stations/asakusa.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "藏前",
+          "en": "Kuramae"
+        },
+        {
+          "zh": "本所吾妻橋",
+          "en": "Honjo-azumabashi"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "在淺草線上，A17 是哪一站？",
+      "prompt_en": "Which Asakusa Line station is A17?",
+      "source_url": "https://www.kotsu.metro.tokyo.jp/eng/subway_stations/asakusa.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "藏前",
+          "en": "Kuramae"
+        },
+        {
+          "zh": "押上",
+          "en": "Oshiage"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "本所吾妻橋的站號是甚麼？",
+      "prompt_en": "Which number marks Honjo-azumabashi?",
+      "source_url": "https://www.kotsu.metro.tokyo.jp/eng/subway_stations/asakusa.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "A16",
+          "en": "A16"
+        },
+        {
+          "zh": "A19",
+          "en": "A19"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "在淺草可轉乘哪一條東京地下鐵線？",
+      "prompt_en": "Which Tokyo Metro line connects at Asakusa?",
+      "source_url": "https://www.kotsu.metro.tokyo.jp/eng/subway_stations/asakusa.html",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "銀座線",
+          "en": "Ginza Line"
+        },
+        {
+          "zh": "東西線",
+          "en": "Tozai Line"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "吾妻橋西岸",
+      "name_en": "Azuma Bridge west bank",
+      "lat": 35.7109,
+      "lng": 139.7989,
+      "prompt_zh": "從河邊看到的晴空塔有多高？",
+      "prompt_en": "How tall is the Skytree across the river?",
+      "source_url": "https://www.tokyo-skytree.jp/pdf/pressreleases/d861f6ae859d9b69ff23515a1565b1fb45174020171503.pdf",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "450 米",
+          "en": "450 m"
+        },
+        {
+          "zh": "634 米",
+          "en": "634 m"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "吾妻橋西岸",
+      "name_en": "Azuma Bridge west bank",
+      "lat": 35.7109,
+      "lng": 139.7989,
+      "prompt_zh": "晴空塔高度的日語讀音讓人想起哪個古國？",
+      "prompt_en": "Which historic province does the tower height evoke?",
+      "source_url": "https://www.tokyo-skytree.jp/pdf/pressreleases/d861f6ae859d9b69ff23515a1565b1fb45174020171503.pdf",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "武藏",
+          "en": "Musashi"
+        },
+        {
+          "zh": "山城",
+          "en": "Yamashiro"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "question",
+      "name_zh": "吾妻橋西岸",
+      "name_en": "Azuma Bridge west bank",
+      "lat": 35.7109,
+      "lng": 139.7989,
+      "prompt_zh": "晴空塔第一展望台位於約多少米？",
+      "prompt_en": "At what height is the first observation deck?",
+      "source_url": "https://www.tokyo-skytree.jp/pdf/pressreleases/d861f6ae859d9b69ff23515a1565b1fb45174020171503.pdf",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "250 米",
+          "en": "250 m"
+        },
+        {
+          "zh": "350 米",
+          "en": "350 m"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "question",
+      "name_zh": "吾妻橋西岸",
+      "name_en": "Azuma Bridge west bank",
+      "lat": 35.7109,
+      "lng": 139.7989,
+      "prompt_zh": "晴空塔第二展望台位於約多少米？",
+      "prompt_en": "At what height is the second observation deck?",
+      "source_url": "https://www.tokyo-skytree.jp/pdf/pressreleases/d861f6ae859d9b69ff23515a1565b1fb45174020171503.pdf",
+      "checked_on": "2026-12-04",
+      "kind": "choice",
+      "choices": [
+        {
+          "zh": "450 米",
+          "en": "450 m"
+        },
+        {
+          "zh": "634 米",
+          "en": "634 m"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 1–6 公里，成人普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult paper ticket in yen for 1–6 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 180
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 1–6 公里，兒童普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the child paper ticket in yen for 1–6 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 90
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 1–6 公里，成人 IC 卡多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult IC fare in yen for 1–6 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 178
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 7–11 公里，成人普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult paper ticket in yen for 7–11 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 210
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 7–11 公里，兒童普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the child paper ticket in yen for 7–11 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 110
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 7–11 公里，成人 IC 卡多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult IC fare in yen for 7–11 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 209
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 12–19 公里，成人普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult paper ticket in yen for 12–19 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 260
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 12–19 公里，兒童普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the child paper ticket in yen for 12–19 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 130
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 12–19 公里，成人 IC 卡多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult IC fare in yen for 12–19 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 252
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 20–27 公里，成人普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult paper ticket in yen for 20–27 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 300
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 20–27 公里，兒童普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the child paper ticket in yen for 20–27 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 150
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 20–27 公里，成人 IC 卡多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult IC fare in yen for 20–27 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 293
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 28–40 公里，成人普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult paper ticket in yen for 28–40 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 330
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 28–40 公里，兒童普通紙本車票多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the child paper ticket in yen for 28–40 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 170
+    },
+    {
+      "type": "price",
+      "name_zh": "淺草站入口",
+      "name_en": "Asakusa Station entrance",
+      "lat": 35.7106,
+      "lng": 139.798,
+      "prompt_zh": "東京地下鐵行程 28–40 公里，成人 IC 卡多少日圓？",
+      "prompt_en": "On Tokyo Metro, what is the adult IC fare in yen for 28–40 km?",
+      "source_url": "https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html",
+      "checked_on": "2026-12-04",
+      "currency": "JPY",
+      "rate": 150,
+      "local_amount": 324
+    }
+  ]
+}

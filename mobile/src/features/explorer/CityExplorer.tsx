@@ -16,8 +16,8 @@ export type HuntDays = Record<string, { score: number; finished: boolean; streak
 const GAP = 12;
 
 /** Over the Journey map: swipe a city card and the map flies there; the button below starts that city's daily puzzle. */
-export function CityExplorer({ day, hunt, index, onIndex, balls, language, onClose, onPlay, header, footer }: {
-  day: PuzzleDay | null; index: number; onIndex: (i: number) => void; balls: number | null; language: "zh" | "en";
+export function CityExplorer({ cities = CITIES, day, hunt, index, onIndex, balls, language, onClose, onPlay, header, footer }: {
+  cities?: ExplorerCity[]; day: PuzzleDay | null; index: number; onIndex: (i: number) => void; balls: number | null; language: "zh" | "en";
   /** Today's Hunt replaces the daily price card: the button plays the city's hunt instead. */
   hunt?: HuntDays | null;
   onClose: () => void; onPlay: (city: ExplorerCity) => void;
@@ -33,7 +33,7 @@ export function CityExplorer({ day, hunt, index, onIndex, balls, language, onClo
   // Open on the city the screen chose (the one you are in), without animating there.
   useEffect(() => { list.current?.scrollTo({ x: index * STEP, animated: false }); }, []);
   const go = (i: number) => { list.current?.scrollTo({ x: i * STEP, animated: true }); };
-  const city = CITIES[index];
+  const city = cities[index];
   const puzzleOf = (c: ExplorerCity) => day?.puzzles.find((p) => p.city === c.id) ?? null;
   const puzzle = puzzleOf(city);
   const name = (c: ExplorerCity) => language === "zh" ? c.name_zh : c.name_en;
@@ -63,13 +63,13 @@ export function CityExplorer({ day, hunt, index, onIndex, balls, language, onClo
         style={Platform.OS === "web" ? { scrollSnapType: "x mandatory" } as object : undefined}
         contentContainerStyle={{ paddingHorizontal: inset, gap: GAP, paddingVertical: 6 }}
         onScroll={(e) => {
-          const next = Math.max(0, Math.min(CITIES.length - 1, Math.round(e.nativeEvent.contentOffset.x / STEP)));
+          const next = Math.max(0, Math.min(cities.length - 1, Math.round(e.nativeEvent.contentOffset.x / STEP)));
           if (next !== shown.current) { shown.current = next; void haptics.page(); onIndex(next); }
         }}>
-        {CITIES.map((c, i) => <CityCard key={c.id} city={c} puzzle={puzzleOf(c)} hunt={hunt ? hunt[c.id] ?? null : undefined} streak={hunt ? hunt[c.id]?.streak ?? 0 : day?.streak ?? 0} width={W} active={i === index} language={language} onPress={() => go(i)} />)}
+        {cities.map((c, i) => <CityCard key={c.id} city={c} puzzle={puzzleOf(c)} hunt={hunt ? hunt[c.id] ?? null : undefined} streak={hunt ? hunt[c.id]?.streak ?? 0 : day?.streak ?? 0} width={W} active={i === index} language={language} onPress={() => go(i)} />)}
       </ScrollView>
       <View accessibilityElementsHidden pointerEvents="none" style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}>
-        {CITIES.map((c, i) => <View key={c.id} style={{ width: i === index ? 14 : 6, height: 6, borderRadius: 3, backgroundColor: i === index ? C.ink : C.line }} />)}
+        {cities.map((c, i) => <View key={c.id} style={{ width: i === index ? 14 : 6, height: 6, borderRadius: 3, backgroundColor: i === index ? C.ink : C.line }} />)}
       </View>
       <View style={{ width: W, alignSelf: "center" }}>
         {city.playable && hunt !== undefined
@@ -101,6 +101,7 @@ function CityCard({ city, puzzle, hunt, streak, width, active, language, onPress
     style={{ ...(Platform.OS === "web" ? { scrollSnapAlign: "center" } as object : null), width, minHeight: 150, gap: 8, backgroundColor: city.playable ? "rgba(255,255,255,.97)" : "rgba(251,252,253,.95)", borderRadius: 20, borderWidth: 1.5, borderColor: active ? "#5B6474" : C.line, padding: 18, opacity: active ? 1 : .7, ...shadows.card }}>
     <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: spacing.sm }}>
       <Text style={{ fontFamily: serif, fontSize: 28, lineHeight: 36, color: city.playable ? C.ink : C.muted }}>{zh ? city.name_zh : city.name_en}</Text>
+      {city.staffOnly && <Text>{zh ? "僅限工作人員" : "Staff only"}</Text>}
       {city.playable && streak > 0 && <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
         <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: C.wax }} />
         <Text style={{ fontFamily: sans, fontSize: 12, color: C.plum }}>{s.streak(streak)}</Text>

@@ -26,7 +26,7 @@ export type LiveState = { you: { lat: number; lng: number } | null; heading?: nu
 /** walk: the player's figure strolls to a spot inside the pickup circle (a picture only; the real position and the server's checks never change). */
 export type LiveMapHandle = { recenter: () => void; focus: (lat: number, lng: number) => void; walk: (lat: number, lng: number) => void;
   /** Fly to another city and look around it from above its buildings (the City Explorer). */
-  city: (lat: number, lng: number) => void;
+  city: (lat: number, lng: number, zoom?:number) => void;
   /** Frame every point on screen (the quest editor shows the whole hunt). */
   fit: (points: { lat: number; lng: number }[], view?: FitView) => void;
   /** Today's Hunt's motion: the figure hops along a trail, pins bounce or burst, everything runs k times faster. */
@@ -66,11 +66,13 @@ export type LiveMapProps = {
   /** Answers to builder commands. */
   onNames?: (m: Extract<MapMessage, { type: "names" }>) => void;
   /** Builder R1.5: a place dropped after a drag, a box drawn, names for many points. */
+  onViewport?: (m: Extract<MapMessage,{type:"viewport"}>) => void;
   onBuilder?: (m: Extract<MapMessage, { type: "drag" | "box" | "namesMany" | "building" }>) => void;
 };
 export type MapMessage = { type: "ready" } | { type: "select"; id: string } | { type: "tap"; lat: number; lng: number } | { type: "follow"; follow: boolean } | { type: "error"; message: string }
   | { type: "names"; seq: number; names: { zh: string; en: string; kind: string; meters: number }[]; area: string | null; habitat?: string | null; same: { id: string; meters: number }[] }
   | { type: "drag"; id: string; lat: number; lng: number }
+  | { type: "viewport"; south: number; west: number; north: number; east: number }
   | { type: "box"; south: number; west: number; north: number; east: number }
   | { type: "namesMany"; seq: number; items: { names: { zh: string; en: string; kind: string; meters: number }[]; habitat: string | null }[] }
   /** R2: a building tapped while picking a Landmark's buildings, with its real height in metres. */

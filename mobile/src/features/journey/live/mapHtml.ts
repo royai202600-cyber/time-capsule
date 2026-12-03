@@ -59,7 +59,7 @@ function rasterStyle() {
 
 /** follow: false keeps the camera where it starts instead of following the player (the quest editor).
  * builder: the admin map builder's border, grid and map names (builderScript.ts). */
-export function mapHtml({ pmtiles, center, follow = true, cityWave = false, builder = false }: { pmtiles: string | null; center: { lat: number; lng: number }; follow?: boolean; cityWave?: boolean; builder?: boolean }) {
+export function mapHtml({ pmtiles, center, follow = true, cityWave = false, builder = false, reportBounds = false }: { pmtiles: string | null; center: { lat: number; lng: number }; follow?: boolean; cityWave?: boolean; builder?: boolean; reportBounds?: boolean }) {
   const style = pmtiles ? vectorStyle(pmtiles, builder) : rasterStyle();
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="${MAPLIBRE}/maplibre-gl.css">
@@ -517,9 +517,10 @@ function recv(m){
     if(m.points.length===1)map.easeTo({center:[m.points[0].lng,m.points[0].lat],zoom:pickupZoom(m.points[0].lat,100)-1,duration:still?0:700/speed});
     else{const b=new maplibregl.LngLatBounds();for(const p of m.points)b.extend([p.lng,p.lat]);if(m.padding)map.setPadding(m.padding);map.fitBounds(b,{padding:m.padding?0:{top:70,bottom:70,left:50,right:50},maxZoom:pickupZoom(m.points[0].lat,100)-1,pitch:m.pitch==null?map.getPitch():m.pitch,bearing:m.bearing==null?map.getBearing():m.bearing,duration:still?0:(m.ms||700)/speed})}}
   // The City Explorer: fly to a city and sit above its Landmark, clear of the city cards at the bottom.
-  if(m.type==='city'){follow=false;send({type:'follow',follow:false});map.flyTo({center:[m.lng,m.lat],zoom:15.2,pitch:55,bearing:-14,padding:{top:80,bottom:300,left:0,right:0},duration:still?0:2600,essential:true})}
+  if(m.type==='city'){follow=false;send({type:'follow',follow:false});map.flyTo({center:[m.lng,m.lat],zoom:m.zoom??15.2,pitch:55,bearing:-14,padding:{top:80,bottom:300,left:0,right:0},duration:still?0:2600,essential:true})}
   if(m.type==='focus'){follow=false;send({type:'follow',follow:false});map.easeTo({center:[m.lng,m.lat],zoom:pickupZoom(m.lat,state.reach||100),duration:700})}
 }
+${reportBounds ? "const report = () => {const b=map.getBounds();send({type:'viewport',south:b.getSouth(),north:b.getNorth(),west:b.getWest(),east:b.getEast()})};map.on('moveend',report);map.on('load',report);report();" : ""}
 window.__tcmap=recv;
 window.addEventListener('message',e=>{if(e.data&&e.data.__tcin)recv(JSON.parse(e.data.__tcin))});
 }

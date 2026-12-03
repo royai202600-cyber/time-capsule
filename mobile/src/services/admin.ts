@@ -4,7 +4,7 @@ import { supabase } from "./supabase";
 import { sample } from "./adminSample";
 
 /** Set to false locally to work on the screens with sample data. */
-export const ADMIN_BACKEND = true;
+export const ADMIN_BACKEND = !(typeof __DEV__ !== "undefined" && __DEV__ && process.env.EXPO_PUBLIC_ADMIN_SAMPLE === "1");
 /** Development builds without the backend read the sample, so the screens can be built and checked. */
 export const ADMIN_SAMPLE = !ADMIN_BACKEND && typeof __DEV__ !== "undefined" && __DEV__;
 /** Phase 2 editing (Wayposts, spots, spawning, undo). Turn on once Codex's edit functions are live. */

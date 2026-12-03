@@ -11,7 +11,8 @@ import { haptics } from "../../components/haptics";
 import { Vessel, type VesselKind } from "../../components/Vessel";
 import { useLanguage } from "../../i18n";
 import { useAuth } from "../../services/auth";
-import { CITIES, CITY_EXPLORER, cityAt, cityPuzzle, type ExplorerCity, type GuessResult, type PuzzleDay } from "../../services/cityPuzzle";
+import { MAP_BUILDER_R4_BACKEND, journeyCities } from "../../services/builderCities";
+import { CITIES as BUILTIN_CITIES, CITY_EXPLORER, cityAt, cityPuzzle, type ExplorerCity, type GuessResult, type PuzzleDay } from "../../services/cityPuzzle";
 import { HuntError, hunt as hunts, keeperMark, onHuntChange, type Hunt } from "../../services/cityHunt";
 import { distanceMeters } from "../../services/data";
 import type { PassportHunt } from "../../services/game";
@@ -69,6 +70,15 @@ export default function JourneyScreen() {
   const insets = useSafeAreaInsets();
   const { session, profile } = useAuth();
   const userId = session?.user.id ?? "";
+  const [remoteCities, setRemoteCities] = useState<ExplorerCity[]>([]);
+  useEffect(() => {
+    if (!MAP_BUILDER_R4_BACKEND) return;
+    let active = true;
+    setRemoteCities([]);
+    if (userId) journeyCities().then(rows => { if (active) setRemoteCities(rows); }).catch(() => {});
+    return () => { active = false; };
+  }, [userId]);
+  const CITIES = MAP_BUILDER_R4_BACKEND ? remoteCities : BUILTIN_CITIES;
   const { t, language } = useLanguage();
   const s = usePublicCapsuleText();
   const g = useGameText();
@@ -125,7 +135,8 @@ export default function JourneyScreen() {
   // The app opens on Today's Hunt (docs/design/hunt-first-home.md); a route or hunt link opens on Explore instead.
   const [mode, setMode] = useState<HomeMode>(routeParam || huntCodeParam || !CITY_EXPLORER ? "explore" : "hunt");
   const exploring = mode === "hunt";
-  const [cityIndex, setCityIndex] = useState(0);
+  const [selectedCityIndex, setCityIndex] = useState(0);
+  const cityIndex=Math.max(0,Math.min(selectedCityIndex,CITIES.length-1));
   const [puzzleDay, setPuzzleDay] = useState<PuzzleDay | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
   // Today's Hunt (docs/design/hunt-loop.md, section 1) replaces the daily price card when it is on.
@@ -137,9 +148,9 @@ export default function JourneyScreen() {
     void Promise.all(CITIES.filter((c) => c.playable).map((c) => todaysHunt.today(c.id).then((d) => [c.id, { score: d.score, finished: d.finished, streak: d.streak }] as const).catch(() => null)))
       .then((rows) => setHuntDays(Object.fromEntries(rows.filter((r) => r !== null))));
   };
-  const here = cityAt(fix ? { lat: fix.lat, lng: fix.lng } : null);
+  const here = cityAt(fix ? { lat: fix.lat, lng: fix.lng } : null, CITIES);
   // After the render, so it also works when opening the Explorer is what puts the map on screen.
-  useEffect(() => { if (exploring) map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng); }, [exploring, cityIndex]);
+  useEffect(() => { if (exploring && CITIES[cityIndex]) map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng,CITIES[cityIndex].zoom); }, [exploring, cityIndex, CITIES]);
   const loadDays = () => { void cityPuzzle.today().then(setPuzzleDay).catch(() => {}); loadHuntDays(); };
   const toHunt = () => {
     setSelectedId(null); setGameCard(null); setKeeperOpen(false); setGuideOpen(null); setFilterOpen(false); setWalkTo(null);
@@ -150,13 +161,13 @@ export default function JourneyScreen() {
   // Explore is the map around you. Without a location it asks for one, with a way back to Today's Hunt.
   const toExplore = () => { setMode("explore"); setPlaying(null); setHuntCity(null); setHuntMap(null); map.current?.recenter(); };
   const pickMode = (m: HomeMode) => m === "hunt" ? toHunt() : toExplore();
-  const closeHunt = () => { setHuntCity(null); setHuntMap(null); loadHuntDays(); map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng); };
+  const closeHunt = () => { setHuntCity(null); setHuntMap(null); loadHuntDays(); if(CITIES[cityIndex]) map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng,CITIES[cityIndex].zoom); };
   const onGuess = (r: GuessResult) => {
     setPuzzleDay((day) => day && { streak: r.streak, puzzles: day.puzzles.map((p) => p.city === r.puzzle.city ? r.puzzle : p) });
     if (r.state) setGameState(r.state);
   };
   // Opening on Today's Hunt: load the day, and turn to the city you're in once your location arrives.
-  useEffect(() => { if (exploring) loadDays(); }, []);
+  useEffect(() => { if (exploring) loadDays(); }, [CITIES]);
   const placedCity = useRef(false);
   useEffect(() => {
     if (!here || placedCity.current) return;
@@ -308,7 +319,7 @@ export default function JourneyScreen() {
     Promise.all(CITIES.filter((c) => c.playable).map((c) => game.cityLandmarks(c.id).catch(() => [] as CityLandmark[])))
       .then((lists) => { if (on) setCityLandmarks(lists.flat()); });
     return () => { on = false; };
-  }, [exploring]);
+  }, [exploring, CITIES]);
   // A Landmark is one thing, its model with the seal on top. Each Landmark's seal, for every map; where the game pins
   // already draw a nearby Landmark's own (playable) seal, that one is used instead, so it shows exactly once.
   const landmarkSeals = useMemo<LivePin[]>(() => cityLandmarks.filter((w) => w.monument).map((w) => ({
@@ -655,7 +666,7 @@ export default function JourneyScreen() {
         <Text style={{ fontFamily: serif, fontSize: 15, color: C.white }}>{g("close")}</Text>
       </Pressable>
     </View>}
-    {exploring && !huntCity && !playing && <CityExplorer day={puzzleDay} hunt={TODAYS_HUNT ? huntDays : undefined} index={cityIndex} onIndex={setCityIndex} balls={gameState?.wax_balls ?? null} language={language}
+    {exploring && CITIES.length > 0 && !huntCity && !playing && <CityExplorer cities={CITIES} day={puzzleDay} hunt={TODAYS_HUNT ? huntDays : undefined} index={cityIndex} onIndex={setCityIndex} balls={gameState?.wax_balls ?? null} language={language}
       header={homeBar} footer={homeDock} onClose={toExplore} onPlay={(c) => TODAYS_HUNT ? setHuntCity(c.id) : setPlaying(c.id)} />}
     {exploring && huntCity && <TodaysHuntScreen city={CITIES.find((c) => c.id === huntCity)!} language={language} map={map} gameState={gameState}
       onState={setGameState} onMap={setHuntMap} onFinish={() => void loadGame()} onClose={closeHunt} />}

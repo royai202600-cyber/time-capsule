@@ -11,11 +11,13 @@ import { useAdmin } from "./AdminShell";
 import { useAdminText } from "./strings";
 import { Card, Empty, Failed, Loading, Page, timeAgo, useLoad } from "./ui";
 
+import {MAP_BUILDER_R4} from "../../services/builderCities";
+
 export default function ActivityScreen() {
   const a = useAdminText();
   const { role, refresh } = useAdmin();
   const mayUndo = ADMIN_EDIT && can(role, "edit");
-  const canUndo = (action: string) => ownerUndoable(action) ? can(role, "members") : mayUndo && undoable(action);
+  const canUndo = (action: string) => ownerUndoable(action) ? can(role, "members") : mayUndo && ((MAP_BUILDER_R4 && /^(city\.|starter\.)/.test(action)) || undoable(action));
   const list = useLoad(() => admin.activity(), [role]);
   const [who, setWho] = useState<string | null>(null);
   const people = useMemo(() => [...new Map((list.data ?? []).map((r) => [r.actor.id, r.actor])).values()], [list.data]);

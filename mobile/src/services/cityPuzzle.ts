@@ -16,7 +16,7 @@ export const CITY_RADIUS_KM = 60;
 export type ExplorerCity = {
   id: string; name_zh: string; name_en: string;
   /** Where the map flies to: the city's Landmark, or its best-known place. */
-  lat: number; lng: number; playable: boolean;
+  lat: number; lng: number; playable: boolean; staffOnly?: boolean; zoom?: number;
   known_zh?: string; known_en?: string; landmark_zh?: string; landmark_en?: string;
 };
 
@@ -94,9 +94,9 @@ export function shareText(puzzle: CityPuzzle, cityName: string, head: string) {
 const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
   Math.hypot((a.lng - b.lng) * 111.32 * Math.cos(a.lat * Math.PI / 180), (a.lat - b.lat) * 110.54);
 /** The playable city you are standing in, if any. */
-export function cityAt(you: { lat: number; lng: number } | null): ExplorerCity | null {
+export function cityAt(you: { lat: number; lng: number } | null, cities = CITIES): ExplorerCity | null {
   if (!you) return null;
-  return CITIES.filter((c) => c.playable).find((c) => km(you, c) <= CITY_RADIUS_KM) ?? null;
+  return cities.filter((c) => c.playable).find((c) => km(you, c) <= CITY_RADIUS_KM) ?? null;
 }
 
 // ---- sample stand-in: made-up prices, rates and venues, for trying the screens only ----

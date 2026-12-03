@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Map Builder R4 — overnight draft for Claude. [Implementation and local review](review/map-builder-r4.md). The migration is held and the production switch is off.
+
 Hunt-loop release (2026-11-19) is Done for HL-U1–U5, HL-C1–C5 and HL-Q1. All eight migrations are live in the combined release. The final owner build `b3ee125` passed the 375 px unlimited Landmark reward and once-only Keeper claim checks. All disposable fixtures were removed and verified at zero. Macau remains in its separate midnight window. See the [combined release report](review/hunt-loop-release.md).
 
 CE1 Singapore price correction (2026-11-19): PR #162 merged as `43ab294` after green CI. Migration `20261118140304` applied directly just after Singapore midnight; all eight target rows remain unpublished, Singapore has 12 published questions, and today returned published seq 5. The newer version required `--include-all` when applying older hunt-loop migrations; the combined release has since applied them.
