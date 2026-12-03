@@ -3,7 +3,7 @@ import { MAX_GUESSES } from "../../services/cityPuzzle";
 
 const strings = {
   zh: {
-    title: "探索城市",
+    title: "探索城市",staffOnly:"僅限工作人員",
     explore: "探索城市",
     back: "回到我的位置",
     known: (things: string) => `以這些聞名：${things}`,
@@ -53,6 +53,7 @@ const strings = {
     backToHunt: "回到今日尋寶",
   },
   en: {
+    staffOnly:"Staff only",
     title: "Explore cities",
     explore: "Explore",
     back: "Back to my location",

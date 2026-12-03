@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
-import { Redirect, router } from "expo-router";
+import { Redirect, router,useLocalSearchParams } from "expo-router";
+import { questPinFace } from "../quests/questArt";
 import { useLanguage } from "../../i18n";
 import { admin, can } from "../../services/admin";
 import {
@@ -38,7 +39,8 @@ function CityList() {
     t = cityText[language];
   const { role } = useAdmin();
   const list = useLoad(builderCities.list, [role]);
-  const [id, setId] = useState("tokyo"),
+  const {region}=useLocalSearchParams<{region?:string}>();
+  const [id, setId] = useState(region??"tokyo"),
     [message, setMessage] = useState("");
   const city = list.data?.find((c) => c.id === id);
   return (
@@ -124,6 +126,15 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
       posts: [],
     });
   }, [form.border]);
+  const framedCity = useRef<string | null>(null);
+  useEffect(() => {
+    if (!area.suggestions.length) {
+      framedCity.current = null;
+    } else if (framedCity.current !== area.id) {
+      ref.current?.fit(area.suggestions.map(({ item }) => item), { pitch: 0, bearing: 0 });
+      framedCity.current = area.id;
+    }
+  }, [area.id, area.suggestions]);
   const pins: LivePin[] = area.suggestions.map(({ item, id }) => ({
     id,
     kind:
@@ -134,6 +145,7 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
           : item.type === "spot"
             ? "spot"
             : "quest",
+    ...(item.type === "question" || item.type === "price" ? { quest: item.type, ...questPinFace(item.type, "blue", false, null) } : {}),
     draft: true,
     blue: true,
     vessel: "",
@@ -177,8 +189,9 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
     input.click();
   };
   const route = (key: string) =>
+    key === "border" ? "/admin/cities?region="+area.id :
     key === "pool" || key === "calendar" || key === "optional"
-      ? "/admin/hunts?region=" + area.id
+      ? "/admin/hunts?tab="+(key==="optional"?"city":key==="calendar"?"calendar":"pool")+"&region=" + area.id
       : key === "spawns"
         ? "/admin/capsules?place=" + area.id
         : "/admin/city/" + area.id;
@@ -312,13 +325,7 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
                       key={status}
                       tone="ghost"
                       title={
-                        status === "hidden"
-                          ? language === "zh"
-                            ? "隱藏範圍內地點"
-                            : "Hide places in area"
-                          : language === "zh"
-                            ? "顯示範圍內地點"
-                            : "Show places in area"
+                        status === "hidden" ? t.hideArea : t.showArea
                       }
                       onPress={() => void run(() => bulk(status))}
                     />
@@ -338,8 +345,10 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
                   }}
                 >
                   <Text>
-                    {s.item[language === "zh" ? "name_zh" : "name_en"]}
+                    {t.kinds[s.item.type]} · {s.item[language === "zh" ? "name_zh" : "name_en"]}
                   </Text>
+                  {s.item.prompt_en && <Text>{language === "zh" ? s.item.prompt_zh : s.item.prompt_en}</Text>}
+                  {s.item.source_url && <Text selectable>{s.item.source_url}</Text>}
                   {editable &&
                     [true, false].map((accept) => (
                       <AButton

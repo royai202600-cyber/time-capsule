@@ -24,7 +24,10 @@ export type CitySettings = {
 export type Suggestion = {
   id: string;
   item: {
-    type: string;
+    type: "waypost" | "landmark" | "spot" | "price" | "question" | "vessel";
+    prompt_zh?: string;
+    prompt_en?: string;
+    source_url?: string;
     name_en: string;
     name_zh: string;
     lat: number;
@@ -152,7 +155,7 @@ export async function journeyCities(): Promise<ExplorerCity[]> {
   const rows = await rpc<(ExplorerCity & { state: string })[]>(
     "journey_builder_cities",
   );
-  return CITIES.flatMap((c) => {
+  return CITIES.flatMap<ExplorerCity>((c) => {
     const r = rows.find((row) => row.id === c.id);
     if (!r) return [];
     if (r.state === "tiles") return [{ ...c, playable: false }];

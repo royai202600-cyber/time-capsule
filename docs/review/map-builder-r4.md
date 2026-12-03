@@ -29,3 +29,18 @@ Each city uses its own OSM administrative relation, clipped with PostGIS to the 
 |---|---|---|
 | Traditional Chinese | ![Chinese mobile](map-builder-r4/zh-375.png) | ![Chinese desktop](map-builder-r4/zh-1440.png) |
 | English | ![English mobile](map-builder-r4/en-375.png) | ![English desktop](map-builder-r4/en-1440.png) |
+
+## Tokyo starter pack
+
+The local Tokyo flow imported the 34 suggestions, accepted the Landmark, undid it and successfully reused its cell. It published the questions and prices, filled all 42 schedule entries and passed every required checklist item. An ordinary player could not see Staff only. An admin could see it and could not go live. The owner published it and undid the status change. The transaction is reproducible with `supabase/tests/map_builder_r4_city_flow.sql`.
+
+| Language | 375 px | 1440 px |
+|---|---|---|
+| Traditional Chinese | ![Traditional Chinese mobile](map-builder-r4/starter-zh-375.png) | ![Traditional Chinese desktop](map-builder-r4/starter-zh-1440.png) |
+| English | ![English mobile](map-builder-r4/starter-en-375.png) | ![English desktop](map-builder-r4/starter-en-1440.png) |
+
+## Verification
+
+`npm run typecheck`, `npm test` and `npx expo export --platform web` passed. Vitest reported 339 passing and nine skipped. All three held migrations applied in order in a disposable local database. Each also passed on its own locally and in a separate hosted transaction ending in `ROLLBACK`. A hosted read found zero recorded versions, zero release RPCs and zero new buckets.
+
+With the production switch off, Chrome compared the candidate export with main `98da492` at 375 and 1440 px in both languages. The 36 comparisons covered Overview, city map, Hunts, Corrupted Capsules, Levels, Review queue, Members, Activity and Journey. Visible text, button counts and iframe counts matched after normalizing the live wave and relative Activity times. The browser reported zero page errors.

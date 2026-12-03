@@ -101,7 +101,7 @@ function CityCard({ city, puzzle, hunt, streak, width, active, language, onPress
     style={{ ...(Platform.OS === "web" ? { scrollSnapAlign: "center" } as object : null), width, minHeight: 150, gap: 8, backgroundColor: city.playable ? "rgba(255,255,255,.97)" : "rgba(251,252,253,.95)", borderRadius: 20, borderWidth: 1.5, borderColor: active ? "#5B6474" : C.line, padding: 18, opacity: active ? 1 : .7, ...shadows.card }}>
     <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: spacing.sm }}>
       <Text style={{ fontFamily: serif, fontSize: 28, lineHeight: 36, color: city.playable ? C.ink : C.muted }}>{zh ? city.name_zh : city.name_en}</Text>
-      {city.staffOnly && <Text>{zh ? "僅限工作人員" : "Staff only"}</Text>}
+      {city.staffOnly && <Text>{s.staffOnly}</Text>}
       {city.playable && streak > 0 && <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
         <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: C.wax }} />
         <Text style={{ fontFamily: sans, fontSize: 12, color: C.plum }}>{s.streak(streak)}</Text>

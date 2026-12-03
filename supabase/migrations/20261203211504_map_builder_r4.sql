@@ -148,18 +148,24 @@ begin
  return n;
 end $$;
 create function public.admin_starter_review(p_ids uuid[],p_accept boolean) returns void language plpgsql security definer set search_path='' as $$
-declare s private.city_suggestions; result jsonb; item jsonb; first_action bigint;
+declare s private.city_suggestions; post public.public_capsule_spots; result jsonb; item jsonb; first_action bigint;
 begin
  perform private.require_game_editor();
  if cardinality(p_ids) not between 1 and 500 or p_accept is null then raise exception 'bad_item'; end if;
  for s in select * from private.city_suggestions where id=any(p_ids) and status='pending' order by id for update loop
  item:=s.item; select coalesce(max(id),0) into first_action from private.admin_actions;
  if p_accept then
- case item->>'type' when 'waypost','landmark' then
+ if not private.admin_inside_border(s.region,(item->>'lat')::float8,(item->>'lng')::float8) then raise exception 'outside_border'; end if;
+ case item->>'type' when 'waypost' then
  result:=public.admin_waypost_add_batch(s.region,jsonb_build_array(item),null,'draft',null);
  if jsonb_array_length(result->'added')<>1 then raise exception 'place_refused'; end if;
- if item->>'type'='landmark' then perform public.admin_landmark_set((result->'added'->0->>'id')::uuid,
- '{"monument":{"model":{"kind":"column","size":"m","color":"landmark","rotate":0}},"vessel":"landmark-keepsake","stamp":"landmark-default","fight_health":40,"fight_seconds":150}',null); end if;
+ when 'landmark' then
+ perform private.lock_game_edits();
+ post:=private.create_map_waypost(s.region,(item->>'lat')::float8,(item->>'lng')::float8,item->>'name_zh',item->>'name_en',item->>'scene',null,null,'draft');
+ post:=private.save_landmark(post,'{"monument":{"model":{"kind":"column","size":"m","color":"landmark","rotate":0}},"vessel":"landmark-keepsake","stamp":"landmark-default","fight_health":40,"fight_seconds":150}');
+ -- A single creation snapshot lets Activity undo the entire accepted Landmark and release its cell.
+ perform private.admin_log('waypost.add_batch','waypost_batch',post.id::text,post.name_en,null,
+ jsonb_build_object('count',1,'rows',jsonb_build_object(post.id::text,to_jsonb(post)),'batch',null));
  when 'spot' then result:=public.admin_spot_add_batch(s.region,jsonb_build_array(item),null,'draft',null);
  if jsonb_array_length(result->'added')<>1 then raise exception 'place_refused'; end if;
  when 'question','price' then perform public.admin_question_pool_save((item-array['id','status','legacy_price_id'])||
