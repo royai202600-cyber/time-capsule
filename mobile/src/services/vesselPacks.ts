@@ -240,9 +240,11 @@ export function onPackChange(refresh: () => void) {
   };
 }
 export function clearPublishedPacks(keep = new Set<string>()) {
+  let removed = false;
   for (const key of registered.keys()) {
     if (keep.has(key)) continue;
     registered.delete(key);
+    removed = true;
     Reflect.deleteProperty(vesselParts, key);
     Reflect.deleteProperty(crackOverlays, key);
     Reflect.deleteProperty(VESSELS, key);
@@ -250,6 +252,7 @@ export function clearPublishedPacks(keep = new Set<string>()) {
       for (const prefix of ["shop.vessel.", "shop.desc."])
         Reflect.deleteProperty(strings[lang], prefix + key);
   }
+  return removed;
 }
 type Published = Pack & {
   name_zh: string;
@@ -269,8 +272,8 @@ export async function loadPublishedPacks(active: () => boolean) {
       )
       .map(async (r) => ({ r, files: await packFiles(r) })),
   );
-  if (!active()) return;
-  clearPublishedPacks(new Set(rows.map((r) => r.idea)));
+  if (!active()) return false;
+  const removed = clearPublishedPacks(new Set(rows.map((r) => r.idea)));
   for (const { r, files } of loaded) {
     registered.set(r.idea, { id: r.id, expires: Date.now() + 45 * 60 * 1000 });
     Object.assign(vesselParts, { [r.idea]: files.spec });
@@ -288,4 +291,5 @@ export async function loadPublishedPacks(active: () => boolean) {
         ["shop.desc." + r.idea]: r.description,
       });
   }
+  return removed || loaded.length > 0;
 }

@@ -27,3 +27,12 @@ Local publication tests covered all three placements, Shop acquisition and Undo.
 `npm run typecheck`, `npm test` and `npx expo export --platform web` passed. Vitest reported 340 passing and nine skipped. All three held migrations applied in order in a disposable local database. Each also passed on its own locally and in a separate hosted transaction ending in `ROLLBACK`. A hosted read found zero recorded versions, zero release RPCs and zero new buckets.
 
 With the production switch off, Chrome compared the candidate export with main `98da492` at 375 and 1440 px in both languages. The 36 comparisons covered Overview, city map, Hunts, Corrupted Capsules, Levels, Review queue, Members, Activity and Journey. Visible text, button counts and iframe counts matched after normalizing the live wave and relative Activity times. The browser reported zero page errors.
+
+## Published Shop vessel
+
+A cold signed-in Shop load fetched the local published pack and displayed Diabolo / 扯鈴 with its signed artwork at both widths. The language provider refreshes the name and description when the catalog finishes loading. The eight existing Shop image elements matched main in decoded artwork and intrinsic dimensions. The extra server vessel appeared alongside them. The local publication was then undone.
+
+| Language | 375 px | 1440 px |
+|---|---|---|
+| Traditional Chinese | ![Chinese mobile Shop](map-builder-r5/shop-zh-375.png) | ![Chinese desktop Shop](map-builder-r5/shop-zh-1440.png) |
+| English | ![English mobile Shop](map-builder-r5/shop-en-375.png) | ![English desktop Shop](map-builder-r5/shop-en-1440.png) |

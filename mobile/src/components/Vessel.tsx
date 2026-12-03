@@ -8,24 +8,41 @@ import { fxGlint, vesselParts, type IllustratedParts, type ArtLayer, type IdleMo
 import { useReducedMotion } from '../useReducedMotion';
 
 import { clearPublishedPacks, loadPublishedPacks, onPackChange, MAP_BUILDER_R5_BACKEND } from '../services/vesselPacks';
+import { useLanguage } from '../i18n';
 import { useAuth } from '../services/auth';
 
 type Variant = 'svg' | 'illustrated';
 const Context = createContext<{ revision?:number; variant: Variant; setVariant: (v: Variant) => void }>({ variant: 'illustrated', setVariant: () => {} });
 export function VesselSettingsProvider({ children }: { children: React.ReactNode }) {
   const { session } = useAuth();
-  const [revision,refresh] = useState(0);
-  useEffect(()=>{
+  const { refreshStrings } = useLanguage();
+  const [revision, refresh] = useState(0);
+  useEffect(() => {
     if (!MAP_BUILDER_R5_BACKEND) return;
-    if (!session?.user.id) {clearPublishedPacks();return;}
-    let active=true;
-    let sequence=0;
-    const load=()=>{const current=++sequence;return loadPublishedPacks(()=>active && sequence===current).then(()=>{if(active)refresh(n=>n+1);}).catch(()=>{});};
-    const unsubscribe=onPackChange(load);
+    const refreshViews = () => {
+      refresh(n => n + 1);
+      refreshStrings();
+    };
+    if (!session?.user.id) {
+      if (clearPublishedPacks()) refreshViews();
+      return;
+    }
+    let active = true;
+    let sequence = 0;
+    const load = async () => {
+      const current = ++sequence;
+      const changed = await loadPublishedPacks(() => active && sequence === current).catch(() => false);
+      if (active && changed) refreshViews();
+    };
+    const unsubscribe = onPackChange(load);
     void load();
-    const timer=setInterval(load,60000);
-    return ()=>{active=false;unsubscribe();clearInterval(timer);};
-  },[session?.user.id]);
+    const timer = setInterval(load, 60000);
+    return () => {
+      active = false;
+      unsubscribe();
+      clearInterval(timer);
+    };
+  }, [session?.user.id, refreshStrings]);
   const [variant, set] = useState<Variant>('illustrated');
   useEffect(() => { void AsyncStorage.getItem('tc-vessel-variant').then(v => { if (v === 'svg' || v === 'illustrated') set(v); }); }, []);
   return <Context.Provider value={{ revision, variant, setVariant: v => { set(v); void AsyncStorage.setItem('tc-vessel-variant', v); } }}>{children}</Context.Provider>;

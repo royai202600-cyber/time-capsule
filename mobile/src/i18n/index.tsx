@@ -1,18 +1,22 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { strings } from "./strings";
 type Language = "zh" | "en";
 type Value = {
   language: Language;
   setLanguage: (l: Language) => void;
+  refreshStrings: () => void;
   t: (key: string, ...args: any[]) => string;
 };
 const Context = createContext<Value>({
   language: "zh",
   setLanguage: () => {},
   t: (k) => k,
+  refreshStrings: () => {},
 });
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [, setRevision] = useState(0);
+  const refreshStrings = useCallback(() => setRevision(n => n + 1), []);
   const [language, set] = useState<Language>("zh");
   useEffect(() => {
     AsyncStorage.getItem("tc-lang").then((v) => {
@@ -28,7 +32,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return typeof v === "function" ? v(...args) : v;
   };
   return (
-    <Context.Provider value={{ language, setLanguage, t }}>
+    <Context.Provider value={{ language, setLanguage, t, refreshStrings }}>
       {children}
     </Context.Provider>
   );
