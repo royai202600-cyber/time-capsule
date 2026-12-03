@@ -66,23 +66,58 @@ begin
  insert into private.vessel_packs(idea,author) values(p_idea,auth.uid()) returning id into pack;
  return pack;
 end $$;
+create function public.admin_pack_abandon(p_id uuid) returns void language plpgsql security definer set search_path='' as $$
+begin
+ perform private.require_game_editor();
+ delete from private.vessel_packs p where p.id=p_id and p.state='uploading' and p.author=auth.uid()
+ and not exists(select from storage.objects o where o.bucket_id='vessel-packs' and split_part(o.name,'/',2)=p.id::text);
+end $$;
+revoke all on function public.admin_pack_abandon(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.admin_pack_abandon(uuid) to authenticated;
+
+create function private.pack_point(p jsonb) returns boolean language sql immutable set search_path='' as $$
+ select coalesce(jsonb_typeof(p->'x')='number' and jsonb_typeof(p->'y')='number'
+ and (p->>'x')::numeric between 0 and 1024 and (p->>'y')::numeric between 0 and 1024,false)
+$$;
+create function private.pack_idle(terms jsonb) returns boolean language plpgsql immutable set search_path='' as $$
+declare term jsonb; field text;
+begin
+ if jsonb_typeof(terms) is distinct from 'array' or jsonb_array_length(terms)>24 then return false; end if;
+ for term in select value from jsonb_array_elements(terms) loop
+ if coalesce(term->>'type','') not in ('sway','bob','float','breathe','peek','spin','tick','drift','glow') then return false; end if;
+ foreach field in array array['amount','deg','base','range','readyBase','readyRange','flicker','turns'] loop
+ if term ? field and jsonb_typeof(term->field) is distinct from 'number' then return false; end if;
+ end loop;
+ if term->>'type' in ('bob','float','breathe','drift') and not term?'amount' then return false; end if;
+ if term->>'type' in ('sway','peek','tick') and not term?'deg' then return false; end if;
+ if term->>'type'='glow' and not (term ?& array['base','range']) then return false; end if;
+ if (term?'pivot' or term->>'type'='peek') and not private.pack_point(term->'pivot') then return false; end if;
+ end loop;
+ return true;
+end $$;
+revoke all on function private.pack_idle(jsonb),private.pack_point(jsonb) from public,anon,authenticated,service_role;
+
 create function public.admin_pack_submit(p_id uuid,p_motion text) returns void language plpgsql security definer set search_path='' as $$
 declare p private.vessel_packs; m jsonb:=p_motion::jsonb; layer jsonb; files text[]:=array['assembled.webp','crack.webp','preview-40.webp','preview-120.webp','motion.json']; fname text; meta jsonb; k jsonb;
 begin
  perform private.require_game_editor();
  select * into strict p from private.vessel_packs where id=p_id for update;
  if p.author<>auth.uid() or p.state<>'uploading' then raise exception 'bad_state'; end if;
+ if not private.pack_idle(coalesce(m->'idle','[]'::jsonb)) or not private.pack_point(m->'mouth')
+ or (m?'sparkle' and not private.pack_point(m->'sparkle')) or (m?'glint' and m->>'glint' is distinct from 'glint.webp') then raise exception 'bad_motion'; end if;
  if length(p_motion)>65536 or jsonb_typeof(m->'layers') is distinct from 'array' or jsonb_array_length(m->'layers') not between 2 and 24
  or coalesce(m->>'opening','') not in ('A','B','C','D','E','F','G','H','J','K') or coalesce((m->>'idleMs')::int,0) not between 1000 and 30000
  or coalesce((m->>'baseY')::int,-1) not between 0 and 1024 or coalesce((m->'mouth'->>'x')::int,-1) not between 0 and 1024
  or coalesce((m->'mouth'->>'y')::int,-1) not between 0 and 1024 then raise exception 'bad_motion'; end if;
  for layer in select value from jsonb_array_elements(m->'layers') loop
  if coalesce(layer->>'name','') !~ '^[a-z][a-z0-9-]{0,40}$' or coalesce(layer->>'role','') not in ('static','hinge','lift','fade','slide','twist','split','door','pop') then raise exception 'bad_layer'; end if;
+ if not private.pack_idle(coalesce(layer->'idle','[]'::jsonb)) or (layer?'pivot' and not private.pack_point(layer->'pivot')) then raise exception 'bad_layer'; end if;
  fname:='layer-'||(layer->>'name')||'.webp';
  if fname=any(files) then raise exception 'duplicate_layer'; end if;
  files:=array_append(files,fname);
  if layer->>'role'<>'static' and (jsonb_typeof(layer->'open') is distinct from 'array' or jsonb_array_length(layer->'open') not between 1 and 32) then raise exception 'bad_keyframes'; end if;
  for k in select value from jsonb_array_elements(layer->'open') loop
+ if exists(select from jsonb_each(k) where key not in ('at','x','y','rotate','scaleX','scaleY','scale','opacity') or jsonb_typeof(value)<>'number') then raise exception 'bad_keyframe'; end if;
  if jsonb_typeof(k->'at') is distinct from 'number' or (k->>'at')::numeric not between 0 and 1 then raise exception 'bad_keyframe'; end if;
  end loop;
  end loop;
@@ -106,6 +141,12 @@ begin
  update private.vessel_packs set state=case when p_approve then 'approved' else 'returned' end,note=p_note where id=p_id;
  perform private.admin_log('pack.review','vessel_pack',p.id::text,p.idea,to_jsonb(p),(select to_jsonb(v) from private.vessel_packs v where id=p.id),p_note);
 end $$;
+create function private.pack_placement_snapshot(p_idea text) returns jsonb language sql stable set search_path='' as $$
+ select jsonb_build_object('vessel',(select to_jsonb(v) from public.vessels v where id=p_idea),
+ 'rule',(select to_jsonb(r) from private.vessel_spawn_rules r where vessel=p_idea),
+ 'places',(select jsonb_agg(to_jsonb(p) order by p.region_id) from private.vessel_spawn_places p where vessel=p_idea))
+$$;
+revoke all on function private.pack_placement_snapshot(text) from public,anon,authenticated,service_role;
 create function public.admin_pack_publish(p_id uuid,p_target jsonb) returns void language plpgsql security definer set search_path='' as $$
 declare p private.vessel_packs; placement text:=p_target->>'kind'; w public.public_capsule_spots; prior_vessel text;
 begin
@@ -128,7 +169,7 @@ begin
  elsif placement='landmark' then
  update public.public_capsule_spots set landmark_vessel=p.idea where id=w.id;
  end if;
- update private.vessel_packs set state='published',placement=p_target||jsonb_build_object('prior_vessel',prior_vessel) where id=p.id;
+ update private.vessel_packs set state='published',placement=p_target||jsonb_build_object('prior_vessel',prior_vessel,'snapshot',private.pack_placement_snapshot(p.idea)) where id=p.id;
  perform private.admin_log('pack.publish','vessel_pack',p.id::text,p.idea,to_jsonb(p),(select to_jsonb(v) from private.vessel_packs v where id=p.id));
 end $$;
 create function public.player_vessel_packs() returns jsonb language sql stable security definer set search_path='' as $$
@@ -151,6 +192,7 @@ begin
  if p.state='approved' and not private.admin_can('members') then raise exception 'forbidden'; end if;
  prior:=jsonb_populate_record(null::private.vessel_packs,e.before);
  if e.action='pack.publish' then
+ if private.pack_placement_snapshot(p.idea) is distinct from p.placement->'snapshot' then raise exception 'stale'; end if;
  if p.placement->>'kind'='landmark' then
  update public.public_capsule_spots set landmark_vessel=p.placement->>'prior_vessel' where id=(p.placement->>'landmark')::uuid and landmark_vessel=p.idea;
  if not found then raise exception 'stale'; end if;

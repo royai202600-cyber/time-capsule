@@ -12,3 +12,18 @@ A local browser uploaded the fixture and displayed the review screen. The local 
 |---|---|---|
 | Traditional Chinese | ![Chinese mobile](map-builder-r5/zh-375.png) | ![Chinese desktop](map-builder-r5/zh-1440.png) |
 | English | ![English mobile](map-builder-r5/en-375.png) | ![English desktop](map-builder-r5/en-1440.png) |
+
+## Approved pack previews
+
+Local publication tests covered all three placements, Shop acquisition and Undo. A changed spawn rule made Undo refuse to overwrite it. The signed-in browser decoded 15 image elements from the local private bucket in each configuration.
+
+| Language | 375 px | 1440 px |
+|---|---|---|
+| Traditional Chinese | ![Traditional Chinese mobile](map-builder-r5/pack-zh-375.png) | ![Traditional Chinese desktop](map-builder-r5/pack-zh-1440.png) |
+| English | ![English mobile](map-builder-r5/pack-en-375.png) | ![English desktop](map-builder-r5/pack-en-1440.png) |
+
+## Verification
+
+`npm run typecheck`, `npm test` and `npx expo export --platform web` passed. Vitest reported 340 passing and nine skipped. All three held migrations applied in order in a disposable local database. Each also passed on its own locally and in a separate hosted transaction ending in `ROLLBACK`. A hosted read found zero recorded versions, zero release RPCs and zero new buckets.
+
+With the production switch off, Chrome compared the candidate export with main `98da492` at 375 and 1440 px in both languages. The 36 comparisons covered Overview, city map, Hunts, Corrupted Capsules, Levels, Review queue, Members, Activity and Journey. Visible text, button counts and iframe counts matched after normalizing the live wave and relative Activity times. The browser reported zero page errors.

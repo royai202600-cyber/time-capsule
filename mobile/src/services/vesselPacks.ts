@@ -207,6 +207,7 @@ export async function uploadPack(idea: Idea, files: File[]) {
     await packRpc("admin_pack_submit", { p_id: id, p_motion: text });
   } catch (e) {
     if (uploaded.length) await bucket.remove(uploaded);
+    await packRpc("admin_pack_abandon", { p_id: id }).catch(() => undefined);
     throw e;
   }
 }
