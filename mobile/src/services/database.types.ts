@@ -1493,7 +1493,14 @@ export type Database = {
         Args: { p_role: string; p_user: string }
         Returns: undefined
       }
+      admin_member_set_test_walk: {
+        Args: { p_on: boolean; p_user: string }
+        Returns: undefined
+      }
       admin_members_list: { Args: never; Returns: Json }
+      admin_organizer_add: { Args: { p_email: string }; Returns: undefined }
+      admin_organizer_remove: { Args: { p_user: string }; Returns: undefined }
+      admin_organizers_list: { Args: never; Returns: Json }
       admin_place_set_status: {
         Args: {
           p_ids: string[]
@@ -1962,6 +1969,7 @@ export type Database = {
           stamp: string
         }[]
       }
+      my_test_walk: { Args: never; Returns: boolean }
       open_capsule: {
         Args: {
           p_accuracy?: number
