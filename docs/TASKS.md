@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Map Builder R5 — stacked for Claude’s final review. [Implementation and local review](review/map-builder-r5.md). The migration is held and the production switch is off.
+
 Map Builder R4 — live in owner build `1f6a03e`, migration `20261204012504`, production switch on. [Implementation and production acceptance](review/map-builder-r4.md). Disposable city and account removed; reference checks returned zero. R5 and R6 remain pending their sequential release gates.
 
 Hunt-loop release (2026-11-19) is Done for HL-U1–U5, HL-C1–C5 and HL-Q1. All eight migrations are live in the combined release. The final owner build `b3ee125` passed the 375 px unlimited Landmark reward and once-only Keeper claim checks. All disposable fixtures were removed and verified at zero. Macau remains in its separate midnight window. See the [combined release report](review/hunt-loop-release.md).

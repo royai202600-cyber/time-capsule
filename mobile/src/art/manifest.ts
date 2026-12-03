@@ -2194,7 +2194,7 @@ export const vesselParts: Record<VesselKind, IllustratedParts> = {
   },
 };
 /** Seal-step drop distance for a vessel (VESSEL-SOP §4). */
-export const letterDropFor = (kind: VesselKind) => { const p = vesselParts[kind]; return p.letterDrop ?? Math.round(145 + p.mouth.y * 120 / 1024); };
+export const letterDropFor = (kind: VesselKind) => { const p = vesselParts[kind] ?? vesselParts.bottle; return p.letterDrop ?? Math.round(145 + p.mouth.y * 120 / 1024); };
 export const portraits: Record<string, ImageSourcePropType> = {
   '01': require('../../../public/art/portraits/portrait-01.webp'), '02': require('../../../public/art/portraits/portrait-02.webp'),
   '03': require('../../../public/art/portraits/portrait-03.webp'), '04': require('../../../public/art/portraits/portrait-04.webp'),
