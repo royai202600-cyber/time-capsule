@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>破損膠囊 · 稀有度</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="../../../../public/art/vessels/vessel-egg-tart.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+/* Arena styling adapted from the simplified dodge-fight demo. */
+:root {
+  --paper: #F6F8FB; --card: #FFFFFF; --ink: #16263F; --muted: #5B6B82; --line: #DCE3EC;
+  --blue: #2F5D8A; --plum: #6E2B3F; --brass: #C9A15A; --wax: #A3364F;
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0F1A2C; --card: #16263F; --ink: #EEF2F7; --muted: #A5B2C4; --line: #2A3B57; --blue: #7FA8D4; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #0F1A2C; --card: #16263F; --ink: #EEF2F7; --muted: #A5B2C4; --line: #2A3B57; --blue: #7FA8D4; color-scheme: dark }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow-x: hidden; }
+header { width: min(100%, 420px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header h1 { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0; }
+header small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; font-family: var(--sans); }
+.lang { font: 500 13px var(--sans); color: var(--blue); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+.stage { position: relative; width: min(100%, 420px, calc((100dvh - 150px) * .6)); min-width: 240px; aspect-ratio: 3 / 5; border-radius: 22px; overflow: hidden; background: #DDEBD3 url(../../../../public/art/game/catch-background.webp) center / cover; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 8px 28px rgba(22,38,63,.18); flex: none; }
+.stage img { -webkit-user-drag: none; pointer-events: none; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform; }
+.dim { position: absolute; inset: 0; background: #16263F; opacity: .12; pointer-events: none; }
+.vign { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 80px 20px rgba(163,54,79,.85); transition: opacity .12s; }
+
+/* Top corners: pause on the left, timer in the middle (Landmark), balls left on the right */
+.top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none; }
+.chip { pointer-events: auto; display: flex; align-items: center; gap: 4px; font: 700 13px var(--sans); color: #F6F8FB; background: rgba(22,38,63,.78); border-radius: 999px; padding: 4px 10px 4px 5px; font-variant-numeric: tabular-nums; }
+.chip img { width: 20px; height: 20px; }
+.pause { pointer-events: auto; width: 34px; height: 34px; border-radius: 12px; border: 0; background: rgba(22,38,63,.78); color: #fff; font: 700 14px var(--sans); cursor: pointer; }
+.timer { font: 700 15px var(--serif); color: #F6F8FB; background: rgba(22,38,63,.78); border-radius: 999px; padding: 3px 12px; font-variant-numeric: tabular-nums; }
+
+/* Small boss bar right under the capsule */
+.bossbar { width: 34%; display: flex; align-items: center; gap: 5px; z-index: 6; }
+.bossbar .hp { position: relative; flex: 1; height: 9px; border-radius: 5px; background: #0B1424; overflow: hidden; box-shadow: inset 0 0 0 1.5px #C9A15A; }
+.bossbar .hp i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.bossbar .lag { background: #F3E2BB; transition: width .5s .25s ease-out; }
+.bossbar .now { background: linear-gradient(#C24A63, #A3364F 55%, #6E2B3F); transition: width .12s ease-out; }
+.bossbar b { font: 700 11px var(--sans); color: #fff; text-shadow: 0 1px 2px rgba(22,38,63,.9); font-variant-numeric: tabular-nums; min-width: 1.4em; }
+
+/* Player health bar right under the feet, same shape as the capsule's, in ink blue */
+.lives { width: 24%; display: flex; align-items: center; gap: 4px; z-index: 6; }
+.lives .hp { flex: 1; }
+.lives b { font: 700 11px var(--sans); color: #fff; text-shadow: 0 1px 2px rgba(22,38,63,.9); font-variant-numeric: tabular-nums; }
+.lives .hp { position: relative; height: 8px; border-radius: 4px; background: #0B1424; overflow: hidden; box-shadow: inset 0 0 0 1.5px #F6F8FB; }
+.lives .hp i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.lives .lag { background: #F3E2BB; transition: width .5s .25s ease-out; }
+.lives .now { background: linear-gradient(#5C8DBE, #2F5D8A 55%, #1F4266); transition: width .12s ease-out; }
+
+/* Capsule */
+.capsule { width: 36%; aspect-ratio: 1; }
+.capsule img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capsule .glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(110,43,63,.75), rgba(22,38,63,0) 70%); opacity: 0; transform: scale(1.2); }
+.cshadow { width: 30%; height: 4%; border-radius: 50%; background: rgba(22,38,63,.16); }
+
+/* Player (production back-view figure) */
+.player { width: 34%; aspect-ratio: 1; transform-origin: 50% 88%; }
+.player img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.upper, #tLower, #tUpper { position: absolute; inset: 0; }
+/* All throw poses stay loaded and decoded in the page; only the current one is visible. */
+#tLower img, #tUpper img { visibility: hidden; }
+#tLower img.on, #tUpper img.on { visibility: visible; }
+#arm { transform-origin: 55.3% 38.4%; }
+#legL { transform-origin: 46% 62%; } #legR { transform-origin: 54% 62%; }
+.pshadow { width: 15%; height: 3%; border-radius: 50%; background: rgba(22,38,63,.2); }
+.held { width: 10%; aspect-ratio: 1; }
+.held img { width: 100%; height: 100%; }
+
+/* Attacks */
+.reticle { width: 26%; aspect-ratio: 2.6; border-radius: 50%; border: 3px dashed #A3364F; background: rgba(163,54,79,.18); box-sizing: border-box; display: grid; place-items: center; }
+.reticle b { font: 700 12px var(--sans); color: #fff; background: #A3364F; padding: 2px 8px; border-radius: 999px; transform: translateY(-160%); white-space: nowrap; }
+.shard { width: 9%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8C5B8F, #3B1E3D 45%, #16263F 70%); box-shadow: 0 0 0 2px rgba(22,38,63,.6), 0 0 18px 6px rgba(110,43,63,.55); }
+.band { left: 0; width: 100%; height: 11%; display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(22,38,63,.22) 0 10px, rgba(22,38,63,.08) 10px 20px); border-block: 2px dashed rgba(22,38,63,.55); }
+.band b { font: 700 14px var(--sans); color: #fff; background: #16263F; padding: 3px 12px; border-radius: 999px; }
+/* Jump attack (Codex art, PR #188): spikes burst up from the ground at the feet */
+.jwrap { overflow: hidden; }
+.jwrap img { position: absolute; left: 0; max-width: none; }
+
+.ball { width: 10%; aspect-ratio: 1; }
+.ball img, .fx img { width: 100%; height: 100%; }
+.fx { width: 40%; aspect-ratio: 1; }
+.praise { font: 700 26px var(--serif); color: #A3364F; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9); white-space: nowrap; }
+.dmg { font: 700 17px var(--serif); color: #F6F8FB; text-shadow: 0 1px 0 #6E2B3F, 0 0 6px rgba(110,43,63,.9); }
+.hint { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; z-index: 5; font: 700 12px var(--sans); color: rgba(22,38,63,.55); transition: opacity .6s; }
+
+/* Overlays */
+.overlay { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; background: rgba(22,38,63,.38); }
+.card { background: #F6F8FB; color: #16263F; border-radius: 18px; padding: 18px; width: 100%; max-width: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(22,38,63,.3); }
+.card h2 { margin: 0; font: 700 20px var(--serif); text-align: center; text-wrap: balance; }
+.card p { margin: 0; font-size: 13px; color: #5B6B82; text-align: center; line-height: 1.55; }
+.rule { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.45; }
+.ico { width: 52px; height: 40px; border-radius: 10px; background: #E7EEF5; display: grid; place-items: center; font: 700 16px var(--sans); color: #2F5D8A; }
+.btn { font: 700 16px var(--serif); color: #fff; background: #A3364F; border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.result-img { width: 46%; margin: 0 auto; position: relative; aspect-ratio: 1; }
+.result-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.legend { width: min(100%, 420px); font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .vign, .bossbar .hp i { transition: none; } }
+
+body { min-height:100%; height:auto; padding-block:14px 20px; }
+header, .legend, .actions { width:min(100%,420px); }
+header h1 { font-size:clamp(19px,5vw,25px); line-height:1.35; }
+header small { margin-top:3px; }
+.lang { min-height:44px; flex:none; }
+.stage { width:min(100%,420px, max(280px,calc((100dvh - 175px)*.65))); aspect-ratio:13/20; min-width:0; }
+.stage:not(.playing) { touch-action:auto; }
+.overlay { padding:13px; }
+.card { gap:8px; max-height:100%; overflow:auto; }
+.card h2 { font-size:clamp(17px,4.9vw,21px); }
+.card p { line-height:1.45; }
+.btn { min-height:44px; padding:8px 12px; }
+.secondary, .actions button { color:var(--blue); background:white; border:1px solid var(--line); font:700 13px var(--sans); border-radius:999px; padding:7px 11px; min-height:44px; cursor:pointer; }
+.actions { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.actions button[aria-pressed=true] { background:var(--blue); color:white; }
+.actions span { font-size:12px; color:var(--muted); }
+.top { align-items:flex-start; }
+.marker { display:grid; align-items:center; padding:5px 8px; }
+.stop { min-width:44px; min-height:44px; }
+.card-art { width:88px; height:88px; margin:auto; object-fit:contain; border-radius:50%; }
+.card-art[data-tier] { box-shadow:0 0 0 2px var(--accent); background:radial-gradient(circle,var(--glow),transparent 75%); }
+.mod-list { display:grid; gap:5px; list-style:none; margin:0; padding:0; }
+.mod-list li { background:#E9EEF5; padding:4px 8px; border-radius:7px; font-size:12px; line-height:1.4; }
+.mod-list strong { color:#6E2B3F; }
+.tier-ring { position:absolute; inset:9%; border-radius:50%; box-shadow:0 0 0 2px var(--accent),0 0 22px var(--glow); background:radial-gradient(circle,var(--glow),transparent 72%); }
+[data-tier="0"] { --accent:#64748B; --glow:#64748B70; }
+[data-tier="1"] { --accent:#3A7AB6; --glow:#5CA8ED88; }
+[data-tier="2"] { --accent:#C4982D; --glow:#F4CC5977; }
+[data-tier="3"] { --accent:#D37936; --glow:#F49A4977; }
+.tier-label { border-left:4px solid var(--accent); }
+.reticle.frozen { border-color:#2F5D8A; background:repeating-linear-gradient(125deg,#C9EAFEaa 0 6px,#E6F8FFbb 6px 12px); }
+.reticle.frozen b { background:#2F5D8A; }
+.reticle.split { border-color:#6E2B3F; }
+.reticle.split b { background:#6E2B3F; }
+.shield { position:absolute; inset:4%; border:3px double #F6F8FB; border-radius:50%; box-shadow:0 0 10px #2F5D8A; }
+@media (max-height:650px) { .stage { width:min(100%,340px); } }
+</style>
+</head>
+<body>
+
+<!-- Arena, rig, throws and dodge controls adapted from ../dodge-fight-simple.html. -->
+<header>
+  <h1><span id="tTitle">破損膠囊 · 稀有度</span><small id="tSub"></small></h1>
+  <button class="lang" id="lang" type="button">EN</button>
+</header>
+<div class="stage" id="stage" tabindex="-1" aria-label="閃避戰">
+  <div class="dim"></div>
+  <div class="top" id="top" hidden>
+    <button class="pause" type="button" id="pause" aria-label="暫停">❚❚</button>
+    <span class="timer marker" id="marker" hidden></span>
+    <span class="chip"><img src="../../../../public/art/game/ball-wax.webp" alt=""><span aria-hidden="true">∞</span></span>
+  </div>
+
+  <div class="abs cshadow" id="cshadow"></div>
+  <div class="abs capsule" id="capsule">
+    <div id="tierRing" class="tier-ring" hidden></div><div class="glow" id="cglow"></div>
+    <img id="vessel" alt="">
+    <img id="crack" alt=""><div class="shield" id="shield" hidden></div>
+  </div>
+  <div class="abs bossbar" id="bossbar"><div class="hp"><i class="lag" id="hpLag"></i><i class="now" id="hpNow"></i></div><b id="hpText"></b></div>
+  <div class="abs band" id="band" hidden><b id="tJump">↑ 往上跳！</b></div>
+  <div id="layer"></div>
+  <div class="abs pshadow" id="pshadow"></div>
+  <!-- Back-view rig 01: legs, jump legs, one throwing-arm layer that swaps pose, body on top (same order as the app) -->
+  <div class="abs player" id="player">
+    <img id="legL" src="../../../../public/art/characters/fight-01-leg-left.webp" alt="">
+    <img id="legR" src="../../../../public/art/characters/fight-01-leg-right.webp" alt="">
+    <img id="legsJump" src="../../../../public/art/characters/fight-01-legs-jump.webp" alt="" hidden>
+    <div id="tLower"></div>
+    <div id="upper" class="upper">
+      <img id="arm" src="../../../../public/art/characters/fight-01-arm-down.webp" alt="">
+      <img id="bodyImg" src="../../../../public/art/characters/fight-01-body.webp" alt="">
+    </div>
+    <div id="tUpper"></div>
+  </div>
+  <div class="abs jwrap" id="jwrap" hidden><img id="jspikes" src="../../../../public/art/game/jump-spikes.webp" alt=""></div>
+  <div class="abs held" id="held"><img id="heldImg" src="../../../../public/art/game/ball-wax.webp" alt=""></div>
+  <div class="abs lives" id="lives" aria-label="生命"><div class="hp"><i class="lag" id="lifeLag"></i><i class="now" id="lifeNow"></i></div><b id="lifeText"></b></div>
+
+  <div class="vign" id="vign"></div>
+
+  <div class="overlay" id="intro">
+    <div class="card">
+      <img id="introArt" class="card-art" src="../../../../public/art/vessels/vessel-egg-tart.webp" alt="">
+      <h2 id="introTitle"></h2>
+      <p id="introDetail"></p>
+      <p id="previewReward"></p><ul id="mods" class="mod-list" hidden></ul>
+      <button class="btn" id="start" type="button"></button>
+      <button class="secondary" id="roll" type="button"></button>
+    </div>
+  </div>
+
+  <div class="overlay" id="end" hidden>
+    <div class="card">
+      <div class="result-img"><img id="endVessel" alt=""><img id="endCrack" alt=""></div>
+      <h2 id="endH"></h2>
+      <p id="endP"></p>
+      <button class="btn" id="again" type="button"></button>
+    </div>
+  </div>
+</div>
+<div class="actions" id="actions" hidden>
+  <button type="button" id="exit"></button>
+  <span id="runInfo"></span>
+  <button type="button" id="fast" aria-pressed="false"></button>
+</div>
+<p class="legend" id="tLegend"></p>
+
+<script>
+(() => {
+  const ART = "../../../../public/art/";
+
+  const ui = {
+    zh:{ lang:"EN", jump:"↑ 往上跳！", dodge:"← 閃開 →", brace:"撐住！", hit:["命中了！","很好！","漂亮！"], ouch:"被打中了",
+      instruction:"拖曳換道，上撥跳躍。鍵盤可用方向鍵和空白鍵。自動投擲。", pause:"暫停", resume:"繼續", lives:"生命", stage:"閃避戰", fast:"快轉 ×2", speed:"戰鬥速度", restart:"退出" },
+    en:{ lang:"中文", jump:"↑ Jump!", dodge:"← Dodge →", brace:"Brace!", hit:["Hit!","Good!","Lovely!"], ouch:"Ouch",
+      instruction:"Drag to change lanes, flick up to jump. Keyboard: arrows and Space. Throws are automatic.", pause:"Pause", resume:"Resume", lives:"Health", stage:"Dodge fight", fast:"Speed ×2", speed:"Fight speed", restart:"Exit" }
+  };
+
+  const cards = {
+    zh:{ title:"破損膠囊 · 稀有度", sub:"澳門 · 葡撻", open:"附近出現破損膠囊", description:"抽出稀有度，查看招式與修復獎勵。", roll:"抽出膠囊", reroll:"重抽", start:"挑戰", normal:"無額外招式",
+      tiers:["普通","藍色","黃色","橙色"], swift:["迅捷","預警縮短，飛彈更快。"], split:["分裂","單發之後，紫圈會標出延遲的相鄰飛彈。"], shield:["護盾","抵擋前兩次蠟球命中。"], frozen:["凍結跑道","藍圈結冰時，換道或跳過。"],
+      ice:"跳或閃！", echo:"第二發！", block:"護盾擋下", reward:(copies,wax)=>`葡撻 ×${copies} · 蠟球 +${wax}`, preview:(hp)=>`膠囊耐久 ${hp}`, win:"膠囊已修復", lose:"膠囊逃走了", lostReward:"本次沒有獎勵。", again:"返回出現畫面" },
+    en:{ title:"Corrupted Capsule rarity", sub:"Macau · Egg tart", open:"A Corrupted Capsule appeared", description:"Roll its rarity to see the fight rules and reward.", roll:"Roll encounter", reroll:"Reroll", start:"Fight", normal:"No extra modifiers",
+      tiers:["Normal","Blue","Yellow","Orange"], swift:["Swift","Shorter warnings and faster shots."], split:["Splitting","A single shot gains a delayed adjacent shot marked in plum."], shield:["Shielded","Blocks the first two wax-ball hits."], frozen:["Frozen Lane","When the blue circle freezes, switch lanes or jump."],
+      ice:"Jump or dodge!", echo:"Follow-up!", block:"Blocked", reward:(copies,wax)=>`Egg tart ×${copies} · +${wax} wax`, preview:(hp)=>`${hp} capsule HP`, win:"Capsule restored", lose:"The capsule got away", lostReward:"No reward this time.", again:"Back to encounters" }
+  };
+  const tiers = [{hp:14,copies:3,wax:2},{hp:16,copies:4,wax:4},{hp:18,copies:5,wax:6},{hp:21,copies:6,wax:9}];
+  const modifiers = ["swift","split","shield","frozen"];
+  let rarity = null, mods = [];
+  const has = id => mods.includes(id);
+  const reward = () => { const {copies,wax} = tiers[rarity]; return cards[lang].reward(copies,wax); };
+  function rollEncounter() {
+    const roll = Math.random();
+    rarity = roll < .42 ? 0 : roll < .71 ? 1 : roll < .9 ? 2 : 3;
+    const pool = modifiers.slice();
+    mods = Array.from({length:rarity},() => pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    reset();
+    drawPanels();
+    $("start").focus();
+  }
+
+  let lang = "zh", fast = false;
+  try { if (localStorage.getItem("tc-brain-rarity-lang") === "en") lang = "en"; } catch {}
+  const $ = (id) => document.getElementById(id);
+  const T = () => ui[lang];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stage = $("stage"), layer = $("layer");
+  const LANES = [.2, .5, .8], GROUND = .86, CAP_Y = .3, JUMP = .7, FLIGHT = .62, FIRE = 1;
+  // Rig 01 geometry from design/art/manifest.json (fractions of the 1024 canvas): feet at y 900, ball points from PR #189.
+  const RIG_FEET = 900 / 1024;
+  // Whole-body throw from PR #189 (waist-split upper/lower layers): cock 140 ms before the ball leaves,
+  // then release 80, follow-through 150 and recover 130, then the rest pose.
+  const BALL_WINDUP = [658 / 1024, 264 / 1024], BALL_RELEASE = [530 / 1024, 219 / 1024];
+  const THROW_POSES = [["cock", -.14, 0, 1], ["release", 0, .08, 2], ["follow", .08, .23, 3], ["recover", .23, .36, 4]];
+  // Load every throw pose once at start. Swapping one <img>'s src four times in half a second made the
+  // browser skip frames that hadn't decoded yet, so some throws looked complete and some didn't.
+  for (const part of ["upper", "lower"]) for (let k = 1; k <= 4; k++) {
+    const im = new Image(); im.alt = ""; im.decoding = "sync"; im.src = `${ART}characters/fight-01-throw-${k}-${part}.webp`;
+    $(part === "upper" ? "tUpper" : "tLower").appendChild(im);
+  }
+  const bsz = .8;
+  // Jump art from PR #188 on its 1536-wide canvas: the ground line is row ~632, the spikes fill rows 470–645.
+  const SPIKE_SPAN = 1.06, CRACK_ROW = 632, SPIKE_TOP = 470, SPIKE_BASE = 645, SPIKE_UP = .12, SPIKE_HOLD = .2, SPIKE_DOWN = .18;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const place = (el, x, y, extra = "") => { el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) ${extra}`; };
+
+  const VESSEL = ART + "vessels/vessel-egg-tart.webp";
+  const CRACK = ART + "game/cracks/egg-tart.webp";
+  const maxHp = () => tiers[rarity ?? 0].hp;
+  const maxLives = () => 3;
+  const jumpLength = () => JUMP;
+
+  function applyLang() {
+    const t = T(), c = cards[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = c.title;
+    for (const [id,value] of Object.entries({tTitle:c.title,tSub:c.sub,lang:t.lang,tJump:t.jump,tLegend:t.instruction,fast:t.fast,exit:t.restart,again:c.again})) $(id).textContent = value;
+    stage.setAttribute("aria-label",t.stage);
+    $("lives").setAttribute("aria-label",t.lives);
+    $("fast").setAttribute("aria-label",t.fast);
+    updatePause();
+    drawPanels();
+    drawHud();
+    for (const a of G.attacks) {
+      const label = a.ret?.querySelector("b");
+      if (label) label.textContent = attackLabel(a);
+    }
+  }
+
+  let G;
+  function reset(lives = maxLives()) {
+    layer.textContent = "";
+    G = { t:0, lane:1, x:.5, tx:.5, speed:0, jumpT:-1, hp:maxHp(), lives, hurtT:-9, throwT:-9, nextThrow:.8,
+      balls:[], attacks:[], fx:[], nextAttack:1.8, running:false, paused:false, result:null, shakeT:-9,
+      triples:0, recent:[], spikeDoneT:-9, stopAt:null,
+      shield:has("shield") ? 2 : 0 };
+    $("band").hidden = true;
+    $("vign").style.opacity = "0";
+    $("vessel").src = VESSEL;
+    $("crack").src = CRACK;
+    updatePause();
+    drawHud();
+  }
+
+  function drawHud() {
+    const tint = f => `linear-gradient(hsl(${lerp(4,128,f)} 52% 52%),hsl(${lerp(4,128,f)} 55% 38%))`;
+    const life = G.lives / maxLives(), hp = G.hp / maxHp();
+    $("lifeNow").style.width = $("lifeLag").style.width = life * 100 + "%";
+    $("lifeNow").style.background = tint(life);
+    $("lifeText").textContent = G.lives;
+    $("hpNow").style.width = $("hpLag").style.width = hp * 100 + "%";
+    $("hpText").textContent = G.hp;
+    $("hpNow").style.background = tint(hp);
+    $("crack").style.opacity = G.hp ? .15 + hp * .85 : 0;
+    $("vessel").style.filter = `saturate(${lerp(1,.55,hp)}) brightness(${lerp(1,.8,hp)})`;
+    $("shield").hidden = !G.shield;
+
+  }
+
+  function updatePause() {
+    $("pause").textContent = G.paused ? "▶" : "❚❚";
+    $("pause").setAttribute("aria-label",G.paused ? T().resume : T().pause);
+  }
+
+  // Input: hold anywhere and drag to move between the three areas,
+  // flick up to jump. On a computer: each arrow press moves one area, Space or ↑ jumps.
+  const airborne = () => G.jumpT >= 0;
+  // Three areas, as in the app. Dragging about a quarter of the screen sideways moves one area; the figure snaps to it.
+  const LANE_DRAG = .24, FLICK_PX = 30, FLICK_MS = 160;
+  function toLane(lane) { if (!canAct()) return; G.lane = Math.max(0, Math.min(2, lane)); G.tx = LANES[G.lane]; }
+  const canAct = () => G.running && !G.paused;
+  function jump() { if (!canAct() || airborne()) return; G.jumpT = 0; }
+  function setKey(e, down) {
+    if (!canAct()) return;
+    if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a") { if (down && !e.repeat) toLane(G.lane - 1); }
+    else if (k === "arrowright" || k === "d") { if (down && !e.repeat) toLane(G.lane + 1); }
+    else if (k === "arrowup" || k === "w" || k === " ") { if (down && !e.repeat) jump(); }
+    else return;
+    e.preventDefault();
+  }
+  addEventListener("keydown", (e) => setKey(e, true));
+  addEventListener("keyup", (e) => setKey(e, false));
+  let drag = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, .overlay") || !canAct()) return;
+    stage.setPointerCapture?.(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, from: G.lane, hist: [{ y: e.clientY, t: e.timeStamp }] };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id || !canAct()) return;
+    const lane = drag.from + Math.round((e.clientX - drag.x) / stage.clientWidth / LANE_DRAG);
+    if (Math.max(0, Math.min(2, lane)) !== G.lane) toLane(lane);
+    // A quick upward flick jumps: the finger rose FLICK_PX within the last FLICK_MS. A slow drift does nothing.
+    drag.hist = drag.hist.filter((p) => e.timeStamp - p.t <= FLICK_MS);
+    drag.hist.push({ y: e.clientY, t: e.timeStamp });
+    if (Math.max(...drag.hist.map((p) => p.y)) - e.clientY > FLICK_PX) { jump(); drag.hist = [{ y: e.clientY, t: e.timeStamp }]; }
+  });
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  $("pause").onclick = () => {
+    if (!G.running) return;
+    G.paused = !G.paused;
+    updatePause();
+    if (!G.paused) stage.focus({preventScroll:true});
+  };
+
+  // Spawning
+  function el(cls, html = "") { const d = document.createElement("div"); d.className = "abs " + cls; d.innerHTML = html; layer.appendChild(d); return d; }
+  function attackLabel(a) {
+    const t = T(), c = cards[lang];
+    return a.kind === "frozen" ? c.ice : a.kind === "split" ? c.echo : a.kind === "triple" ? t.brace : t.dodge;
+  }
+  function target(kind,lane,warn,fly,mid = false) {
+    const a = {kind,ax:LANES[lane],mid,t:0,warn,fly};
+    a.ret = el("reticle " + kind,kind !== "triple" || mid ? `<b>${attackLabel(a)}</b>` : "");
+    G.attacks.push(a);
+  }
+  function attack() {
+    const tough = 1 - G.hp / maxHp();
+    const [a,b] = G.recent.slice(-2);
+    const table = {shot:48,double:20,wave:26,[has("frozen") ? "frozen" : "triple"]:has("frozen") ? 32 : 6};
+    const options = Object.keys(table).filter(k => !(a === k && b === k) && (k !== "triple" || (G.lives > 1 && !G.triples)));
+    let roll = Math.random() * options.reduce((sum,k) => sum + table[k],0);
+    const kind = options.find(k => (roll -= table[k]) < 0) ?? options[0];
+    G.recent = [...G.recent.slice(-1),kind];
+    const swift = has("swift");
+    const warn = .81 - .17 * tough + (kind === "triple" ? .3 : 0) - (swift ? .13 : 0);
+    const fly = swift ? .43 : .66 - .10 * tough;
+    let end = warn + fly;
+    if (kind === "wave") {
+      G.attacks.push({kind,t:0,warn,fly:.62});
+      end = warn + .62;
+    } else if (kind === "triple") {
+      G.triples++;
+      for (const lane of [0,1,2]) target("triple",lane,warn,fly,lane === 1);
+    } else {
+      const others = [0,1,2].filter(lane => lane !== G.lane);
+      target(kind === "frozen" ? "frozen" : "shot",G.lane,warn,fly);
+      if (kind === "double") target("shot",others[Math.random() < .5 ? 0 : 1],warn,fly);
+      if (kind === "shot" && has("split")) {
+        const adjacent = G.lane === 1 ? others[Math.random() < .5 ? 0 : 1] : 1;
+        target("split",adjacent,warn + .48,fly);
+        end += .48;
+      }
+    }
+    G.nextAttack = G.t + end + (swift ? .37 : .62) + Math.random() * .45;
+  }
+  function popFx(src, x, y, size, life) { const d = el("fx", `<img src="${src}" alt="">`); d.style.width = size * 100 + "%"; G.fx.push({ el: d, x, y, t: 0, life, kind: "img" }); }
+  function floatText(cls, text, x, y, life, color) { const d = el(cls); d.textContent = text; if (color) d.style.color = color; G.fx.push({ el: d, x, y, t: 0, life, kind: "text" }); }
+  const removeAttack = (a) => { a.el?.remove(); a.ret?.remove(); };
+
+  function hurt(unavoidable) {
+    if (!G.running || G.t - G.hurtT < 1) return;
+    if (unavoidable && G.lives <= 1) return; // a triple never takes the last life
+    G.hurtT = G.t;
+
+    G.lives--;
+    drawHud();
+    floatText("praise", T().ouch, G.x, GROUND - .28, .8, "#16263F");
+    G.flashUntil = G.t + .22;
+    if (G.lives <= 0) finish("lost");
+  }
+  function landHit(ball) {
+    if (G.shield) {
+      G.shield--;
+      drawHud();
+      floatText("praise",cards[lang].block,.5,CAP_Y-.12,.7,"#2F5D8A");
+      return;
+    }
+    const dmg = 1;
+    G.hp = Math.max(0, G.hp - dmg); G.shakeT = G.t; drawHud();
+    popFx(`${ART}game/hit-dust.webp`, .5, CAP_Y, .3, .5);
+    floatText("dmg", `-${dmg}`, .5 + rand(-.08, .08), CAP_Y - .06, .7);
+    if (Math.random() < .4) { const w = T().hit; floatText("praise", w[Math.floor(Math.random() * w.length)], .5, CAP_Y - .15, .8); }
+    if (G.hp <= 0) { popFx(`${ART}fx/fx-light-burst.webp`, .5, CAP_Y, .8, 1.2); finish("won"); }
+  }
+  function finish(result) {
+    G.running = false;
+    G.result = result;
+    G.stopAt = performance.now() + (result === "won" ? 650 : 400);
+    for (const a of G.attacks) removeAttack(a);
+    G.attacks = [];
+    $("band").hidden = true;
+    drawHud();
+  }
+
+  function showResult() {
+    G.stopAt = null;
+    stage.classList.remove("playing");
+    $("top").hidden = $("marker").hidden = true;
+
+    $("actions").hidden = true;
+    $("endVessel").src = VESSEL;
+    $("endCrack").src = CRACK;
+    $("endCrack").hidden = G.result === "won";
+    $("end").hidden = false;
+    drawPanels();
+    $("again").focus();
+  }
+
+  function startFight() {
+    $("intro").hidden = true;
+    $("actions").hidden = false;
+    $("top").hidden = $("marker").hidden = false;
+    stage.classList.add("playing");
+    G.running = true;
+    drawPanels();
+    stage.focus({preventScroll:true});
+  }
+  function toIntro() {
+    rarity = null; mods = [];
+    fast = false;
+    $("fast").setAttribute("aria-pressed","false");
+    $("end").hidden = $("actions").hidden = $("top").hidden = $("marker").hidden = true;
+    $("intro").hidden = false;
+    stage.classList.remove("playing");
+    reset();
+    drawPanels();
+  }
+
+  function drawPanels() {
+    const c = cards[lang], rolled = rarity !== null;
+    $("introArt").dataset.tier = rolled ? rarity : "";
+    $("introTitle").textContent = rolled ? c.tiers[rarity] : c.open;
+    $("introDetail").textContent = rolled ? c.preview(maxHp()) : c.description;
+    $("previewReward").textContent = rolled ? reward() : "";
+    $("start").hidden = !rolled;
+    $("start").textContent = c.start;
+    $("roll").textContent = rolled ? c.reroll : c.roll;
+    $("mods").hidden = !rolled;
+    $("mods").innerHTML = mods.length ? mods.map(id => `<li><strong>${c[id][0]}</strong> · ${c[id][1]}</li>`).join("") : `<li>${c.normal}</li>`;
+    $("tierRing").hidden = !rolled;
+    $("tierRing").dataset.tier = $("marker").dataset.tier = rarity;
+    $("marker").classList.add("tier-label");
+    $("marker").textContent = rolled ? [c.tiers[rarity],...mods.map(id => c[id][0])].join(" · ") : "";
+    $("runInfo").textContent = rolled ? reward() : "";
+    if (!$("end").hidden) {
+      $("endH").textContent = G.result === "won" ? `${c.win} · ${c.tiers[rarity]}` : c.lose;
+      $("endP").textContent = G.result === "won" ? reward() : c.lostReward;
+    }
+  }
+  $("roll").onclick = rollEncounter;
+
+  $("lang").onclick = () => {
+    lang = lang === "zh" ? "en" : "zh";
+    try { localStorage.setItem("tc-brain-rarity-lang",lang); } catch {}
+    applyLang();
+  };
+  $("start").onclick = () => { reset(); startFight(); };
+  $("again").onclick = $("exit").onclick = () => {
+    toIntro();
+    $("roll").focus();
+  };
+  $("fast").onclick = () => {
+    fast = !fast;
+    $("fast").setAttribute("aria-pressed",String(fast));
+    if (canAct()) stage.focus({preventScroll:true});
+  };
+
+  // Loop
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (G.running && !G.paused) {
+      update(dt);
+      if (fast && G.running) update(dt);
+    } else if (G.stopAt !== null) {
+      advanceFx(dt);
+      if (now >= G.stopAt) showResult();
+    }
+    render(stage.clientWidth, stage.clientHeight);
+    requestAnimationFrame(frame);
+  }
+  function update(dt) {
+    G.t += dt;
+    const before = G.x;
+    G.x += (G.tx - G.x) * Math.min(1, dt * 18); // the figure slides into its area in a blink
+    G.speed = Math.abs(G.x - before) / Math.max(dt, .001);
+    if (airborne()) { G.jumpT += dt; if (G.jumpT >= jumpLength()) G.jumpT = -1; }
+
+    if (G.t >= G.nextThrow) {
+      const y = airborne() ? Math.sin(Math.PI * G.jumpT / jumpLength()) : 0;
+      G.balls.push({t:0,x:G.x,y,el:el("ball",`<img src="${ART}game/ball-wax.webp" alt="">`)});
+      G.throwT = G.t;
+      G.nextThrow = G.t + FIRE;
+    }
+    if (G.t >= G.nextAttack) attack();
+
+    for (const b of G.balls) { b.t += dt / FLIGHT; if (b.t >= 1 && !b.done) { b.done = true; b.el.remove(); if (G.running) landHit(b); } }
+    G.balls = G.balls.filter((b) => !b.done);
+    for (const a of G.attacks) {
+      a.t += dt;
+      if (a.t >= a.warn && !a.el && a.kind !== "wave" && a.kind !== "frozen") a.el = el("shard");
+      if (a.t >= a.warn + a.fly && !a.done) {
+        a.done = true;
+        if (a.kind === "triple") { if (a.mid) hurt(true); }
+        else if (a.kind !== "wave") {
+          if (Math.abs(G.x-a.ax) < .14 && (a.kind !== "frozen" || !airborne())) hurt(false);
+        }
+        else { G.spikeDoneT = G.t; if (!airborne() || G.jumpT > jumpLength() - .06) hurt(false); }
+      }
+    }
+    for (const a of G.attacks.filter((a) => a.done)) removeAttack(a);
+    G.attacks = G.attacks.filter((a) => !a.done);
+    $("band").hidden = !G.attacks.some((a) => a.kind === "wave");
+    advanceFx(dt);
+  }
+  function advanceFx(dt) {
+    for (const f of G.fx) { f.t += dt; if (f.t >= f.life) f.el.remove(); }
+    G.fx = G.fx.filter((f) => f.t < f.life);
+  }
+
+  function render(W, H) {
+    const t = G.t;
+    $("vign").style.opacity = G.flashUntil > t && G.running ? "1" : "0";
+    const warning = G.attacks.some((a) => a.t < a.warn);
+    let cx = .5 * W, cy = CAP_Y * H + (reduce ? 0 : Math.sin(t * 2.2) * H * .008);
+    if (!reduce && t - G.shakeT < .25) { cx += rand(-1, 1) * W * .015; cy += rand(-1, 1) * W * .01; }
+    $("cglow").style.opacity = String(warning ? .55 + .45 * Math.sin(t * 18) : 0);
+    place($("capsule"), cx, cy, warning && !reduce ? `scale(${1 + .03 * Math.sin(t * 18)})` : "");
+    place($("cshadow"), .5 * W, (CAP_Y + .115) * H);
+    place($("bossbar"), .5 * W + W * .035, (CAP_Y + .145) * H);
+
+    const jumpOff = airborne() ? Math.sin(Math.PI * G.jumpT / jumpLength()) * H * .15 : 0;
+    const feetY = GROUND * H, px = G.x * W, pw = .34 * W;
+    const since = t - G.throwT;
+    let sx = 1, sy = 1;
+    if (!reduce) {
+      if (since < .18) { const k = since / .18; sy = lerp(1.06, 1, k); sx = lerp(.97, 1, k); }
+      sx *= 1 + Math.min(.06, G.speed * .03);
+    }
+    const pEl = $("player");
+    place(pEl, px, feetY - pw * .38 - jumpOff, `scale(${sx}, ${sy})`);
+    pEl.style.opacity = t - G.hurtT < 1 ? (Math.floor(t * 14) % 2 ? ".35" : "1") : "1";
+    place($("pshadow"), px, feetY, `scale(${1 - (jumpOff / (H * .15)) * .45})`);
+    place($("lives"), px, feetY + H * .04);
+    // The next ball sits in the hand and swells just before it flies.
+    // Throw cycle on the rig's arm layer: rest → windup (ball behind the head) → release → follow-through → rest.
+    const top = feetY - pw * RIG_FEET - jumpOff, at = (u, v) => [px + (u - .5) * pw, top + v * pw];
+    const until = G.nextThrow - t, after = t - G.throwT;
+    const tp = G.running ? THROW_POSES.find(([, a, b]) => (a < 0 ? until <= -a : after >= a && after < b)) : null;
+    const pose = tp ? tp[0] : "rest", air = airborne();
+    if ($("player").dataset.pose !== pose) {
+      $("player").dataset.pose = pose;
+      for (const part of ["tUpper", "tLower"]) [...$(part).children].forEach((im, k) => im.classList.toggle("on", !!tp && k === tp[3] - 1));
+    }
+    $("upper").hidden = !!tp; $("tLower").hidden = air;
+    $("legsJump").hidden = !air; $("legL").hidden = $("legR").hidden = air || !!tp;
+    const ready = pose === "cock" ? 1 : 0;
+    $("held").style.opacity = String(ready);
+    const [hx, hy] = at(...BALL_WINDUP);
+    place($("held"), hx, hy, `scale(${bsz})`);
+    // Jump attack: during the warning only the striped band shows; the spikes shoot up at the hit moment, hold, then sink back.
+    const wave = G.attacks.find((a) => a.kind === "wave");
+    const sinceDone = t - G.spikeDoneT;
+    const rise = wave ? Math.max(0, Math.min(1, (wave.t - (wave.warn + wave.fly - SPIKE_UP)) / SPIKE_UP))
+      : sinceDone < SPIKE_HOLD ? 1 : Math.max(0, 1 - (sinceDone - SPIKE_HOLD) / SPIKE_DOWN);
+    const spikesOn = rise > 0;
+    $("jwrap").hidden = rise <= 0;
+    if (spikesOn) {
+      const cw = W * SPIKE_SPAN, sc = cw / 1536, left = (W - cw) / 2, canvasTop = feetY - CRACK_ROW * sc;
+      const wrap = $("jwrap"), img = $("jspikes"), hgt = (SPIKE_BASE - SPIKE_TOP) * sc;
+      wrap.style.width = cw + "px"; wrap.style.height = hgt + "px";
+      wrap.style.transform = `translate(${left}px, ${canvasTop + SPIKE_TOP * sc}px)`;
+      img.style.width = cw + "px"; img.style.top = (-SPIKE_TOP * sc + (1 - rise) * hgt) + "px";
+    }
+
+    for (const b of G.balls) {
+      const k = Math.min(1, b.t);
+      const sxp = b.x * W + (BALL_RELEASE[0] - .5) * pw, syp = feetY - pw * RIG_FEET + BALL_RELEASE[1] * pw - b.y * H * .15;
+      const x = lerp(sxp, cx, k), y = lerp(syp, cy, k) - Math.sin(Math.PI * k) * H * .14;
+      place(b.el, x, y, `scale(${lerp(1, .45, Math.pow(k, .8))}) rotate(${reduce ? 0 : k * 720}deg)`);
+    }
+    const band = $("band");
+    band.style.transform = `translate(0, ${feetY}px) translateY(-50%)`;
+    band.style.opacity = String(reduce ? 1 : .75 + .25 * Math.sin(t * 16));
+    for (const a of G.attacks) {
+      if (a.kind !== "wave") {
+        const lx = a.ax * W;
+        place(a.ret, lx, feetY, reduce ? "" : `scale(${1 + .08 * Math.sin(t * 16)})`);
+        a.ret.style.opacity = a.t < a.warn ? "1" : ".7";
+        if (a.el) {
+          const k = Math.min(1, (a.t - a.warn) / a.fly);
+          place(a.el, lerp(cx, lx, k), lerp(cy, feetY - pw * .3, k) - Math.sin(Math.PI * k) * H * .06, `scale(${lerp(.6, 1.9, k * k)})`);
+        }
+        continue;
+      }
+    }
+    for (const f of G.fx) {
+      const k = f.t / f.life;
+      if (f.kind === "text") { place(f.el, f.x * W, f.y * H - k * H * .06, `scale(${k < .15 ? .6 + k * 2.7 : 1})`); f.el.style.opacity = String(k > .7 ? (1 - k) / .3 : 1); }
+      else { place(f.el, f.x * W, f.y * H, `scale(${.7 + k * .6})`); f.el.style.opacity = String(1 - k); }
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => { last = performance.now(); if (document.hidden && G.running) { G.paused = true; updatePause(); } });
+  toIntro(); applyLang(); requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
