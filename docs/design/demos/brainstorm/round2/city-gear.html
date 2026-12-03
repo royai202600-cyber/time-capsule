@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澳門套裝</title>
+<link rel="icon" href="../../../../../public/art/vessels/vessel-senado-fountain.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+:root { --blue:#2F5D8A; --plum:#6E2B3F; --brass:#C9A15A; --wax:#A3364F; --navy:#16263F; --paper:#F6F8FB; --line:#D4DEEA; --serif:"Noto Serif TC",Georgia,serif; --sans:"Noto Sans TC",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--navy); font:500 14px/1.4 var(--sans); }
+main { max-width:670px; padding:14px; margin:auto; }
+header,.toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+header { margin-bottom:10px; }
+h1,h2,p { margin:0; } h1,h2 { font-family:var(--serif); } h1 { font-size:24px; }
+button { color:inherit; font:inherit; cursor:pointer; }
+button:focus-visible { outline:3px solid var(--brass); outline-offset:3px; }
+.control { min-width:44px; min-height:44px; padding:6px 12px; border-radius:999px; background:white; border:1px solid var(--line); color:var(--blue); font-weight:700; }
+.control[aria-pressed=true] { background:var(--blue); color:white; }
+.hero { min-height:186px; position:relative; overflow:hidden; isolation:isolate; border-radius:20px; padding:20px; color:var(--navy); display:grid; align-content:center; justify-items:start; }
+.scene { position:absolute; inset:0; z-index:-2; background:linear-gradient(154deg,#E2EEF7,#C0D8EC 55%,#A4C1DA); }
+.scene::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 88% 20%,#625591 0,transparent 35%),linear-gradient(155deg,#243B60,var(--navy) 54%,#3D2A50); opacity:0; transition:opacity .7s; }
+.hero.night { color:#F6F8FB; } .hero.night .scene::after { opacity:1; }
+.moon { position:absolute; width:60px; aspect-ratio:1; right:15%; top:17px; border-radius:50%; background:#F6E2B0; box-shadow:0 0 28px #FFEBB597; z-index:-1; opacity:0; transform:translateY(14px); transition:opacity .6s,transform .6s; }
+.hero.night .moon { opacity:.85; transform:translateY(0); }
+.landmark { width:160px; height:160px; object-fit:contain; position:absolute; right:2%; bottom:-5px; z-index:-1; filter:drop-shadow(0 6px 8px #14283F38); }
+.city-label { font-weight:700; } .total { font:700 57px/1.06 var(--serif); font-variant-numeric:tabular-nums; }
+.progress { width:106px; height:7px; background:#53698755; overflow:hidden; border-radius:6px; margin-top:8px; }
+.progress i { display:block; height:100%; border-radius:inherit; background:var(--brass); transition:width .45s; }
+.milestone { font-size:12px; margin-top:4px; }
+.items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:13px 0; }
+[data-tier="0"] { --rim:#8896A7; --fill:#E9EDF1; }
+[data-tier="1"] { --rim:#5684AA; --fill:#E5EFF9; }
+[data-tier="2"] { --rim:#B59736; --fill:#FBF2D5; }
+[data-tier="3"] { --rim:#C37A41; --fill:#F9E7DB; }
+.item { background:var(--fill); border:1.5px solid var(--rim); border-radius:11px; position:relative; min-width:0; min-height:103px; display:grid; align-content:end; justify-items:center; padding:20px 3px 5px; }
+.item b { position:absolute; top:5px; right:5px; font-size:12px; font-variant-numeric:tabular-nums; }
+.item img { width:63px; height:58px; object-fit:contain; }
+.slot { font-size:12px; font-weight:700; }
+.item.empty { border-style:dashed; } .item.empty img { opacity:.55; }
+.item.bump { animation:flash .52s ease-out; } @keyframes flash { 40% { box-shadow:inset 0 0 0 2px white,0 0 20px var(--brass); transform:translateY(-3px); } }
+.bonus { background:#EEF1F5; color:#596980; border:1px dashed var(--line); }
+.bonus span:first-child { font:700 29px var(--serif); line-height:1.2; }
+.bonus.on { background:#FCF0CE; color:var(--plum); border:1.5px solid var(--brass); box-shadow:inset 0 0 17px #C9A15A66; }
+dialog { width:min(320px,calc(100% - 36px)); max-height:calc(100% - 30px); border:1px solid var(--line); border-radius:18px; padding:14px; color:var(--navy); background:var(--paper); }
+dialog::backdrop { background:#16263F88; }
+.close { float:right; }
+.detail { display:grid; justify-items:center; gap:10px; clear:both; }
+.detail img { width:104px; height:93px; object-fit:contain; background:var(--fill); border:1.5px solid var(--rim); border-radius:10px; }
+.detail h2 { font-size:20px; }
+.stock { display:flex; gap:16px; align-items:center; min-height:28px; font-variant-numeric:tabular-nums; }
+.stock span { display:flex; gap:4px; align-items:center; }
+.stock img { width:23px; height:23px; background:none; border:0; }
+.action { min-height:44px; border:0; border-radius:11px; width:100%; padding:6px; color:white; background:var(--wax); font-weight:700; }
+.action:disabled { opacity:.5; cursor:default; }
+.quick .scene::after,.quick .moon,.quick .progress i { transition-duration:.3s; }
+.quick .item.bump { animation-duration:.27s; }
+@media (min-width:570px) { main { padding:30px; } .hero { min-height:235px; padding:25px; } .landmark { width:210px; height:210px; right:9%; } .item { min-height:123px; } .item img { width:80px; height:74px; } }
+@media (prefers-reduced-motion:reduce) { *,*::after { animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="heading"></h1><button id="lang" class="control" type="button"></button></header>
+  <section class="hero" id="hero">
+    <div class="scene"></div><div class="moon"></div>
+    <img class="landmark" src="../../../../../public/art/vessels/vessel-senado-fountain.webp" alt="">
+    <span class="city-label" id="cityLabel"></span>
+    <output class="total" id="cityLevel" aria-live="polite"></output>
+    <div class="progress" aria-hidden="true"><i id="fill"></i></div>
+    <span class="milestone" id="milestone" aria-hidden="true"></span>
+  </section>
+  <section class="items" id="items"></section>
+  <div class="toolbar">
+    <button id="reset" class="control" type="button">↺</button>
+    <button id="fast" class="control" type="button" aria-pressed="false">»</button>
+  </div>
+</main>
+<dialog id="popup" aria-labelledby="detailName">
+  <button class="control close" id="close" type="button">×</button>
+  <div class="detail">
+    <img id="detailArt" alt="" hidden>
+    <h2 id="detailName"></h2>
+    <p id="detailLevel"></p>
+    <div id="stock" class="stock">
+      <span><b aria-hidden="true">▣</b> <span id="duplicates"></span></span>
+      <span><img src="../../../../../public/art/game/ball-wax.webp" alt=""> <span id="wax"></span></span>
+    </div>
+    <button id="action" class="action" type="button"></button>
+  </div>
+</dialog>
+<script>
+const ART = "../../../../../public/art/vessels/vessel-";
+const CATALOG = [
+  { id:"egg-tart", names:["葡撻","Egg Tart"], slots:["美食","Food"], tier:0, lv:2, dups:3 },
+  { id:"senado-fountain", names:["議事亭前地噴泉","Senado Fountain"], slots:["地標","Landmark"], tier:3, lv:2, dups:1 },
+  { id:"rooster", names:["葡國公雞","Ceramic Rooster"], slots:["工藝","Craft"], tier:1, lv:2, dups:2 },
+  { id:"musicbox", names:["音樂盒","Music Box"], slots:["節慶","Festival"], tier:1, lv:1, dups:2 },
+  { id:"pedicab", names:["澳門三輪車","Macau Pedicab"], slots:["交通","Transport"], tier:2, lv:2, dups:2 }
+];
+const STR = [
+  { title:"澳門套裝",lang:"EN",city:"城市等級", reset:"重設", fast:"快轉", close:"關閉", equip:"裝備", up:"升級", max:"已滿級", short:"材料不足",
+    bonus:"套裝", active:"已啟用 · 每日首次轉驛站 +1 蠟球", inactive:"裝備 5 件即可啟用。", tiers:["普通","藍色","黃色","地標"], dups:"重複品", wax:"蠟" },
+  { title:"Macau Gear",lang:"中文",city:"City Level", reset:"Reset", fast:"Fast Forward", close:"Close", equip:"Equip", up:"Level Up", max:"Max Level", short:"Need Materials",
+    bonus:"Set Bonus", active:"Active · +1 wax ball on the first Waypost Spin each day", inactive:"Equip all five slots to activate.", tiers:["Normal","Blue","Yellow","Landmark"], dups:"Duplicates", wax:"Wax" }
+];
+const LEVEL_GATE = 10, MAX = 5, COST = 3;
+const $ = id => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = 0, gear, wax, selected, shown, tick = 0, flash;
+try { lang = localStorage.getItem("tc-round2-lang") === "en" ? 1 : 0; } catch {}
+const text = () => STR[lang];
+const total = () => gear.reduce((n,g) => n+(g.on ? g.lv : 0),0);
+const filled = () => gear.filter(g => g.on).length;
+function count(animate) {
+  clearTimeout(tick);
+  const target = total(), hero = $("hero"), quick = document.body.classList.contains("quick");
+  hero.classList.toggle("night",target >= LEVEL_GATE);
+  $("fill").style.width = Math.min(100,target/LEVEL_GATE*100)+"%";
+  $("milestone").textContent = target >= LEVEL_GATE ? "◇ " + LEVEL_GATE : "◇ " + target + " / " + LEVEL_GATE;
+  function step() {
+    shown = animate && !reduced && shown < target ? shown+1 : target;
+    $("cityLevel").value = shown;
+    if (shown < target) tick = setTimeout(step,quick ? 90 : 190);
+  }
+  if (animate && !reduced && shown < target) tick = setTimeout(step,quick ? 70 : 140);
+  else step();
+}
+function draw(animate=false) {
+  const t = text();
+  document.documentElement.lang = lang ? "en" : "zh-Hant";
+  document.title = t.title;
+  $("heading").textContent = t.title;
+  $("cityLabel").textContent = t.city;
+  $("lang").textContent = t.lang;
+  for (const id of ["reset","fast","close"]) { $(id).title=t[id]; $(id).setAttribute("aria-label",t[id]); }
+  $("items").innerHTML = gear.map((g,i) => {
+    const piece = CATALOG[i], name = piece.names[lang], rarity = t.tiers[piece.tier];
+    return `<button type="button" class="item ${g.on ? "" : "empty"}" data-item="${i}" data-tier="${piece.tier}" title="${name} · ${rarity}" aria-label="${piece.slots[lang]} · ${name} · ${rarity} · Lv ${g.lv}" aria-haspopup="dialog">
+      <b>Lv ${g.lv}</b><img src="${ART}${piece.id}.webp" alt=""><span class="slot">${piece.slots[lang]}</span></button>`;
+  }).join("")+`<button type="button" class="item bonus ${filled()===5 ? "on" : ""}" data-item="bonus" title="${filled()===5 ? t.active : t.inactive}" aria-haspopup="dialog"><span aria-hidden="true">▦</span><span class="slot">${filled()}/5 · ${t.bonus}</span></button>`;
+  if (animate && flash !== undefined) $("items").querySelector(`[data-item="${flash}"]`).classList.add("bump");
+  count(animate);
+}
+function reset() {
+  gear = CATALOG.map(({lv,dups},i) => ({lv,dups,on:i<4}));
+  wax = 9;
+  flash = undefined;
+  draw();
+}
+function detail() {
+  const t = text(), bonus = selected === "bonus", g = gear[selected], piece = CATALOG[selected];
+  $("detailArt").hidden = $("stock").hidden = $("action").hidden = bonus;
+  $("detailName").textContent = bonus ? t.bonus : piece.names[lang];
+  $("detailLevel").textContent = bonus ? (filled()===5 ? t.active : t.inactive) : `Lv ${g.lv} · ${t.tiers[piece.tier]}`;
+  if (bonus) return;
+  $("detailArt").dataset.tier = piece.tier;
+  $("detailArt").src = ART+piece.id+".webp";
+  $("duplicates").textContent = g.dups+" / 1";
+  $("duplicates").setAttribute("aria-label",t.dups+" "+g.dups+" / 1");
+  $("wax").textContent = wax+" / "+COST;
+  $("wax").setAttribute("aria-label",t.wax+" "+wax+" / "+COST);
+  $("action").disabled = g.on && (g.lv>=MAX || g.dups<1 || wax<COST);
+  $("action").textContent = !g.on ? t.equip : g.lv>=MAX ? t.max : $("action").disabled ? t.short : t.up;
+}
+$("items").onclick = event => {
+  const button = event.target.closest("[data-item]");
+  if (!button) return;
+  selected = button.dataset.item;
+  detail();
+  $("popup").showModal();
+};
+$("action").onclick = () => {
+  const g = gear[selected];
+  if (!g.on) g.on = true;
+  else if (g.lv<MAX && g.dups>=1 && wax>=COST) { g.lv++; g.dups--; wax-=COST; }
+  else return;
+  flash = selected;
+  $("popup").close();
+  draw(true);
+  $("items").querySelector(`[data-item="${selected}"]`).focus({preventScroll:true});
+};
+$("close").onclick = () => $("popup").close();
+$("reset").onclick = reset;
+$("fast").onclick = () => {
+  const quick = document.body.classList.toggle("quick");
+  $("fast").setAttribute("aria-pressed",String(quick));
+};
+$("lang").onclick = () => {
+  lang = 1-lang;
+  try { localStorage.setItem("tc-round2-lang",lang ? "en" : "zh"); } catch {}
+  draw();
+};
+reset();
+</script>
+</body>
+</html>
