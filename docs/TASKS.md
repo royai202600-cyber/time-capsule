@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Map Builder R6 — draft for Claude’s review on top of released R5. [Implementation and review](review/map-builder-r6.md). The migration is held and the production switch is off.
+
 Hunt editor and Beijing card — [#266](https://github.com/royai202600-cyber/time-capsule/pull/266) and [#264](https://github.com/royai202600-cyber/time-capsule/pull/264) shipped together in `b941c5e`. The editor waits for a future end before autosaving an unlocked hunt and Beijing shows its three Known-for vessels. Both passed at 375 px in Traditional Chinese and English. The disposable account and hunts were removed, with zero rows across 145 reference checks.
 
 Today’s Hunt booking — Tokyo, Seoul and Beijing have 14 booked dates each through December 18. The installed scheduler can book all 44 additional dates through January 31 as the dates are requested. Hosted rollback verified complete days, published pools and the reuse rule for all seven cities. [City review](review/map-builder-r4-three-cities.md)

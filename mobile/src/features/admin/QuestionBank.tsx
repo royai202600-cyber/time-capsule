@@ -1,0 +1,222 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Text, View } from "react-native";
+import { Redirect, useLocalSearchParams } from "expo-router";
+import { useLanguage } from "../../i18n";
+import {
+  MAP_BUILDER_R6,
+  watch,
+  type BankFilters,
+} from "../../services/adminWatch";
+import { huntCity, type PoolEntry } from "../../services/adminHuntLoop";
+import { can } from "../../services/admin";
+import { useAdmin } from "./AdminShell";
+import { useWatchText } from "./watchStrings";
+import { useHuntLoopText } from "./huntLoopStrings";
+import { AButton, Card, Choice, Empty, Failed, Loading, Page } from "./ui";
+import { PoolSheet } from "./QuestionPool";
+import { WatchMap } from "./WatchMap";
+import type { LivePin } from "../journey/live/types";
+
+export default function QuestionBank() {
+  if (!MAP_BUILDER_R6) return <Redirect href="/admin" />;
+  return <Bank />;
+}
+function Bank() {
+  const { role, cities } = useAdmin(),
+    { language } = useLanguage(),
+    t = useWatchText(),
+    h = useHuntLoopText();
+  const params = useLocalSearchParams<{
+    city?: string;
+    lat?: string;
+    lng?: string;
+    zh?: string;
+    en?: string;
+  }>();
+  const initial =
+    params.lat && params.lng && params.city
+      ? {
+          location_lat: Number(params.lat),
+          location_lng: Number(params.lng),
+          place_zh: params.zh ?? "",
+          place_en: params.en ?? "",
+        }
+      : undefined;
+  const [filters, setFilters] = useState<BankFilters>({
+    city: params.city ?? "all",
+    type: "all",
+    status: "all",
+    located: "all",
+    used: "all",
+  });
+  const [rows, setRows] = useState<PoolEntry[]>([]),
+    [cursor, setCursor] = useState<string | null>(null),
+    [loading, setLoading] = useState(true),
+    [error, setError] = useState(false);
+  const [revision, reload] = useState(0),
+    [map, setMap] = useState(false),
+    [open, setOpen] = useState<PoolEntry | "new" | null>(
+      initial ? "new" : null,
+    );
+  const [limit, setLimit] = useState(50);
+  useEffect(() => {
+    let active = true;
+    setError(false);
+    setLoading(true);
+    (async () => {
+      let next: string | null = null;
+      const all: PoolEntry[] = [];
+      do {
+        const page = await watch.bank(filters, next);
+        if (!active) return;
+        all.push(...page.items);
+        next = page.next_cursor;
+      } while (next && (map || all.length < limit));
+      setRows(all);
+      setCursor(next);
+      setLoading(false);
+    })().catch(() => {
+      if (active) {
+        setError(true);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [filters, revision, role, map, limit]);
+  const pins = useMemo<LivePin[]>(
+    () =>
+      rows.flatMap((e) =>
+        e.location_lat == null || e.location_lng == null
+          ? []
+          : [
+              {
+                id: e.id,
+                kind: "quest",
+                quest: e.type,
+                blue: true,
+                vessel: "",
+                lat: e.location_lat,
+                lng: e.location_lng,
+                label: language === "zh" ? e.place_zh : e.place_en,
+              },
+            ],
+      ),
+    [rows, language],
+  );
+  const options = {
+    city: [
+      ["all", t.allCities],
+      ...cities.map((c) => [
+        huntCity(c.id),
+        language === "zh" ? c.name_zh : c.name_en,
+      ]),
+    ],
+    type: [
+      ["all", t.all],
+      ["question", h.type.question],
+      ["price", h.type.price],
+    ],
+    status: [
+      ["all", t.all],
+      ["draft", t.draft],
+      ["published", t.published],
+      ["hidden", t.hidden],
+    ],
+    located: [
+      ["all", t.all],
+      ["yes", t.yes],
+      ["no", t.no],
+    ],
+    used: [
+      ["all", t.all],
+      ["yes", t.yes],
+      ["no", t.no],
+    ],
+  };
+  const labels = {
+    city: t.allCities,
+    type: t.type,
+    status: t.status,
+    located: t.located,
+    used: t.usedFilter,
+  };
+  const seed = open === "new" ? initial : undefined;
+  return (
+    <Page
+      title={t.questions}
+      right={
+        <AButton title={map ? t.list : t.map} onPress={() => setMap(!map)} />
+      }
+    >
+      <Card>
+        {(Object.keys(options) as (keyof BankFilters)[]).map((k) => (
+          <View key={k}>
+            <Text>{labels[k]}</Text>
+            <Choice
+              value={filters[k]}
+              onChange={(v) => {
+                setLimit(50);
+                setFilters({ ...filters, [k]: v });
+              }}
+              options={options[k].map(([value, label]) => ({ value, label }))}
+            />
+          </View>
+        ))}
+      </Card>
+      {can(role, "edit") && (
+        <AButton
+          title={t.add}
+          disabled={filters.city === "all"}
+          onPress={() => setOpen("new")}
+        />
+      )}
+      {error ? (
+        <Failed onRetry={() => reload((n) => n + 1)} />
+      ) : loading ? (
+        <Loading />
+      ) : !rows.length ? (
+        <Empty text={t.noQuestions} />
+      ) : map ? (
+        <WatchMap
+          pins={pins}
+          onSelect={(id) => setOpen(rows.find((e) => e.id === id) ?? null)}
+        />
+      ) : (
+        <>
+          {rows.map((e) => (
+            <Card
+              key={e.id}
+              onPress={() => setOpen(e)}
+              label={language === "zh" ? e.prompt_zh : e.prompt_en}
+            >
+              <Text>{language === "zh" ? e.prompt_zh : e.prompt_en}</Text>
+              <Text>
+                {h.type[e.type]} · {h.status[e.status]} ·{" "}
+                {language === "zh" ? e.place_zh : e.place_en}
+              </Text>
+            </Card>
+          ))}
+          {cursor && (
+            <AButton title={t.more} onPress={() => setLimit((n) => n + 50)} />
+          )}
+        </>
+      )}
+      {open && (
+        <PoolSheet
+          key={open === "new" ? "new" : open.id}
+          entry={open === "new" ? null : open}
+          seed={seed}
+          city={open === "new" ? filters.city : open.city}
+          mayEdit={can(role, "edit")}
+          onClose={() => setOpen(null)}
+          onSaved={() => {
+            setOpen(null);
+            reload((n) => n + 1);
+          }}
+        />
+      )}
+    </Page>
+  );
+}

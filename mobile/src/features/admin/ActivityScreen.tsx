@@ -12,6 +12,7 @@ import { useAdminText } from "./strings";
 import { Card, Empty, Failed, Loading, Page, timeAgo, useLoad } from "./ui";
 
 import { MAP_BUILDER_R4 } from "../../services/builderCities";
+import { MAP_BUILDER_R6 } from "../../services/adminWatch";
 import { MAP_BUILDER_R5 } from "../../services/vesselPacks";
 
 export default function ActivityScreen() {
@@ -20,6 +21,7 @@ export default function ActivityScreen() {
   const mayUndo = ADMIN_EDIT && can(role, "edit");
   const canUndo = (action: string) => {
     if (ownerUndoable(action)) return can(role, "members");
+    if (MAP_BUILDER_R6 && action === "hunt.visibility") return can(role, "queue");
     return mayUndo && (
       (MAP_BUILDER_R4 && /^(city\.|starter\.)/.test(action)) ||
       (MAP_BUILDER_R5 && action.startsWith("pack.")) ||

@@ -41,6 +41,9 @@ import { MAP_BUILDER_R3 } from "../../services/cityHuntAdmin";
 import { CityHuntMap } from "./CityHuntMap";
 import { MapSearch } from "./MapSearch";
 
+import {MAP_BUILDER_R6} from "../../services/adminWatch";
+import {useWatchText} from "./watchStrings";
+import {huntCity} from "../../services/adminHuntLoop";
 type Layer = "wayposts" | "wave" | "hunts" | "spots";
 /** Pins reach full size a couple of zooms in from the whole city, and stay readable (never vanish) out at city scale. */
 const CITY_REACH = 400;
@@ -70,6 +73,8 @@ function CityMapView({ map, onChanged }: { map: CityMap; onChanged: () => void }
   const wide = useWide();
   const ref = useRef<LiveMapHandle>(null);
   const { role, refresh } = useAdmin();
+  const watchText=useWatchText();
+  const [placeQuestion,setPlaceQuestion]=useState(false);
   const mayEdit = ADMIN_EDIT && can(role, "edit");
   const [layers, setLayers] = useState<Record<Layer, boolean>>({ wayposts: true, wave: true, hunts: true, spots: true });
   const [editMode, setEditMode] = useState(false);
@@ -245,6 +250,12 @@ function CityMapView({ map, onChanged }: { map: CityMap; onChanged: () => void }
     });
   };
   const tap = (lat: number, lng: number) => {
+    if (MAP_BUILDER_R6 && placeQuestion && mayEdit) {
+      if(!allowed({lat,lng})){setTapNote({kind:"outside"});return;}
+      setPlaceQuestion(false);
+      void ask(lat,lng).then(({names})=>router.push({pathname:"/admin/questions",params:{city:huntCity(map.region.id),lat:String(lat),lng:String(lng),zh:names[0]?.zh??"",en:names[0]?.en??""}} as never));
+      return;
+    }
     if (fill) return;
     if (mode) {
       if (!allowed({ lat, lng })) return;
@@ -403,6 +414,7 @@ function CityMapView({ map, onChanged }: { map: CityMap; onChanged: () => void }
       </View>
       {MAP_BUILDER_R1 && grid && <Text style={{ fontFamily: sans, fontSize: 12, lineHeight: 18, color: C.muted }}>{mb.gridNote}</Text>}
     </View>
+    {MAP_BUILDER_R6&&mayEdit&&<AButton title={placeQuestion?watchText.tap:watchText.add} onPress={()=>leave(()=>{stopPlacing();setSelected(null);setPlaceQuestion(!placeQuestion);toMap();})}/>}
     {MAP_BUILDER_R1 ? builderPanel : <>
     {mayEdit && (editing
       ? <View style={{ gap: spacing.sm }}>
@@ -521,5 +533,6 @@ function Detail({ map, id, now }: { map: CityMap; id: string; now: number }) {
   return <Card style={{ gap: 6 }}>
     <Text style={{ fontFamily: serif, fontSize: 18, color: C.ink }}>{a.privateQuest(q.hunt_name)}</Text>
     <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{q.hunt} · {coords(q.lat, q.lng)}</Text>
+    {MAP_BUILDER_R6&&<AButton small title={q.hunt_name+" ›"} onPress={()=>router.push(("/admin/hunts?tab=private&id="+encodeURIComponent(q.hunt)) as never)}/>}
   </Card>;
 }
