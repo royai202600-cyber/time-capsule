@@ -1,0 +1,58 @@
+{
+  "count": 2,
+  "passed": 2,
+  "failed": [],
+  "assets": [
+    {
+      "path": "game/troops/wax-mite-crack.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "game/troops/wax-mite.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    }
+  ],
+  "webp_check": {
+    "size_px": [
+      512,
+      512
+    ],
+    "transparent_corners": true,
+    "overlay_pixels_outside_sprite": 0,
+    "display_sizes_px": [
+      80,
+      104,
+      130
+    ]
+  }
+}
