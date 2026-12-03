@@ -77,6 +77,7 @@ A mobile-first web app for sending someone a sealed **capsule** that can only be
 
 ## How the code is laid out
 - `supabase/migrations/`: database schema. Capsule content lives in `capsule_contents`, which clients can't read; `open_capsule()` returns it to the recipient after `open_at` by the database clock. In the held HL-C1 migration, `rack_open()` first assigns the recipient after validating the rack locks, then calls the same reader. Writes go through `send_capsule()`, `accept_invite()`, `mark_seen()`.
+- Map Builder R3 City Hunts uses a held backend migration. The admin contract is in [docs PR #221](https://github.com/royai202600-cyber/time-capsule/pull/221). The player’s check-in fixes their quest versions, time limit and rewards until their next run.
 - `supabase/templates/code.html`: the sign-in code email (bilingual).
 - `mobile/public/privacy/index.html`, `mobile/public/terms/index.html`, `mobile/public/support/index.html` and `mobile/public/legal.css`: bilingual static information pages copied by Expo web export and served at `/privacy`, `/terms` and `/support` on Vercel.
 - The Expo app's F3 Journey, Passport, place map, and foreground GPS are under `mobile/src/features/journey/`; its README describes the hooks F1 uses for Home distances and server-checked opening. Journey embeds MapLibre and R2 PMTiles on web and in Expo Go WebView; the illustrated Asia map was removed on 2026-11-09. Background proximity reminders remain later work.

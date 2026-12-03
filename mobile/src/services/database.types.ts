@@ -351,11 +351,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "hunt_runs_hunt_id_user_id_fkey"
-            columns: ["hunt_id", "user_id"]
+            foreignKeyName: "city_hunt_runs_hunt_id_fkey"
+            columns: ["hunt_id"]
             isOneToOne: false
-            referencedRelation: "city_hunt_quest_progress"
-            referencedColumns: ["hunt_id", "user_id"]
+            referencedRelation: "hunts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "city_hunt_runs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1507,6 +1514,28 @@ export type Database = {
       }
       admin_cities: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_city_drafts: { Args: { p_region: string }; Returns: Json }
+      admin_city_hunt: { Args: { p_id: string }; Returns: Json }
+      admin_city_hunt_delete: {
+        Args: { p_id: string; p_note?: string }
+        Returns: undefined
+      }
+      admin_city_hunt_reset_mine: { Args: { p_id: string }; Returns: undefined }
+      admin_city_hunt_save: {
+        Args: {
+          p_hunt: Json
+          p_id: string | null
+          p_note?: string
+          p_quests: Json
+          p_region: string
+          p_status?: string
+        }
+        Returns: Json
+      }
+      admin_city_hunt_set_status: {
+        Args: { p_id: string; p_note?: string; p_status: string }
+        Returns: Json
+      }
+      admin_city_hunts: { Args: { p_region: string }; Returns: Json }
       admin_city_map: { Args: { p_region: string }; Returns: Json }
       admin_landmark_set: {
         Args: { p_id: string; p_landmark: Json; p_note?: string }
