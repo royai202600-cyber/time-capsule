@@ -249,4 +249,4 @@ Done: `d92f13f`, green CI 42366748860 on `b7b02b5`. Roy verified actual iPhone E
 
 ### Private hunt quota — 2026-12-04
 
-Roy requested five unfinished private hunts per organizer. Backend and mobile changes are ready for release verification in `codex/private-hunt-quota`, with held migration `20261204012503`.
+Roy requested five unfinished private hunts per organizer. Backend and mobile changes are ready for release verification in `codex/private-hunt-quota`, with held migration `20261204030311`.
