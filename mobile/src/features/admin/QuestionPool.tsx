@@ -79,17 +79,18 @@ const parseWhere = (v: string) => {
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
 import { MAP_BUILDER_R6 } from "../../services/adminWatch";
-import {useWatchText} from "./watchStrings";
+import { useWatchText } from "./watchStrings";
 export function PoolSheet({ city, entry, mayEdit, onClose, onSaved, seed }: {
-  seed?: Pick<PoolSave,"location_lat"|"location_lng"|"place_zh"|"place_en">; city: string; entry: PoolEntry | null; mayEdit: boolean; onClose: () => void; onSaved: (e: PoolResult) => void;
+  seed?: Pick<PoolSave, "location_lat" | "location_lng" | "place_zh" | "place_en">; city: string; entry: PoolEntry | null; mayEdit: boolean; onClose: () => void; onSaved: (e: PoolResult) => void;
 }) {
   const h = useHuntLoopText();
-  const t=useWatchText();
+  const t = useWatchText();
   const [f, setF] = useState<PoolSave>(() => entry ? { ...entry } : { city, type: "question", kind: "choice", place_zh: "", place_en: "", prompt_zh: "", prompt_en: "",
-    choices: [{ zh: "", en: "" }, { zh: "", en: "" }], location_lat: null, location_lng: null, source_url: null, checked_on: null, currency: null, rate: null, ...seed });
+    choices: [{ zh: "", en: "" }, { zh: "", en: "" }], location_lat: null, location_lng: null, source_url: null, checked_on: null, currency: null, rate: null, ...seed
+  });
   // Once saved, a new entry is an existing row: later saves update it, and its answer is already on the server.
   const isNew = !entry && !f.id;
-  const [whereText, setWhereText] = useState(entry ? where(entry) : seed ? where({ location_lat:seed.location_lat??null, location_lng:seed.location_lng??null }) : "");
+  const [whereText, setWhereText] = useState(entry ? where(entry) : seed ? where({ location_lat: seed.location_lat ?? null, location_lng: seed.location_lng ?? null }) : "");
   const [answer, setAnswer] = useState<number | string | undefined>(undefined);
   const [aliases, setAliases] = useState("");
   const [local, setLocal] = useState("");
@@ -153,7 +154,7 @@ export function PoolSheet({ city, entry, mayEdit, onClose, onSaved, seed }: {
       <Pill label={entry.uses.length ? h.usedIn(entry.uses.length) : h.unused} />
       {entry.outside_coverage && <Pill label={h.outsideMap} />}
     </View>}
-    {MAP_BUILDER_R6 && !!entry?.uses.length && <View><Text>{t.used}</Text>{entry.uses.map((u,i)=><Text key={i}>{t.sources[u.context as keyof typeof t.sources]??u.context} · {u.id}</Text>)}</View>}
+    {MAP_BUILDER_R6 && !!entry?.uses.length && <View><Text>{t.used}</Text>{entry.uses.map((u, i) => <Text key={i}>{t.sources[u.context as keyof typeof t.sources] ?? u.context} · {u.id}</Text>)}</View>}
     {entry?.status === "hidden" && !!entry.hidden_reason && <Notice tone="info" text={h.hiddenWhy(entry.hidden_reason)} />}
     {isNew && <Choice value={f.type!} onChange={(type) => set(type === "price" ? { type, kind: null, choices: null } : { type, kind: "choice", choices: [{ zh: "", en: "" }, { zh: "", en: "" }] })}
       options={[{ value: "question", label: h.type.question }, { value: "price", label: h.type.price }]} />}

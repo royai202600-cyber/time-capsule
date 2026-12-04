@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Text, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useLanguage } from "../../i18n";
 import {
@@ -26,6 +26,8 @@ function Bank() {
     { language } = useLanguage(),
     t = useWatchText(),
     h = useHuntLoopText();
+  const compact = useWindowDimensions().width < 600;
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const params = useLocalSearchParams<{
     city?: string;
     lat?: string;
@@ -136,12 +138,21 @@ function Bank() {
     ],
   };
   const labels = {
-    city: t.allCities,
+    city: t.city,
     type: t.type,
     status: t.status,
     located: t.located,
     used: t.usedFilter,
   };
+  const keys = Object.keys(options) as (keyof BankFilters)[];
+  const active = keys
+    .filter((key) => filters[key] !== "all")
+    .map((key) => {
+      const value = options[key].find(([id]) => id === filters[key])?.[1];
+      return key === "located" || key === "used"
+        ? labels[key] + " · " + value
+        : value;
+    });
   const seed = open === "new" ? initial : undefined;
   return (
     <Page
@@ -151,19 +162,30 @@ function Bank() {
       }
     >
       <Card>
-        {(Object.keys(options) as (keyof BankFilters)[]).map((k) => (
-          <View key={k}>
-            <Text>{labels[k]}</Text>
-            <Choice
-              value={filters[k]}
-              onChange={(v) => {
-                setLimit(50);
-                setFilters({ ...filters, [k]: v });
-              }}
-              options={options[k].map(([value, label]) => ({ value, label }))}
-            />
-          </View>
-        ))}
+        {compact && (
+          <AButton
+            small
+            tone="ghost"
+            title={
+              [t.filters, ...active].join(" · ") + (filtersOpen ? " ▴" : " ▾")
+            }
+            onPress={() => setFiltersOpen(!filtersOpen)}
+          />
+        )}
+        {(!compact || filtersOpen) &&
+          keys.map((k) => (
+            <View key={k}>
+              <Text>{labels[k]}</Text>
+              <Choice
+                value={filters[k]}
+                onChange={(v) => {
+                  setLimit(50);
+                  setFilters({ ...filters, [k]: v });
+                }}
+                options={options[k].map(([value, label]) => ({ value, label }))}
+              />
+            </View>
+          ))}
       </Card>
       {can(role, "edit") && (
         <AButton

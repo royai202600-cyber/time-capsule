@@ -23,8 +23,8 @@ type Ctx = { role: AdminRole; cities: Region[]; refresh: () => void };
 const AdminContext = createContext<Ctx>({ role: "viewer", cities: [], refresh: () => {} });
 export const useAdmin = () => useContext(AdminContext);
 
-import {MAP_BUILDER_R6} from "../../services/adminWatch";
-import {useWatchText} from "./watchStrings";
+import { MAP_BUILDER_R6 } from "../../services/adminWatch";
+import { useWatchText } from "./watchStrings";
 type Tab = { href: string; key: "questions" | "levels" | "overview" | "capsules" | "hunts" | "queue" | "activity" | "members"; icon: IconName };
 const TABS: Tab[] = [
   { href: "/admin", key: "overview", icon: "map" },
@@ -38,8 +38,8 @@ const TABS: Tab[] = [
 function useNavLabel() {
   const a = useAdminText();
   const h = useHuntLoopText();
-  const w=useWatchText();
-  return (key: Tab["key"]) => key==="questions"||key==="levels"?w[key]:key === "hunts" ? h.nav : a.nav[key];
+  const w = useWatchText();
+  return (key: Tab["key"]) => key === "questions" || key === "levels" ? w[key] : key === "hunts" ? h.nav : a.nav[key];
 }
 // Waypost levels sit under Capsules, where the spin reward used to be.
 const isOn = (path: string, href: string) => href === "/admin" ? path === "/admin" || path.startsWith("/admin/city")
@@ -89,7 +89,7 @@ function Message({ title, note }: { title: string; note?: string }) {
 function Frame({ children }: { children: React.ReactNode }) {
   const wide = useWide();
   const { role } = useAdmin();
-  const ordered:Tab[]=MAP_BUILDER_R6?[TABS[0],{href:"/admin/questions",key:"questions",icon:"pen"},TABS[2],TABS[1],{href:"/admin/levels",key:"levels",icon:"album"},TABS[3],TABS[5],TABS[4]]:TABS;
+  const ordered: Tab[] = MAP_BUILDER_R6 ? [TABS[0], { href: "/admin/questions", key: "questions", icon: "pen" }, TABS[2], TABS[1], { href: "/admin/levels", key: "levels", icon: "album" }, TABS[3], TABS[5], TABS[4]] : TABS;
   const tabs = ordered.filter((t) => (t.key !== "members" || can(role, "members")) && (t.key !== "hunts" || ADMIN_HUNT_LOOP));
   return <SafeAreaView style={{ flex: 1, backgroundColor: C.paper }}>
     {ADMIN_SAMPLE && <SampleBanner />}

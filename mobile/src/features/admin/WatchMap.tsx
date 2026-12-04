@@ -24,10 +24,24 @@ export function WatchMap({
       }),
     [],
   );
-  const display = useMemo(() => pins.map(pin => pin.kind === "keeper"
-    ? {...pin,figure:assetUri(characters.keeper)}
-    : {...pin,...questPinFace(pin.quest ?? "arrive",pin.blue?"blue":"brass",false,null)}), [pins]);
-  const positions = pins.map(p=>p.lat+","+p.lng).join("|");
+  const display = useMemo(
+    () =>
+      pins.map((pin) =>
+        pin.kind === "keeper"
+          ? { ...pin, figure: assetUri(characters.keeper) }
+          : {
+              ...pin,
+              ...questPinFace(
+                pin.quest ?? "arrive",
+                pin.blue ? "blue" : "brass",
+                false,
+                null,
+              ),
+            },
+      ),
+    [pins],
+  );
+  const positions = pins.map((p) => p.lat + "," + p.lng).join("|");
   useEffect(() => {
     if (pins.length) ref.current?.fit(pins);
   }, [positions]);
@@ -36,7 +50,7 @@ export function WatchMap({
       <LiveMap
         ref={ref}
         html={html}
-        state={{ you: null, reach: 400, pins:display }}
+        state={{ you: null, reach: 400, pins: display }}
         onSelect={onSelect}
       />
     </View>

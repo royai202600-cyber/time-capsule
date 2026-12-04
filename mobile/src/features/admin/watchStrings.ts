@@ -1,6 +1,8 @@
 import { useLanguage } from "../../i18n";
 const copy = {
   en: {
+    filters: "Filters",
+    city: "City",
     private: "Private hunts",
     questions: "Questions",
     levels: "Levels",
@@ -44,6 +46,8 @@ const copy = {
     },
   },
   zh: {
+    filters: "篩選",
+    city: "城市",
     private: "私人定向",
     questions: "題庫",
     levels: "等級",
