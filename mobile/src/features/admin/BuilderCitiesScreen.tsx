@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Linking, Text, View } from "react-native";
+import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { ArtIcon, type IconName } from "../../components/ArtIcon";
 import { questPinFace } from "../quests/questArt";
@@ -357,67 +357,43 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
               .filter((s) => !picked || s.id === picked)
               .map((s) => {
                 const source = s.item.source_url ?? s.item.reference_url;
+                const review = (accept: boolean) => run(async () => {
+                  await builderCities.review(area.id, [s.id], accept);
+                  setPicked("");
+                });
                 return (
-                  <View
-                    key={s.id}
-                    style={{
-                      borderWidth: 1,
-                      borderStyle: "dashed",
-                      padding: spacing.sm,
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: spacing.sm,
-                    }}
-                  >
-                    <ArtIcon
-                      name={suggestionIcons[s.item.type]}
-                      size={20}
-                      color={C.blue}
-                    />
+                  <View key={s.id} style={{
+                    borderBottomWidth: StyleSheet.hairlineWidth,
+                    borderBottomColor: C.line,
+                    paddingVertical: spacing.sm,
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: spacing.sm,
+                  }}>
+                    <ArtIcon name={suggestionIcons[s.item.type]} size={18} color={C.blue} />
                     <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text>
-                        {s.item[language === "zh" ? "prompt_zh" : "prompt_en"] ??
-                          s.item[language === "zh" ? "name_zh" : "name_en"]}
-                      </Text>
+                      <Text>{s.item[language === "zh" ? "prompt_zh" : "prompt_en"] ??
+                        s.item[language === "zh" ? "name_zh" : "name_en"]}</Text>
                       <Text style={{ color: C.muted, fontSize: 12 }}>
-                        {t.kinds[s.item.type]}
-                        {" · "}
-                        {s.item.prompt_en
+                        {t.kinds[s.item.type]} · {s.item.prompt_en
                           ? s.item[language === "zh" ? "name_zh" : "name_en"]
                           : form[language === "zh" ? "name_zh" : "name_en"]}
-                      </Text>
-                      {source?.startsWith("https://") && (
-                        <Text
-                          accessibilityRole="link"
-                          style={{ color: C.blue, fontSize: 12 }}
-                          onPress={() => void Linking.openURL(source)}
-                        >
+                        {source?.startsWith("https://") && <> · <Text accessibilityRole="link"
+                          style={{ color: C.blue }} onPress={() => void Linking.openURL(source)}>
                           {t.source}
-                        </Text>
-                      )}
+                        </Text></>}
+                      </Text>
                     </View>
-                    <View style={{ gap: 4, alignItems: "flex-end" }}>
-                      {editable &&
-                        [true, false].map((accept) => (
-                          <AButton
-                            small
-                            key={String(accept)}
-                            title={accept ? t.accept : t.remove}
-                            disabled={busy}
-                            onPress={() =>
-                              void run(async () => {
-                                await builderCities.review(
-                                  area.id,
-                                  [s.id],
-                                  accept,
-                                );
-                              setPicked("");
-                            })
-                          }
-                        />
-                      ))}
+                    {editable && (
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
+                        <AButton small title={t.accept} disabled={busy} onPress={() => void review(true)} />
+                        <Pressable accessibilityRole="button" disabled={busy}
+                          onPress={() => void review(false)} style={{ paddingVertical: 6, opacity: busy ? 0.45 : 1 }}>
+                          <Text style={{ color: C.muted, fontSize: 13 }}>{t.remove}</Text>
+                        </Pressable>
+                      </View>
+                    )}
                   </View>
-                </View>
                 );
               })}
           </Card>

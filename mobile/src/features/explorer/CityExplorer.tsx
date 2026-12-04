@@ -97,6 +97,7 @@ function CityCard({ city, puzzle, hunt, streak, width, active, language, onPress
   const s = useExplorerText();
   const t = useTodaysHuntText();
   const zh = language === "zh";
+  const landmark = (zh ? city.landmark_zh : city.landmark_en)?.trim();
   return <Pressable accessibilityRole="button" accessibilityLabel={zh ? city.name_zh : city.name_en} onPress={onPress}
     style={{ ...(Platform.OS === "web" ? { scrollSnapAlign: "center" } as object : null), width, minHeight: 150, gap: 8, backgroundColor: city.playable ? "rgba(255,255,255,.97)" : "rgba(251,252,253,.95)", borderRadius: 20, borderWidth: 1.5, borderColor: active ? "#5B6474" : C.line, padding: 18, opacity: active ? 1 : .7, ...shadows.card }}>
     <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: spacing.sm }}>
@@ -110,7 +111,7 @@ function CityCard({ city, puzzle, hunt, streak, width, active, language, onPress
     <Text style={{ fontFamily: sans, fontSize: 13.5, lineHeight: 20, color: C.muted }}>{city.playable ? s.known((zh ? city.known_zh : city.known_en) ?? "") : s.soonLine}</Text>
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: "auto" }}>
       {city.playable ? <>
-        <Tag text={s.landmark((zh ? city.landmark_zh : city.landmark_en) ?? "")} />
+        {!!landmark && <Tag text={s.landmark(landmark)} />}
         {hunt !== undefined ? hunt?.finished ? <>
           <Tag text={t.tags(hunt.score)} done />
           <Tag text={t.tomorrow} />
