@@ -4,41 +4,41 @@ Review batch for Claude. Hosted read-only lookup on 2026-12-04 confirmed the vis
 
 | Type | Rows | Target | Within 1.5 km | Share within 1.5 km |
 |---|---:|---:|---:|---:|
-| Question | 212 | 700 | 44 | 20.8% |
-| Guess the price | 145 | 300 | 21 | 14.5% |
-| Total | 357 | 1,000 | 65 | 18.2% |
+| Question | 318 | 700 | 64 | 20.1% |
+| Guess the price | 182 | 300 | 21 | 11.5% |
+| Total | 500 | 1,000 | 85 | 17.0% |
 
-This batch is short of the city target by 488 questions and 155 prices.
+This batch is short of the city target by 382 questions and 118 prices.
 
 ## Categories and difficulty
 
 | Type | Category | Total | Difficulty 1 | Difficulty 2 | Difficulty 3 |
 |---|---|---:|---:|---:|---:|
-| Question | history | 29 | 13 | 11 | 5 |
-| Question | architecture | 24 | 13 | 8 | 3 |
-| Question | food | 18 | 11 | 5 | 2 |
+| Question | history | 62 | 28 | 24 | 10 |
+| Question | architecture | 51 | 27 | 17 | 7 |
+| Question | food | 31 | 17 | 10 | 4 |
 | Question | language | 90 | 45 | 31 | 14 |
-| Question | customs | 17 | 8 | 6 | 3 |
-| Question | nature | 18 | 9 | 6 | 3 |
-| Question | daily_life | 16 | 7 | 7 | 2 |
-| Question | **Total** | **212** | **106** | **74** | **32** |
-| Guess the price | meals | 22 | 9 | 8 | 5 |
-| Guess the price | snacks_desserts | 29 | 15 | 11 | 3 |
+| Question | customs | 33 | 17 | 10 | 6 |
+| Question | nature | 28 | 15 | 9 | 4 |
+| Question | daily_life | 23 | 10 | 10 | 3 |
+| Question | **Total** | **318** | **159** | **111** | **48** |
+| Guess the price | meals | 28 | 12 | 10 | 6 |
+| Guess the price | snacks_desserts | 33 | 17 | 13 | 3 |
 | Guess the price | drinks | 14 | 7 | 5 | 2 |
 | Guess the price | transport | 45 | 23 | 15 | 7 |
-| Guess the price | attractions | 9 | 4 | 3 | 2 |
+| Guess the price | attractions | 21 | 10 | 7 | 4 |
 | Guess the price | souvenirs | 21 | 13 | 6 | 2 |
-| Guess the price | everyday | 5 | 2 | 2 | 1 |
-| Guess the price | **Total** | **145** | **73** | **50** | **22** |
+| Guess the price | everyday | 20 | 9 | 8 | 3 |
+| Guess the price | **Total** | **182** | **91** | **64** | **27** |
 
 ## Top sources
 
 | Source | Item references |
 |---|---:|
-| [Exchange rates and the effective exchange rate indices: daily figures](https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily) | 145 |
+| [Exchange rates and the effective exchange rate indices: daily figures](https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily) | 182 |
+| [Intangible Cultural Heritage Inventory of Hong Kong](https://www.hkichdb.gov.hk/download/837d4c3c-0d08-4b08-883d-9cd1c67fe4ae) | 48 |
 | [Bakehouse Locations](https://www.bakehouse.hk/locations) | 28 |
 | [Routes and fares of public transport: franchised buses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_BUS.json) | 27 |
-| [Intangible Cultural Heritage Inventory of Hong Kong](https://www.hkichdb.gov.hk/download/837d4c3c-0d08-4b08-883d-9cd1c67fe4ae) | 21 |
 | [Routes and fares of public transport: green minibuses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_GMB.json) | 18 |
 | [Bakehouse Bread & Pastries](https://www.bakehouse.hk/menu) | 18 |
 | [Routes and fares XML: franchised bus stop-to-stop fares](https://static.data.gov.hk/td/routes-fares-xml/FARE_BUS.xml) | 13 |
@@ -52,11 +52,11 @@ This batch is short of the city target by 488 questions and 155 prices.
 | [Loong Yat Heen](https://www.harbour-plaza.com/kowloonhotel/en/dining/restaurant-420.html) | 10 |
 | [Yung Kee Takeaway Menu](https://yungkee.com.hk/wp-content/uploads/2026/11/20261101_takeaway.pdf) | 10 |
 | [Contact Us](https://yungkee.com.hk/en/contact-us/) | 10 |
-| [HKMA Information Centre Souvenirs](https://www.hkma.gov.hk/eng/about-us/the-hkma-information-centre/souvenirs/) | 9 |
-| [Routes and fares XML: green minibus stop-to-stop fares](https://static.data.gov.hk/td/routes-fares-xml/FARE_GMB.xml) | 8 |
-| [Swedish Restaurant](https://www.ikea.com.hk/en/ikea-food/restaurant) | 8 |
+| [Lung King Heen: Main Menu](https://www.fourseasons.com/hongkong/dining/menus/lung-king-heen-main/) | 10 |
+| [Lung King Heen](https://www.fourseasons.com/hongkong/dining/restaurants/lung_king_heen/) | 10 |
+| [Clear Water Bay Country Park](https://www.afcd.gov.hk/english/country/cou_vis/cou_vis_cou/cou_vis_cou_cwb/cou_vis_cou_cwb.html) | 9 |
 
-Wayback URLs are missing on 72 of 152 source records. See the recorded Save result in each affected row.
+Wayback URLs are missing on 74 of 188 source records. See the recorded Save result in each affected row.
 
 ## Unsure items
 
