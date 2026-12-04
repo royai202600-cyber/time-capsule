@@ -7,7 +7,8 @@
       "name_en": "Sumida Park riverside walk",
       "lat": 35.712,
       "lng": 139.801,
-      "scene": "waterfront"
+      "scene": "waterfront",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html"
     },
     {
       "type": "spot",
@@ -15,7 +16,8 @@
       "name_en": "Sumida riverbank",
       "lat": 35.7117,
       "lng": 139.8004,
-      "habitat": "water"
+      "habitat": "water",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html"
     },
     {
       "type": "landmark",
@@ -23,7 +25,8 @@
       "name_en": "Sumida Park",
       "lat": 35.7134,
       "lng": 139.8004,
-      "scene": "park"
+      "scene": "park",
+      "source_url": "https://www.gotokyo.org/en/spot/506/index.html"
     },
     {
       "type": "vessel",
@@ -34,7 +37,8 @@
       "kind": "craft",
       "tier": "uncommon",
       "reference_url": "https://en.wikipedia.org/wiki/Wind_chime",
-      "description": "A clear summer wind chime",
+      "description_en": "A clear summer wind chime",
+      "description_zh": "透明的夏日玻璃風鈴",
       "opening": "Bell lifts",
       "idle": "Paper strip sways"
     },

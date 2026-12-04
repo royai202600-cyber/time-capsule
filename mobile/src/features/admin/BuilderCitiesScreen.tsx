@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Text, View } from "react-native";
-import { Redirect, router,useLocalSearchParams } from "expo-router";
+import { Linking, Text, View } from "react-native";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { ArtIcon, type IconName } from "../../components/ArtIcon";
 import { questPinFace } from "../quests/questArt";
 import { useLanguage } from "../../i18n";
 import { admin, can } from "../../services/admin";
@@ -29,6 +30,15 @@ import {
   useLoad,
 } from "./ui";
 
+const suggestionIcons = {
+  waypost: "pin",
+  landmark: "map",
+  spot: "locate",
+  price: "shop",
+  question: "quest",
+  vessel: "cabinet",
+} satisfies Record<string, IconName>;
+
 export default function BuilderCitiesScreen() {
   if (!MAP_BUILDER_R4) return <Redirect href="/admin" />;
   return <CityList />;
@@ -39,8 +49,8 @@ function CityList() {
     t = cityText[language];
   const { role } = useAdmin();
   const list = useLoad(builderCities.list, [role]);
-  const {region}=useLocalSearchParams<{region?:string}>();
-  const [id, setId] = useState(region??"tokyo"),
+  const { region } = useLocalSearchParams<{ region?: string }>();
+  const [id, setId] = useState(region ?? "tokyo"),
     [message, setMessage] = useState("");
   const city = list.data?.find((c) => c.id === id);
   return (
@@ -131,7 +141,10 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
     if (!area.suggestions.length) {
       framedCity.current = null;
     } else if (framedCity.current !== area.id) {
-      ref.current?.fit(area.suggestions.map(({ item }) => item), { pitch: 0, bearing: 0 });
+      ref.current?.fit(
+        area.suggestions.map(({ item }) => item),
+        { pitch: 0, bearing: 0 },
+      );
       framedCity.current = area.id;
     }
   }, [area.id, area.suggestions]);
@@ -145,7 +158,9 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
           : item.type === "spot"
             ? "spot"
             : "quest",
-    ...(item.type === "question" || item.type === "price" ? { quest: item.type, ...questPinFace(item.type, "blue", false, null) } : {}),
+    ...(item.type === "question" || item.type === "price"
+      ? { quest: item.type, ...questPinFace(item.type, "blue", false, null) }
+      : {}),
     draft: true,
     blue: true,
     vessel: "",
@@ -189,12 +204,20 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
     input.click();
   };
   const route = (key: string) =>
-    key === "border" ? "/admin/cities?region="+area.id :
-    key === "pool" || key === "calendar" || key === "optional"
-      ? "/admin/hunts?tab="+(key==="optional"?"city":key==="calendar"?"calendar":"pool")+"&region=" + area.id
-      : key === "spawns"
-        ? "/admin/capsules?place=" + area.id
-        : "/admin/city/" + area.id;
+    key === "border"
+      ? "/admin/cities?region=" + area.id
+      : key === "pool" || key === "calendar" || key === "optional"
+        ? "/admin/hunts?tab=" +
+          (key === "optional"
+            ? "city"
+            : key === "calendar"
+              ? "calendar"
+              : "pool") +
+          "&region=" +
+          area.id
+        : key === "spawns"
+          ? "/admin/capsules?place=" + area.id
+          : "/admin/city/" + area.id;
   const complete = !!area.checks && Object.values(area.checks).every(Boolean);
   const fields = {
     name_zh: t.names[0],
@@ -297,7 +320,7 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
                           form.name_en +
                           " (" +
                           area.id +
-                          "). Follow scripts/seed-game-public-paths.py safety exclusions. Use the schema in docs/fixtures/tokyo-starter.json. Include named Wayposts with scenes, spawn spots with habitats, a Landmark, regional vessel ideas with references and at least 30 sourced located questions and prices within 1.5 km of the Landmark. Border: " +
+                          "). Follow scripts/seed-game-public-paths.py safety exclusions. Use the schema in docs/fixtures/tokyo-starter.json. Include named Wayposts with scenes, spawn spots with habitats, a Landmark, regional vessel ideas with description_zh, description_en and references and at least 30 sourced located questions and prices within 1.5 km of the Landmark. Border: " +
                           border,
                       ),
                     )
@@ -324,9 +347,7 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
                     <AButton
                       key={status}
                       tone="ghost"
-                      title={
-                        status === "hidden" ? t.hideArea : t.showArea
-                      }
+                      title={status === "hidden" ? t.hideArea : t.showArea}
                       onPress={() => void run(() => bulk(status))}
                     />
                   ))}
@@ -334,38 +355,71 @@ function CityEditor({ area, reload }: { area: CityArea; reload: () => void }) {
             )}
             {area.suggestions
               .filter((s) => !picked || s.id === picked)
-              .map((s) => (
-                <View
-                  key={s.id}
-                  style={{
-                    borderWidth: 1,
-                    borderStyle: "dashed",
-                    padding: spacing.sm,
-                    gap: 4,
-                  }}
-                >
-                  <Text>
-                    {t.kinds[s.item.type]} · {s.item[language === "zh" ? "name_zh" : "name_en"]}
-                  </Text>
-                  {s.item.prompt_en && <Text>{language === "zh" ? s.item.prompt_zh : s.item.prompt_en}</Text>}
-                  {s.item.source_url && <Text selectable>{s.item.source_url}</Text>}
-                  {editable &&
-                    [true, false].map((accept) => (
-                      <AButton
-                        small
-                        key={String(accept)}
-                        title={accept ? t.accept : t.remove}
-                        disabled={busy}
-                        onPress={() =>
-                          void run(async () => {
-                            await builderCities.review(area.id, [s.id], accept);
-                            setPicked("");
-                          })
-                        }
-                      />
-                    ))}
+              .map((s) => {
+                const source = s.item.source_url ?? s.item.reference_url;
+                return (
+                  <View
+                    key={s.id}
+                    style={{
+                      borderWidth: 1,
+                      borderStyle: "dashed",
+                      padding: spacing.sm,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: spacing.sm,
+                    }}
+                  >
+                    <ArtIcon
+                      name={suggestionIcons[s.item.type]}
+                      size={20}
+                      color={C.blue}
+                    />
+                    <View style={{ flex: 1, minWidth: 0 }}>
+                      <Text>
+                        {s.item[language === "zh" ? "prompt_zh" : "prompt_en"] ??
+                          s.item[language === "zh" ? "name_zh" : "name_en"]}
+                      </Text>
+                      <Text style={{ color: C.muted, fontSize: 12 }}>
+                        {t.kinds[s.item.type]}
+                        {" · "}
+                        {s.item.prompt_en
+                          ? s.item[language === "zh" ? "name_zh" : "name_en"]
+                          : form[language === "zh" ? "name_zh" : "name_en"]}
+                      </Text>
+                      {source?.startsWith("https://") && (
+                        <Text
+                          accessibilityRole="link"
+                          style={{ color: C.blue, fontSize: 12 }}
+                          onPress={() => void Linking.openURL(source)}
+                        >
+                          {t.source}
+                        </Text>
+                      )}
+                    </View>
+                    <View style={{ gap: 4, alignItems: "flex-end" }}>
+                      {editable &&
+                        [true, false].map((accept) => (
+                          <AButton
+                            small
+                            key={String(accept)}
+                            title={accept ? t.accept : t.remove}
+                            disabled={busy}
+                            onPress={() =>
+                              void run(async () => {
+                                await builderCities.review(
+                                  area.id,
+                                  [s.id],
+                                  accept,
+                                );
+                              setPicked("");
+                            })
+                          }
+                        />
+                      ))}
+                  </View>
                 </View>
-              ))}
+                );
+              })}
           </Card>
           <Card>
             <Text>{t.check}</Text>

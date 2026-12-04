@@ -11,7 +11,7 @@ import { useAdmin } from "./AdminShell";
 import { useAdminText } from "./strings";
 import { Card, Empty, Failed, Loading, Page, timeAgo, useLoad } from "./ui";
 
-import {MAP_BUILDER_R4} from "../../services/builderCities";
+import { MAP_BUILDER_R4 } from "../../services/builderCities";
 
 export default function ActivityScreen() {
   const a = useAdminText();

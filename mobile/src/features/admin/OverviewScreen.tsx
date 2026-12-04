@@ -17,7 +17,7 @@ import { MAP_BUILDER_R4 } from "../../services/builderCities";
 import { cityText } from "./builderCityText";
 
 export default function OverviewScreen() {
-  const {language}=useLanguage();
+  const { language } = useLanguage();
   const a = useAdminText();
   const { role } = useAdmin();
   const cities = useLoad(admin.cities, [role]);
@@ -25,7 +25,7 @@ export default function OverviewScreen() {
   const columns = useColumns();
   const open = queue.data?.length ?? 0;
   return <Page title={a.nav.overview} note={a.overviewNote}>
-    {MAP_BUILDER_R4 && <AButton title={cityText[language].title} onPress={()=>router.push("/admin/cities" as any)} />}
+    {MAP_BUILDER_R4 && <AButton title={cityText[language].title} onPress={() => router.push("/admin/cities" as any)} />}
     <Card onPress={() => router.push("/admin/queue" as any)} label={a.nav.queue}
       style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: 12, borderColor: open ? "#E9C6D0" : C.line, backgroundColor: open ? "#FBF3F5" : C.white }}>
       <ArtIcon name="check" size={22} color={open ? C.wax : C.muted} />

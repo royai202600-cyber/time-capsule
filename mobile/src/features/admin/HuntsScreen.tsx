@@ -13,7 +13,7 @@ import { TodaysHuntCalendar } from "./TodaysHuntCalendar";
 import { Choice, Loading, Page, Segmented } from "./ui";
 import { MAP_BUILDER_R3 } from "../../services/cityHuntAdmin";
 import { CityHuntList } from "./CityHuntList";
-import {MAP_BUILDER_R4} from "../../services/builderCities";
+import { MAP_BUILDER_R4 } from "../../services/builderCities";
 import { useCityHuntText } from "./cityHuntStrings";
 
 export default function HuntsScreen() {
@@ -23,7 +23,7 @@ export default function HuntsScreen() {
   const { cities } = useAdmin();
   // Leaving a City Hunt comes back here with ?tab=city&region=<id>.
   const params = useLocalSearchParams<{ tab?: string; region?: string }>();
-  const [tab, setTab] = useState<"pool" | "calendar" | "city">(params.tab === "city" && MAP_BUILDER_R3 ? "city" : MAP_BUILDER_R4 && params.tab==="calendar" ? "calendar" : "pool");
+  const [tab, setTab] = useState<"pool" | "calendar" | "city">(params.tab === "city" && MAP_BUILDER_R3 ? "city" : MAP_BUILDER_R4 && params.tab === "calendar" ? "calendar" : "pool");
   const [region, setRegion] = useState<string | null>(params.region ?? null);
   const city = cities.find((c) => c.id === region) ?? cities[0];
   return <Page title={h.title} note={h.note}

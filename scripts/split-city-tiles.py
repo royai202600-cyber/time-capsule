@@ -1,35 +1,38 @@
-"""Extract the ten pilot archives locally from the verified combined archive."""
+"""Build local PMTiles from the city outlines. Requires go-pmtiles and local PostGIS."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 
-CITIES = ("macau", "hong-kong", "taipei", "tokyo", "kyoto", "seoul",
-          "singapore", "bangkok", "beijing", "kuala-lumpur")
-EXPECTED = "8d690333d07a0da418ae1f18558ad6f912aa71828977c20963f9c475121c34fa"
+BORDERS = Path(__file__).resolve().parent / "data" / "city-borders"
+SOURCE = "https://build.protomaps.com/20261203.pmtiles"
+
+def extract(border, output, source):
+    geometry = json.loads(border.read_text())["geometry"]
+    sql = "SELECT extensions.ST_AsGeoJSON(extensions.ST_Buffer(extensions.ST_SetSRID(extensions.ST_GeomFromGeoJSON($geo$" + json.dumps(geometry) + "$geo$),4326)::extensions.geography, 500)::extensions.geometry, 9);"
+    region = subprocess.check_output(
+        ["docker", "exec", "-i", "supabase_db_time-capsule", "psql", "-XAtq", "-v", "ON_ERROR_STOP=1", "-U", "postgres"],
+        input=sql.encode(),
+    )
+    with tempfile.TemporaryDirectory(dir=output) as temp:
+        boundary = Path(temp) / "region.geojson"
+        boundary.write_bytes(region)
+        archive = Path(temp) / (border.stem + ".pmtiles")
+        subprocess.run(["pmtiles", "extract", source, str(archive), "--region", str(boundary)], check=True)
+        subprocess.run(["pmtiles", "verify", str(archive)], check=True)
+        archive.replace(output / archive.name)
+        print(border.stem, (output / archive.name).stat().st_size, flush=True)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--source", default=SOURCE)
+    parser.add_argument("--city", choices=sorted(p.stem for p in BORDERS.glob("*.geojson")))
     args = parser.parse_args()
-    if hashlib.sha256(args.archive.read_bytes()).hexdigest() != EXPECTED:
-        parser.error("Input differs from the documented November 7 pilot archive")
-    polygons = json.loads((Path(__file__).resolve().parents[1] / "docs/design/public-sea-cities.geojson").read_text())["coordinates"]
-    if len(polygons) != len(CITIES):
-        parser.error("Coverage list changed")
-    args.output.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.output) as staging:
-        for city, polygon in zip(CITIES, polygons):
-            region = Path(staging) / "coverage.geojson"
-            region.write_text(json.dumps({"type": "Polygon", "coordinates": polygon}))
-            archive = Path(staging) / (city + ".pmtiles")
-            subprocess.run(["pmtiles", "extract", str(args.archive.resolve()), str(archive), "--region", str(region)], check=True)
-            subprocess.run(["pmtiles", "verify", str(archive)], check=True)
-            archive.replace(args.output / archive.name)
-            print(city, (args.output / archive.name).stat().st_size)
+    args.output.mkdir(exist_ok=True, parents=True)
+    for border in sorted(BORDERS.glob((args.city or "*") + ".geojson")):
+        extract(border, args.output, args.source)
 
 if __name__ == "__main__":
     main()

@@ -75,8 +75,14 @@ export default function JourneyScreen() {
     if (!MAP_BUILDER_R4_BACKEND) return;
     let active = true;
     setRemoteCities([]);
-    if (userId) journeyCities().then(rows => { if (active) setRemoteCities(rows); }).catch(() => {});
-    return () => { active = false; };
+    if (userId) {
+      journeyCities().then(rows => {
+        if (active) setRemoteCities(rows);
+      }).catch(() => {});
+    }
+    return () => {
+      active = false;
+    };
   }, [userId]);
   const CITIES = MAP_BUILDER_R4_BACKEND ? remoteCities : BUILTIN_CITIES;
   const { t, language } = useLanguage();
@@ -136,7 +142,7 @@ export default function JourneyScreen() {
   const [mode, setMode] = useState<HomeMode>(routeParam || huntCodeParam || !CITY_EXPLORER ? "explore" : "hunt");
   const exploring = mode === "hunt";
   const [selectedCityIndex, setCityIndex] = useState(0);
-  const cityIndex=Math.max(0,Math.min(selectedCityIndex,CITIES.length-1));
+  const cityIndex = Math.max(0, Math.min(selectedCityIndex, CITIES.length - 1));
   const [puzzleDay, setPuzzleDay] = useState<PuzzleDay | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
   // Today's Hunt (docs/design/hunt-loop.md, section 1) replaces the daily price card when it is on.
@@ -150,7 +156,10 @@ export default function JourneyScreen() {
   };
   const here = cityAt(fix ? { lat: fix.lat, lng: fix.lng } : null, CITIES);
   // After the render, so it also works when opening the Explorer is what puts the map on screen.
-  useEffect(() => { if (exploring && CITIES[cityIndex]) map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng,CITIES[cityIndex].zoom); }, [exploring, cityIndex, CITIES]);
+  useEffect(() => {
+    const city = CITIES[cityIndex];
+    if (exploring && city) map.current?.city(city.lat, city.lng, city.zoom);
+  }, [exploring, cityIndex, CITIES]);
   const loadDays = () => { void cityPuzzle.today().then(setPuzzleDay).catch(() => {}); loadHuntDays(); };
   const toHunt = () => {
     setSelectedId(null); setGameCard(null); setKeeperOpen(false); setGuideOpen(null); setFilterOpen(false); setWalkTo(null);
@@ -161,13 +170,21 @@ export default function JourneyScreen() {
   // Explore is the map around you. Without a location it asks for one, with a way back to Today's Hunt.
   const toExplore = () => { setMode("explore"); setPlaying(null); setHuntCity(null); setHuntMap(null); map.current?.recenter(); };
   const pickMode = (m: HomeMode) => m === "hunt" ? toHunt() : toExplore();
-  const closeHunt = () => { setHuntCity(null); setHuntMap(null); loadHuntDays(); if(CITIES[cityIndex]) map.current?.city(CITIES[cityIndex].lat, CITIES[cityIndex].lng,CITIES[cityIndex].zoom); };
+  const closeHunt = () => {
+    setHuntCity(null);
+    setHuntMap(null);
+    loadHuntDays();
+    const city = CITIES[cityIndex];
+    if (city) map.current?.city(city.lat, city.lng, city.zoom);
+  };
   const onGuess = (r: GuessResult) => {
     setPuzzleDay((day) => day && { streak: r.streak, puzzles: day.puzzles.map((p) => p.city === r.puzzle.city ? r.puzzle : p) });
     if (r.state) setGameState(r.state);
   };
   // Opening on Today's Hunt: load the day, and turn to the city you're in once your location arrives.
-  useEffect(() => { if (exploring) loadDays(); }, [CITIES]);
+  useEffect(() => {
+    if (exploring) loadDays();
+  }, [CITIES]);
   const placedCity = useRef(false);
   useEffect(() => {
     if (!here || placedCity.current) return;

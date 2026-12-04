@@ -28,6 +28,7 @@ export type Suggestion = {
     prompt_zh?: string;
     prompt_en?: string;
     source_url?: string;
+    reference_url?: string;
     name_en: string;
     name_zh: string;
     lat: number;

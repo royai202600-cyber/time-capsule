@@ -11,9 +11,10 @@ export function RoundButton({ children, label, onPress, dot }: { children: React
   </Pressable>;
 }
 
-export function Chip({ children, onPress, label, translucent = false, active = false }: { children: React.ReactNode; onPress: () => void; label: string; translucent?: boolean; active?: boolean }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-    style={{ minWidth: 44, height: 44, paddingHorizontal: 8, borderRadius: 22, backgroundColor: active ? C.blue : translucent ? "rgba(246,248,251,.9)" : "rgba(246,248,251,.94)", alignItems: "center", justifyContent: "center", ...shadows.card }}>{children}</Pressable>;
+export function Chip({ children, onPress, label, translucent = false, active = false }: { children: React.ReactNode; onPress?: () => void; label: string; translucent?: boolean; active?: boolean }) {
+  const Component = onPress ? Pressable : View;
+  return <Component accessibilityRole={onPress ? "button" : "text"} accessibilityLabel={label} onPress={onPress}
+    style={{ minWidth: 44, height: 44, paddingHorizontal: 8, borderRadius: 22, backgroundColor: active ? C.blue : translucent ? "rgba(246,248,251,.9)" : "rgba(246,248,251,.94)", alignItems: "center", justifyContent: "center", ...shadows.card }}>{children}</Component>;
 }
 
 export function Pill({ onPress, label }: { onPress: () => void; label: string }) {
