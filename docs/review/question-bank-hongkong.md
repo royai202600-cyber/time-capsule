@@ -4,45 +4,48 @@ Review batch for Claude. Hosted read-only lookup on 2026-12-04 confirmed the vis
 
 | Type | Rows | Target | Within 1.5 km | Share within 1.5 km |
 |---|---:|---:|---:|---:|
-| Question | 507 | 700 | 104 | 20.5% |
-| Guess the price | 243 | 300 | 26 | 10.7% |
-| Total | 750 | 1,000 | 130 | 17.3% |
+| Question | 552 | 700 | 119 | 21.6% |
+| Guess the price | 300 | 300 | 26 | 8.7% |
+| Total | 852 | 1,000 | 145 | 17.0% |
 
-This batch is short of the city target by 193 questions and 57 prices.
-The 25% near-Landmark goal requires 120 more nearby rows at the full city target.
+This batch is short of the city target by 148 questions and 0 prices.
+The 25% near-Landmark goal requires 105 more nearby rows at the full city target.
 
 ## Categories and difficulty
 
 | Type | Category | Total | Difficulty 1 | Difficulty 2 | Difficulty 3 |
 |---|---|---:|---:|---:|---:|
-| Question | history | 84 | 39 | 32 | 13 |
-| Question | architecture | 95 | 49 | 32 | 14 |
-| Question | food | 46 | 25 | 15 | 6 |
+| Question | history | 91 | 42 | 35 | 14 |
+| Question | architecture | 96 | 49 | 32 | 15 |
+| Question | food | 65 | 35 | 21 | 9 |
 | Question | language | 140 | 71 | 48 | 21 |
-| Question | customs | 55 | 28 | 17 | 10 |
-| Question | nature | 49 | 24 | 18 | 7 |
-| Question | daily_life | 38 | 18 | 15 | 5 |
-| Question | **Total** | **507** | **254** | **177** | **76** |
-| Guess the price | meals | 42 | 18 | 15 | 9 |
-| Guess the price | snacks_desserts | 39 | 21 | 15 | 3 |
-| Guess the price | drinks | 29 | 16 | 9 | 4 |
+| Question | customs | 56 | 29 | 17 | 10 |
+| Question | nature | 51 | 25 | 19 | 7 |
+| Question | daily_life | 53 | 25 | 21 | 7 |
+| Question | **Total** | **552** | **276** | **193** | **83** |
+| Guess the price | meals | 60 | 28 | 21 | 11 |
+| Guess the price | snacks_desserts | 45 | 23 | 17 | 5 |
+| Guess the price | drinks | 45 | 23 | 15 | 7 |
 | Guess the price | transport | 45 | 23 | 15 | 7 |
-| Guess the price | attractions | 37 | 18 | 13 | 6 |
+| Guess the price | attractions | 45 | 23 | 15 | 7 |
 | Guess the price | souvenirs | 30 | 16 | 10 | 4 |
-| Guess the price | everyday | 21 | 10 | 8 | 3 |
-| Guess the price | **Total** | **243** | **122** | **85** | **36** |
+| Guess the price | everyday | 30 | 14 | 12 | 4 |
+| Guess the price | **Total** | **300** | **150** | **105** | **45** |
 
 ## Top sources
 
 | Source | Item references |
 |---|---:|
-| [Exchange rates and the effective exchange rate indices: daily figures](https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily) | 243 |
+| [Exchange rates and the effective exchange rate indices: daily figures](https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily) | 300 |
 | [Intangible Cultural Heritage Inventory of Hong Kong](https://www.hkichdb.gov.hk/download/837d4c3c-0d08-4b08-883d-9cd1c67fe4ae) | 76 |
+| [Routes and fares of public transport: franchised buses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_BUS.json) | 35 |
 | [Bakehouse Locations](https://www.bakehouse.hk/locations) | 28 |
-| [Routes and fares of public transport: franchised buses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_BUS.json) | 27 |
-| [Routes and fares of public transport: green minibuses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_GMB.json) | 18 |
+| [Routes and fares of public transport: green minibuses](https://static.data.gov.hk/td/routes-fares-geojson/JSON_GMB.json) | 23 |
 | [Bakehouse Bread & Pastries](https://www.bakehouse.hk/menu) | 18 |
+| [Cultural Heritage Impact Assessment: History of Tseung Kwan O](https://www.epd.gov.hk/eia/files/applications/en/pp_111/eia_1612/progress/action_3092/HTML/EIA/HTML/Volume%201/Sec_13_CHIA.htm) | 15 |
+| [6 Must-Visit Dai Pai Dongs and What to Order](https://www.discoverhongkong.com/eng/food-and-drink/must-visit-dai-pai-dongs.html) | 13 |
 | [Routes and fares XML: franchised bus stop-to-stop fares](https://static.data.gov.hk/td/routes-fares-xml/FARE_BUS.xml) | 13 |
+| [Clear Water Bay Peninsula North Outline Zoning Plan approved](https://www.info.gov.hk/gia/general/200611/10/P200611100242.htm) | 12 |
 | [Information on Old and Valuable Trees and Stonewall Trees](https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=devb_wb_rcd_1629267205229_51162&format=geojson&layer_name=geotagging) | 11 |
 | [Sai Kung District Sports Centres](https://www.lcsd.gov.hk/clpss/en/webApp/Facility/Details.do?did=8&fcid=9&ftid=0) | 11 |
 | [Jenny Bakery Cookies Collection](https://jennybakery.com/Cookies/) | 11 |
@@ -53,11 +56,8 @@ The 25% near-Landmark goal requires 120 more nearby rows at the full city target
 | [Loong Yat Heen Dim Sum Menu](https://www.harbour-plaza.com/kowloonhotel/files/restaurant_attachment/167/en/Dim%20Sum%20ALC%20eMenu%20%2803112026%29.pdf?_v=1796335704) | 10 |
 | [Loong Yat Heen](https://www.harbour-plaza.com/kowloonhotel/en/dining/restaurant-420.html) | 10 |
 | [Yung Kee Takeaway Menu](https://yungkee.com.hk/wp-content/uploads/2026/11/20261101_takeaway.pdf) | 10 |
-| [Contact Us](https://yungkee.com.hk/en/contact-us/) | 10 |
-| [Lung King Heen: Main Menu](https://www.fourseasons.com/hongkong/dining/menus/lung-king-heen-main/) | 10 |
-| [Lung King Heen](https://www.fourseasons.com/hongkong/dining/restaurants/lung_king_heen/) | 10 |
 
-Wayback URLs are missing on 92 of 290 source records. See the recorded Save result in each affected row.
+Wayback URLs are missing on 99 of 308 source records. See the recorded Save result in each affected row.
 
 ## Unsure items
 
