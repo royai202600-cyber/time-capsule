@@ -84,7 +84,7 @@ begin
   assert not exists (select 1 from jsonb_array_elements(result->'quests') as q
     where public.distance_m(hkust.lat,hkust.lng,
       (q->>'location_lat')::double precision,(q->>'location_lng')::double precision)>1500);
-  update public.public_capsule_spots set hidden_at=statement_timestamp() where id=hkust.id;
+  update public.public_capsule_spots set status='hidden' where id=hkust.id;
   assert not exists (select 1 from private.todays_hunt_center('hongkong'));
   assert public.admin_todays_hunt_calendar('hongkong',hk_day,1)->0->>'unavailable_reason'='missing_landmark';
   begin
@@ -99,7 +99,7 @@ begin
     perform public.todays_hunt_friends('hongkong');
     raise exception 'expected refusal';
   exception when raise_exception then assert sqlerrm='hunt_unavailable'; end;
-  update public.public_capsule_spots set hidden_at=null where id=hkust.id;
+  update public.public_capsule_spots set status='live' where id=hkust.id;
   assert public.todays_hunt('hongkong')=result;
 
   day_reason := private.todays_hunt_fill('taipei',taipei_day-1);
@@ -113,7 +113,11 @@ begin
   assert jsonb_array_length(before_day->1->'quests')=3;
   assert public.admin_todays_hunt_calendar('taipei',taipei_day,2)=before_day;
   result := public.admin_todays_hunt_calendar('taipei',taipei_day+2,1)->0;
-  assert result->>'unavailable_reason'='recent_question' and result->'quests'='[]'::jsonb;
+  assert result->>'unavailable_reason' is null and jsonb_array_length(result->'quests')=3;
+  assert (result->'quests'->0->>'pool_id')::uuid=old_id;
+  assert (select count(distinct r.pool_id)=2
+    from private.todays_hunt_schedule q join private.quest_rules r on r.id=q.quest_id
+    where q.city='taipei' and q.hunt_date=taipei_day+2 and r.pool_id is not null);
 
   fresh_id := (before_day->0->'quests'->0->>'pool_id')::uuid;
   result := public.admin_todays_hunt_set('taipei',future_day,1,fresh_id);
