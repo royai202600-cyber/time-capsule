@@ -1,5 +1,20 @@
 # Map Builder R5 · Vessel packs
 
+## Final screen review
+
+R5 has no vessel screen or backend changes in this revision. Its branch now builds on R4. Activity preserves the owner checks and recognizes both city/starter and pack actions. The screenshots below link to the branches that own each screen.
+
+| Screen | 繁中 phone | 繁中 desktop | English phone | English desktop |
+|---|---|---|---|---|
+| Starter rows | [375 px](map-builder-r4/starter-zh-375.png) | [1440 px](map-builder-r4/starter-zh-1440.png) | [375 px](map-builder-r4/starter-en-375.png) | [1440 px](map-builder-r4/starter-en-1440.png) |
+| Tokyo city card | [375 px](map-builder-r4/staff-zh-375.png) | [1440 px](map-builder-r4/staff-zh-1440.png) | [375 px](map-builder-r4/staff-en-375.png) | [1440 px](map-builder-r4/staff-en-1440.png) |
+| Admin navigation on Waypost levels | [375 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/nav-zh-375.png) | [1440 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/nav-zh-1440.png) | [375 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/nav-en-375.png) | [1440 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/nav-en-1440.png) |
+| Private hunt detail | [375 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/hunt-zh-375.png) | [1440 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/hunt-zh-1440.png) | [375 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/hunt-en-375.png) | [1440 px](https://github.com/royai202600-cyber/time-capsule/blob/codex/map-builder-r6/docs/review/map-builder-r6/hunt-en-1440.png) |
+
+The starter and hunt captures use the development sample on localhost:8088. The Journey capture uses an authenticated local session and a browser fixture for the held city-catalog RPC. Branches are stacked against main `0583022` in R4 → R5 → R6 order. No migration was run for this screen pass.
+
+TypeScript and the web export passed. Vitest passed 349 tests with nine skipped. For the switch-off comparison, main and candidate web exports use the same signed-in local database clone. The unchanged older local schema is supplemented with browser responses for the owner’s remote-walk permission, city Landmarks and City Hunts. The latter two use the local rows. The comparison checks text, button and frame counts, and browser errors across nine routes and four tabs in both languages and widths.
+
 Held migration `20261204012505`. `MAP_BUILDER_R5_BACKEND` is off in production. To exercise the authenticated local backend, use the local Supabase URL and anon key in `mobile/.env.local`, then run `cd mobile && EXPO_PUBLIC_MAP_BUILDER_R5_BACKEND=1 npm run web`. Open [the localhost screen](http://localhost:8088/admin/vessel-packs). For the signed-out development sample use `EXPO_PUBLIC_ADMIN_SAMPLE=1 npm run web` from `mobile`.
 
 The fixture directory `docs/fixtures/classic-mixtape/` contains the approved mixtape layers, matching crack overlay and resized previews. In the web upload picker select all ten files together. Asset paths use `classic/<pack UUID>/<file>`. The bucket is private. Preview and player reads use expiring signed URLs. The server checks role, pack state, immutable objects, MIME, size and motion-file digest. The upload screen also decodes images and checks square dimensions and both preview sizes.
@@ -40,7 +55,7 @@ The placement editor uses the admin city chips and the same daily and seasonal c
 | Traditional Chinese | ![Pack placement, zh, 375 px](map-builder-r5/placement-zh-375.png) | ![Pack placement, zh, 1440 px](map-builder-r5/placement-zh-1440.png) |
 | English | ![Pack placement, en, 375 px](map-builder-r5/placement-en-375.png) | ![Pack placement, en, 1440 px](map-builder-r5/placement-en-1440.png) |
 
-## Verification on main `c6e8962`
+## Earlier migration verification on main `c6e8962`
 
 `npm run typecheck`, `npm test` (348 passed, 9 skipped) and `npx expo export --platform web` passed. The switch-off comparison used the main and candidate web exports on localhost:8088, in both languages at both widths. All 52 comparisons matched main for visible text, button counts and frame counts, with zero page errors. Only the live wave countdown and relative Activity times were normalized. The routes were Overview, city map, Hunts, Corrupted Capsules, Levels, Review queue, Members, Activity and Journey. Explore, Passport, Today’s Hunt calendar and City Hunts were also opened.
 
