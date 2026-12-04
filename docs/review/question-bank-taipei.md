@@ -1,6 +1,6 @@
 # Taipei question bank review
 
-**Complete draft** · 700/700 questions and 300/300 Guess the price items. **291/1000 (29.1%)** within 1.5 km.
+**Complete draft** · 700/700 questions and 300/300 Guess the price items. **290/1000 (29.0%)** within 1.5 km.
 
 Taipei 101 Landmark Waypost **25.0336639781528, 121.564564329133**, hosted row `8f60401c-fdc1-4236-8ce7-6c1eacf51732`. A read-only hosted query on December 4, 2026 confirmed the row was live, visible and game-enabled. Distances use a 6,371 km radius.
 
@@ -15,7 +15,7 @@ Heritage questions cite the government dataset that contains the full fact recor
 | Type | Categories | Difficulty 1 / 2 / 3 | ≤1.5 km |
 | --- | --- | --- | ---: |
 | Questions | architecture 104, customs 110, daily_life 70, food 97, history 106, language 140, nature 73 | 346 / 247 / 107 | 144 |
-| Prices | attractions 40, drinks 47, everyday 29, meals 66, snacks_desserts 45, souvenirs 28, transport 45 | 150 / 105 / 45 | 147 |
+| Prices | attractions 40, drinks 47, everyday 29, meals 66, snacks_desserts 45, souvenirs 28, transport 45 | 150 / 105 / 45 | 146 |
 
 ## Top sources by item count
 
@@ -107,7 +107,6 @@ Heritage questions cite the government dataset that contains the full fact recor
 - **taipei-p-0247** · Museum-linked gift-shop web catalogue. Reconfirm physical shop stock and register price.
 - **taipei-p-0248** · Museum-linked gift-shop web catalogue. Reconfirm physical shop stock and register price.
 - **taipei-p-0249** · Museum-linked gift-shop web catalogue. Reconfirm physical shop stock and register price.
-- **taipei-p-0263** · Current tariff verified. Recheck opening status and availability before publishing because of planned renovations.
 - **taipei-p-0264** · Current tariff verified. Recheck opening status and availability before publishing because of planned renovations.
 - **taipei-p-0276** · Museum-linked gift-shop web catalogue. Reconfirm physical shop stock and register price.
 - **taipei-p-0277** · Museum-linked gift-shop web catalogue. Reconfirm physical shop stock and register price.
@@ -120,6 +119,8 @@ Heritage questions cite the government dataset that contains the full fact recor
 
 ## Open review work
 
-Of 357 sources, 247 have a dated Wayback snapshot. The other 110 record the capture failure. Catalogue rows marked unsure need shelf-price and availability checks at the named branch. Recheck volatile fares and tariffs before loading the data.
+Of 356 sources, 246 have a dated Wayback snapshot. The other 110 record the capture failure. Catalogue rows marked unsure need shelf-price and availability checks at the named branch. Recheck volatile fares and tariffs before loading the data.
 
 The checker reports same-place similarity candidates. Most stem from shared menu or fare wording. Related heritage, public-art and vocabulary prompts still need editorial review, including uniqueness of the underlying fact. All choices are multiple choice.
+
+A comparison against the original pool seed replaced four matching records with distinct questions and standard tariffs.
