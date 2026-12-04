@@ -4,53 +4,56 @@ Senado Square (議事亭前地), **22.193683, 113.53989**, was confirmed by a re
 
 | Type | Items | Within 1.5 km | Difficulty 1 / 2 / 3 |
 | --- | ---: | ---: | --- |
-| Questions | 191 | 157/191 (82.2%) | 86 / 76 / 29 |
-| Guess the price | 59 | 37/59 (62.7%) | 21 / 29 / 9 |
-| Total | 250 | 194/250 (77.6%) | 107 / 105 / 38 |
+| Questions | 386 | 310/386 (80.3%) | 152 / 187 / 47 |
+| Guess the price | 114 | 63/114 (55.3%) | 46 / 48 / 20 |
+| Total | 500 | 373/500 (74.6%) | 198 / 235 / 67 |
 
 ## Question categories
 
 | Category | Items | Share |
 | --- | ---: | ---: |
-| `architecture` | 33 | 17.3% |
-| `customs` | 1 | 0.5% |
-| `history` | 17 | 8.9% |
-| `language` | 140 | 73.3% |
+| `architecture` | 33 | 8.5% |
+| `customs` | 46 | 11.9% |
+| `food` | 105 | 27.2% |
+| `history` | 17 | 4.4% |
+| `language` | 140 | 36.3% |
+| `nature` | 45 | 11.7% |
 
 ## Price categories
 
 | Category | Items | Share |
 | --- | ---: | ---: |
-| `attractions` | 8 | 13.6% |
-| `everyday` | 10 | 16.9% |
-| `meals` | 17 | 28.8% |
-| `snacks_desserts` | 14 | 23.7% |
-| `transport` | 10 | 16.9% |
+| `attractions` | 25 | 21.9% |
+| `drinks` | 11 | 9.6% |
+| `everyday` | 20 | 17.5% |
+| `meals` | 26 | 22.8% |
+| `snacks_desserts` | 22 | 19.3% |
+| `transport` | 10 | 8.8% |
 
 ## Top 20 sources
 
 | Source | Items |
 | --- | ---: |
 | [Macao Street and Door Number Enquiry System](https://webmap.gis.gov.mo/AddressSearch/chn/) | 140 |
-| [Official Statistics Summary](https://www.amcm.gov.mo/en/research-statistics/statistics-page/official-statistics-summary-page) | 59 |
-| [A Lorcha restaurant menu and address](https://www.alorcha.com/en/restaurantmenu/) | 10 |
+| [Official Statistics Summary](https://www.amcm.gov.mo/en/research-statistics/statistics-page/official-statistics-summary-page) | 114 |
+| [Macao Gastronomy – Macanese Cuisine Database](https://www.gastronomy.gov.mo/) | 105 |
+| [Macanese Library family recipes](https://www2.utm.edu.mo/macanese-cuisine-database/recipes/families.html) | 87 |
+| [2026 List of Protected Ancient and Valuable Trees](https://bo.dsaj.gov.mo/bo/i/2026/01/despce_cn.asp) | 42 |
+| [Macao University of Tourism recipes](https://www2.utm.edu.mo/macanese-cuisine-database/recipes/ift.html) | 11 |
 | [A Lorcha restaurant menu](https://alorcha.com/files/8215/1913/1124/menu2018.pdf) | 10 |
+| [A Lorcha restaurant menu and address](https://www.alorcha.com/en/restaurantmenu/) | 10 |
 | [Mesa à la carte menu](https://assets.sjmresorts.com/2026-03/glp-mesa-a-la-carte-menu-260113-517932bc.pdf) | 10 |
 | [Mesa at Grand Lisboa Palace](https://www.grandlisboapalace.com/en/restaurants-n-bars/mesa) | 10 |
+| [Lai Heen à la carte menu](https://img.galaxymacau.com/2026-09/Lai%20Heen_ALC%20Menu_1001.pdf) | 10 |
+| [Lai Heen at Galaxy Macau](https://www.galaxymacau.com/dining/restaurants/lai-heen/) | 10 |
 | [Hong Kong (Sheung Wan) and Macau (Taipa) fares](https://www.cotaiwaterjet.com/ferry-schedule/hongkong-macau-taipa.html) | 10 |
 | [Postal service charges](https://www.ctt.gov.mo/macaupost/Contents/CorresPostage.aspx?lang=en-us) | 10 |
-| [Red 8 à la carte menu](https://owsc.wynnresortsmacau.com/dining/wm-red-8-a-la-carte-menu-260824.pdf) | 9 |
-| [Red 8 at Wynn Macau](https://www.wynnresortsmacau.com/en/wynn-macau/dining/red-8-wm) | 9 |
-| [Observation Deck ticket prices](https://www.macautower.com.mo/en/entertainment/observation-deck/) | 8 |
-| [Ruins of St. Paul’s](https://www.wh.gov.mo/en/site/detail/18) | 6 |
-| [Dom Pedro V Theatre](https://www.wh.gov.mo/en/site/detail/8) | 5 |
-| [Lou Kau Mansion](https://www.wh.gov.mo/en/site/detail/16) | 5 |
-| [Former Leal Senado Building](https://www.wh.gov.mo/en/site/detail/11) | 4 |
-| [Holy House of Mercy](https://www.wh.gov.mo/en/site/detail/14) | 4 |
-| [Sir Robert Ho Tung Library](https://www.wh.gov.mo/en/site/detail/9) | 4 |
-| [Mandarin’s House](https://www.wh.gov.mo/en/site/detail/4) | 4 |
-| [Former Moorish Barracks](https://www.wh.gov.mo/en/site/detail/2) | 4 |
-| [Casa Garden](https://www.wh.gov.mo/en/site/detail/23) | 4 |
+| [99 Noodles à la carte menu](https://owsc.wynnresortsmacau.com/dining/wm-99-noodles-a-la-carte-menu-260720.pdf) | 10 |
+| [99 Noodles at Wynn Macau](https://www.wynnresortsmacau.com/en/wynn-macau/dining/99-noodles-wynn-macau) | 10 |
+| [Moonlight Noodle House, Sands Macao](https://hk.sandsmacao.com/dining/moonlight-noodle.html) | 10 |
+| [Moonlight Noodle House main menu](https://assets.sandsresortsmacao.cn/content/sandsmacao/dining/moonlight-noodle-house/moonlight-noodle-house_menu.pdf) | 10 |
+| [Postal Counter Network](https://www.ctt.gov.mo/MacauPost/Contents/BranchNetwork.aspx?lang=en-us) | 10 |
+| [Postal Packing Products](https://www.ctt.gov.mo/MacauPost/Contents/PostalPack.aspx?lang=en-US) | 10 |
 
 ## Unsure items
 
