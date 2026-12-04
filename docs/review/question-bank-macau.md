@@ -51,8 +51,8 @@ Senado Square (議事亭前地), **22.193683, 113.53989**, was confirmed by a re
 | [A Lorcha restaurant menu and address](https://www.alorcha.com/en/restaurantmenu/) | 10 |
 | [Mesa at Grand Lisboa Palace](https://www.grandlisboapalace.com/en/restaurants-n-bars/mesa) | 10 |
 | [Mesa à la carte menu](https://assets.sjmresorts.com/2026-10/glp-mesa-a-la-carte-menu-261008-4e5a257a.pdf) | 10 |
-| [Lai Heen at Galaxy Macau](https://www.galaxymacau.com/dining/restaurants/lai-heen/) | 10 |
 | [Lai Heen à la carte menu](https://img.galaxymacau.com/2026-09/Lai%20Heen_ALC%20Menu_1001.pdf) | 10 |
+| [Lai Heen at Galaxy Macau](https://www.galaxymacau.com/dining/restaurants/lai-heen/) | 10 |
 | [Postal service charges](https://www.ctt.gov.mo/macaupost/Contents/CorresPostage.aspx?lang=en-us) | 10 |
 | [99 Noodles at Wynn Macau](https://www.wynnresortsmacau.com/en/wynn-macau/dining/99-noodles-wynn-macau) | 10 |
 | [99 Noodles à la carte menu](https://owsc.wynnresortsmacau.com/dining/wm-99-noodles-a-la-carte-menu-260720.pdf) | 10 |
@@ -85,6 +85,7 @@ Senado Square (議事亭前地), **22.193683, 113.53989**, was confirmed by a re
 Prices are listed in patacas and converted using the Monetary Authority of Macao’s October 2026 period-end rate of MOP 8.0798 per USD.
 
 The December 4 batch is a draft for review. Public outdoor pins reuse documented HL-Q1 approaches or use separately mapped named pedestrian features. Archive attempts without a saved snapshot are recorded in `sources.csv`.
+
 
 The question bank includes 108 Portuguese street-sign and place-name items, 25 Macanese Patuá items and seven Macao Cantonese items. All 700 questions use four bilingual choices, with 175 correct answers in each position. Questions and prices each use the 50% / 35% / 15% difficulty split.
 
