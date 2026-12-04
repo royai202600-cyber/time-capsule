@@ -248,3 +248,7 @@ Done: `d92f13f`, green CI 42366748860 on `b7b02b5`. Roy verified actual iPhone E
 - City Orienteering private-hunt art: Roy approved the park quest template. PR #115 now includes all six [quest templates](../design/art/_checks/private-hunt-quest-templates-review.png) for review. The new `oldStreet` key needs backend allowlist support. The brass Passport stamp and park cover still await approval.
 
 - Roy approved all six quest templates, the Passport stamp and the park hunt cover in PR #115 at `bfdde0e`.
+
+### Private hunt quota — 2026-12-04
+
+Roy requested five unfinished private hunts per organizer. Backend and mobile changes are ready for release verification in `codex/private-hunt-quota`, with held migration `20261204030311`.

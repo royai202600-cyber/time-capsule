@@ -50,7 +50,7 @@ export type Review = {
 
 /** The limits in "Rules and safety"; the server enforces them too. */
 export const LIMITS = {
-  quests: 30, participants: 500, unfinishedHunts: 3,
+  quests: 30, participants: 500, unfinishedHunts: 5,
   name: 60, description: 500, answer: 80, choices: 6, points: 999, catches: 20,
 } as const;
 
