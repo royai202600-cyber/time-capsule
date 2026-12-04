@@ -12,7 +12,7 @@ const Context = createContext<Value>({
   language: "zh",
   setLanguage: () => {},
   t: (k) => k,
-  refreshStrings: () => {},
+  refreshStrings: () => { },
 });
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [, setRevision] = useState(0);

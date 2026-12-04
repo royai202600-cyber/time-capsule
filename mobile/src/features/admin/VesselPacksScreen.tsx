@@ -29,6 +29,7 @@ import {
   Pill,
   useLoad,
 } from "./ui";
+import { SpawnWindowFields, validSpawnDates } from "./SpawnEditor";
 import { packText } from "./packStrings";
 
 export default function VesselPacksScreen() {
@@ -125,7 +126,7 @@ function IdeaDetail({ idea, reload }: { idea: Idea; reload: () => void }) {
       idea.name_en +
       " · " +
       idea.tier,
-    idea.description,
+    idea[language === "zh" ? "description_zh" : "description_en"],
     idea.reference_url,
     "Opening: " + idea.opening + "; idle: " + idea.idle,
     "Make the closed assembled illustration first. Isolate aligned parts from that image on one 1024 px canvas. Record measured pivots, mouth and baseY. Make classic pack files using docs/fixtures/classic-mixtape as the format: assembled.webp, layer-<name>.webp, motion.json, crack.webp, preview-40.webp and preview-120.webp. Check the closed stack, idle and opening at phone size.",
@@ -135,12 +136,19 @@ function IdeaDetail({ idea, reload }: { idea: Idea; reload: () => void }) {
       <Text>
         {idea.name_zh} / {idea.name_en}
       </Text>
-      <Text>{idea.description}</Text>
+      <Text>
+        {idea[language === "zh" ? "description_zh" : "description_en"]}
+      </Text>
       <Text
+        style={{
+          fontSize: 12,
+          textDecorationLine: "underline",
+          alignSelf: "flex-start",
+        }}
         accessibilityRole="link"
         onPress={() => void Linking.openURL(idea.reference_url)}
       >
-        {idea.reference_url}
+        {t.reference}
       </Text>
       <Pill label={idea.kind + " · " + idea.tier} />
       {idea.done && <Pill label={t.done} />}
@@ -179,17 +187,15 @@ function Review({
 }) {
   const { language } = useLanguage(),
     t = packText[language],
-    { role } = useAdmin(),
+    { role, cities } = useAdmin(),
     preview = useLoad(() => packFiles(p), [p.id]);
   const [note, setNote] = useState(""),
     [kind, setKind] = useState<"spawn" | "landmark" | "shop">("spawn"),
     [price, setPrice] = useState("20");
   const [tier, setTier] = useState(idea.tier === "earned" ? "rare" : idea.tier),
-    [regions, setRegions] = useState(idea.region);
-  const [fromHour, setFromHour] = useState(""),
-    [toHour, setToHour] = useState(""),
-    [fromDate, setFromDate] = useState(""),
-    [toDate, setToDate] = useState("");
+    [regions, setRegions] = useState([idea.region]);
+  const [hours, setHours] = useState<[number, number] | null>(null);
+  const [dates, setDates] = useState<[string, string] | null>(null);
   const landmarks = useLoad(
     async () =>
       kind === "landmark"
@@ -291,30 +297,36 @@ function Review({
                       label,
                     }))}
                   />
-                  <Field
-                    label={t.regions}
-                    value={regions}
-                    onChangeText={setRegions}
-                  />
-                  <Field
-                    label={t.fromHour}
-                    value={fromHour}
-                    onChangeText={setFromHour}
-                  />
-                  <Field
-                    label={t.toHour}
-                    value={toHour}
-                    onChangeText={setToHour}
-                  />
-                  <Field
-                    label={t.fromDate}
-                    value={fromDate}
-                    onChangeText={setFromDate}
-                  />
-                  <Field
-                    label={t.toDate}
-                    value={toDate}
-                    onChangeText={setToDate}
+                  <Text>{t.regions}</Text>
+                  <View
+                    style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}
+                  >
+                    {cities.map((city) => (
+                      <Choice
+                        key={city.id}
+                        value={regions.includes(city.id) ? city.id : ""}
+                        options={[
+                          {
+                            value: city.id,
+                            label:
+                              language === "zh" ? city.name_zh : city.name_en,
+                          },
+                        ]}
+                        onChange={() =>
+                          setRegions((current) =>
+                            current.includes(city.id)
+                              ? current.filter((id) => id !== city.id)
+                              : [...current, city.id],
+                          )
+                        }
+                      />
+                    ))}
+                  </View>
+                  <SpawnWindowFields
+                    hours={hours}
+                    dates={dates}
+                    setHours={setHours}
+                    setDates={setDates}
                   />
                 </>
               ) : kind === "shop" ? (
@@ -331,19 +343,24 @@ function Review({
               )}
               <AButton
                 title={t.publish}
-                disabled={busy || (kind === "landmark" && !landmark)}
+                disabled={
+                  busy ||
+                  (kind === "landmark" && !landmark) ||
+                  (kind === "spawn" &&
+                    (!regions.length || !validSpawnDates(dates)))
+                }
                 onPress={() =>
                   void run(() =>
                     publishPack(p, {
                       kind,
                       tier,
-                      regions: regions.split(",").map((r) => r.trim()),
+                      regions,
                       price: Number(price),
                       landmark,
-                      fromHour: fromHour || null,
-                      toHour: toHour || null,
-                      fromDate: fromDate || null,
-                      toDate: toDate || null,
+                      fromHour: hours?.[0] ?? null,
+                      toHour: hours?.[1] ?? null,
+                      fromDate: dates?.[0] ?? null,
+                      toDate: dates?.[1] ?? null,
                     }),
                   )
                 }

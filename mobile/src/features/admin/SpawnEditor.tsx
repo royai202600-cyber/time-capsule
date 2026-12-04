@@ -94,6 +94,38 @@ function Labelled({ label, children }: { label: string; children: React.ReactNod
   </View>;
 }
 
+export const validSpawnDates = (dates: [string, string] | null) => !dates || dates.every((d) => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d));
+
+export function SpawnWindowFields({ hours, dates, setHours, setDates, defaultHours, defaultDates }: {
+  hours: [number, number] | null;
+  dates: [string, string] | null;
+  setHours: (hours: [number, number] | null) => void;
+  setDates: (dates: [string, string] | null) => void;
+  defaultHours?: [number, number] | null;
+  defaultDates?: [string, string] | null;
+}) {
+  const a = useAdminText();
+  const hour = (h: number) => `${h}:00`;
+  return <>
+    <Labelled label={a.ed.hoursLabel}>
+      <Choice value={hours ? "set" : "any"} onChange={(v) => setHours(v === "set" ? defaultHours ?? [18, 23] : null)} options={[{ value: "any", label: a.allDay }, { value: "set", label: `${a.ed.from}…${a.ed.to}` }]} />
+      {hours && <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "center" }}>
+        <Stepper label={a.ed.from} value={hours[0]} min={0} max={23} format={hour} onChange={(v) => setHours([v, hours[1]])} />
+        <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>–</Text>
+        <Stepper label={a.ed.to} value={hours[1]} min={0} max={23} format={(h) => `${h}:59`} onChange={(v) => setHours([hours[0], v])} />
+      </View>}
+    </Labelled>
+    <Labelled label={a.ed.datesLabel}>
+      <Choice value={dates ? "set" : "any"} onChange={(v) => setDates(v === "set" ? defaultDates ?? ["01-01", "01-31"] : null)} options={[{ value: "any", label: a.allYear }, { value: "set", label: `${a.ed.from}…${a.ed.to}` }]} />
+      {dates && <View style={{ flexDirection: "row", gap: spacing.md }}>
+        <View style={{ flex: 1 }}><Field label={a.ed.from} hint="MM-DD" value={dates[0]} onChangeText={(v) => setDates([v, dates[1]])} maxLength={5} /></View>
+        <View style={{ flex: 1 }}><Field label={a.ed.to} hint="MM-DD" value={dates[1]} onChangeText={(v) => setDates([dates[0], v])} maxLength={5} /></View>
+      </View>}
+      {!validSpawnDates(dates) && <Notice tone="warn" text={a.error.bad_rule} />}
+    </Labelled>
+  </>;
+}
+
 /** A vessel's rules. They apply everywhere it appears. */
 export function RuleSheet({ rule, cities, onClose, onSaved }: { rule: SpawnRule; cities: Region[]; onClose: () => void; onSaved: () => void }) {
   const a = useAdminText();
@@ -102,11 +134,11 @@ export function RuleSheet({ rule, cities, onClose, onSaved }: { rule: SpawnRule;
   const [habitat, setHabitat] = useState<Habitat | "any">(rule.habitat ?? "any");
   const [hours, setHours] = useState<[number, number] | null>(rule.hours);
   const [dates, setDates] = useState<[string, string] | null>(rule.dates);
-  const datesOk = !dates || dates.every((d) => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d));
+  const datesOk = validSpawnDates(dates);
   const change: SpawnChange = { call: "rule", vessel: rule.vessel, rarity, habitat: habitat === "any" ? null : habitat,
     // The whole day is the same as no window.
     hours: hours && !(hours[0] === 0 && hours[1] === 23) ? hours : null, dates: datesOk ? dates : rule.dates };
-  const hour = (h: number) => `${h}:00`;
+
   return <ChangeSheet title={a.ed.rules(vesselName(rule.vessel, language))} change={change} cities={cities} invalid={!datesOk} onClose={onClose} onSaved={onSaved}>
     <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
       <VesselThumb kind={rule.vessel} size={56} />
@@ -116,22 +148,7 @@ export function RuleSheet({ rule, cities, onClose, onSaved }: { rule: SpawnRule;
     <Labelled label={a.ed.habitatLabel}>
       <Choice value={habitat} onChange={setHabitat} options={[{ value: "any" as const, label: a.ed.any }, ...HABITATS.map((h) => ({ value: h, label: a.habitat[h] }))]} />
     </Labelled>
-    <Labelled label={a.ed.hoursLabel}>
-      <Choice value={hours ? "set" : "any"} onChange={(v) => setHours(v === "set" ? rule.hours ?? [18, 23] : null)} options={[{ value: "any", label: a.allDay }, { value: "set", label: `${a.ed.from}…${a.ed.to}` }]} />
-      {hours && <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "center" }}>
-        <Stepper label={a.ed.from} value={hours[0]} min={0} max={23} format={hour} onChange={(v) => setHours([v, hours[1]])} />
-        <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>–</Text>
-        <Stepper label={a.ed.to} value={hours[1]} min={0} max={23} format={(h) => `${h}:59`} onChange={(v) => setHours([hours[0], v])} />
-      </View>}
-    </Labelled>
-    <Labelled label={a.ed.datesLabel}>
-      <Choice value={dates ? "set" : "any"} onChange={(v) => setDates(v === "set" ? rule.dates ?? ["01-01", "01-31"] : null)} options={[{ value: "any", label: a.allYear }, { value: "set", label: `${a.ed.from}…${a.ed.to}` }]} />
-      {dates && <View style={{ flexDirection: "row", gap: spacing.md }}>
-        <View style={{ flex: 1 }}><Field label={a.ed.from} hint="MM-DD" value={dates[0]} onChangeText={(v) => setDates([v, dates[1]])} maxLength={5} /></View>
-        <View style={{ flex: 1 }}><Field label={a.ed.to} hint="MM-DD" value={dates[1]} onChangeText={(v) => setDates([dates[0], v])} maxLength={5} /></View>
-      </View>}
-      {!datesOk && <Notice tone="warn" text={a.error.bad_rule} />}
-    </Labelled>
+    <SpawnWindowFields hours={hours} dates={dates} setHours={setHours} setDates={setDates} defaultHours={rule.hours} defaultDates={rule.dates} />
   </ChangeSheet>;
 }
 

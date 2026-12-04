@@ -12,7 +12,7 @@ import { useLanguage } from '../i18n';
 import { useAuth } from '../services/auth';
 
 type Variant = 'svg' | 'illustrated';
-const Context = createContext<{ revision?:number; variant: Variant; setVariant: (v: Variant) => void }>({ variant: 'illustrated', setVariant: () => {} });
+const Context = createContext<{ revision?: number; variant: Variant; setVariant: (v: Variant) => void }>({ variant: 'illustrated', setVariant: () => { } });
 export function VesselSettingsProvider({ children }: { children: React.ReactNode }) {
   const { session } = useAuth();
   const { refreshStrings } = useLanguage();
@@ -45,7 +45,11 @@ export function VesselSettingsProvider({ children }: { children: React.ReactNode
   }, [session?.user.id, refreshStrings]);
   const [variant, set] = useState<Variant>('illustrated');
   useEffect(() => { void AsyncStorage.getItem('tc-vessel-variant').then(v => { if (v === 'svg' || v === 'illustrated') set(v); }); }, []);
-  return <Context.Provider value={{ revision, variant, setVariant: v => { set(v); void AsyncStorage.setItem('tc-vessel-variant', v); } }}>{children}</Context.Provider>;
+  const setVariant = (v: Variant) => {
+    set(v);
+    void AsyncStorage.setItem('tc-vessel-variant', v);
+  };
+  return <Context.Provider value={{ revision, variant, setVariant }}>{children}</Context.Provider>;
 }
 export const useVesselSettings = () => useContext(Context);
 
@@ -177,7 +181,7 @@ function Sparkle({ t, size, at }: { t: SharedValue<number>; size: number; at: Po
   return <Animated.Image pointerEvents="none" source={fxGlint} resizeMode="contain"
     style={[{ position: 'absolute', left: at.x * size / 1024 - w / 2, top: at.y * size / 1024 - w / 2, width: w, height: w }, style]} />;
 }
-function IdleVessel({ kind, size, ready, spec }: { spec:IllustratedParts; kind: VesselKind; size: number; ready: boolean }) {
+function IdleVessel({ kind, size, ready, spec }: { spec: IllustratedParts; kind: VesselKind; size: number; ready: boolean }) {
   const t = useSharedValue(0);
   useEffect(() => {
     t.value = 0;

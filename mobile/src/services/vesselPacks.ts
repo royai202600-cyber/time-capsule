@@ -32,7 +32,8 @@ export type Idea = {
   tier: string;
   name_en: string;
   name_zh: string;
-  description: string;
+  description_zh: string;
+  description_en: string;
   reference_url: string;
   opening: string;
   idle: string;
@@ -124,7 +125,8 @@ export const sampleIdeas: Idea[] = [
     kind: "food",
     name_en: "Marble soda",
     name_zh: "彈珠汽水",
-    description: "A glass soda bottle with a marble in its neck",
+    description_zh: "瓶頸裡卡著一顆玻璃珠的汽水瓶。",
+    description_en: "A glass soda bottle with a marble in its neck",
     tier: "common",
     reference_url: "https://en.wikipedia.org/wiki/Codd-neck_bottle",
     opening: "D",
@@ -257,7 +259,8 @@ export function clearPublishedPacks(keep = new Set<string>()) {
 type Published = Pack & {
   name_zh: string;
   name_en: string;
-  description: string;
+  description_zh: string;
+  description_en: string;
   price: number;
 };
 export async function loadPublishedPacks(active: () => boolean) {
@@ -281,14 +284,15 @@ export async function loadPublishedPacks(active: () => boolean) {
     Object.assign(VESSELS, {
       [r.idea]: {
         name: { zh: r.name_zh, en: r.name_en },
-        desc: { zh: r.description, en: r.description },
+        desc: { zh: r.description_zh, en: r.description_en },
         price: r.price,
       },
     });
     for (const lang of ["zh", "en"] as const)
       Object.assign(strings[lang], {
         ["shop.vessel." + r.idea]: r[("name_" + lang) as "name_zh" | "name_en"],
-        ["shop.desc." + r.idea]: r.description,
+        ["shop.desc." + r.idea]:
+          lang === "zh" ? r.description_zh : r.description_en,
       });
   }
   return removed || loaded.length > 0;

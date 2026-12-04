@@ -42,8 +42,8 @@ export default function OverviewScreen() {
   </Page>;
 }
 
-import {MAP_BUILDER_R5} from "../../services/vesselPacks";
-import {packText} from "./packStrings";
+import { MAP_BUILDER_R5 } from "../../services/vesselPacks";
+import { packText } from "./packStrings";
 function CityCard({ city }: { city: Region }) {
   const a = useAdminText();
   const builderText = useMapBuilderText();
@@ -87,7 +87,7 @@ function CityCard({ city }: { city: Region }) {
       </View>
     </View>
     <View style={{ flexDirection: "row", gap: spacing.sm }}>
-      {MAP_BUILDER_R5&&<AButton small title={packText[language].title} onPress={()=>router.push(("/admin/vessel-packs?region="+city.id) as never)}/>}
+      {MAP_BUILDER_R5 && <AButton small title={packText[language].title} onPress={() => router.push(("/admin/vessel-packs?region=" + city.id) as never)} />}
       <AButton small title={a.openMap} onPress={() => router.push(`/admin/city/${city.id}` as any)} />
       <AButton small tone="ghost" title={a.openCapsules} onPress={() => router.push(`/admin/capsules?place=${city.id}` as any)} />
     </View>
