@@ -123,3 +123,13 @@ The activation commit removes R4's `__DEV__` condition so the explicitly request
 After testing, the original local database was restored to migration `20261122225909`; auth users, profiles, admin members and private hunts verified at zero. All Time Capsule containers were verified stopped, preserving their volume.
 
 The subsequent CLI retry succeeded and listed only `20261204012504_map_builder_r4.sql`. `db push --remote --yes --skip-vault` applied that version alone. Public types were regenerated from the hosted public schema. R4 production activation and acceptance continue from this checkpoint.
+
+### Production acceptance — 2026-12-04
+
+The CLI retry succeeded. Only migration `20261204012504` was pending and applied. Owner commit `1f6a03e1624117735d6fa466702e40dc12eabb83` regenerated public types and activated the environment-controlled production code. Vercel `dpl_B8pSoeF2dnLstixqbxZobmT27dNi` serves that exact main commit with `EXPO_PUBLIC_MAP_BUILDER_R4_BACKEND=1`.
+
+Signed-in production checks at 375 and 1440 px in Traditional Chinese and English covered the compact starter rows and source link, individual Accept and Remove, Accept all in view, Draft → Staff only → Live, status Undo, the complete go-live checklist and the Tokyo Staff-only card without an empty Landmark tag. The Tokyo fixture uploaded 34 suggestions before any acceptance, then accepted them through the admin screen. The calendar link opened Tokyo's fourteen complete days. An additional city-name edit and Activity Undo restored `Tokyo`. A transient city-list load error recovered on Retry; subsequent visits and authenticated reads succeeded.
+
+Today's Hunt opened three quests in each of Taipei, Hong Kong, Macau and Singapore in all four language/width configurations. Journey rendered the new archive. A natural blue elite opened at 14 health; a hosted transaction-and-rollback check started natural tiers 1 and 2 at 14 and 21 health. Taipei 101's production raid opened at 40 health with three lives and a 2:30 timer; English and Traditional Chinese layouts, both widths, damage, the running timer, gates and loss settlement were checked. Test-player funds were topped up solely for this check. No existing city content was edited.
+
+Cleanup removed the Tokyo city, 34 suggestions, 30 questions, 42 calendar rows and their quest snapshots, 28 test Wayposts/Landmarks, one Corrupted Capsule spot, spawn placements, 145 test Activity rows and the disposable owner account. Fifty account/reference and city checks returned zero, with the remaining question/calendar/Waypost checks also zero. The audit append-only trigger was restored within the cleanup transaction. All seven local Time Capsule containers remain stopped, preserving the original database volume.

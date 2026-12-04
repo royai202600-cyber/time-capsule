@@ -4,15 +4,52 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Animated, { Easing, type SharedValue, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { Vessel as SvgVessel } from '../Vessel';
 import { VESSEL_ART, type SvgVesselKind, type VesselKind } from '../vesselArt';
-import { fxGlint, vesselParts, type ArtLayer, type IdleMotion, type OpenKey, type Point } from '../art/manifest';
+import { fxGlint, vesselParts, type IllustratedParts, type ArtLayer, type IdleMotion, type OpenKey, type Point } from '../art/manifest';
 import { useReducedMotion } from '../useReducedMotion';
 
+import { clearPublishedPacks, loadPublishedPacks, onPackChange, MAP_BUILDER_R5_BACKEND } from '../services/vesselPacks';
+import { useLanguage } from '../i18n';
+import { useAuth } from '../services/auth';
+
 type Variant = 'svg' | 'illustrated';
-const Context = createContext<{ variant: Variant; setVariant: (v: Variant) => void }>({ variant: 'illustrated', setVariant: () => {} });
+const Context = createContext<{ revision?: number; variant: Variant; setVariant: (v: Variant) => void }>({ variant: 'illustrated', setVariant: () => { } });
 export function VesselSettingsProvider({ children }: { children: React.ReactNode }) {
+  const { session } = useAuth();
+  const { refreshStrings } = useLanguage();
+  const [revision, refresh] = useState(0);
+  useEffect(() => {
+    if (!MAP_BUILDER_R5_BACKEND) return;
+    const refreshViews = () => {
+      refresh(n => n + 1);
+      refreshStrings();
+    };
+    if (!session?.user.id) {
+      if (clearPublishedPacks()) refreshViews();
+      return;
+    }
+    let active = true;
+    let sequence = 0;
+    const load = async () => {
+      const current = ++sequence;
+      const changed = await loadPublishedPacks(() => active && sequence === current).catch(() => false);
+      if (active && changed) refreshViews();
+    };
+    const unsubscribe = onPackChange(load);
+    void load();
+    const timer = setInterval(load, 60000);
+    return () => {
+      active = false;
+      unsubscribe();
+      clearInterval(timer);
+    };
+  }, [session?.user.id, refreshStrings]);
   const [variant, set] = useState<Variant>('illustrated');
   useEffect(() => { void AsyncStorage.getItem('tc-vessel-variant').then(v => { if (v === 'svg' || v === 'illustrated') set(v); }); }, []);
-  return <Context.Provider value={{ variant, setVariant: v => { set(v); void AsyncStorage.setItem('tc-vessel-variant', v); } }}>{children}</Context.Provider>;
+  const setVariant = (v: Variant) => {
+    set(v);
+    void AsyncStorage.setItem('tc-vessel-variant', v);
+  };
+  return <Context.Provider value={{ revision, variant, setVariant }}>{children}</Context.Provider>;
 }
 export const useVesselSettings = () => useContext(Context);
 
@@ -144,8 +181,7 @@ function Sparkle({ t, size, at }: { t: SharedValue<number>; size: number; at: Po
   return <Animated.Image pointerEvents="none" source={fxGlint} resizeMode="contain"
     style={[{ position: 'absolute', left: at.x * size / 1024 - w / 2, top: at.y * size / 1024 - w / 2, width: w, height: w }, style]} />;
 }
-function IdleVessel({ kind, size, ready }: { kind: VesselKind; size: number; ready: boolean }) {
-  const spec = vesselParts[kind];
+function IdleVessel({ kind, size, ready, spec }: { spec: IllustratedParts; kind: VesselKind; size: number; ready: boolean }) {
   const t = useSharedValue(0);
   useEffect(() => {
     t.value = 0;
@@ -167,17 +203,17 @@ function IdleVessel({ kind, size, ready }: { kind: VesselKind; size: number; rea
     </IdlePart>
   </View>;
 }
-export function Vessel({ kind, size = 180, lidLift, contentSway, mode, ready = false, idle = false }: {
-  kind: VesselKind; size?: number; lidLift?: SharedValue<number>; contentSway?: SharedValue<number>; mode?: Variant; ready?: boolean;
+export function Vessel({ kind, size = 180, lidLift, contentSway, mode, preview, ready = false, idle = false }: {
+  preview?: IllustratedParts; kind: VesselKind; size?: number; lidLift?: SharedValue<number>; contentSway?: SharedValue<number>; mode?: Variant; ready?: boolean;
   /** Gentle resting loop. Pass true only for the visible/active vessel; ignored with Reduce Motion or lidLift. */
   idle?: boolean;
 }) {
   const { variant } = useVesselSettings();
   const reduced = useReducedMotion();
-  const spec = vesselParts[kind];
+  const spec = preview ?? vesselParts[kind] ?? vesselParts.bottle;
   // Only the original 7 vessels have SVG drawings; others always use the illustrated art.
-  if ((mode ?? variant) === 'svg' && kind in VESSEL_ART) return <SvgVessel kind={kind as SvgVesselKind} size={size} lidLift={lidLift} contentSway={contentSway} />;
-  if (!lidLift && idle && !reduced) return <IdleVessel kind={kind} size={size} ready={ready} />;
+  if (!preview && (mode ?? variant) === 'svg' && kind in VESSEL_ART) return <SvgVessel kind={kind as SvgVesselKind} size={size} lidLift={lidLift} contentSway={contentSway} />;
+  if (!lidLift && idle && !reduced) return <IdleVessel spec={spec} kind={kind} size={size} ready={ready} />;
   const pulse = ready && spec.readyPulse ? spec.layers.find(l => l.name === spec.readyPulse) : undefined;
   if (!lidLift) return pulse
     ? <View style={{ width: size, height: size }}><ReadyPulse source={pulse.source} size={size} /><Image source={spec.assembled} style={{ width: size, height: size }} resizeMode="contain" accessibilityLabel={kind} /></View>

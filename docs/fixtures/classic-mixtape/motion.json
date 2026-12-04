@@ -1,0 +1,104 @@
+{
+  "opening": "F",
+  "idleMs": 4000,
+  "idle": [
+    {
+      "type": "bob",
+      "amount": 0.03
+    }
+  ],
+  "mouth": {
+    "x": 490,
+    "y": 451
+  },
+  "baseY": 900,
+  "sparkle": {
+    "x": 266,
+    "y": 402
+  },
+  "glint": "glint.webp",
+  "layers": [
+    {
+      "name": "case",
+      "role": "static"
+    },
+    {
+      "name": "cassette",
+      "role": "slide",
+      "open": [
+        {
+          "at": 0,
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "opacity": 1
+        },
+        {
+          "at": 1,
+          "y": -0.55,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "name": "reel-left",
+      "role": "slide",
+      "pivot": {
+        "x": 344,
+        "y": 663
+      },
+      "open": [
+        {
+          "at": 0,
+          "y": 0,
+          "opacity": 1
+        },
+        {
+          "at": 1,
+          "y": -0.55,
+          "opacity": 0
+        }
+      ],
+      "idle": [
+        {
+          "type": "spin",
+          "pivot": {
+            "x": 344,
+            "y": 663
+          },
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "name": "reel-right",
+      "role": "slide",
+      "pivot": {
+        "x": 605,
+        "y": 663
+      },
+      "open": [
+        {
+          "at": 0,
+          "y": 0,
+          "opacity": 1
+        },
+        {
+          "at": 1,
+          "y": -0.55,
+          "opacity": 0
+        }
+      ],
+      "idle": [
+        {
+          "type": "spin",
+          "pivot": {
+            "x": 605,
+            "y": 663
+          },
+          "turns": 1
+        }
+      ]
+    }
+  ]
+}
