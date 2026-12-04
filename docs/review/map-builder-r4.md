@@ -1,5 +1,15 @@
 # Map Builder R4 · Cities and starter packs
 
+## Combined archive for release
+
+The single-archive client uses a candidate built on December 4, 2026 from the December 3 Protomaps daily build. Each of the ten committed OSM outlines was buffered separately by 500 m using PostGIS geography. Their union was supplied to `pmtiles extract --region`. [Source archive](https://build.protomaps.com/20261203.pmtiles)
+
+| File | Bytes | Zooms | SHA-256 |
+|---|---:|---|---|
+| `time-capsule-cities-20261203.pmtiles` | 279,572,298 | 0–15 | `e912000487f8e2878faea9a5f7833da70a93bbf0cb3ca7b12d61bc3984779618` |
+
+`pmtiles verify` passed. A read-only production query found 586 live or published locations in Hong Kong, 363 in Macau, 1,245 in Singapore and 1,716 in Taipei. All 3,910 were covered by the buffered geometry, including the six retained Singapore records listed below. Reading the resulting archive at every one of the 387 distinct tile addresses used by those locations across zooms 0–15 returned nonempty vector tile data.
+
 ## Final screen review
 
 The starter rows use a hairline separator, an inline Source link and adjacent Accept and Remove controls. Each viewport check imported the 34-item Tokyo fixture and exercised both buttons. The Tokyo card used a staff-only city response with empty Landmark names in both languages. The card retained its staff chip and omitted the Landmark tag.
@@ -95,3 +105,7 @@ The local Tokyo flow imported the 34 suggestions, accepted the Landmark, undid i
 Each held migration passed alone on a disposable local database. Both local and hosted PostgreSQL ran all three together in R4 → R5 → R6 order in a transaction ending in `ROLLBACK`. The production baseline was migration `20261204011150`. The checks exercised real nearby spawns and compared their elite tiers with #240, filled nine three-quest hunt dates from a pool with eight eligible items of one type, and confirmed a reused item acquired a fresh quest snapshot. All eight older Undo function bodies were preserved. All 29 historical action/target combinations, plus unrecorded action literals in the dispatchers, were routed to the original entry point using a savepoint probe. A subsequent hosted read found zero held migration versions, release RPCs or vessel-pack buckets. The combined test is in draft #238 at `supabase/tests/map_builder_r456_rollback.sql`.
 
 The original local database was restored at migration `20261122225909` with zero auth users. All seven Time Capsule containers were verified stopped, and the original Docker volume was preserved.
+
+### R2 upload verification — 2026-12-04
+
+Uploaded `time-capsule-cities-20261203.pmtiles` through Cloudflare’s native Chrome file picker. Public range reads returned HTTP 206, the full size 279,572,298 bytes, and CORS headers. Downloading the full public object reproduced SHA-256 `e912000487f8e2878faea9a5f7833da70a93bbf0cb3ca7b12d61bc3984779618`. Public URL https://pub-be241edeef89474b860a7180130c5daa.r2.dev/time-capsule-cities-20261203.pmtiles. The previous `sea-cities.pmtiles` object remains available for rollback.
