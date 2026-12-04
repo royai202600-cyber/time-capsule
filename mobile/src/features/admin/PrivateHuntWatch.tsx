@@ -208,16 +208,20 @@ function Detail({ id }: { id: string }) {
         </>
       )}
       {can(role, "queue") && (
-        <AButton
-          disabled={busy}
-          title={h.hidden ? t.show : t.hide}
-          onPress={() =>
-            void run(async () => {
-              await watch.visibility(id, !h.hidden);
-              d.reload();
-            })
-          }
-        />
+        <View style={{ alignSelf: "flex-start" }}>
+          <AButton
+            small
+            tone="ghost"
+            disabled={busy}
+            title={h.hidden ? t.show : t.hide}
+            onPress={() =>
+              void run(async () => {
+                await watch.visibility(id, !h.hidden);
+                d.reload();
+              })
+            }
+          />
+        </View>
       )}
       {!!error && <Text accessibilityRole="alert">{error}</Text>}
     </Card>
