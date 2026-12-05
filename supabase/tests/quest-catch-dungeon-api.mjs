@@ -18,7 +18,7 @@ const ok = ({ data, error }) => {
 };
 const rpc = async (user, name, args) => ok(await user.rpc(name, args));
 const refuses = async (user, name, args, message) => assert.equal((await user.rpc(name, args)).error?.message, message);
-const sql = (statement) => execFileSync('docker', ['exec', 'supabase_db_time-capsule', 'psql', '-U', 'postgres',
+const sql = (statement) => execFileSync('docker', ['exec', 'supabase_db_time-capsule', 'psql', '-U', 'supabase_admin',
   '-d', 'postgres', '-At', '-v', 'ON_ERROR_STOP=1', '-c', statement], { encoding: 'utf8' }).trim();
 
 async function signIn(name) {
@@ -68,7 +68,7 @@ try {
   capsule = await rpc(owner.api, 'send_capsule', {
     p_recipient: player.id, p_vessel: 'dome', p_message: 'Dungeon JWT letter', p_hint: '',
     p_open_at: new Date(Date.now() + 3_600_000).toISOString(),
-    p_route: [{ ...where, type: 'arrive' }, { ...where, type: 'catch' }],
+    p_route: [{ ...where, type: 'arrive' }, { ...where, type: 'catch', catch_count: 3 }],
   });
   const [routeArrive, routeCatch] = await rpc(player.api, 'route_progress', { p_capsule: capsule });
   await rpc(player.api, 'route_attempt', { p_capsule: capsule, p_payload: { ...at, quest_id: routeArrive.quest_id } });
