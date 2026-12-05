@@ -82,8 +82,11 @@ export const crackOverlays: Record<string, ImageSourcePropType> = {
   "egg-tart": require('../../../public/art/game/cracks/egg-tart.webp'),
   "rooster": require('../../../public/art/game/cracks/rooster.webp'),
   "pedicab": require('../../../public/art/game/cracks/pedicab.webp'),
-  "north-gate": require('../../../public/art/game/cracks/north-gate.webp'),
+  "tanghulu": require('../../../public/art/game/cracks/tanghulu.webp'),
+  "opera-mask": require('../../../public/art/game/cracks/opera-mask.webp'),
+  "cloisonne-vase": require('../../../public/art/game/cracks/cloisonne-vase.webp'),
   "landmark-keepsake": require('../../../public/art/game/cracks/landmark-keepsake.webp'),
+  "north-gate": require('../../../public/art/game/cracks/north-gate.webp'),
   "durian": require('../../../public/art/game/cracks/durian.webp'),
   "lighthouse": require('../../../public/art/game/cracks/lighthouse.webp'),
 };

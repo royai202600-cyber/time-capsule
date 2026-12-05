@@ -14,6 +14,7 @@ export type VesselKind = 'dome' | 'bottle' | 'envelope' | 'tin' | 'lantern' | 'm
   | 'tiffin' | 'kamcheng' | 'orchid'
   | 'egg-tart' | 'rooster' | 'pedicab'
   | 'north-gate' | 'durian' | 'lighthouse'
+  | 'tanghulu' | 'opera-mask' | 'cloisonne-vase'
   // Map builder R2: the default Landmark reward
   | 'landmark-keepsake';
 /** The original 7 vessels, which also have SVG drawings. */
