@@ -12,6 +12,8 @@ import { C, radii, sans, serif, spacing } from "../../theme";
 import { useAdmin } from "./AdminShell";
 import { sayError, useHuntLoopText, type Say } from "./huntLoopStrings";
 import { AButton, Card, Choice, Empty, Failed, Field, Loading, Notice, Pill, Sheet, type Tone } from "./ui";
+import { MAP_BUILDER_R6 } from "../../services/adminWatch";
+import { useWatchText } from "./watchStrings";
 
 const FILTERS: PoolFilter[] = ["all", "draft", "published", "hidden", "needs_recheck"];
 const STATUS_TONE: Record<PoolStatus, Tone> = { draft: "muted", published: "blue", hidden: "plum" };
@@ -50,25 +52,33 @@ export function QuestionPool({ city }: { city: string }) {
       {mayEdit && <AButton small title={`+ ${h.add}`} onPress={() => setOpen("new")} />}
     </View>
     {failed ? <Failed onRetry={() => void load()} /> : !items ? <Loading /> : !items.length ? <Empty text={h.empty} /> : <View style={{ gap: spacing.sm }}>
-      {items.map((e) => <Card key={e.id} onPress={() => setOpen(e)} label={zh ? e.prompt_zh : e.prompt_en} style={{ gap: 6 }}>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-          <Pill tone={e.type === "price" ? "brass" : "blue"} label={h.type[e.type]} />
-          <Pill tone={STATUS_TONE[e.status]} label={h.status[e.status]} />
-          {e.needs_recheck && <Pill tone="wax" label={h.recheck} />}
-          {e.outside_coverage && <Pill label={h.outsideMap} />}
-        </View>
-        <Text style={{ fontFamily: serif, fontSize: 16, lineHeight: 23, color: C.ink }}>{zh ? e.prompt_zh : e.prompt_en}</Text>
-        <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>
-          📍 {zh ? e.place_zh : e.place_en} · {e.uses.length ? h.usedIn(e.uses.length) : h.unused}
-        </Text>
-        {!hasPlace(e) && <Text style={{ fontFamily: sans, fontSize: 12, color: C.wax }}>{h.noPlace}</Text>}
-        {e.status === "hidden" && !!e.hidden_reason && <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{h.hiddenWhy(e.hidden_reason)}</Text>}
-      </Card>)}
+      {items.map((e) => <PoolCard key={e.id} entry={e} onPress={() => setOpen(e)} />)}
       {cursor && <View style={{ alignItems: "center" }}><AButton small tone="ghost" title={h.more} onPress={() => void load(true)} /></View>}
     </View>}
     {open && <PoolSheet city={city} entry={open === "new" ? null : open} mayEdit={mayEdit} onClose={() => setOpen(null)}
       onSaved={saved} />}
   </View>;
+}
+
+/** One question as a list card: its type and status, the question, and where it is and how often it's used. */
+export function PoolCard({ entry: e, city, onPress }: { entry: PoolEntry; city?: string; onPress: () => void }) {
+  const h = useHuntLoopText();
+  const zh = useLanguage().language === "zh";
+  return <Card onPress={onPress} label={zh ? e.prompt_zh : e.prompt_en} style={{ gap: 6 }}>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+      {!!city && <Pill tone="ink" label={city} />}
+      <Pill tone={e.type === "price" ? "brass" : "blue"} label={h.type[e.type]} />
+      <Pill tone={STATUS_TONE[e.status]} label={h.status[e.status]} />
+      {e.needs_recheck && <Pill tone="wax" label={h.recheck} />}
+      {e.outside_coverage && <Pill label={h.outsideMap} />}
+    </View>
+    <Text style={{ fontFamily: serif, fontSize: 16, lineHeight: 23, color: C.ink }}>{zh ? e.prompt_zh : e.prompt_en}</Text>
+    <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>
+      📍 {zh ? e.place_zh : e.place_en} · {e.uses.length ? h.usedIn(e.uses.length) : h.unused}
+    </Text>
+    {!hasPlace(e) && <Text style={{ fontFamily: sans, fontSize: 12, color: C.wax }}>{h.noPlace}</Text>}
+    {e.status === "hidden" && !!e.hidden_reason && <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{h.hiddenWhy(e.hidden_reason)}</Text>}
+  </Card>;
 }
 
 const where = (e: { location_lat: number | null; location_lng: number | null }) => e.location_lat == null ? "" : `${e.location_lat}, ${e.location_lng}`;
@@ -78,8 +88,6 @@ const parseWhere = (v: string) => {
 };
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
-import { MAP_BUILDER_R6 } from "../../services/adminWatch";
-import { useWatchText } from "./watchStrings";
 export function PoolSheet({ city, entry, mayEdit, onClose, onSaved, seed }: {
   seed?: Pick<PoolSave, "location_lat" | "location_lng" | "place_zh" | "place_en">; city: string; entry: PoolEntry | null; mayEdit: boolean; onClose: () => void; onSaved: (e: PoolResult) => void;
 }) {
@@ -154,7 +162,13 @@ export function PoolSheet({ city, entry, mayEdit, onClose, onSaved, seed }: {
       <Pill label={entry.uses.length ? h.usedIn(entry.uses.length) : h.unused} />
       {entry.outside_coverage && <Pill label={h.outsideMap} />}
     </View>}
-    {MAP_BUILDER_R6 && !!entry?.uses.length && <View><Text>{t.used}</Text>{entry.uses.map((u, i) => <Text key={i}>{t.sources[u.context as keyof typeof t.sources] ?? u.context} · {u.id}</Text>)}</View>}
+    {MAP_BUILDER_R6 && !!entry?.uses.length && <View style={{ gap: 6 }}>
+      <Text style={{ fontFamily: sans, fontSize: 12, letterSpacing: 1, color: C.muted }}>{t.used}</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+        {Object.entries(entry.uses.reduce<Record<string, number>>((n, u) => ({ ...n, [u.context]: (n[u.context] ?? 0) + 1 }), {}))
+          .map(([context, n]) => <Pill key={context} tone="ink" label={`${t.sources[context as keyof typeof t.sources] ?? context} × ${n}`} />)}
+      </View>
+    </View>}
     {entry?.status === "hidden" && !!entry.hidden_reason && <Notice tone="info" text={h.hiddenWhy(entry.hidden_reason)} />}
     {isNew && <Choice value={f.type!} onChange={(type) => set(type === "price" ? { type, kind: null, choices: null } : { type, kind: "choice", choices: [{ zh: "", en: "" }, { zh: "", en: "" }] })}
       options={[{ value: "question", label: h.type.question }, { value: "price", label: h.type.price }]} />}

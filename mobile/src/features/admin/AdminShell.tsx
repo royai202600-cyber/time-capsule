@@ -18,13 +18,13 @@ import { C, radii, sans, serif, spacing } from "../../theme";
 import { useAdminText } from "./strings";
 import { useHuntLoopText } from "./huntLoopStrings";
 import { AButton, Loading, Pill, useWide } from "./ui";
+import { MAP_BUILDER_R6 } from "../../services/adminWatch";
+import { useWatchText } from "./watchStrings";
 
 type Ctx = { role: AdminRole; cities: Region[]; refresh: () => void };
 const AdminContext = createContext<Ctx>({ role: "viewer", cities: [], refresh: () => {} });
 export const useAdmin = () => useContext(AdminContext);
 
-import { MAP_BUILDER_R6 } from "../../services/adminWatch";
-import { useWatchText } from "./watchStrings";
 type Tab = { href: string; key: "questions" | "overview" | "capsules" | "hunts" | "queue" | "activity" | "members"; icon: IconName };
 const TABS: Tab[] = [
   { href: "/admin", key: "overview", icon: "map" },

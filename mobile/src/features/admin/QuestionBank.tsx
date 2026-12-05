@@ -13,7 +13,8 @@ import { useAdmin } from "./AdminShell";
 import { useWatchText } from "./watchStrings";
 import { useHuntLoopText } from "./huntLoopStrings";
 import { AButton, Card, Choice, Empty, Failed, Loading, Page } from "./ui";
-import { PoolSheet } from "./QuestionPool";
+import { PoolCard, PoolSheet } from "./QuestionPool";
+import { C, sans, spacing } from "../../theme";
 import { WatchMap } from "./WatchMap";
 import type { LivePin } from "../journey/live/types";
 
@@ -154,6 +155,10 @@ function Bank() {
         : value;
     });
   const seed = open === "new" ? initial : undefined;
+  const cityName = (id: string) => {
+    const c = cities.find((x) => huntCity(x.id) === id);
+    return c ? (language === "zh" ? c.name_zh : c.name_en) : id;
+  };
   return (
     <Page
       title={t.questions}
@@ -174,8 +179,8 @@ function Bank() {
         )}
         {(!compact || filtersOpen) &&
           keys.map((k) => (
-            <View key={k}>
-              <Text>{labels[k]}</Text>
+            <View key={k} style={{ gap: 6 }}>
+              <Text style={{ fontFamily: sans, fontSize: 12, letterSpacing: 1, color: C.muted }}>{labels[k]}</Text>
               <Choice
                 value={filters[k]}
                 onChange={(v) => {
@@ -188,11 +193,10 @@ function Bank() {
           ))}
       </Card>
       {can(role, "edit") && (
-        <AButton
-          title={t.add}
-          disabled={filters.city === "all"}
-          onPress={() => setOpen("new")}
-        />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
+          <AButton small title={t.add} disabled={filters.city === "all"} onPress={() => setOpen("new")} />
+          {filters.city === "all" && <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted, flexShrink: 1 }}>{t.newCity}</Text>}
+        </View>
       )}
       {error ? (
         <Failed onRetry={() => reload((n) => n + 1)} />
@@ -206,24 +210,21 @@ function Bank() {
           onSelect={(id) => setOpen(rows.find((e) => e.id === id) ?? null)}
         />
       ) : (
-        <>
+        <View style={{ gap: spacing.sm }}>
           {rows.map((e) => (
-            <Card
+            <PoolCard
               key={e.id}
+              entry={e}
+              city={filters.city === "all" ? cityName(e.city) : undefined}
               onPress={() => setOpen(e)}
-              label={language === "zh" ? e.prompt_zh : e.prompt_en}
-            >
-              <Text>{language === "zh" ? e.prompt_zh : e.prompt_en}</Text>
-              <Text>
-                {h.type[e.type]} · {h.status[e.status]} ·{" "}
-                {language === "zh" ? e.place_zh : e.place_en}
-              </Text>
-            </Card>
+            />
           ))}
           {cursor && (
-            <AButton title={t.more} onPress={() => setLimit((n) => n + 50)} />
+            <View style={{ alignItems: "center" }}>
+              <AButton small tone="ghost" title={t.more} onPress={() => setLimit((n) => n + 50)} />
+            </View>
           )}
-        </>
+        </View>
       )}
       {open && (
         <PoolSheet
