@@ -7,6 +7,7 @@ import * as Clipboard from "expo-clipboard";
 import { goBack } from "../../navigation";
 import { Screen, Bar, BackButton, Heading } from "../../components/Screen";
 import { ArtIcon } from "../../components/ArtIcon";
+import { SealLoader } from "../../components/SealLoader";
 import { Avatar } from "../../components/Avatar";
 import { haptics } from "../../components/haptics";
 import { useLanguage } from "../../i18n";
@@ -59,7 +60,8 @@ export default function HuntEditScreen() {
   const [locked, setLocked] = useState(false);
   const [editing, setEditing] = useState<QuestDraft | null>(null);
   const [qrQuest, setQrQuest] = useState<QuestDraft | null>(null);
-  const [review, setReview] = useState<Review | null>(null);
+  // undefined until the first load finishes, so the empty state never flashes while players are still loading.
+  const [review, setReview] = useState<Review | null | undefined>(undefined);
   const [sheet, setSheet] = useState<"route" | "limit" | "start" | "end" | "guide" | null>(null);
   // The next tap on the quest map puts a fixed guide there.
   const [placingGuide, setPlacingGuide] = useState(false);
@@ -341,7 +343,8 @@ export default function HuntEditScreen() {
       </Pressable>}
     </>}
 
-    {section === "review" && <>
+    {section === "review" && review === undefined && <View style={{ alignItems: "center", paddingVertical: spacing.xl }}><SealLoader size={44} /></View>}
+    {section === "review" && review !== undefined && <>
       <View style={{ flexDirection: "row", gap: spacing.sm }}>
         <Stat label={o.reviewJoined} value={review?.stats.joined ?? 0} />
         <Stat label={o.reviewFinished} value={review?.stats.finished ?? 0} />
