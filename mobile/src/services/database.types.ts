@@ -1824,6 +1824,10 @@ export type Database = {
         }
         Returns: Json
       }
+      cancel_group_capsule: {
+        Args: { p_id: string }
+        Returns: Json
+      }
       city_hunt_check_in: {
         Args: {
           p_accuracy: number
@@ -1935,6 +1939,22 @@ export type Database = {
           xp_gained: number
         }[]
       }
+      create_group_capsule: {
+        Args: {
+          p_drawing?: string
+          p_invited?: string[]
+          p_message?: string
+          p_name: string
+          p_open_at: string
+          p_photo?: string
+          p_recipient_id?: string
+          p_vessel: string
+          p_voice_ms?: number
+          p_voice_path?: string
+          p_writing_deadline: string
+        }
+        Returns: Json
+      }
       distance_m: {
         Args: { lat1: number; lat2: number; lng1: number; lng2: number }
         Returns: number
@@ -1953,6 +1973,14 @@ export type Database = {
           xp: number
           xp_to_next: number
         }[]
+      }
+      group_capsule_invite_preview: {
+        Args: { p_code: string }
+        Returns: Json
+      }
+      group_capsule_room: {
+        Args: { p_id: string }
+        Returns: Json
       }
       hunt_check_in: {
         Args: {
@@ -2004,12 +2032,23 @@ export type Database = {
         Args: { p_hunt: string; p_waypoint: Json }
         Returns: undefined
       }
+      invite_group_capsule_friends: {
+        Args: {
+          p_id: string
+          p_invited: string[]
+        }
+        Returns: Json
+      }
       invite_info: {
         Args: { p_code: string }
         Returns: {
           avatar: Json
           name: string
         }[]
+      }
+      join_group_capsule: {
+        Args: { p_code: string }
+        Returns: Json
       }
       journey_builder_cities: {
         Args: Record<PropertyKey, never>
@@ -2077,6 +2116,14 @@ export type Database = {
           max_health: number
         }[]
       }
+      leave_group_capsule: {
+        Args: { p_id: string }
+        Returns: Json
+      }
+      list_group_capsules: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       mark_seen: { Args: { p_id: string }; Returns: undefined }
       my_collection: {
         Args: Record<PropertyKey, never>
@@ -2122,6 +2169,10 @@ export type Database = {
           voice_ms: number
           voice_path: string
         }[]
+      }
+      open_group_capsule: {
+        Args: { p_id: string }
+        Returns: Json
       }
       player_vessel_packs: { Args: Record<PropertyKey, never>; Returns: Json }
       prediction_for_sender: {
@@ -2294,6 +2345,17 @@ export type Database = {
         }
         Returns: Json
       }
+      read_my_group_capsule_page: {
+        Args: { p_id: string }
+        Returns: Json
+      }
+      remove_group_capsule_writer: {
+        Args: {
+          p_id: string
+          p_writer_id: string
+        }
+        Returns: Json
+      }
       route_attempt: {
         Args: { p_capsule: string; p_payload: Json }
         Returns: Json
@@ -2351,6 +2413,10 @@ export type Database = {
           shore_zh: string
           washes_up_at: string
         }[]
+      }
+      seal_group_capsule: {
+        Args: { p_id: string }
+        Returns: Json
       }
       send_capsule:
         | {
@@ -2424,6 +2490,17 @@ export type Database = {
           wax_balls: number
           xp_gained: number
         }[]
+      }
+      write_group_capsule_page: {
+        Args: {
+          p_drawing?: string
+          p_id: string
+          p_message?: string
+          p_photo?: string
+          p_voice_ms?: number
+          p_voice_path?: string
+        }
+        Returns: Json
       }
     }
     Enums: {
