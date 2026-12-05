@@ -55,3 +55,13 @@ Held migration `20261205010439` adds a city-specific overload. The chooser gets 
 All three cities await Roy’s approval. Beijing also awaits Roy’s selection of its three local vessels.
 
 The follow-up review account and sessions were removed. A hosted audit found zero references across 150 checks and zero rollback suggestions. The new overload remains absent from production, and each city remains Staff only.
+
+## December 5 release
+
+Roy’s account squash-merged [#253](https://github.com/royai202600-cyber/time-capsule/pull/253) as `3c810de` after CI `47459410417`. The production browser sent the selected-city request before the database release, and the original RPC provided the fallback. The hosted migration history comparison listed only `20261205010439_r4_admin_city_detail.sql`. The CLI waited for macOS Keychain, so the authenticated Supabase connection applied the reviewed SQL. The SQL in the hosted history matched the repository SHA-256, and its history entry was aligned to `20261205010439`. Generated public types include both overloads. R5 remains held.
+
+In signed-in Chrome, the Tokyo page loaded and the city picker then switched to Seoul and Beijing at 375 and 1440 px in Traditional Chinese and English. All twelve requests returned HTTP 200, ten chooser entries and one outline. Network timing for the selected-city requests was 188–717 ms. Initial page loads took 8.5–9.7 s in the parallel test, and picker switches rendered in 310–535 ms. All six required checklist rows passed in every capture. Tokyo, Seoul and Beijing remain Staff only and Roy controls publication.
+
+The disposable account and D1 verification hunt were removed. All 159 reference checks returned zero. The local Time Capsule Supabase containers were stopped.
+
+Roy selected Tanghulu, Peking Opera mask and Jingtailan vase as Beijing’s year-round common, uncommon and rare vessels. [Draft #257](https://github.com/royai202600-cyber/time-capsule/pull/257) is at the Tanghulu approval step. Beijing’s later spawn update will use Activity Undo.

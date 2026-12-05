@@ -1515,7 +1515,9 @@ export type Database = {
         }
         Returns: Json
       }
-      admin_builder_cities: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_builder_cities:
+        | { Args: Record<PropertyKey, never>; Returns: Json }
+        | { Args: { p_region: string }; Returns: Json }
       admin_builder_city_save: {
         Args: { p_data: Json; p_region: string }
         Returns: undefined
