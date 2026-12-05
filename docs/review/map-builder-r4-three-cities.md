@@ -1,0 +1,45 @@
+# Tokyo, Seoul and Beijing · Staff review
+
+All three cities moved from Draft to Staff only in production on December 5, 2026. Each passes the six required city checks. Today's Hunt contains one question, one price and one catch on each local date from December 5 through 18, inclusive. Roy's approval in chat is required before switching any city to Live.
+
+| City | Time zone | Local units per USD | Wayposts | Corrupted Capsule spots | Questions | Prices | Removed suggestions |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 東京 · Tokyo | Asia/Tokyo | 161.049903 JPY | 24 | 20 | 15 | 15 | 4 |
+| 首爾 · Seoul | Asia/Seoul | 1319.850014 KRW | 24 | 20 | 15 | 15 | 6 |
+| 北京 · Beijing | Asia/Shanghai | 6.670586 CNY | 23 | 20 | 15 | 15 | 7 |
+
+The rates divide each December 4 ECB euro reference rate by the USD quote for the same date. [ECB reference rates](https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?7e69e872f1c88c8731a5f365715a2e57=)
+
+## Landmarks and spawns
+
+| City | Landmark and starting view | Earned vessel / stamp | Common | Uncommon | Rare |
+|---|---|---|---|---|---|
+| Tokyo | [Sensō-ji Kaminarimon](https://www.openstreetmap.org/way/173154849) · 35.7111333, 139.7963683 | `gate-lantern` / `sensoji` | `ramen` | `lucky-cat` | `arcade` |
+| Seoul | [Gyeongbokgung Geunjeongjeon](https://www.openstreetmap.org/way/170199428) · 37.5785445, 126.9769904 | `palace-pavilion` / `gyeongbok` | `photo-strip` | `love-padlock` | `instant-camera` |
+| Beijing | [Forbidden City Meridian Gate](https://www.openstreetmap.org/way/638156366) · 39.9122611, 116.3910076 | `gate-lacquer` / `wumen` | `dim-sum-steamer` | `teapot` | `pedicab` |
+
+Each starting view is zoom 16 over the OSM building footprint centroid. All three Landmarks use the default medium blue Column with zero rotation. The existing earned vessels and stamps are present in the catalogue and app art. There was no building paint or new art. [Sensō-ji reference](https://www.senso-ji.jp/english/) · [Gyeongbokgung official history](https://royal.khs.go.kr/ENG/contents/E101010000.do) · [Palace Museum architecture guide](https://intl.dpm.org.cn/explore/build_maps.html) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+Tokyo uses the rare arcade because gashapon and ramen are both common. Beijing uses the bamboo steamer for a year-round common slot and the pedicab for the rare slot. The red packet and mooncake tin are both common and their catalogue spawn windows fall outside December. Seoul keeps the requested set. Across 96 wave IDs for each of 20 spots per city, the resolver returned exactly the three listed vessels, spanning all three rarities.
+
+## Starter pack and verification
+
+The three packs used the extraction, safety filters, sampling and 250 m / 150 m spacing from `scripts/seed-game-public-paths.py` with local OpenStreetMap API extracts and the committed city outlines. Confident suggestions became places through the starter import and review functions. A Beijing Waypost was refused because a Waypost in Changpu River Park already occupied its cell. The rejected suggestions were marked Removed. Provenance remains on the imported suggestion and on each question or price. The most distant question or price was 443 m in Tokyo, 770 m in Seoul and 1,125 m in Beijing.
+
+Tokyo uses sources from the temple, the city visitor guide, Hanayashiki, Tokyo Metro and Tokyo Skytree. [Temple](https://www.senso-ji.jp/english/) · [Sumida Park](https://www.gotokyo.org/en/spot/506/index.html) · [Hanayashiki](https://www.hanayashiki.net/fee/) · [Tokyo Metro](https://www.tokyometro.jp/lang_en/ticket/types/regular/index.html) · [Tokyo Skytree](https://www.tokyo-skytree.jp/pdf/pressreleases/d861f6ae859d9b69ff23515a1565b1fb45174020171503.pdf)
+
+Seoul uses Korea Heritage Service history, guard schedules and admission, along with Seoul Metro and Climate Card fares. [Palace history](https://royal.khs.go.kr/ENG/contents/E101010000.do) · [Guard ceremony](https://royal.khs.go.kr/ROYAL/contents/R201000000.do?act=view&ceIdx=202401240062) · [Admission](https://royal.khs.go.kr/ROYAL/contents/R703000000.do) · [Metro](https://english.seoul.go.kr/policy/transportation/modes-of-transport/) · [Climate Card](https://english.seoul.go.kr/policy/transportation/climate-card/)
+
+Beijing uses the Palace Museum and Beijing municipal visitor and transit sources. [Palace history](https://intl.dpm.org.cn/about_us/126.html) · [Palace admission](https://intl.dpm.org.cn/visit.html) · [Zhongshan Park](https://english.beijing.gov.cn/specials/parktours/guidevisitors/zhongshanpark/) · [Imperial Ancestral Temple](https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938437.html) · [Jingshan Park](https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938375.html) · [Subway](https://english.beijing.gov.cn/specials/beijinglifeonthesubway/noticeforpassengers/202504/t20250423_4072294.html)
+
+All setup used the live R4 API and existing database functions. The existing spawn assignment function checks every city as soon as the first assignment is written, including cities with Draft spots. The first common assignment for all three cities was therefore written together in one transaction with the standard Activity record for each, then the standard spawn validation and individual assignment functions ran. No schema, catalogue rules, Vercel settings or mobile files changed.
+
+## Staff acceptance
+
+The [production app](https://time-capsule-pi-two.vercel.app) currently serves owner commit `41fbcdc` in Vercel deployment `dpl_7iKw8a1UwfdSuYp5aCSkvSnydtso`. The app displayed Staff-only city cards, opened Today’s Hunt and showed the Landmark challenge cards with simulated browser location. Authenticated API checks confirmed the selected vessels and stamps on all three Landmark rows. A regular account received no Staff city cards or Landmark rows and could not open any of the three hunts.
+
+The admin city-list RPC returned PostgreSQL `57014` during repeated reads. The six checklist values for each city were independently read from the same production checks that control the status change. The admin checklist captures show those recorded production values and the committed OSM outlines in the production UI, replayed in the review browser. The new city cards have an empty “Known for” line in the current UI.
+
+Local web command from the repository root is `cd mobile && EXPO_PUBLIC_MAP_BUILDER_R4_BACKEND=1 npm run web`, then open [localhost:8088](http://localhost:8088) with the usual hosted Supabase configuration. The signed-in acceptance for this task uses production.
+
+The review bundle contains 48 captures, with the city card, Today’s Hunt, Landmark and admin checklist at 375 and 1440 px in both Traditional Chinese and English for each city. Five disposable accounts were signed out and removed. The post-cleanup audit found zero disposable references across 150 checks. It preserved the Activity history for the permanent city setup. All seven local Time Capsule Supabase containers are stopped.
