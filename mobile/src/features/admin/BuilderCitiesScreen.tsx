@@ -7,6 +7,7 @@ import { useLanguage } from "../../i18n";
 import { admin, can } from "../../services/admin";
 import {
   builderCities,
+  cityLabel,
   MAP_BUILDER_R4,
   settingsFor,
   type CityArea,
@@ -48,11 +49,13 @@ function CityList() {
   const { language } = useLanguage(),
     t = cityText[language];
   const { role } = useAdmin();
-  const list = useLoad(builderCities.list, [role]);
   const { region } = useLocalSearchParams<{ region?: string }>();
   const [id, setId] = useState(region ?? "tokyo"),
     [message, setMessage] = useState("");
-  const city = list.data?.find((c) => c.id === id);
+  const list = useLoad(() => builderCities.list(id), [role, id]);
+  const selectedCity = list.data?.city;
+  const city = selectedCity?.id === id ? selectedCity : null;
+  const loadingCity = !city && list.data?.cities.some((item) => item.id === id);
   return (
     <Page title={t.title}>
       {list.error ? (
@@ -67,13 +70,9 @@ function CityList() {
               <Choice
                 value={id}
                 onChange={setId}
-                options={list
-                  .data!.filter((c) => !!c.settings === existing)
-                  .map((c) => ({
-                    value: c.id,
-                    label:
-                      settingsFor(c)[language === "zh" ? "name_zh" : "name_en"],
-                  }))}
+                options={list.data!.cities
+                  .filter((c) => c.configured === existing)
+                  .map((c) => ({ value: c.id, label: cityLabel(c, language) }))}
               />
             </Card>
           ))}
@@ -92,6 +91,7 @@ function CityList() {
             }
           />
           {!!message && <Text>{message}</Text>}
+          {loadingCity && <Loading />}
           {city && (
             <CityEditor
               key={id + JSON.stringify(city.settings)}

@@ -44,7 +44,8 @@ Status: `todo` → `doing` → `review` (report sent to Claude) → `done`. Move
 ## Review
 | ID | Task | Owner | Note |
 |---|---|---|---|
-| R4 city setup | Tokyo, Seoul and Beijing | Codex / Roy | Staff only in production with all six required checks green. December 5–18 Today's Hunt is filled. Roy reviews the screenshots and approves in chat before Live. [Setup report](review/map-builder-r4-three-cities.md). |
+| R4 city setup | Tokyo, Seoul and Beijing | Codex / Roy | Staff only with all six checks green. December 5–18 Today's Hunt is filled. #250 and #251 merged, and live screenshots were captured again. Roy approves Live in chat. Beijing awaits the vessel selection. [Setup report](review/map-builder-r4-three-cities.md). |
+| R4 admin city list | Fetch detail only for the selected city | Codex | Hosted rollback passed. Migration `20261205010439` and client wiring held. |
 | F3 | Fight system F3: gates and skill cards in Today’s Hunt (`docs/design/fight-system.md`) | Claude / Codex | [#233](https://github.com/royai202600-cyber/time-capsule/pull/233) merged as `05e2225`, flag-off F2 passed, and owner commit `e4ad063` enabled F3. Production web passed both deals, card picks and chips, bonus gates, 10 catch points and exactly 3 wax for a finished day. Real-phone Expo Go acceptance is open. #235 resumes with both switches off. |
 | RV-HK | Hong Kong wave 1 regional vessel art | Codex / Roy | Roy approved `bolo-bun` at `b6cdf2a` and the reference-based tram at `743133d`, and approved the full art PR #140. Shared records refreshed from main. Green CI precedes owner-account squash merge. The red-white-blue bag is already in #134. |
 | RV-SG | Singapore wave 1 vessel art | Codex / Roy | Roy approved kamcheng and the revised Miss Joaquim orchid in PR #139 at `36471e1`. Refreshed from main with every approved PNG and WebP byte-identical. Owner-account squash merge follows green CI. Tingkat landed separately in #134. Art only. |

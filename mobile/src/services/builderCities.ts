@@ -41,6 +41,30 @@ export type CityArea = {
   checks: Record<string, boolean> | null;
   suggestions: Suggestion[];
 };
+export type CitySummary = {
+  id: string;
+  name_en: string;
+  name_zh: string | null;
+  configured: boolean;
+};
+type CitySelection = { cities: CitySummary[]; city: CityArea | null };
+export function cityLabel(city: CitySummary, language: "zh" | "en") {
+  if (language === "en") return city.name_en;
+  return city.name_zh || CITIES.find((entry) => entry.id === city.id.replace(/-/g, ""))?.name_zh || city.name_en;
+}
+
+function citySelection(areas: CityArea[], id: string): CitySelection {
+  return {
+    cities: areas.map(({ id, name, settings }) => ({
+      id,
+      name_en: settings?.name_en ?? name,
+      name_zh: settings?.name_zh ?? null,
+      configured: settings !== null,
+    })),
+    city: areas.find((area) => area.id === id) ?? null,
+  };
+}
+
 export const cityDefaults: Record<string, [string, string, number]> = {
   tokyo: ["Asia/Tokyo", "JPY", 150],
   kyoto: ["Asia/Tokyo", "JPY", 150],
@@ -107,10 +131,19 @@ const sample: CityArea[] = CITIES.map((c) => {
   return area;
 });
 export const builderCities = {
-  list: () =>
-    ADMIN_SAMPLE
-      ? Promise.resolve([...sample])
-      : rpc<CityArea[]>("admin_builder_cities"),
+  list: async (id: string): Promise<CitySelection> => {
+    if (ADMIN_SAMPLE) return citySelection(sample, id);
+
+    const { data, error } = await supabase.rpc(
+      "admin_builder_cities" as never, { p_region: id } as never,
+    );
+    if (!error) return data as CitySelection;
+    // Older backends still expose the original no-argument function.
+    if (error.code === "PGRST202") {
+      return citySelection(await rpc<CityArea[]>("admin_builder_cities"), id);
+    }
+    throw new Error(error.message);
+  },
   save: async (id: string, data: CitySettings) => {
     if (ADMIN_SAMPLE) {
       sample.find((a) => a.id === id)!.settings = data;
