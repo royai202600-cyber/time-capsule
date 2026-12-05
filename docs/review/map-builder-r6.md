@@ -54,3 +54,10 @@ At 375 px the first question appeared below the collapsed Filters row. Opening F
 Each held migration passed alone on a disposable local database. Both local and hosted PostgreSQL ran all three together in R4 → R5 → R6 order in a transaction ending in `ROLLBACK`. The production baseline was migration `20261204011150`. The checks exercised real nearby spawns and compared their elite tiers with #240, filled nine three-quest hunt dates from a pool with eight eligible items of one type, and confirmed a reused item acquired a fresh quest snapshot. All eight older Undo function bodies were preserved. All 29 historical action/target combinations, plus unrecorded action literals in the dispatchers, were routed to the original entry point using a savepoint probe. A subsequent hosted read found zero held migration versions, release RPCs or vessel-pack buckets. The combined test is in draft #238 at `supabase/tests/map_builder_r456_rollback.sql`.
 
 The original local database was restored at migration `20261122225909` with zero auth users. All seven Time Capsule containers were verified stopped, and the original Docker volume was preserved.
+
+
+## Rebased draft — 2026-12-05
+
+Draft #238 now targets main `65af4cf` after R5 went live. The diff contains the R6 Questions and private hunt monitoring work. Conflicts were limited to the task board, where both release entries were kept. Migration `20261204012506` and the production R6 switch stay held for Claude's review.
+
+TypeScript, 351 Vitest tests (nine skipped), and the web export passed on the rebase. The local development sample showed the mobile navigation and expandable question filters. The question map did not load in that signed-out sample because the existing hunt-loop backend is enabled and its question-pool read requires an admin session. The earlier map captures and authenticated checks above are from the original review.
