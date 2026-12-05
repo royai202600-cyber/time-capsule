@@ -781,6 +781,7 @@ The wax-red canopy and upper bow swing rearward. The pleats gather, then the sta
 | `quest-types/quest-type-question.png` | 1024×1024 | Opaque question quest picture for a 46 px circular pin. |
 | `quest-types/quest-type-price.png` | 1024×1024 | Opaque price quest picture for a 46 px circular pin. |
 | `quest-types/quest-type-catch.png` | 1024×1024 | Cracked message-in-a-bottle vessel with a visible rolled letter and an incoming red wax ball. |
+| `quest-types/quest-type-dungeon.png` | 1024×1024 | Dark stone arch, faint plum glow and a cracked capsule. [46 px and 138 px pin review](_checks/quest-types-review.png). |
 | `quest-types/quest-type-landmark.png` | 1024×1024 | Fictional toy tower with a wax seal. |
 
 Roy approved question and price on 2026-11-18, then approved the revised arrive picture and the frame colors at `a42def4`. Quest-type pictures fill the circular pin window. Quest card banners show the place photo.

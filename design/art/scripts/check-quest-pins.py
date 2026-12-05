@@ -11,7 +11,7 @@ REPO = ART.parents[1]
 LAND = "#F3EFE6"
 INK = "#16263F"
 COLORS = ("blue", "brass", "plum")
-QUEST_TYPES = ("arrive", "question", "price", "catch", "landmark")
+QUEST_TYPES = ("arrive", "question", "price", "catch", "landmark", "dungeon")
 RESAMPLE = Image.Resampling.LANCZOS
 
 

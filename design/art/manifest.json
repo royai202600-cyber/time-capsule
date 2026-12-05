@@ -12924,6 +12924,24 @@
     "web_export": "public/art/quest-types/quest-type-catch.webp"
   },
   {
+    "path": "design/art/quest-types/quest-type-dungeon.png",
+    "what": "Dark stone arch with a faint plum glow and a cracked capsule for the 46 px circular quest pin",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": false,
+    "model": "gpt-image-2",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nDraw one new Dungeon quest picture to match the existing series. Attachment 1 gives the exact ink and shading style. Attachment 2 gives the locked quest-picture scene framing and the cracked capsule reference. Picture-specific background exception identical to the existing quest-type series: the output is an opaque square, painted to the four straight corners with a pale glass-blue and paper-blue scene, light cream path and only a hint of distant pale landscape. Center one dark stone archway constructed from a few big navy and ink-blue stones, with a clear rounded silhouette and a muted, faint plum glow within the opening. Inside, show one large, light-blue cracked capsule like the small glass vessel in the reference, with a single bold dark crack, large enough to distinguish at a 46-pixel circle. Keep the arch and capsule within the central circle and leave clean breathing room around the silhouette. Match the age, scale and restrained palette of the quest pictures. Keep the stone blocks and capsule simply inked without extra detail. No flying ball, door, characters, symbols, lettering, intense glowing lights, ornate masonry, border, circular frame, gem or map pin. The artwork fills a square and will be circularly cropped by the separate pin window.",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/quest-types/quest-type-catch.png"
+    ],
+    "quest_type": "catch",
+    "postprocess": "Lanczos downscale from a square opaque master. Shared external circle and teardrop unchanged.",
+    "web_export": "public/art/quest-types/quest-type-dungeon.webp"
+  },
+  {
     "path": "design/art/quest-types/quest-type-landmark.png",
     "what": "Fictional toy tower monument with a wax seal for a 46 px circular map pin",
     "size_px": [
