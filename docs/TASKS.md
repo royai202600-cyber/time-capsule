@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Private hunt organizer tools (D1) — held migration `20261205010825` passed hosted rollback and local real-JWT coverage. Claude’s #248 ships with the switch off before the backend release.
+
 Private quest play — [PR #247](https://github.com/royai202600-cyber/time-capsule/pull/247) passed CI `47456079532` at `b01d100`, squash-merged as `93336cc` and is live in owner release `41fbcdc`. The Catch checklist label and all five quest labels passed at 375 px in both languages. Arrive QR, wrong-then-right Question and Guess the price, Catch victory and Landmark fight opening were exercised. The four completed quests totalled 60 points. The Catch marker overlapped the Keeper and required a browser-dispatched click for the winning test. The Landmark attempt ended in a loss. The 131 cleanup checks returned zero. Part D backend and dungeon art remain pending. The follow-up at 375 px used two real touchscreen taps in both languages: one fanned the overlapping Keeper and Catch pins, and the next opened the Catch fight. Both follow-up accounts and the hunt were removed, with zero rows across 131 reference checks.
 
 Map Builder R5 — #239 merged as `6aaa3ae`; Vercel serves it with R5 off. [Release checkpoint](review/map-builder-r5.md). All 52 switch-off checks pass. Migration `20261204012505` remains held at the CLI Keychain prompt; enabled acceptance remains pending. R6 and quota releases remain held.
