@@ -17151,5 +17151,141 @@
     ],
     "postprocess": "Multiplied approved Crack A alpha by the crab alpha inset 3 px on the shared 1024 px canvas. The 512 px WebP overlay alpha is capped by the matching WebP sprite alpha to contain resampling fringe.",
     "web_export": "public/art/game/troops/wax-crab-crack.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-tanghulu.png",
+    "what": "Tanghulu / 糖葫蘆 assembled Beijing vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nOne single Beijing tanghulu as a game time capsule in its closed pose. The object is the traditional snack itself: exactly four very large, distinct plump red hawthorn fruits threaded tightly along one short slender warm tan bamboo skewer. Set the shaft at a strong diagonal from lower left to upper right, around 43 degrees above horizontal, with the four fruits filling about three quarters of the shaft. The free bamboo grip is visible at lower left with a tiny tapered end at upper right. Round natural hawthorn with a subtle dimple and a few dots, darker wax-red and plum at the lower right. Give each fruit a clear contour and a broad warm cream highlight on the thin crystal sugar glaze so the four glossy rounded fruit shapes remain immediately distinguishable at 40px. Use subtle paper texture in the red surfaces, graphic cream reflection shapes and tiny brass glints integrated into the sugar on the fruit, no floating sparkles. Do not make the berries into round striped candies, pearls or hard lollipops. The uppermost hawthorn is a separate physical fruit touching the next piece at one narrow neck, making a natural later lift-off cap. The capsule is sealed, no visible letter. A single original asset, generous transparent margin all around. No plate, wrapper, packaging, pedestal, cast shadow, drop shadow, decorative accessories or background. Clean silhouette, softly nuanced hand-painted ink; use the full diagonal footprint, approximately x=160–865 and y=155–900 on a 1024-square canvas. Keep the silhouette at most 760px wide.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "web_export": "public/art/vessels/vessel-tanghulu.webp",
+    "postprocess": "Registered the original on a shared 1024 px canvas.",
+    "vessel": {
+      "id": "tanghulu",
+      "opening": "C",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 3,
+          "pivot": {
+            "x": 170,
+            "y": 883
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "vessel-tanghulu-body.png",
+          "role": "static"
+        },
+        {
+          "name": "letter",
+          "file": "vessel-tanghulu-letter.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.28,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "x": 0.021,
+              "y": -0.095,
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "name": "cap",
+          "file": "vessel-tanghulu-cap.png",
+          "role": "lift",
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.5,
+              "x": 0.07,
+              "y": -0.085,
+              "opacity": 0.84
+            },
+            {
+              "at": 1,
+              "x": 0.12,
+              "y": -0.13,
+              "opacity": 0.2
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 696,
+        "y": 337
+      },
+      "baseY": 900,
+      "sparkle": {
+        "x": 710,
+        "y": 352
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-tanghulu-body.png",
+    "what": "Tanghulu: lower hawthorns and skewer",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nOne single Beijing tanghulu as a game time capsule in its closed pose. The object is the traditional snack itself: exactly four very large, distinct plump red hawthorn fruits threaded tightly along one short slender warm tan bamboo skewer. Set the shaft at a strong diagonal from lower left to upper right, around 43 degrees above horizontal, with the four fruits filling about three quarters of the shaft. The free bamboo grip is visible at lower left with a tiny tapered end at upper right. Round natural hawthorn with a subtle dimple and a few dots, darker wax-red and plum at the lower right. Give each fruit a clear contour and a broad warm cream highlight on the thin crystal sugar glaze so the four glossy rounded fruit shapes remain immediately distinguishable at 40px. Use subtle paper texture in the red surfaces, graphic cream reflection shapes and tiny brass glints integrated into the sugar on the fruit, no floating sparkles. Do not make the berries into round striped candies, pearls or hard lollipops. The uppermost hawthorn is a separate physical fruit touching the next piece at one narrow neck, making a natural later lift-off cap. The capsule is sealed, no visible letter. A single original asset, generous transparent margin all around. No plate, wrapper, packaging, pedestal, cast shadow, drop shadow, decorative accessories or background. Clean silhouette, softly nuanced hand-painted ink; use the full diagonal footprint, approximately x=160–865 and y=155–900 on a 1024-square canvas. Keep the silhouette at most 760px wide.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "web_export": "public/art/vessels/vessel-tanghulu-body.webp",
+    "postprocess": "Isolated from the assembled art at the natural seam between fruits."
+  },
+  {
+    "path": "design/art/vessels/vessel-tanghulu-letter.png",
+    "what": "Tanghulu: rolled letter revealed on opening",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nInput 1 is the exact closed Tanghulu illustration to edit. Input 2 is the series style sheet. Generate the letter insert sprite for this exact skewer: isolate just one small rolled cream-paper letter, nearly diagonal from bottom left to top right matching the skewer axis, with a plum outline and a tiny wax red thread binding. The letter is short and compact, with an inked rolled-paper spiral at one end and a plain neutral exterior. Output ONLY the isolated empty cream paper roll on transparent background, in the upper middle of the canvas. Remove all the fruit and stick from the output. No shadows, writing, emblems, wax seal stamp, extra flourishes or background. The roll is a single loose game layer that belongs tucked under the existing top hawthorn, not a standalone new vessel.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "web_export": "public/art/vessels/vessel-tanghulu-letter.webp",
+    "postprocess": "Isolated and scaled onto the same canvas. Hidden in the closed pose."
+  },
+  {
+    "path": "design/art/vessels/vessel-tanghulu-cap.png",
+    "what": "Tanghulu: top hawthorn and skewer tip",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nOne single Beijing tanghulu as a game time capsule in its closed pose. The object is the traditional snack itself: exactly four very large, distinct plump red hawthorn fruits threaded tightly along one short slender warm tan bamboo skewer. Set the shaft at a strong diagonal from lower left to upper right, around 43 degrees above horizontal, with the four fruits filling about three quarters of the shaft. The free bamboo grip is visible at lower left with a tiny tapered end at upper right. Round natural hawthorn with a subtle dimple and a few dots, darker wax-red and plum at the lower right. Give each fruit a clear contour and a broad warm cream highlight on the thin crystal sugar glaze so the four glossy rounded fruit shapes remain immediately distinguishable at 40px. Use subtle paper texture in the red surfaces, graphic cream reflection shapes and tiny brass glints integrated into the sugar on the fruit, no floating sparkles. Do not make the berries into round striped candies, pearls or hard lollipops. The uppermost hawthorn is a separate physical fruit touching the next piece at one narrow neck, making a natural later lift-off cap. The capsule is sealed, no visible letter. A single original asset, generous transparent margin all around. No plate, wrapper, packaging, pedestal, cast shadow, drop shadow, decorative accessories or background. Clean silhouette, softly nuanced hand-painted ink; use the full diagonal footprint, approximately x=160–865 and y=155–900 on a 1024-square canvas. Keep the silhouette at most 760px wide.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "web_export": "public/art/vessels/vessel-tanghulu-cap.webp",
+    "postprocess": "Isolated along the same seam as the body for an exact closed stack."
   }
 ]

@@ -628,6 +628,10 @@ Option variation: Calm bright overcast light, airy broad slightly irregular tree
 | `vessels/vessel-teapot-pot.png` | Oolong teapot — clay pot and small cup with complete interior and rolled letter | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-teapot-lid.png` | Oolong teapot — lift-off clay lid with brass knob | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-teapot-steam.png` | Oolong teapot — soft steam curls | 1024×1024 | RV-TW; see manifest |
+| `vessels/vessel-tanghulu-body.png` | Tanghulu — three lower candied hawthorns and skewer | 1024×1024 | [First-vessel review](_checks/tanghulu-motion.png) |
+| `vessels/vessel-tanghulu-cap.png` | Tanghulu — top candied hawthorn | 1024×1024 | Lifts to reveal the rolled letter |
+| `vessels/vessel-tanghulu-letter.png` | Tanghulu — rolled letter | 1024×1024 | Revealed on opening |
+| `vessels/vessel-tanghulu.png` | Assembled Tanghulu (糖葫蘆) | 1024×1024 | Common, Beijing. [Beijing municipal photo reference](https://english.beijing.gov.cn/foreignersinbeijing/beijingthroughforeignerslens/202201/t20220106_2584584.html) |
 | `vessels/vessel-sky-lantern.png` | Pingxi sky lantern — closed assembly with wax-red and cream panels | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-ring.png` | Pingxi sky lantern — bamboo ring, fuel cake, flame and upright rolled letter | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-paper.png` | Pingxi sky lantern — wax-red and cream lift-off paper shell | 1024×1024 | RV-TW; see manifest |
