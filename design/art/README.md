@@ -639,9 +639,7 @@ Option variation: Calm bright overcast light, airy broad slightly irregular tree
 | `vessels/vessel-cloisonne-vase-body.png` | Jingtailan vase — blue enamel body | 1024×1024 | Includes the brass foot and lotus scrolls |
 | `vessels/vessel-cloisonne-vase-mouth.png` | Jingtailan vase — mouth and painted interior | 1024×1024 | Revealed under the lid |
 | `vessels/vessel-cloisonne-vase-lid.png` | Jingtailan vase — fitted lid | 1024×1024 | Lifts to reveal the mouth and letter |
-| `vessels/vessel-cloisonne-vase-letter.png` | Jingtailan vase — rolled letter | 1024×1024 | Lifts from the mouth |
-
-[Beijing vessel contact sheet](_checks/beijing-vessels-contact.png)
+| `vessels/vessel-cloisonne-vase-letter.png` | Jingtailan vase — rolled letter | 1024×1024 | Lifts from the mouth. [Beijing vessel contact sheet](_checks/beijing-vessels-contact.png) |
 | `vessels/vessel-sky-lantern.png` | Pingxi sky lantern — closed assembly with wax-red and cream panels | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-ring.png` | Pingxi sky lantern — bamboo ring, fuel cake, flame and upright rolled letter | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-paper.png` | Pingxi sky lantern — wax-red and cream lift-off paper shell | 1024×1024 | RV-TW; see manifest |
