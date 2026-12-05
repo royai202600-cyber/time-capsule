@@ -632,6 +632,16 @@ Option variation: Calm bright overcast light, airy broad slightly irregular tree
 | `vessels/vessel-tanghulu-cap.png` | Tanghulu — top candied hawthorn | 1024×1024 | Lifts to reveal the rolled letter |
 | `vessels/vessel-tanghulu-letter.png` | Tanghulu — rolled letter | 1024×1024 | Revealed on opening |
 | `vessels/vessel-tanghulu.png` | Assembled Tanghulu (糖葫蘆) | 1024×1024 | Common, Beijing. [Beijing municipal photo reference](https://english.beijing.gov.cn/foreignersinbeijing/beijingthroughforeignerslens/202201/t20220106_2584584.html) |
+| `vessels/vessel-opera-mask.png` | Assembled Peking Opera mask (京劇面具) | 1024×1024 | Uncommon, Beijing. [Motion review](_checks/opera-mask-motion.png) · [UNESCO Peking Opera reference](https://ich.unesco.org/en/RL/peking-opera-00418) |
+| `vessels/vessel-opera-mask-shell.png` | Peking Opera mask — painted shell | 1024×1024 | Lifts to reveal the letter |
+| `vessels/vessel-opera-mask-letter.png` | Peking Opera mask — rolled letter | 1024×1024 | Revealed on opening |
+| `vessels/vessel-cloisonne-vase.png` | Assembled Jingtailan vase (景泰藍花瓶) | 1024×1024 | Rare, Beijing. [Motion review](_checks/cloisonne-vase-motion.png) · [Beijing cloisonné reference](https://english.beijing.gov.cn/livinginbeijing/shopping/202006/t20200616_1925721.html) |
+| `vessels/vessel-cloisonne-vase-body.png` | Jingtailan vase — blue enamel body | 1024×1024 | Includes the brass foot and lotus scrolls |
+| `vessels/vessel-cloisonne-vase-mouth.png` | Jingtailan vase — mouth and painted interior | 1024×1024 | Revealed under the lid |
+| `vessels/vessel-cloisonne-vase-lid.png` | Jingtailan vase — fitted lid | 1024×1024 | Lifts to reveal the mouth and letter |
+| `vessels/vessel-cloisonne-vase-letter.png` | Jingtailan vase — rolled letter | 1024×1024 | Lifts from the mouth |
+
+[Beijing vessel contact sheet](_checks/beijing-vessels-contact.png)
 | `vessels/vessel-sky-lantern.png` | Pingxi sky lantern — closed assembly with wax-red and cream panels | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-ring.png` | Pingxi sky lantern — bamboo ring, fuel cake, flame and upright rolled letter | 1024×1024 | RV-TW; see manifest |
 | `vessels/vessel-sky-lantern-paper.png` | Pingxi sky lantern — wax-red and cream lift-off paper shell | 1024×1024 | RV-TW; see manifest |
