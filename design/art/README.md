@@ -55,6 +55,20 @@ The four city series each have six stickers and await Roy’s whole-set review i
 
 The detail sheets use 56, 90 and 150 px canvas sizes. Rim examples apply roughly 3% alpha dilation and a soft shadow over paper `#F6F8FB` and warm wood `#8A5A3B`. Bubble tea, pineapple cake and Pingxi sky lantern have brighter scripted eye highlights. The three masters and three exports preserve the original decoded pixels outside the highlights and their resampling footprint. All 24 faces remain visible at 56 px. Taipei 101 has the smallest face because of its narrow profile.
 
+## Taipei sticker pack
+
+Roy’s written reference calls for mint-to-sky-blue foil, crimped zigzag ends, and blank title, sticker window, badge and city label. The app adds the copy and the city’s sticker. This Taipei sample awaits Roy’s approval before the Hong Kong, Macau and Singapore recolours.
+
+| PNG master | WebP | Artwork |
+|---|---|---|
+| `stickers/pack-taipei.png` | `public/art/stickers/pack-taipei.webp` | Closed mint-to-sky-blue foil pouch |
+| `stickers/pack-taipei-body.png` | `public/art/stickers/pack-taipei-body.webp` | Pouch below the top crimp |
+| `stickers/pack-taipei-strip.png` | `public/art/stickers/pack-taipei-strip.webp` | Top seal that lifts from the right around a bottom-left pivot |
+
+The [art manifest](manifest.json) records measurements in the shared 1024×1024 canvas. The white window is centered at (505, 540) with radius 157 px. The badge is centered at (617, 660) with radius 53 px. The title box starts at (294, 263) and measures 433×75 px. The city label starts at (344, 732) and measures 330×54 px. The body pivot is (512, 642) and the strip pivot is (230, 198). The recorded motion keeps the 3 s sway, shake and body drop, with the strip now rotating from its bottom-left corner.
+
+[Pack review](stickers/review/pack-taipei.webp) shows the closed pack at 64, 120 and 340 px, a Taipei mock-up at 190 px, both layers, the closed stack, and a 30° lift. The PNG layers and the lossless 512×512 WebP layers each match their assembled pack pixel for pixel.
+
 ## Gold coin (金幣)
 
 | PNG master | WebP | Artwork |

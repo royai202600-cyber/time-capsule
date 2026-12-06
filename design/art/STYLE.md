@@ -62,6 +62,12 @@ Roy approved style sheet **A** (`style-sheet.png`). `style-sheet-a/b/c.png` are 
 - The app applies all four rarity treatments to the same base picture. Grey shows the white die-cut edge. Blue adds a shine stripe that sweeps from left to right. Yellow combines that shine with a pastel rainbow band just outside the white edge. Orange combines the shine with a thicker rainbow edge and small glowing yellow four-point sparkles that twinkle around the sticker. Every tier is drawn at the same size.
 - Review the bare artwork at 56, 90 and 150 px and at the same sizes with a roughly 3% white die-cut rim and soft shadow on paper `#F6F8FB` and warm wood `#8A5A3B`. Report any face that gets lost at 56 px.
 
+**Sticker packs (Taipei test, pending Roy’s approval)**
+
+- Use a face-on 3:4 foil pouch on a transparent square canvas, with a bold navy ink outline and a small hard offset shadow. Draw fine zigzag teeth and thin horizontal crimp lines on both seal bands.
+- Taipei’s approved pastel exception is pale mint to pale sky blue, with a gentle diagonal foil sheen and a few small white four-point sparkles. Use a blank white title box in the upper third, a white window with a thin brass rim, an overlapping brass badge and a separate white city label. The app adds the text and sticker.
+- Keep the assembled pack, body and top seal on one canvas. Match the closed stack exactly, measure the reserved fields and pivots in canvas px, and check the pack at 64 and 120 px plus a 30° strip lift. The top seal lifts from the right around its bottom-left pivot.
+
 **UI icons are not generated.** They're drawn in code, using `icon-reference.png` as the style reference.
 
 **App icon:** opaque, with no transparency (iOS rejects transparent icons), no text, readable at 32 px.
