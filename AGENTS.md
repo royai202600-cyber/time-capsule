@@ -86,6 +86,7 @@ A mobile-first web app for sending someone a sealed **capsule** that can only be
 - To run the production web app locally: `cd mobile && npm install && npm run web` → http://localhost:8088. Legal pages are also copied by `npx expo export --platform web`.
 
 ## Decisions log
+- 2026-12-06 — Roy chose the same sticker size for every rarity tier. Orange adds small glowing yellow four-point sparkles that twinkle around the sticker, alongside the shine and thicker rainbow edge.
 - 2026-12-06 — Roy chose a code-drawn sticker pack with bilingual live labels and grey, blue, yellow and orange sticker effects. Draft #278 removes the pack artwork, brightens the test stickers’ eye highlights and adds six stickers each for Taipei, Hong Kong, Macau and Singapore. Roy chose an original lion-fish fountain inspired by the Merlion. The whole set awaits his approval. See [Stickers](design/art/README.md#stickers).
 - 2026-12-06 — Roy chose a real gold coin for the sticker plan’s second currency. The gold coin art in draft #278 has a reeded edge, raised rim and embossed laurel. The 16 px comparison beside both wax balls is ready for Roy’s review.
 - 2026-12-06 — Roy asked for a three-sticker Taipei art test and one reusable foil pack before the full series. The app supplies the die-cut rim, tier effects and pack labels. The Bubble tea, Pineapple cake, and Pingxi sky lantern drawings and the tear-open motion await Roy’s approval. See [Stickers](design/art/README.md#stickers).
