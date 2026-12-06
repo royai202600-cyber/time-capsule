@@ -8,27 +8,52 @@ PNG masters live in `design/art/`. WebP copies live at matching paths in `public
 
 The original SVG art remains in `src/art.js` and is recoverable from Git tag `art-svg-v1`. These bitmap assets are not wired into app screens yet.
 
-## Stickers and pack
+## Stickers
 
-This Taipei art test is pending Roy's approval. The three stickers and the city-neutral pack use the built-in `gpt-image-2` tool and approved style sheet A. All seven PNG masters share 1024×1024 transparent canvases. The WebP exports are 512×512. The sticker silhouettes fill 80% of their canvases and the closed pack fills 75% of its canvas height.
+The four city series each have six stickers and await Roy’s whole-set review in [draft PR #278](https://github.com/royai202600-cyber/time-capsule/pull/278). The masters use the built-in `gpt-image-2` tool and approved style sheet A. Each image has a 1024×1024 transparent PNG master and a 512×512 WebP export. Its silhouette fills about 80% of the square.
 
-| PNG master | WebP | Artwork |
+| City | Sticker | PNG master | WebP |
+|---|---|---|---|
+| Taipei | Bubble tea | `stickers/sticker-bubble-tea.png` | `public/art/stickers/sticker-bubble-tea.webp` |
+| Taipei | Pineapple cake | `stickers/sticker-pineapple-cake.png` | `public/art/stickers/sticker-pineapple-cake.webp` |
+| Taipei | Pingxi sky lantern | `stickers/sticker-sky-lantern.png` | `public/art/stickers/sticker-sky-lantern.webp` |
+| Taipei | Soup dumplings | `stickers/sticker-soup-dumplings.png` | `public/art/stickers/sticker-soup-dumplings.webp` |
+| Taipei | Beef noodle bowl | `stickers/sticker-beef-noodles.png` | `public/art/stickers/sticker-beef-noodles.webp` |
+| Taipei | Taipei 101 | `stickers/sticker-taipei-101.png` | `public/art/stickers/sticker-taipei-101.webp` |
+| Hong Kong | Pineapple bun | `stickers/sticker-bolo-bun.png` | `public/art/stickers/sticker-bolo-bun.webp` |
+| Hong Kong | Ding-ding tram | `stickers/sticker-tram.png` | `public/art/stickers/sticker-tram.webp` |
+| Hong Kong | Egg waffle | `stickers/sticker-egg-waffle.png` | `public/art/stickers/sticker-egg-waffle.webp` |
+| Hong Kong | Hong Kong milk tea | `stickers/sticker-milk-tea.png` | `public/art/stickers/sticker-milk-tea.webp` |
+| Hong Kong | Harbour ferry | `stickers/sticker-harbour-ferry.png` | `public/art/stickers/sticker-harbour-ferry.webp` |
+| Hong Kong | Har gow | `stickers/sticker-har-gow.png` | `public/art/stickers/sticker-har-gow.webp` |
+| Macau | Portuguese egg tart | `stickers/sticker-egg-tart.png` | `public/art/stickers/sticker-egg-tart.webp` |
+| Macau | Portuguese rooster | `stickers/sticker-rooster.png` | `public/art/stickers/sticker-rooster.webp` |
+| Macau | Ruins of St. Paul’s | `stickers/sticker-st-pauls.png` | `public/art/stickers/sticker-st-pauls.webp` |
+| Macau | Pork chop bun | `stickers/sticker-pork-chop-bun.png` | `public/art/stickers/sticker-pork-chop-bun.webp` |
+| Macau | Almond cookie | `stickers/sticker-almond-cookie.png` | `public/art/stickers/sticker-almond-cookie.webp` |
+| Macau | Pedicab | `stickers/sticker-pedicab.png` | `public/art/stickers/sticker-pedicab.webp` |
+| Singapore | Merlion-inspired fountain | `stickers/sticker-merlion.png` | `public/art/stickers/sticker-merlion.webp` |
+| Singapore | Kaya toast | `stickers/sticker-kaya-toast.png` | `public/art/stickers/sticker-kaya-toast.webp` |
+| Singapore | Chilli crab | `stickers/sticker-chilli-crab.png` | `public/art/stickers/sticker-chilli-crab.webp` |
+| Singapore | Vanda Miss Joaquim | `stickers/sticker-orchid.png` | `public/art/stickers/sticker-orchid.webp` |
+| Singapore | Durian | `stickers/sticker-durian.png` | `public/art/stickers/sticker-durian.webp` |
+| Singapore | Ice kacang | `stickers/sticker-ice-kacang.png` | `public/art/stickers/sticker-ice-kacang.webp` |
+
+### Photo checks
+
+| Sticker | Reference photo | Details checked |
 |---|---|---|
-| `stickers/sticker-bubble-tea.png` | `public/art/stickers/sticker-bubble-tea.webp` | Milk tea cup with a blue straw and tapioca pearls |
-| `stickers/sticker-pineapple-cake.png` | `public/art/stickers/sticker-pineapple-cake.webp` | Golden square pineapple cake |
-| `stickers/sticker-sky-lantern.png` | `public/art/stickers/sticker-sky-lantern.webp` | Wax-red Pingxi sky lantern |
-| `stickers/pack.png` | `public/art/stickers/pack.webp` | Closed blue foil pack with brass seals and blank fields |
-| `stickers/pack-body.png` | `public/art/stickers/pack-body.webp` | Body below the tear |
-| `stickers/pack-strip.png` | `public/art/stickers/pack-strip.webp` | Crimped strip with the matching torn edge |
-| `stickers/pack-inside.png` | `public/art/stickers/pack-inside.webp` | Open foil lip and three white sticker backs |
+| Taipei 101 | [Taipei Financial Center corporate governance report, p. 4](https://cgc.twse.com.tw/static/20250109/8a828e179448c93b0194490b85830010_2020%20Corporate%20Governance%20Report.pdf#page=4) | Stacked outward-flaring glass modules, tapering lower shaft and a rooftop spire. The palette translates the blue-green glass to the guide’s blues. |
+| Ding-ding tram | [Hong Kong Tourism Board tram photo](https://www.discoverhongkong.com/content/dam/dhk-cloud/main/attractions/hong-kong-tramways-everything-to-know-about-the-city-beloved-ding-ding/hk-tram-green-960x720.jpg) | Rounded roof, two horizontal window rows and tucked rail wheels. Paint uses ink blue and cream. |
+| Harbour ferry | [Hong Kong Tourism Board harbour ferry photo](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/s/star-ferry-pier/star-ferry-pier-06.jpg) | Low green hull, two passenger decks, white upper cabin and a short stack. The panels are plain. |
+| Ruins of St. Paul’s | [Macao Government Tourism Office review, p. 5](https://masterplan.macaotourism.gov.mo/2025/download/2025/Review_Report_en.pdf#page=5) | Freestanding stepped façade, three main doors, open upper bays, triangular pediment and a short cross. |
+| Merlion-inspired fountain | [Singapore Tourism Board Merlion Park photo](https://www.visitsingapore.com/content/dam/visitsingapore/neighbourhoods/marina-bay/page-image-merlion-park_756x560.jpg) | Stone head, mane, fish scales and fountain water. The original character faces right, with a low oval basin and a short water flow. |
 
-The closed stack is pixel-identical to the assembled PNG. The [manifest](manifest.json) records the exact prompts and the shared canvas measurements. The round window is centered at (506, 444) with a 185 px radius. The label box starts at (330, 690) and measures 360×82 px. The dashed guide is at y = 207, and the mouth is at (512, 216). The three release positions are (355, 216), (507, 216) and (660, 216). The wobble pivots at (512, 642) and the strip spins around (732, 211).
+### Size and edge checks
 
-The motion uses 3,000 ms idle, 450 ms tear, 300 ms open, and 1,150 ms release phases. Each keyframe `at` runs from 0 to 1 within its phase. Pack x/y translations are fractions of the canvas width/height, rotation is in degrees, and the rise track's x goes from the measured peek to the app's landing slot. Its y is a fraction of the canvas height. Sticker starts are 350 ms apart. The [draft demo](https://github.com/royai202600-cyber/time-capsule/pull/277) supplied the spin and pack flow.
+[All 24 stickers, one city per row](stickers/review/sticker-series.webp) · [Bare artwork](stickers/review/sticker-sizes.webp) · [White rim on paper](stickers/review/sticker-die-cut.webp) · [White rim on warm wood](stickers/review/sticker-die-cut-wood.webp)
 
-[Sticker sizes](stickers/review/sticker-sizes.webp) · [Rims on paper and wood](stickers/review/sticker-die-cut.webp) · [190 px pack, layers and anchors](stickers/review/pack-layers.webp) · [Offline motion preview](stickers/review/pack-preview.html)
-
-All three faces still read at 56 px. The eye highlights are faint at that size. Download and open the preview HTML in a browser, then tap the packet or use **Tear open**. The preview embeds the art and motion data.
+The detail sheets use 56, 90 and 150 px canvas sizes. Rim examples apply roughly 3% alpha dilation and a soft shadow over paper `#F6F8FB` and warm wood `#8A5A3B`. Bubble tea, pineapple cake and Pingxi sky lantern have brighter scripted eye highlights. The three masters and three exports preserve the original decoded pixels outside the highlights and their resampling footprint. All 24 faces remain visible at 56 px. Taipei 101 has the smallest face because of its narrow profile.
 
 ## Gold coin (金幣)
 
