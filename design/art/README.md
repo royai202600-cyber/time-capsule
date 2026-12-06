@@ -8,6 +8,28 @@ PNG masters live in `design/art/`. WebP copies live at matching paths in `public
 
 The original SVG art remains in `src/art.js` and is recoverable from Git tag `art-svg-v1`. These bitmap assets are not wired into app screens yet.
 
+## Stickers and pack
+
+This Taipei art test is pending Roy's approval. The three stickers and the city-neutral pack use the built-in `gpt-image-2` tool and approved style sheet A. All seven PNG masters share 1024×1024 transparent canvases. The WebP exports are 512×512. The sticker silhouettes fill 80% of their canvases and the closed pack fills 75% of its canvas height.
+
+| PNG master | WebP | Artwork |
+|---|---|---|
+| `stickers/sticker-bubble-tea.png` | `public/art/stickers/sticker-bubble-tea.webp` | Milk tea cup with a blue straw and tapioca pearls |
+| `stickers/sticker-pineapple-cake.png` | `public/art/stickers/sticker-pineapple-cake.webp` | Golden square pineapple cake |
+| `stickers/sticker-sky-lantern.png` | `public/art/stickers/sticker-sky-lantern.webp` | Wax-red Pingxi sky lantern |
+| `stickers/pack.png` | `public/art/stickers/pack.webp` | Closed blue foil pack with brass seals and blank fields |
+| `stickers/pack-body.png` | `public/art/stickers/pack-body.webp` | Body below the tear |
+| `stickers/pack-strip.png` | `public/art/stickers/pack-strip.webp` | Crimped strip with the matching torn edge |
+| `stickers/pack-inside.png` | `public/art/stickers/pack-inside.webp` | Open foil lip and three white sticker backs |
+
+The closed stack is pixel-identical to the assembled PNG. The [manifest](manifest.json) records the exact prompts and the shared canvas measurements. The round window is centered at (506, 444) with a 185 px radius. The label box starts at (330, 690) and measures 360×82 px. The dashed guide is at y = 207, and the mouth is at (512, 216). The three release positions are (355, 216), (507, 216) and (660, 216). The wobble pivots at (512, 642) and the strip spins around (732, 211).
+
+The motion uses 3,000 ms idle, 450 ms tear, 300 ms open, and 1,150 ms release phases. Each keyframe `at` runs from 0 to 1 within its phase. Pack x/y translations are fractions of the canvas width/height, rotation is in degrees, and the rise track's x goes from the measured peek to the app's landing slot. Its y is a fraction of the canvas height. Sticker starts are 350 ms apart. The [draft demo](https://github.com/royai202600-cyber/time-capsule/pull/277) supplied the spin and pack flow.
+
+[Sticker sizes](stickers/review/sticker-sizes.webp) · [Rims on paper and wood](stickers/review/sticker-die-cut.webp) · [190 px pack, layers and anchors](stickers/review/pack-layers.webp) · [Offline motion preview](stickers/review/pack-preview.html)
+
+All three faces still read at 56 px. The eye highlights are faint at that size. Download and open the preview HTML in a browser, then tap the packet or use **Tear open**. The preview embeds the art and motion data.
+
 ## Default Landmark art (MB-A1)
 
 | PNG master | WebP | Design |

@@ -55,6 +55,15 @@ Roy approved style sheet **A** (`style-sheet.png`). `style-sheet-a/b/c.png` are 
 - Effects (for example the light burst): soft, no outline, transparent.
 - Shelves and walls must match the existing `shelf.png`: shelf surfaces at y≈250/510/765, usable width x≈175–850 on its 1024 canvas.
 
+**Stickers and the sticker pack (test, pending Roy's approval)**
+
+- Draw one local object per sticker. Give it two small navy dot eyes with white highlights, a small curved smile and soft wax-red blush, in the same hand-inked style as the vessels. Use a bold silhouette with no thin projections, a front or slight three-quarter view, and a clean alpha edge. Center it at about 80% of the square 1024 px canvas. The face and object must read at 56 px.
+- Use the guide palette, with the muted natural food colour exception for the tea, pearls and pastry. Keep the artwork free of text, letters, numbers, logos, the outer rim, cast shadows, shine and sparkles. The app applies the white die-cut rim and Normal, Glitter, Puffy, Jewel and Legend effects to the same base picture.
+- Draw one universal pack, face-on and about 2:3, in ink blue `#2F5D8A` with brass `#C9A15A` trim. Use crimped zigzag seals top and bottom, a faint dashed guide just under the top seal and a subtle foil sheen in the art. Leave the cream or paper round window with its brass ring and the small label band below it entirely blank. The app fills them with the lead sticker, city name and ×3.
+- The closed pack fills about 75% of the transparent canvas height. Start from the assembled pack and edit its body and tear-off strip on the same canvas. Give the strip a torn zigzag bottom edge and register it to the body. Add an isolated dark inner lip with the tops of three white sticker backs peeking out. Record canvas size, the window centre and radius, label box, dashed tear-line y, body and strip pivots, mouth and three peek positions in the art manifest.
+- Record a ~3 s idle sway of ±2° and a sliding foil sheen. On tap, shake and tear the strip left to right over ~450 ms while lifting it up and right with spin and fade. Reveal the inner lip and dip the body over ~300 ms. Release three stickers ~350 ms apart while the pack drops and fades. The app draws and lands the stickers.
+- Review 56, 90 and 150 px with bare alpha and with a roughly 3% white rim plus soft shadow on paper `#F6F8FB` and warm wood `#8A5A3B`. Check the 190 px pack, each layer, the closed and open stacks, and the motion. Report any face that gets lost at 56 px.
+
 **UI icons are not generated.** They're drawn in code, using `icon-reference.png` as the style reference.
 
 **App icon:** opaque, with no transparency (iOS rejects transparent icons), no text, readable at 32 px.

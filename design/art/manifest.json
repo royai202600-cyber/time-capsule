@@ -17563,5 +17563,423 @@
     "style_reference": "design/art/style-sheet.png",
     "postprocess": "Isolated from the scaled closed image at the same fitted cap seam.",
     "web_export": "public/art/vessels/vessel-cloisonne-vase-lid.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-bubble-tea.png",
+    "what": "Taipei bubble tea character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nTaipei bubble tea: one tapered takeaway cup in near-front view, short boldly wide ink-blue straw leaning very slightly, wide simple sealed lid, muted natural milk-tea brown and a clear cluster of dark tapioca pearls at the base. Apply the muted natural food colour exception to the tea and pearls only. Place the face well above the pearls and below the lid in an uncluttered patch. Keep the liquid fill flat with one shaded tone and no glossy highlights.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-bubble-tea.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas."
+  },
+  {
+    "path": "design/art/stickers/sticker-pineapple-cake.png",
+    "what": "Taipei pineapple cake character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nTaipei pineapple cake: one intact Taiwanese golden square pineapple shortcake pastry. Low compact slab with softened corners, viewed at a slight three-quarter angle mainly facing the viewer. Use muted natural baked gold and one biscuit brown shading tone under the approved food colour exception. A few fine crumbs may be drawn inside the face of the pastry to suggest shortbread, but nothing floats outside it. Put the simple friendly face high and clear on the broad front of the pastry. No fruit, no wrapper, no filling showing and no garnish.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-pineapple-cake.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas."
+  },
+  {
+    "path": "design/art/stickers/sticker-sky-lantern.png",
+    "what": "Pingxi sky lantern character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nPingxi sky lantern: one traditional floating Pingxi paper sky lantern. A broad softly squared balloon of warm wax-red paper, a softly gathered domed crown, frame lines curving down to a short, gathered, open lower mouth with a small subdued warm cream glow shown only inside the mouth. Broad upper dome nearly flat at top, taper slightly at the base. This is a Taiwan flying paper lantern with its bottom vent, no top handle, no tassel, no hanging cord and no calligraphy. Face clear at centre of its broad front panel; paper ribs stay clear of the face.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-sky-lantern.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas."
+  },
+  {
+    "path": "design/art/stickers/pack.png",
+    "what": "Closed ink-blue foil sticker pack with blank paper window and label",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker pack rules:\nA sealed trading-card-size foil packet, face-on, approximately 2:3 width to height. Ink blue #2F5D8A foil with quiet brass #C9A15A trim and navy pen outlines. Draw an understated, integrated soft foil sheen with light ink hatching at the wrap creases. Use real foil packet proportions, a straight sealed edge on each side and restrained crimped zigzag seals across top and bottom. Put one fine but discernible straight horizontal dashed tear guide across the whole front face immediately under the top crimp. In the upper middle, a large truly round blank cream paper window with a brass ring. In the lower middle, a small blank cream rounded rectangle label band framed by a fine brass line. Both interior fields must be completely blank and suitable for the app to add a sticker and lettering. No monogram, title, imprint, logo or decorative marks inside either blank field. Centre the full packet on a transparent square canvas, with the packet around 75% of the canvas height. Entire packet visible, no cast shadow or surrounding objects. This asset stays completely closed.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/pack.webp",
+    "postprocess": "Cleaned isolated alpha, then normalized the silhouette to 768 px tall on a shared square canvas.",
+    "pack": {
+      "id": "sticker-pack",
+      "canvas": {
+        "width": 1024,
+        "height": 1024
+      },
+      "bounds": [
+        271,
+        128,
+        753,
+        896
+      ],
+      "window": {
+        "x": 506,
+        "y": 444,
+        "radius": 185
+      },
+      "labelBand": {
+        "x": 330,
+        "y": 690,
+        "width": 360,
+        "height": 82
+      },
+      "tearLineY": 207,
+      "tearSpan": {
+        "leftX": 279,
+        "rightX": 744
+      },
+      "mouth": {
+        "x": 512,
+        "y": 216
+      },
+      "peekBandY": 216,
+      "peekPositions": [
+        {
+          "sticker": "sticker-bubble-tea",
+          "x": 355,
+          "y": 216
+        },
+        {
+          "sticker": "sticker-pineapple-cake",
+          "x": 507,
+          "y": 216
+        },
+        {
+          "sticker": "sticker-sky-lantern",
+          "x": 660,
+          "y": 216
+        }
+      ],
+      "bodyPivot": {
+        "x": 512,
+        "y": 642
+      },
+      "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 642
+          },
+          "turns": 1
+        },
+        {
+          "type": "sheen",
+          "degrees": 23,
+          "width": 0.24,
+          "peakOpacity": 0.16,
+          "keyframes": [
+            {
+              "at": 0,
+              "x": -0.22,
+              "opacity": 0
+            },
+            {
+              "at": 0.19,
+              "x": 0.13,
+              "opacity": 0.16
+            },
+            {
+              "at": 0.69,
+              "x": 0.88,
+              "opacity": 0.16
+            },
+            {
+              "at": 1,
+              "x": 1.22,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "tearMs": 450,
+      "openMs": 300,
+      "releaseMs": 1150,
+      "shake": [
+        {
+          "at": 0,
+          "rotate": 0
+        },
+        {
+          "at": 0.09,
+          "rotate": -3
+        },
+        {
+          "at": 0.18,
+          "rotate": 3
+        },
+        {
+          "at": 0.26,
+          "rotate": -1.6
+        },
+        {
+          "at": 0.34,
+          "rotate": 0
+        },
+        {
+          "at": 1,
+          "rotate": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "pack-body.png",
+          "role": "slide",
+          "pivot": {
+            "x": 512,
+            "y": 642
+          },
+          "open": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 0.68,
+              "y": 0.047
+            },
+            {
+              "at": 1,
+              "y": 0.031
+            }
+          ],
+          "release": [
+            {
+              "at": 0,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.55,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.76,
+              "y": 0.1,
+              "opacity": 0.75
+            },
+            {
+              "at": 1,
+              "y": 0.34,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "inside",
+          "file": "pack-inside.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.53,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "name": "strip",
+          "file": "pack-strip.png",
+          "role": "lift",
+          "pivot": {
+            "x": 732,
+            "y": 211
+          },
+          "tearDirection": "left-to-right",
+          "tearProgress": [
+            {
+              "at": 0,
+              "progress": 0
+            },
+            {
+              "at": 0.26,
+              "progress": 0
+            },
+            {
+              "at": 0.48,
+              "progress": 0.42
+            },
+            {
+              "at": 0.66,
+              "progress": 1
+            },
+            {
+              "at": 1,
+              "progress": 1
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.26,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.48,
+              "x": 0.015,
+              "y": -0.022,
+              "rotate": 8,
+              "opacity": 1
+            },
+            {
+              "at": 0.66,
+              "x": 0.045,
+              "y": -0.11,
+              "rotate": 18,
+              "opacity": 1
+            },
+            {
+              "at": 0.85,
+              "x": 0.16,
+              "y": -0.24,
+              "rotate": 40,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "x": 0.28,
+              "y": -0.35,
+              "rotate": 64,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "stickerRise": {
+        "delayMs": 350,
+        "durationMs": 450,
+        "open": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 0.44,
+            "opacity": 0
+          },
+          {
+            "at": 0.24,
+            "x": 0.12,
+            "y": -0.18,
+            "scale": 0.78,
+            "opacity": 1
+          },
+          {
+            "at": 0.62,
+            "x": 0.91,
+            "y": -0.32,
+            "scale": 1.06,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "x": 1,
+            "y": -0.2,
+            "scale": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-body.png",
+    "what": "Sticker pack body below the shared torn edge",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND supplied image, the assembled closed trading-card foil sticker packet. The FIRST image is the approved style reference only. Keep only the pack body BELOW the faint horizontal dashed tear line, same position and same scale, everything else fully transparent. Preserve the blank cream round window, its brass rim, the blank cream rounded label band, every ink-blue crease and the lower zigzag crimp with original color, scale, flat front view, canvas size and pixel positions. Remove the entire top seal band by opening a shallow, tightly spaced torn zigzag along the dashed horizontal line. No drawn background, no text, no printed motif, no additional objects, no shadow. Do not shift or rescale the body. True alpha outside the body.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack.png"
+    ],
+    "web_export": "public/art/stickers/pack-body.webp",
+    "postprocess": "Cut closed pixels using the registered edge contours from both edits. Complementary to the strip at rest, with no doubled or missing pixels."
+  },
+  {
+    "path": "design/art/stickers/pack-strip.png",
+    "what": "Sticker pack tear-off crimped top strip",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND supplied image, the assembled closed trading-card foil sticker packet. The FIRST image is the approved style reference only. Keep only the pack's narrow top seal strip ABOVE the faint horizontal dashed tear line, same position and same scale, everything else fully transparent. Preserve the original gold ribbed zigzag crimp and blue foil from the original top edge down to the dashed line. The new lower edge is a very shallow, tightly spaced jagged paper tear centred exactly along the dashed tear line. Everything beneath that edge, including the window, label and bottom seal, is fully erased to real transparency. Preserve the source square canvas and strip position, across about the middle 55% of canvas width at the original top; do not reframe or centre the strip vertically, change the colour or introduce text or shadows.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack.png"
+    ],
+    "web_export": "public/art/stickers/pack-strip.webp",
+    "postprocess": "Cut closed pixels using the registered edge contours from both edits. Its lower zigzag is the matching lip of the same tear."
+  },
+  {
+    "path": "design/art/stickers/pack-inside.png",
+    "what": "Dark open foil lip with three blank die-cut sticker backs",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit ONLY the second input image, the assembled foil sticker pack. The first image is the style sheet. The third, fourth and fifth are the three sticker silhouettes to reference in that specific order. Keep only the revealed dark inner edge of the open pack at the original dashed tear line, same position and same scale, everything else fully transparent. The upper edge of the open navy-and-blue foil liner aligns exactly with the original dashed tear line, width from sidewall to sidewall; remove all packet artwork except this very thin dark band. Three tiny white blank blank-backed die-cut silhouettes barely peek out over it: left shows the angled FLAT WIDE straw end and cup rim of input three, no knob; centre shows the rounded square top edge of input four; right shows the simple broad domed top of input five, no handle. No face, no color, no illustration on any of the three white backs. The three white peeks are short, separate and evenly spaced. Transparent PNG, same square as the pack. The image is mainly empty with that thin strip near the top only. Absolutely no logo, text, packet body, label, round window, warm brass crimp, new decoration or shadows.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack.png",
+      "design/art/stickers/sticker-bubble-tea.png",
+      "design/art/stickers/sticker-pineapple-cake.png",
+      "design/art/stickers/sticker-sky-lantern.png"
+    ],
+    "web_export": "public/art/stickers/pack-inside.webp",
+    "postprocess": "Fit the isolated generated lip to the closed sidewalls. Shortened the three white peeks above the lip. Used the three test sticker drawings as additional silhouette references."
   }
 ]

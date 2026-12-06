@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Sticker art test — Three Taipei sticker masters, the reusable foil pack and tear-open keyframes are in art review. [Review files and checks](../design/art/README.md#stickers-and-pack). The full series waits for Roy's approval.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.
