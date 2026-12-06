@@ -2,8 +2,9 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Private-hunt pickup radius — draft [#276](https://github.com/royai202600-cyber/time-capsule/pull/276) holds migration `20261206032838`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field. Hosted rollback and local real-JWT checks passed. After Roy approves release, merge [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) with `PICKUP_RADIUS_BACKEND` off, apply the migration and regenerate the hosted public types, then enable the flag in an owner-authored release.
+
 Private hunt pickup circle — screens in [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) behind `PICKUP_RADIUS_BACKEND` (off in production, on in development). The organizer’s slider (20–100 m, default 100) and map preview are in Details. Journey, the private quest sheet and the shared quest card follow the hunt’s `pickup_radius_m` and fall back to 100 m. Codex’s held migration `20261206032838` is in draft [#276](https://github.com/royai202600-cyber/time-capsule/pull/276). Next: lock the circle with the route at the first start instead of the first join, then release after review.
-Private-hunt pickup radius — held migration `20261206032838`, with hosted rollback and local real-JWT checks passing. The organizer draft and player hunt both include `pickup_radius_m`. The editor state also includes `pickup_radius_locked` so [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) can disable the slider at the first join while other controls use the first-start lock. Release awaits Claude’s review and Roy’s approval.
 
 Prediction and alarm screens — #271 shortened the bilingual prediction hint and #270 removed the wake-up alarm, including Me and letter entries and the old routes. Both passed 375 px browser checks and CI. Native cleanup runs when `tc.alarms` exists. The release needs no migration.
 

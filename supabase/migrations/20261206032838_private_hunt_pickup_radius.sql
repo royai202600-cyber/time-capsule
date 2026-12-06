@@ -62,14 +62,9 @@ begin
   if coalesce(draft.pickup_radius_m,100) = coalesce(h.pickup_radius_m,100)
   then draft.pickup_radius_m := h.pickup_radius_m; end if;
 
-  -- Joining and changing the radius both lock the hunt row. The other editing
-  -- controls continue to use the existing first-start lock.
-  if draft.pickup_radius_m is distinct from h.pickup_radius_m
-    and exists (select 1 from public.private_hunt_members m where m.hunt_id=h.id)
-  then raise exception 'hunt_locked' using errcode = 'PT409'; end if;
   if private.private_hunt_locked(h.id)
-    and (h.starts_at, h.ends_at, h.route_mode, h.time_limit_min,h.guide_mode,h.guide_lat,h.guide_lng) is distinct from
-        (draft.starts_at, draft.ends_at, draft.route_mode, draft.time_limit_min,draft.guide_mode,draft.guide_lat,draft.guide_lng)
+    and (h.starts_at, h.ends_at, h.route_mode, h.time_limit_min,h.guide_mode,h.guide_lat,h.guide_lng,h.pickup_radius_m) is distinct from
+        (draft.starts_at, draft.ends_at, draft.route_mode, draft.time_limit_min,draft.guide_mode,draft.guide_lat,draft.guide_lng,draft.pickup_radius_m)
   then raise exception 'hunt_locked' using errcode = 'PT409'; end if;
   if (isfinite(draft.starts_at) and isfinite(draft.ends_at)
     and draft.ends_at > now() and draft.ends_at > draft.starts_at) is not true
@@ -128,7 +123,6 @@ begin
   if not found then raise exception 'not allowed' using errcode = '42501'; end if;
   return jsonb_build_object('draft', private.private_hunt_draft(h), 'status', h.status, 'code', h.join_code,
     'locked', private.private_hunt_locked(h.id), 'role', private.private_hunt_role(h),
-    'pickup_radius_locked', exists (select 1 from public.private_hunt_members m where m.hunt_id=h.id),
     'quests', coalesce((select jsonb_agg(
       (to_jsonb(w) - 'hunt_id' - 'rule_id') || jsonb_build_object(
         'puzzle_kind', coalesce(w.puzzle_kind, 'choice'),

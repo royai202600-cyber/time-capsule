@@ -68,7 +68,7 @@ try {
   await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 30 }));
   await rpc(owner.api, 'private_hunt_update', edit({ description: 'Saved by an old client' }));
   assert.equal((await state()).draft.pickup_radius_m, 30);
-  assert.equal((await state()).pickup_radius_locked, false);
+  assert.equal((await state()).locked, false);
   await refuses(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 101 }), 'bad_pickup_radius');
   for (const [i, type] of ['arrive', 'arrive', 'catch'].entries()) {
     await rpc(owner.api, 'private_hunt_quest_save', { ...h, p_quest: { ...where, type, ordinal: i + 1 } });
@@ -79,14 +79,16 @@ try {
   const [arrive, shared, dungeon] = joined.quests;
   const afterJoin = await state();
   assert.equal(afterJoin.locked, false);
-  assert.equal(afterJoin.pickup_radius_locked, true);
-  await refuses(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 40 }), 'hunt_locked', 'PT409');
+  assert.equal(Object.hasOwn(afterJoin, 'pickup_radius_locked'), false);
+  await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 35 }));
+  assert.equal((await state()).draft.pickup_radius_m, 35);
   await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 30 }));
 
   await refuses(player.api, 'private_hunt_start', { ...h, ...gps(40) }, 'too_far');
   assert((await rpc(player.api, 'private_hunt_start', { ...h, ...gps(25) })).started_at);
   assert.equal((await state()).locked, true);
-  await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 30 }));
+  await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 30, description: 'Saved after starting' }));
+  assert.equal((await state()).draft.description, 'Saved after starting');
   await refuses(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 35 }), 'hunt_locked', 'PT409');
   const complete = (quest, metres) => ({ p_quest: quest.id, ...gps(metres), p_answer: null, p_qr: null });
   await refuses(player.api, 'private_hunt_quest_complete', complete(arrive, 40), 'too_far');
@@ -103,6 +105,10 @@ try {
   assert.equal((await rpc(player.api, 'quest_dungeon_finish', finish(25))).done, true);
   await refuses(player.api, 'private_hunt_collect_reward', { ...h, ...gps(40) }, 'too_far');
   assert((await rpc(player.api, 'private_hunt_collect_reward', { ...h, ...gps(25) })).reward_collected_at);
+  assert.equal((await rpc(owner.api, 'private_hunt_reset', h)).locked, false);
+  assert.equal(sql(`select count(*) from public.private_hunt_members where hunt_id='${small}' and user_id='${player.id}'`), '1');
+  await rpc(owner.api, 'private_hunt_update', edit({ pickup_radius_m: 40 }));
+  assert.equal((await state()).draft.pickup_radius_m, 40);
 
   const standard = (await rpc(owner.api, 'private_hunt_create', { p_draft: draft })).id;
   hunts.push(standard);
@@ -130,7 +136,7 @@ try {
   const result = await rpc(player.api, 'city_hunt_quest_attempt', { payload: { quest_id: cityArrive.quest_id, ...at(90) } });
   assert.equal(result.points, 13);
   assert.equal(result.done, true);
-  console.log('Real-JWT checks passed at 25/40 m on the 30 m hunt, including guide, shared quest, and dungeon start and finish. Both defaults passed at 90 m. The first join locked only the radius.');
+  console.log('Real-JWT checks passed at 25/40 m on the 30 m hunt, including guide, shared quest, and dungeon start and finish. Both defaults passed at 90 m. Joining allowed edits, the first start locked the radius, and Reset all unlocked it.');
 } finally {
   const ids = literals(accounts);
   const huntIds = literals(hunts);
@@ -149,6 +155,9 @@ try {
     delete from private.quest_rules where id in (${literals(rules)});
     commit;`);
   for (const id of accounts) ok(await admin.auth.admin.deleteUser(id));
+  const authAudit = `payload->>'actor_id' in (${ids}) or payload #>> '{traits,user_id}' in (${ids})
+    or payload::text like '%pickup-jwt-${tag}-%'`;
+  sql(`delete from auth.audit_log_entries where ${authAudit}`);
   const refs = literals([...accounts, ...hunts, ...rules, ...quests]);
   const audit = sql(`begin;
     create temp table pickup_fixture_counts(amount bigint) on commit drop;
@@ -169,10 +178,12 @@ try {
       end loop;
     end $$;
     select jsonb_build_object('checks',count(*),'references',coalesce(sum(amount),0),
-      'emails',(select count(*) from auth.users where email like 'pickup-jwt-${tag}-%')) from pickup_fixture_counts;
+      'emails',(select count(*) from auth.users where email like 'pickup-jwt-${tag}-%'),
+      'auth_audit',(select count(*) from auth.audit_log_entries where ${authAudit})) from pickup_fixture_counts;
     commit;`);
   const cleanup = JSON.parse(audit);
   assert.equal(cleanup.references, 0);
   assert.equal(cleanup.emails, 0);
+  assert.equal(cleanup.auth_audit, 0);
   console.log(`Removed local pickup fixtures with zero remaining rows across ${cleanup.checks} reference checks.`);
 }

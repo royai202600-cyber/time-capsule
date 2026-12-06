@@ -97,10 +97,10 @@ begin
   perform set_config('request.jwt.claim.sub',player::text,true);
   assert public.private_hunt_join_code(join_code)->>'pickup_radius_m'='30';
   perform set_config('request.jwt.claim.sub',organizer::text,true);
-  assert public.private_hunt_edit_state(small)->>'pickup_radius_locked'='true';
+  assert not (public.private_hunt_edit_state(small) ? 'pickup_radius_locked');
   assert public.private_hunt_edit_state(small)->>'locked'='false';
-  perform pg_temp.expect_pickup_error(format('select public.private_hunt_update(%L,%L)',small,draft||'{"pickup_radius_m":40}'),
-    'hunt_locked','PT409');
+  perform public.private_hunt_update(small,draft||'{"pickup_radius_m":35}');
+  assert public.private_hunt_edit_state(small)->'draft'->>'pickup_radius_m'='35';
   perform public.private_hunt_update(small,draft||'{"pickup_radius_m":30}');
   perform public.private_hunt_update(small,draft||'{"description":"Older editor saved"}');
   assert public.private_hunt_edit_state(small)->'draft'->>'description'='Older editor saved';
@@ -129,11 +129,18 @@ begin
   assert public.private_hunt_collect_reward(small,lat25,landmark.lng,10)->>'reward_collected_at' is not null;
 
   perform set_config('request.jwt.claim.sub',organizer::text,true);
-  perform public.private_hunt_update(small,draft||'{"pickup_radius_m":30}');
+  perform public.private_hunt_update(small,draft||'{"pickup_radius_m":30,"description":"Saved after starting"}');
   assert public.private_hunt_edit_state(small)->>'locked'='true';
-  assert public.private_hunt_reset(small)->>'locked'='false';
+  assert public.private_hunt_edit_state(small)->'draft'->>'description'='Saved after starting';
   perform pg_temp.expect_pickup_error(format('select public.private_hunt_update(%L,%L)',small,draft||'{"pickup_radius_m":40}'),
     'hunt_locked','PT409');
+  assert public.private_hunt_reset(small)->>'locked'='false';
+  assert exists (select from public.private_hunt_members where hunt_id=small and user_id=player);
+  perform public.private_hunt_update(small,draft||'{"pickup_radius_m":40}');
+  assert public.private_hunt_edit_state(small)->'draft'->>'pickup_radius_m'='40';
+  assert public.private_hunt_edit_state(legacy)->>'locked'='true';
+  perform public.private_hunt_update(legacy,draft||'{"pickup_radius_m":100}');
+  assert (select pickup_radius_m is null from public.hunts where id=legacy);
 
   near_hunt := public.private_hunt_create(draft||'{"guide_mode":"near","guide_lat":null,"guide_lng":null,"pickup_radius_m":30}') ->> 'id';
   perform public.private_hunt_quest_save(near_hunt,quest);
@@ -148,4 +155,4 @@ begin
 end
 $$;
 
-select 'Private pickup radius, old drafts, defaults, joins, guides, dungeons and Landmark settlement passed' as result;
+select 'Private pickup radius, first-start locking, reset, old drafts, defaults, guides, dungeons and Landmark settlement passed' as result;
