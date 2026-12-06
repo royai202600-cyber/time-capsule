@@ -57,7 +57,7 @@ The detail sheets use 56, 90 and 150 px canvas sizes. Rim examples apply roughly
 
 ## Taipei sticker pack
 
-The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vessels/vessel-tin.webp). Pinched crimps, shaded folds, warm plum linework, paper grain and a soft ground shadow give the front-facing pouch volume. The blank cream ribbon, beaded brass window, domed badge and cream tag leave room for the app’s live text and sticker. Taipei awaits Roy’s approval before the Hong Kong, Macau and Singapore recolours.
+The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vessels/vessel-tin.webp). Pinched crimps, shaded folds, warm plum linework, paper grain and a soft ground shadow give the upright, front-facing pouch volume. The blank cream ribbon, beaded brass window, domed badge and cream tag leave room for the app’s live text and sticker. Taipei awaits Roy’s approval before the Hong Kong, Macau and Singapore recolours.
 
 | PNG master | WebP | Artwork |
 |---|---|---|
@@ -65,9 +65,9 @@ The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vesse
 | `stickers/pack-taipei-body.png` | `public/art/stickers/pack-taipei-body.webp` | Puff-shaped pouch and ground shadow |
 | `stickers/pack-taipei-strip.png` | `public/art/stickers/pack-taipei-strip.webp` | Curved upper crimp, lifting from the right |
 
-The [art manifest](manifest.json) records safe overlays in the 1024×1024 master. The cream window is centered at (505, 528) with a usable radius of 145 px. The badge is centered at (612, 649) with a usable radius of 51 px. The title rectangle starts at (371, 270) and measures 281×41 px. The city tag rectangle starts at (379, 730) and measures 251×58 px. The body pivot is (512, 657) and the strip’s bottom-left pivot is (251, 208). The manifest records the curved tear path and retains the 3 s sway, shake, strip lift and body drop.
+The [art manifest](manifest.json) records safe overlays in the 1024×1024 master. The cream window is centered at (512, 528) with a usable radius of 145 px. The badge is centered at (617, 649) with a usable radius of 51 px. The title rectangle starts at (371, 270) and measures 282×41 px. The city tag rectangle starts at (383, 730) and measures 250×58 px. The body pivot is (512, 657) and the strip’s bottom-left pivot is (251, 208). The manifest records the curved tear path and retains the 3 s sway, shake, strip lift and body drop.
 
-[Pack comparison](stickers/review/pack-taipei.webp) shows the tin, previous pack and redraw at matching 64 and 120 px heights, plus the closed layer stack, 30° lift and a Taipei mock-up. The PNG masters and lossless 512×512 WebP layers both match the assembled pack pixel for pixel.
+[Pack comparison](stickers/review/pack-taipei.webp) shows the tin, previous pack and redraw at matching 64 and 120 px heights, plus the closed layer stack with alignment guides, 30° lift and a Taipei mock-up. The PNG masters and lossless 512×512 WebP layers both match the assembled pack pixel for pixel.
 
 ## Gold coin (金幣)
 

@@ -64,7 +64,7 @@ Roy approved style sheet **A** (`style-sheet.png`). `style-sheet-a/b/c.png` are 
 
 **Sticker packs (Taipei test, pending Roy’s approval)**
 
-- Draw a front-facing puffy foil pouch, with a gentle convex bulge, pinched crimped seals and a few soft wrinkles. Follow the tin vessel’s warm plum ink, varied line weight, light hatching, paper grain and soft ground shadow. Draw fine zigzag teeth and thin horizontal crimp lines on both seal bands.
+- Draw an upright, front-facing puffy foil pouch with a centered silhouette, level crimped seals, a gentle convex bulge and a few soft wrinkles. Follow the tin vessel’s warm plum ink, varied line weight, light hatching, paper grain and soft ground shadow. Draw fine zigzag teeth and thin horizontal crimp lines on both seal bands.
 - Taipei’s approved pastel exception is pale mint to pale sky blue, with a foil highlight, rim light and small white four-point sparkles. Leave the cream ribbon, engraved brass window with its cream center, domed brass badge and cream candy tag empty for the app’s live overlays.
 - Keep the assembled pack, body and top seal on one square canvas. Match the closed stack exactly and measure the reserved fields, seam and pivots in canvas px. Compare with the tin at 64 and 120 px, and check the top seal at a 30° lift from its bottom-left pivot.
 

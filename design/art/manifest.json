@@ -18009,7 +18009,7 @@
       "public/art/vessels/vessel-tin.webp"
     ],
     "web_export": "public/art/stickers/pack-taipei.webp",
-    "postprocess": "Cleaned stray alpha, softened the illustrated ground shadow, normalized the pouch on a shared square canvas, and split its top crimp along the curved ink seam. The assembled image and both layers share the same pixels.",
+    "postprocess": "Cleaned stray alpha, softened the illustrated ground shadow, aligned the left and right pouch contours to a vertical centerline, and split the normalized pack along its curved top crimp. The assembled image and both layers share the same pixels.",
     "pack": {
       "id": "taipei",
       "canvas": {
@@ -18023,25 +18023,25 @@
         896
       ],
       "window": {
-        "x": 505,
+        "x": 512,
         "y": 528,
         "radius": 145
       },
       "badge": {
-        "x": 612,
+        "x": 617,
         "y": 649,
         "radius": 51
       },
       "titleBox": {
         "x": 371,
         "y": 270,
-        "width": 281,
+        "width": 282,
         "height": 41
       },
       "labelBand": {
-        "x": 379,
+        "x": 383,
         "y": 730,
-        "width": 251,
+        "width": 250,
         "height": 58
       },
       "tearLineY": 207,
@@ -18059,11 +18059,11 @@
           "y": 211
         },
         {
-          "x": 295,
+          "x": 296,
           "y": 213
         },
         {
-          "x": 329,
+          "x": 330,
           "y": 213
         },
         {
@@ -18083,7 +18083,7 @@
           "y": 207
         },
         {
-          "x": 508,
+          "x": 507,
           "y": 207
         },
         {
@@ -18107,7 +18107,7 @@
           "y": 213
         },
         {
-          "x": 720,
+          "x": 721,
           "y": 213
         },
         {
@@ -18120,11 +18120,11 @@
         },
         {
           "x": 775,
-          "y": 207
+          "y": 208
         },
         {
-          "x": 783,
-          "y": 206
+          "x": 782,
+          "y": 207
         }
       ],
       "bodyPivot": {
@@ -18301,12 +18301,12 @@
       ]
     },
     "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target.",
-    "initial_prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nRedraw our Taipei foil sticker pack as a small physical keepsake in the SAME hand-inked illustration language as the tin. Reference 1 is the approved Time Capsule style sheet and controls the palette and line language. Reference 2 shows the tin close-up: match its warm plum #6E2B3F varied ink pressure, the paper-grain surface, one warm shadow tone with sparse hatching, the brushed brass on its rim, the engraved treatment of its front frame, the foil-style edge glint and the soft lavender-grey ground shadow just below it. Reference 3 is the previous flat pack only for identifying the four empty decoration fields and order; create a new illustration with volume, nothing like a flat UI card.\n\nOne 3:4-ish standing pillow pouch, centered, roughly 75% of a transparent square canvas height, with shadow and all edges fully visible. Turn the pack gently about 8 degrees off front to show a narrow RIGHT folded gusset with a softly shaded crease; give the pouch a slight 6–8 degree clockwise lean. Most of the front face remains visible for live text and a sticker. A genuinely puffy convex foil face, gently curved sides that pinch toward the short crimped seals, a handful of broad soft wrinkles at the seal corners. Both narrow crimp bands must have a fine pinking-shear zigzag cut along their far outer edges, fine horizontal crimp lines and a clear seam under the top band so it can be peeled, drawn with softly bowed edges rather than ruler lines. Do not draw an opened pouch or peeked contents.\n\nKeep the approved pastel exception: pale mint #E2F1EA at the upper front and pale sky blue #E3ECF8 at the lower front with a richer blue-mint shading tone on the narrow right gusset, localized paper grain and light ink hatching. A bright tapering diagonal foil highlight on the front, a short cream-white rim highlight on the bulge, and three to four small white four-point sparkles in the foil gutters. Pale pastel base, brighter toward the lit left front. Integrate the decoration into a tactile illustrated foil pack. One soft, local warm plum-grey ground shadow under the pouch like the tin, no dark graphic drop shadow, no frame or background. Exterior contour is warm plum and has visibly variable weight but is not thick uniform black or ink blue.\n\nPreserve four EMPTY, distinct app-placement fields, in a clear vertical arrangement. In the upper third use a cream ribbon banner with folded ends, a thin brass lip and gentle bulging curve, with a broad clear cream central span for a six-character title. Below it use a near-round medallion window about 54–56% of the pouch width with an engraved brass frame, restrained visible scallops or beads and a softly shaded cream center. Keep the window entirely plain and nearly circular in this perspective. At the lower right of that circle, overlap its edge with a small ROUND domed brass seal like a raised coin, with a clear rim and localized upper-left highlight, blank center. Above the lower crimp use a small printed cream candy-pack tag with a thin engraved brass edge and subtle clipped or scalloped corners, large enough for a two-character city name. Keep the window, badge, front span of the ribbon, and label blank and clearly distinct. No lettering, numbers, motifs inside fields, logos, illustration inside the window, mascot or face on the pack.",
     "initial_reference_images": [
       "design/art/style-sheet.png",
       "public/art/vessels/vessel-tin.webp",
       "https://github.com/royai202600-cyber/time-capsule/blob/1382653ae6f63a3de877ba7722d60e2520fd88c8/design/art/stickers/pack-taipei.png"
-    ]
+    ],
+    "initial_prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nRedraw our Taipei foil sticker pack as a small physical keepsake in the SAME hand-inked illustration language as the tin. Reference 1 is the approved Time Capsule style sheet and controls the palette and line language. Reference 2 shows the tin close-up: match its warm plum #6E2B3F varied ink pressure, the paper-grain surface, one warm shadow tone with sparse hatching, the brushed brass on its rim, the engraved treatment of its front frame, the foil-style edge glint and the soft lavender-grey ground shadow just below it. Reference 3 is the previous flat pack only for identifying the four empty decoration fields and order; create a new illustration with volume, nothing like a flat UI card.\n\nOne 3:4-ish standing pillow pouch, centered, roughly 75% of a transparent square canvas height, with shadow and all edges fully visible. Turn the pack gently about 8 degrees off front to show a narrow RIGHT folded gusset with a softly shaded crease; give the pouch a slight 6–8 degree clockwise lean. Most of the front face remains visible for live text and a sticker. A genuinely puffy convex foil face, gently curved sides that pinch toward the short crimped seals, a handful of broad soft wrinkles at the seal corners. Both narrow crimp bands must have a fine pinking-shear zigzag cut along their far outer edges, fine horizontal crimp lines and a clear seam under the top band so it can be peeled, drawn with softly bowed edges rather than ruler lines. Do not draw an opened pouch or peeked contents.\n\nKeep the approved pastel exception: pale mint #E2F1EA at the upper front and pale sky blue #E3ECF8 at the lower front with a richer blue-mint shading tone on the narrow right gusset, localized paper grain and light ink hatching. A bright tapering diagonal foil highlight on the front, a short cream-white rim highlight on the bulge, and three to four small white four-point sparkles in the foil gutters. Pale pastel base, brighter toward the lit left front. Integrate the decoration into a tactile illustrated foil pack. One soft, local warm plum-grey ground shadow under the pouch like the tin, no dark graphic drop shadow, no frame or background. Exterior contour is warm plum and has visibly variable weight but is not thick uniform black or ink blue.\n\nPreserve four EMPTY, distinct app-placement fields, in a clear vertical arrangement. In the upper third use a cream ribbon banner with folded ends, a thin brass lip and gentle bulging curve, with a broad clear cream central span for a six-character title. Below it use a near-round medallion window about 54–56% of the pouch width with an engraved brass frame, restrained visible scallops or beads and a softly shaded cream center. Keep the window entirely plain and nearly circular in this perspective. At the lower right of that circle, overlap its edge with a small ROUND domed brass seal like a raised coin, with a clear rim and localized upper-left highlight, blank center. Above the lower crimp use a small printed cream candy-pack tag with a thin engraved brass edge and subtle clipped or scalloped corners, large enough for a two-character city name. Keep the window, badge, front span of the ribbon, and label blank and clearly distinct. No lettering, numbers, motifs inside fields, logos, illustration inside the window, mascot or face on the pack."
   },
   {
     "path": "design/art/stickers/pack-taipei-body.png",
