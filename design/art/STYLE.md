@@ -55,6 +55,19 @@ Roy approved style sheet **A** (`style-sheet.png`). `style-sheet-a/b/c.png` are 
 - Effects (for example the light burst): soft, no outline, transparent.
 - Shelves and walls must match the existing `shelf.png`: shelf surfaces at y≈250/510/765, usable width x≈175–850 on its 1024 canvas.
 
+**Stickers (pending Roy's whole-set approval)**
+
+- Draw one local object per sticker. Give it two small navy dot eyes with visible white highlights, a small curved smile and soft wax-red blush, in the same hand-inked style as the vessels. Use a bold silhouette with no thin projections, a front or slight three-quarter view, and a clean alpha edge. Center it at about 80% of the square 1024 px canvas. The object, eyes and smile must read at 56 px.
+- Use the guide palette and muted natural colours for food. The green-and-white harbour ferry uses the requested muted green hull and paper-white passenger deck. Each base image uses a transparent canvas and is free of an outer rim, cast shadow, shine, sparkles, glow, lettering, numbers and logos.
+- The app applies all four rarity treatments to the same base picture. Grey shows the white die-cut edge. Blue adds a shine stripe that sweeps from left to right. Yellow combines that shine with a pastel rainbow band just outside the white edge. Orange combines the shine with a thicker rainbow edge and small glowing yellow four-point sparkles that twinkle around the sticker. Every tier is drawn at the same size.
+- Review the bare artwork at 56, 90 and 150 px and at the same sizes with a roughly 3% white die-cut rim and soft shadow on paper `#F6F8FB` and warm wood `#8A5A3B`. Report any face that gets lost at 56 px.
+
+**Sticker packs (Taipei test, pending Roy’s approval)**
+
+- Draw an upright, front-facing puffy foil pouch with a centered silhouette, level crimped seals, a gentle convex bulge and a few soft wrinkles. Follow the tin vessel’s warm plum ink, varied line weight, light hatching, paper grain and soft ground shadow. Draw fine zigzag teeth and thin horizontal crimp lines on both seal bands.
+- Taipei’s approved pastel exception is pale mint to pale sky blue, with a foil highlight, rim light and small white four-point sparkles. Leave the cream ribbon, engraved brass window with its cream center, domed brass badge and cream candy tag empty for the app’s live overlays.
+- Keep the assembled pack, body and top seal on one square canvas. Match the closed stack exactly and measure the reserved fields, seam and pivots in canvas px. Compare with the tin at 64 and 120 px, and check the top seal at a 30° lift from its bottom-left pivot.
+
 **UI icons are not generated.** They're drawn in code, using `icon-reference.png` as the style reference.
 
 **App icon:** opaque, with no transparency (iOS rejects transparent icons), no text, readable at 32 px.

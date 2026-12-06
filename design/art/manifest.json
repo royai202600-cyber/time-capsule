@@ -9319,7 +9319,7 @@
     ],
     "web_export": "public/art/vessels/vessel-red-bird-shadow.webp"
   },
-{
+  {
   "path": "design/art/stamps/stamp-hkust.png",
   "what": "HKUST Passport stamp / 香港科技大學; curved academic building wrapping the Piazza",
   "size_px": [
@@ -9356,7 +9356,7 @@
   ],
   "web_export": "public/art/stamps/stamp-hkust.webp"
 },
-{
+  {
   "path": "design/art/stamps/stamp-hunt-hkust-2026-11.png",
   "what": "HKUST City Hunt stamp; double ring and curved academic building motif",
   "size_px": [
@@ -17563,5 +17563,793 @@
     "style_reference": "design/art/style-sheet.png",
     "postprocess": "Isolated from the scaled closed image at the same fitted cap seam.",
     "web_export": "public/art/vessels/vessel-cloisonne-vase-lid.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-bubble-tea.png",
+    "what": "Taipei bubble tea character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nTaipei bubble tea: one tapered takeaway cup in near-front view, short boldly wide ink-blue straw leaning very slightly, wide simple sealed lid, muted natural milk-tea brown and a clear cluster of dark tapioca pearls at the base. Apply the muted natural food colour exception to the tea and pearls only. Place the face well above the pearls and below the lid in an uncluttered patch. Keep the liquid fill flat with one shaded tone and no glossy highlights.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-bubble-tea.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas. The original pupil highlights were enlarged with a localized script. All other decoded PNG and WebP pixels and all alpha values were preserved."
+  },
+  {
+    "path": "design/art/stickers/sticker-pineapple-cake.png",
+    "what": "Taipei pineapple cake character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nTaipei pineapple cake: one intact Taiwanese golden square pineapple shortcake pastry. Low compact slab with softened corners, viewed at a slight three-quarter angle mainly facing the viewer. Use muted natural baked gold and one biscuit brown shading tone under the approved food colour exception. A few fine crumbs may be drawn inside the face of the pastry to suggest shortbread, but nothing floats outside it. Put the simple friendly face high and clear on the broad front of the pastry. No fruit, no wrapper, no filling showing and no garnish.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-pineapple-cake.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas. The original pupil highlights were enlarged with a localized script. All other decoded PNG and WebP pixels and all alpha values were preserved."
+  },
+  {
+    "path": "design/art/stickers/sticker-sky-lantern.png",
+    "what": "Pingxi sky lantern character",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker rules:\n- One object, drawn as a sticker character. It has a simple friendly face on the object itself: two small navy dot eyes with a white highlight, a small curved smile and soft wax-red blush. Keep the face in our ink line style, not glossy pastel kawaii and not 3D.\n- Bold, simple silhouette with no thin parts sticking out. It must read at 56 px.\n- Front view or slight three-quarter view. No text, letters, numbers or logos.\n- Transparent background with a clean alpha edge and no halo, because the app grows the edge into a white die-cut rim.\n- The object fills about 80% of a square 1024 canvas, centred.\n- No outer border, no shadow, no shine and no sparkles. The app adds those.\nPingxi sky lantern: one traditional floating Pingxi paper sky lantern. A broad softly squared balloon of warm wax-red paper, a softly gathered domed crown, frame lines curving down to a short, gathered, open lower mouth with a small subdued warm cream glow shown only inside the mouth. Broad upper dome nearly flat at top, taper slightly at the base. This is a Taiwan flying paper lantern with its bottom vent, no top handle, no tassel, no hanging cord and no calligraphy. Face clear at centre of its broad front panel; paper ribs stay clear of the face.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/stickers/sticker-sky-lantern.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas. The original pupil highlights were enlarged with a localized script. All other decoded PNG and WebP pixels and all alpha values were preserved."
+  },
+  {
+    "path": "design/art/coins/coin-gold.png",
+    "what": "Gold coin currency artwork with a raised rim, reeded edge and embossed laurel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nIllustrate one real minted gold coin for a game currency icon. Use the approved image only as the style reference. A round, thin struck metal disc shown upright in a slight front three-quarter tilt, with a broad readable face (about 80–85% as wide as it is tall before accounting for thickness) and a narrow but clearly visible reeded metal side wall on the right and lower-right edge. Use a clear dark plum or navy outer ink line, crisp raised rim, warm matte brass-gold #C9A15A, pale cream-gold along the upper-left lip and one quiet darker gold shading tone on the side wall. Match the modest hand ink, texture, and brass from the reference tin's lid. Show an understated embossed laurel ring framing a completely plain center, with a few broad, spaced leaves. Keep the ring and reeds simple enough not to muddy a 16 px icon. The disc profile, contrasting raised rim and short parallel reeds should clearly read as a coin at that size. The metal face is planar and opaque. No swelling, spherical profile, keyhole, wax texture, fissures, gems, detached shine, sparkle, floating border, cast shadow, stacked coins, accompanying objects, text or denominations. Exactly one isolated object, centered at about 80% of a transparent square 1024 px canvas, with a clean true-alpha edge and fully transparent surroundings.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/coins/coin-gold.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas."
+  },
+  {
+    "path": "design/art/stickers/sticker-soup-dumplings.png",
+    "what": "Taipei sticker: Soup dumplings",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nTaipei xiaolongbao: one open round honey-brass bamboo steamer with a shallow woven rim holding exactly three plump cream-white soup dumplings, each with a pinched spiral top. No lid, no steam, no tableware or accessories. Broad visible front apron on the single basket carries the face. Keep the pleats few and larger and the basket low and broad. Use muted natural flour and honey tones under the food exception.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-soup-dumplings.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-beef-noodles.png",
+    "what": "Taipei sticker: Beef noodle bowl",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nTaiwanese braised beef noodles in one small ink-blue ceramic bowl, with warm dark beef broth, two bold deep-brown beef pieces, a short cluster of wide wheat noodles and one small bok choy leaf resting within the bowl. Draw the face prominently on the clear broad front wall of the bowl. No floating elements, chopsticks, spoon or steam. Use muted natural food colours for the contents only.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-beef-noodles.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-bolo-bun.png",
+    "what": "Hong Kong sticker: Pineapple bun with butter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Hong Kong bolo yau from a cha chaan teng, a squat, rounded golden pineapple bun with a bold segmented crackle crust and one slab of pale butter visible in the horizontal slit. No pineapple fruit or material behind it. Put the face below the butter slit on the broad warm pastry face; do not draw the butter as cheese or add other fillings. Food exception for the muted baked gold and butter cream.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-bolo-bun.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-egg-waffle.png",
+    "what": "Hong Kong sticker: Egg waffle",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Hong Kong gai daan jai, a warm honey-gold egg waffle made of puffy joined round bubbles in a single familiar hexagonal waffle sheet; show it standing almost face-on with just a slight curve, with a few bold rows of bubbles. Keep the main body oval-hexagonal and the face clear across the central bubbles. No wrapping, cone, syrup, scoop, plate, hand or extra props. Natural muted toasted egg colours under the food exception.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-egg-waffle.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-milk-tea.png",
+    "what": "Hong Kong sticker: Hong Kong milk tea",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Hong Kong-style silk-stocking milk tea served in a traditional low white porcelain teacup with a thick attached ear handle and blue stripe, filled almost to the rim with opaque warm tan tea. No pearls, ice, straw, saucer, steam or packaging. The face is on the clear front of the one cup; use the muted natural tea-brown exception only for its contents.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-milk-tea.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-har-gow.png",
+    "what": "Hong Kong sticker: Har gow",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne low open bamboo steamer containing exactly three translucent pale crystal shrimp dumplings. Their folded half-moon shapes, broad pleated seams and faint muted blush-pink shrimp distinguish them from upright xiaolongbao. Subtle light front of steamer, broad clear apron with the face. No lid, steam or chopsticks. Natural muted food colours for the translucent wrappers and shrimp.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-har-gow.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-egg-tart.png",
+    "what": "Macau sticker: Portuguese egg tart",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Macau Portuguese egg tart (pastel de nata), slightly three-quarter, with a bold crinkled laminated pastry cup, warm egg-yellow custard and a couple of prominent dark caramelized blisters on its custard top. Broad golden-brown pastry face at lower front holds the eyes and smile. No foil cup, plate, doily or extra object. Muted natural egg and baked pastry colours under the food exception.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-egg-tart.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-rooster.png",
+    "what": "Macau sticker: Portuguese rooster",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied picture, preserving the existing original sticker. The FIRST is style sheet A and the SECOND is only the eye and smile reference. Keep the same original Portuguese ceramic rooster at the same angle, with the wax-red comb, navy scalloped tail, folk flower ornament and visible ceramic foot. To make the face read at 56 px, widen and lighten the HEAD ONLY with a plain soft ink-blue / light-blue cheek patch from the guide palette. Keep the cheek patch as part of the ceramic head, with no external ring; it must contrast clearly against the dark body. Show a much larger pair of navy dot eyes with crisp white highlights and a short dark, thick smile. Both navy eyes and smile go inside the one clean patch, away from painted ornament. Leave the beak, body and ornament recognisable, no cream face patch, text or extra framing. No shadows outside the ink outline.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-rooster.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-pork-chop-bun.png",
+    "what": "Macau sticker: Pork chop bun",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Macau pork chop bun, a short crusty tawny Portuguese roll with a thick grilled pork chop visible between the halves; clear single main chop, slightly protruding from the front, with one warm shaded edge. No greens, cheese, sauces or sesame burger bun. Broad clean part of the upper bread in front carries the face. Muted natural food tones for baked bread and grilled pork.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-pork-chop-bun.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-almond-cookie.png",
+    "what": "Macau sticker: Almond cookie",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne traditional Macau almond cookie, a pale sandy mung-bean and almond biscuit, thick round with a compact gently scalloped moulded edge and a matte crumbly face. Show the broad face in close-to-front view with a little thickness. A few restrained toasted crumb flecks, no lettering, embossing, filling, visible whole almonds or packaging. Put both navy eyes and smile directly on the pale biscuit. Muted natural food tones under the exception.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-almond-cookie.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-pedicab.png",
+    "what": "Macau sticker: Pedicab",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne traditional Macau passenger tricycle pedicab, with a shaded rounded wax-red canopy over the broad front two-wheeled passenger bench, two visible dark side wheels and a small attached bicycle section receding behind. Strong compact front three-quarter silhouette, clear fabric front apron with friendly face. Keep handlebars and spokes compact and grouped into wheels; no driver, passengers, signage, roadway or external outline.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-pedicab.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-kaya-toast.png",
+    "what": "Singapore sticker: Kaya toast",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Singapore kaya toast sandwich shown as two thin slices of dark crisp toasted white bread, a clean pale butter slab and a thin muted green kaya stripe sandwiched between. Classic neat rectangular cut, front/slight three-quarter, toasted dark edges, broad upper slice with the friendly face. No other sandwiches, plate, egg, cup or packaging. Food exception for the muted warm toast, pale butter and natural soft pandan-green jam.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-kaya-toast.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-chilli-crab.png",
+    "what": "Singapore sticker: Chilli crab",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Singapore chilli crab served as one compact dish: lacquer-free muted cooked wax-red-orange crab shell, large recognizable claws folded close around it, a little deep chilli sauce in a shallow light-blue-rimmed dish narrowly visible beneath. No dinner scene, vegetables, cutlery, steam or additional ingredients sticking out. Put the friendly face on the broad front of the shell, well inside the claws. Muted natural cooked crab and chilli tones under the food exception.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-chilli-crab.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-orchid.png",
+    "what": "Singapore sticker: Vanda Miss Joaquim orchid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne Singapore national Vanda Miss Joaquim orchid blossom, in front view as one continuous five-lobed silhouette (three sepals and two rounded petals) with a broad ruffled wax-red and plum orchid lip, pale rose outer segments made from paper tint and wax red, and small cream throat. Asymmetry, upper petals pale and two lower sepals richer rose-purple, like the cultivar. The slightly wide central throat holds the two navy eyes and the simple small smile. Draw one blossom with no stem, leaf, planter or disconnected parts. Keep texture spare.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-orchid.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-durian.png",
+    "what": "Singapore sticker: Durian",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne whole durian fruit with a short thick stub stem, bold softly pointed clusters of triangular spines around a clear foreground patch on the husk for the face. Three-quarter or close-to-front view, broad round-oval single silhouette, spine tips are short and robust. Use muted natural olive-green husk, cream-green lighter tone and navy ink under the fruit food-colour exception. No cutaway slice, label, detached flesh or packaging.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-durian.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-ice-kacang.png",
+    "what": "Singapore sticker: Ice kacang",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nOne classic Singapore ice kacang, a low white-and-ink-blue dessert bowl holding a bold broad rounded mound of shaved ice, lightly striped with muted rose and warm palm-sugar syrup, a small row of dark red beans nestled low at the edge, and pale corn specks kept inside the bowl. A clear broad front wall of the bowl carries the face. No spoon, elaborate toppings, umbrella, wrapper or table scene. Muted natural dessert colours for the contents only.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-ice-kacang.webp",
+    "postprocess": "Removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling."
+  },
+  {
+    "path": "design/art/stickers/sticker-taipei-101.png",
+    "what": "Taipei sticker: Taipei 101",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied image, the current sticker artwork, with high fidelity. The FIRST image is the exact approved art style sheet. The SECOND illustrates the face style only. The FOURTH is the photo reference for the real subject only. Preserve the clean eight repeated stacked trapezoidal blue modules above the broad lower shaft, ornamental band, short stepped crown and antenna. Keep the current short face and quiet matte ink-blue glass. Keep exactly eight ledges marking eight central modules and the same narrow overall building shape. Transparent outside the object, free of cast shadow and white sticker edging. Preserve the outline pose and only simplify and refine the requested details.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png",
+      "https://cgc.twse.com.tw/static/20250109/8a828e179448c93b0194490b85830010_2020%20Corporate%20Governance%20Report.pdf#page=4"
+    ],
+    "web_export": "public/art/stickers/sticker-taipei-101.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling.",
+    "photo_reference": "https://cgc.twse.com.tw/static/20250109/8a828e179448c93b0194490b85830010_2020%20Corporate%20Governance%20Report.pdf#page=4"
+  },
+  {
+    "path": "design/art/stickers/sticker-tram.png",
+    "what": "Hong Kong sticker: Ding-ding tram",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied image, the current sticker artwork, with high fidelity. The FIRST image is the exact approved art style sheet. The SECOND illustrates the face style only. The FOURTH is the photo reference for the real subject only. Preserve the Hong Kong double-decker tram with two clear rows of rectangular windows, tall enclosed carriage, low wheels in the lower silhouette, and blue and cream livery. Keep a clear wide cream dash area with the current large friendly face. Simplify window highlights to one integrated muted glass tone. Use no printed text, figures, route number, signage, wire or adverts. Transparent outside the object, free of cast shadow and white sticker edging. Preserve the outline pose and only simplify and refine the requested details.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png",
+      "https://www.discoverhongkong.com/content/dam/dhk-cloud/main/attractions/hong-kong-tramways-everything-to-know-about-the-city-beloved-ding-ding/hk-tram-green-960x720.jpg"
+    ],
+    "web_export": "public/art/stickers/sticker-tram.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling.",
+    "photo_reference": "https://www.discoverhongkong.com/content/dam/dhk-cloud/main/attractions/hong-kong-tramways-everything-to-know-about-the-city-beloved-ding-ding/hk-tram-green-960x720.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-harbour-ferry.png",
+    "what": "Hong Kong sticker: Harbour ferry",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied image, the current sticker artwork, with high fidelity. The FIRST image is the exact approved art style sheet. The SECOND illustrates the face style only. The FOURTH is the photo reference for the real subject only. Preserve the current unbranded dark green hull, the two passenger decks, paper-white upper cabin and short funnel on the real recognizable Hong Kong harbour ferry. Keep the large dark pupils with white catches and broad short smile on the clean green hull. Keep the large face fully visible. Logo-free funnel and sides, no text. Transparent outside the object, free of cast shadow and white sticker edging. Preserve the outline pose and only simplify and refine the requested details.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png",
+      "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/s/star-ferry-pier/star-ferry-pier-06.jpg"
+    ],
+    "web_export": "public/art/stickers/sticker-harbour-ferry.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling.",
+    "photo_reference": "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/s/star-ferry-pier/star-ferry-pier-06.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-st-pauls.png",
+    "what": "Macau sticker: Ruins of St. Paul’s",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied picture, preserving the existing original sticker. The FIRST is style sheet A and the SECOND is only the eye and smile reference. The FOURTH is the real facade photo for architecture only. Keep the existing freestanding Ruins of St. Paul’s stone façade, straight-on with three large doors and three open upper bays, side wings, scaled columns and triangular pediment with stone cross. For 56 px readability, make its face about thirty percent larger and dark navy against the clear plain cream central stone panel, with two dot eyes and larger bright white catchlights, a thicker curving smile, and warm wax-red cheeks. The face remains in the same position and the cross and main doorways stay recognisable. Reduce the visual strength of small decorations and fine inner stroke clutter on the face level only. Keep the silhouette and transparent openings. No added border, shine, text or shadow outside the ink outline.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png",
+      "https://masterplan.macaotourism.gov.mo/2025/download/2025/Review_Report_en.pdf#page=5"
+    ],
+    "web_export": "public/art/stickers/sticker-st-pauls.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling.",
+    "photo_reference": "https://masterplan.macaotourism.gov.mo/2025/download/2025/Review_Report_en.pdf#page=5"
+  },
+  {
+    "path": "design/art/stickers/sticker-merlion.png",
+    "what": "Singapore sticker: Merlion-inspired fountain",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker series rules: one local object drawn as a friendly character, front or slight three-quarter view. Use the first image for the exact hand-inked palette, linework and paper grain, and the second only for the style of the small sticker face. Draw two well-spaced navy dot eyes with conspicuous clean white catchlights around 40–45% of each eye's diameter, a short curved smile in navy, and soft wax-red blush. The face belongs on a broad clear area of the object; keep details clear of it. The eyes and mouth need to read at 56 px, with the white highlights still discernible. Bold single silhouette, fully visible on a transparent 1024 square, centred with the longer dimension filling about 80%. Prevent thin protrusions. Use a dark ink contour around the actual silhouette. No external die-cut rim, halo, cast shadow, shine, sparkles, glow, text, numbers, branding, wrapping or background. Keep the exact base art suitable for app effects.\n\nEdit the THIRD supplied image, the current sticker artwork, with high fidelity. The FIRST image is the exact approved art style sheet. The SECOND illustrates the face style only. Preserve the original friendly right-facing three-quarter lion-fish fountain shown in the third reference, with its round carved lion face, full fish tail at left, blue flow downward and low oval stone basin. Keep the full friendly face on the head. Avoid any resemblance to an official silhouette, logo or mascot. Use a pale cream stone and muted glass-blue water with soft broad tones. Blue water is part of the fountain and fills the basin; keep it attached, no detached glint or sparkle. Transparent outside the object, free of cast shadow and white sticker edging. Preserve the outline pose and only simplify and refine the requested details.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "web_export": "public/art/stickers/sticker-merlion.webp",
+    "postprocess": "Refined a generated study, removed isolated alpha residue and centered the silhouette at about 80% of the square canvas without upscaling.",
+    "photo_reference": "https://www.visitsingapore.com/content/dam/visitsingapore/neighbourhoods/marina-bay/page-image-merlion-park_756x560.jpg"
+  },
+  {
+    "path": "design/art/stickers/pack-taipei.png",
+    "what": "Front-facing Taipei mint-to-sky-blue pillow pack with cream ribbon and engraved brass fields",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
+    ],
+    "web_export": "public/art/stickers/pack-taipei.webp",
+    "postprocess": "Cleaned stray alpha, softened the illustrated ground shadow, aligned the left and right pouch contours to a vertical centerline, and split the normalized pack along its curved top crimp. The assembled image and both layers share the same pixels.",
+    "pack": {
+      "id": "taipei",
+      "canvas": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pouchBounds": [
+        245,
+        128,
+        779,
+        896
+      ],
+      "window": {
+        "x": 512,
+        "y": 528,
+        "radius": 145
+      },
+      "badge": {
+        "x": 617,
+        "y": 649,
+        "radius": 51
+      },
+      "titleBox": {
+        "x": 371,
+        "y": 270,
+        "width": 282,
+        "height": 41
+      },
+      "labelBand": {
+        "x": 383,
+        "y": 730,
+        "width": 250,
+        "height": 58
+      },
+      "tearLineY": 207,
+      "tearPath": [
+        {
+          "x": 240,
+          "y": 207
+        },
+        {
+          "x": 251,
+          "y": 208
+        },
+        {
+          "x": 267,
+          "y": 211
+        },
+        {
+          "x": 296,
+          "y": 213
+        },
+        {
+          "x": 330,
+          "y": 213
+        },
+        {
+          "x": 366,
+          "y": 212
+        },
+        {
+          "x": 401,
+          "y": 209
+        },
+        {
+          "x": 437,
+          "y": 208
+        },
+        {
+          "x": 472,
+          "y": 207
+        },
+        {
+          "x": 507,
+          "y": 207
+        },
+        {
+          "x": 543,
+          "y": 207
+        },
+        {
+          "x": 579,
+          "y": 208
+        },
+        {
+          "x": 614,
+          "y": 209
+        },
+        {
+          "x": 649,
+          "y": 212
+        },
+        {
+          "x": 685,
+          "y": 213
+        },
+        {
+          "x": 721,
+          "y": 213
+        },
+        {
+          "x": 749,
+          "y": 211
+        },
+        {
+          "x": 766,
+          "y": 209
+        },
+        {
+          "x": 775,
+          "y": 208
+        },
+        {
+          "x": 782,
+          "y": 207
+        }
+      ],
+      "bodyPivot": {
+        "x": 512,
+        "y": 657
+      },
+      "stripPivot": {
+        "x": 251,
+        "y": 208
+      },
+      "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "turns": 1
+        }
+      ],
+      "tearMs": 450,
+      "openMs": 300,
+      "releaseMs": 1150,
+      "shake": [
+        {
+          "at": 0,
+          "rotate": 0
+        },
+        {
+          "at": 0.09,
+          "rotate": -3
+        },
+        {
+          "at": 0.18,
+          "rotate": 3
+        },
+        {
+          "at": 0.26,
+          "rotate": -1.6
+        },
+        {
+          "at": 0.34,
+          "rotate": 0
+        },
+        {
+          "at": 1,
+          "rotate": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "pack-taipei-body.png",
+          "role": "slide",
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "open": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 0.68,
+              "y": 0.047
+            },
+            {
+              "at": 1,
+              "y": 0.031
+            }
+          ],
+          "release": [
+            {
+              "at": 0,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.55,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.76,
+              "y": 0.1,
+              "opacity": 0.75
+            },
+            {
+              "at": 1,
+              "y": 0.34,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "strip",
+          "file": "pack-taipei-strip.png",
+          "role": "lift",
+          "pivot": {
+            "x": 251,
+            "y": 208
+          },
+          "tearDirection": "right-to-left",
+          "tearProgress": [
+            {
+              "at": 0,
+              "progress": 0
+            },
+            {
+              "at": 0.26,
+              "progress": 0
+            },
+            {
+              "at": 0.48,
+              "progress": 0.42
+            },
+            {
+              "at": 0.66,
+              "progress": 1
+            },
+            {
+              "at": 1,
+              "progress": 1
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.26,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.48,
+              "x": 0.015,
+              "y": -0.022,
+              "rotate": -8,
+              "opacity": 1
+            },
+            {
+              "at": 0.66,
+              "x": 0.045,
+              "y": -0.11,
+              "rotate": -18,
+              "opacity": 1
+            },
+            {
+              "at": 0.85,
+              "x": 0.16,
+              "y": -0.24,
+              "rotate": -40,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "x": 0.28,
+              "y": -0.35,
+              "rotate": -64,
+              "opacity": 0
+            }
+          ]
+        }
+      ]
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target.",
+    "initial_reference_images": [
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp",
+      "https://github.com/royai202600-cyber/time-capsule/blob/1382653ae6f63a3de877ba7722d60e2520fd88c8/design/art/stickers/pack-taipei.png"
+    ],
+    "initial_prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nRedraw our Taipei foil sticker pack as a small physical keepsake in the SAME hand-inked illustration language as the tin. Reference 1 is the approved Time Capsule style sheet and controls the palette and line language. Reference 2 shows the tin close-up: match its warm plum #6E2B3F varied ink pressure, the paper-grain surface, one warm shadow tone with sparse hatching, the brushed brass on its rim, the engraved treatment of its front frame, the foil-style edge glint and the soft lavender-grey ground shadow just below it. Reference 3 is the previous flat pack only for identifying the four empty decoration fields and order; create a new illustration with volume, nothing like a flat UI card.\n\nOne 3:4-ish standing pillow pouch, centered, roughly 75% of a transparent square canvas height, with shadow and all edges fully visible. Turn the pack gently about 8 degrees off front to show a narrow RIGHT folded gusset with a softly shaded crease; give the pouch a slight 6–8 degree clockwise lean. Most of the front face remains visible for live text and a sticker. A genuinely puffy convex foil face, gently curved sides that pinch toward the short crimped seals, a handful of broad soft wrinkles at the seal corners. Both narrow crimp bands must have a fine pinking-shear zigzag cut along their far outer edges, fine horizontal crimp lines and a clear seam under the top band so it can be peeled, drawn with softly bowed edges rather than ruler lines. Do not draw an opened pouch or peeked contents.\n\nKeep the approved pastel exception: pale mint #E2F1EA at the upper front and pale sky blue #E3ECF8 at the lower front with a richer blue-mint shading tone on the narrow right gusset, localized paper grain and light ink hatching. A bright tapering diagonal foil highlight on the front, a short cream-white rim highlight on the bulge, and three to four small white four-point sparkles in the foil gutters. Pale pastel base, brighter toward the lit left front. Integrate the decoration into a tactile illustrated foil pack. One soft, local warm plum-grey ground shadow under the pouch like the tin, no dark graphic drop shadow, no frame or background. Exterior contour is warm plum and has visibly variable weight but is not thick uniform black or ink blue.\n\nPreserve four EMPTY, distinct app-placement fields, in a clear vertical arrangement. In the upper third use a cream ribbon banner with folded ends, a thin brass lip and gentle bulging curve, with a broad clear cream central span for a six-character title. Below it use a near-round medallion window about 54–56% of the pouch width with an engraved brass frame, restrained visible scallops or beads and a softly shaded cream center. Keep the window entirely plain and nearly circular in this perspective. At the lower right of that circle, overlap its edge with a small ROUND domed brass seal like a raised coin, with a clear rim and localized upper-left highlight, blank center. Above the lower crimp use a small printed cream candy-pack tag with a thin engraved brass edge and subtle clipped or scalloped corners, large enough for a two-character city name. Keep the window, badge, front span of the ribbon, and label blank and clearly distinct. No lettering, numbers, motifs inside fields, logos, illustration inside the window, mascot or face on the pack."
+  },
+  {
+    "path": "design/art/stickers/pack-taipei-body.png",
+    "what": "Taipei puffed foil body and soft ground shadow under the upper crimp",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
+    ],
+    "web_export": "public/art/stickers/pack-taipei-body.webp",
+    "postprocess": "Kept the assembled pixels below the traced upper crimp. The ground shadow stays with the body.",
+    "pivot": {
+      "x": 512,
+      "y": 657
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target."
+  },
+  {
+    "path": "design/art/stickers/pack-taipei-strip.png",
+    "what": "Taipei curved upper crimp, registered to the original closed silhouette",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
+    ],
+    "web_export": "public/art/stickers/pack-taipei-strip.webp",
+    "postprocess": "Kept the assembled pixels above the traced upper crimp and measured the bottom-left pivot on that seam.",
+    "pivot": {
+      "x": 251,
+      "y": 208
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target."
   }
 ]
