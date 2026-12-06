@@ -86,6 +86,7 @@ A mobile-first web app for sending someone a sealed **capsule** that can only be
 - To run the production web app locally: `cd mobile && npm install && npm run web` → http://localhost:8088. Legal pages are also copied by `npx expo export --platform web`.
 
 ## Decisions log
+- 2026-12-06 — Roy chose a front-facing Taipei pillow pack in the tin vessel’s hand-inked finish. The pack uses warm plum ink, a soft ground shadow and blank cream and brass decorations for the app overlays. The curved seal keeps its bottom-left pivot. Roy reviews Taipei before the other city recolours.
 - 2026-12-06 — Roy switched the pack back to illustrated art. Taipei starts in pale mint and sky blue, with empty areas for the app’s sticker, title, count and city label. The upper crimp lifts from the right around its bottom-left pivot. The other cities wait for Roy’s Taipei review. See [Taipei sticker pack](design/art/README.md#taipei-sticker-pack).
 - 2026-12-06 — Roy chose the same sticker size for every rarity tier. Orange adds small glowing yellow four-point sparkles that twinkle around the sticker, alongside the shine and thicker rainbow edge.
 - 2026-12-06 — Roy chose a code-drawn sticker pack with bilingual live labels and grey, blue, yellow and orange sticker effects. Draft #278 removes the pack artwork, brightens the test stickers’ eye highlights and adds six stickers each for Taipei, Hong Kong, Macau and Singapore. Roy chose an original lion-fish fountain inspired by the Merlion. The whole set awaits his approval. See [Stickers](design/art/README.md#stickers).

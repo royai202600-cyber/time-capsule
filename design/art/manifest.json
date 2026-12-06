@@ -17996,20 +17996,20 @@
   },
   {
     "path": "design/art/stickers/pack-taipei.png",
-    "what": "Closed Taipei mint-to-sky-blue foil pack with four blank overlay fields",
+    "what": "Front-facing Taipei mint-to-sky-blue pillow pack with cream ribbon and engraved brass fields",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND supplied image, our closed mint-to-sky-blue Taipei foil sticker pack. The FIRST image remains the approved Time Capsule style sheet. Preserve the second image's feeling, exact ordered blank fields, drawn texture, light navy ink, brass, pale mint #E2F1EA to pale sky blue #E3ECF8 foil, modest white four-point sparkles, tiny dots, and soft diagonal sheen. Make this a very slightly wider and shorter-looking portrait pouch: its straight-sided bounding box must be close to 3:4 width to height. In a 1254 square image, for example, target an item 830 px wide by 1107 px tall, centered. The white central brass-ringed window should be a true circle about 55% of the wider pouch (about 455 px diameter if the pouch is 830 px wide), never an oval. Keep the smaller brass badge circular and specifically overlapping the lower right rim of the white circle. Keep the empty white title rounded rectangle in the upper third and separately keep the white city label pill above the lower seal. Both title and label have slim navy edges and stay completely blank. Slightly strengthen the exterior navy silhouette so it reads in a 64 px shop item; avoid oversized inking on the interior. Preserve both fine small sharp zigzag outer edges and the thin straight horizontal crimp lines in both crimped bands. Preserve the crisp horizontal seam separating the top crimped strip. Preserve the pale mint upper half and pale sky-blue lower half. Transparent around the object, one unobstructed squared front view only, no external shadow, no lettering or digits, no mascot, brand or other objects. This is Roy's approved pastel-palette exception for a flat front-view foil pack.",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
     "model": "gpt-image-2",
     "reference_images": [
-      "design/art/style-sheet.png"
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
     ],
     "web_export": "public/art/stickers/pack-taipei.webp",
-    "postprocess": "Refined the generated study, extended three blank foil corridors to set the pouch to 3:4 without stretching either circle, cleaned alpha and added a hard navy offset shadow. The pouch and its shape mask occupy a shared 1024 canvas.",
-    "initial_prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nCreate one ORIGINAL, closed Taipei foil sticker pack as a compact collectible game-item illustration. Match the supplied Time Capsule storybook line quality. The brief overrides the default viewpoint and palette for this pack: perfectly face-on straight orthographic front view; portrait pouch about 3:4 width to height; centered on a transparent square canvas, with the pouch filling about 75% of the canvas height. Use Roy's approved pastel foil exception: pale mint #E2F1EA at the top fading into pale sky blue #E3ECF8 at the bottom. Keep it pale throughout and use the style sheet brass and navy. Soft sheen only, no 3D depth or photographic lighting.\n\nShape: straight sides, a flat pouch, even bold navy #16263F outer ink contour. The top and bottom ends have narrow rectangular crimped seal bands of pastel foil. Along the far top edge and the far bottom edge only, draw a line of many small, fine, closely spaced SHARP pinking-shear sawteeth, not big scallops. Within each band put two or three thin crimp lines precisely horizontal and parallel to the edge, describing pressed foil. The flat straight horizontal seam under the top band is distinct, well clear of the title box, so that the full top band can be detached in animation.\n\nExactly four blank layout fields, in this order and with clear spacing:\n1. Upper third: one white rounded rectangle title box, centered horizontally, about 70% of the pouch width, with a fine navy outline. It is completely blank and has enough width for six future Chinese characters. Its interior is clean flat paper-white.\n2. Around the vertical center: one true white circle, diameter about 55% of the pouch width, bordered by a THIN warm brass ink rim. Completely blank paper white inside, ready to hold a changing sticker. No emblem or object inside.\n3. At the lower-right corner of that circle: a small round warm brass-gold badge, about 17% of the pouch width, overlapping its rim and visibly IN FRONT of it. Its front is a warm even pale brass with a fine navy rim. The entire disc is blank. It touches no other fields.\n4. Near the bottom, above the lower seal: one small white pill-shaped city label with a fine navy line, centered horizontally and clearly separated from the window and badge. It stays completely blank.\n\nMake the pouch gently playful through restrained foil only. Draw one very broad, subtle diagonal white foil sheen in the mint/blue BODY ONLY, and scatter three to five small white four-point sparkles and a few tiny white dots in the side gutters. Put no marks, reflections, textures or lettering inside the four reserved fields. No tag, mascot, faces, brand, logos, words, numbers, icons, secondary boxes, mock-up text, scenery or other objects. Keep the outer silhouette clean and transparent around the entire item. No detached shadow, white sticker border or extra frame.",
+    "postprocess": "Cleaned stray alpha, softened the illustrated ground shadow, normalized the pouch on a shared square canvas, and split its top crimp along the curved ink seam. The assembled image and both layers share the same pixels.",
     "pack": {
       "id": "taipei",
       "canvas": {
@@ -18017,47 +18017,136 @@
         "height": 1024
       },
       "pouchBounds": [
-        224,
-        129,
-        799,
+        245,
+        128,
+        779,
         896
       ],
-      "shadowOffset": {
-        "x": 10,
-        "y": 11
-      },
       "window": {
         "x": 505,
-        "y": 540,
-        "radius": 157
+        "y": 528,
+        "radius": 145
       },
       "badge": {
-        "x": 617,
-        "y": 660,
-        "radius": 53
+        "x": 612,
+        "y": 649,
+        "radius": 51
       },
       "titleBox": {
-        "x": 294,
-        "y": 263,
-        "width": 433,
-        "height": 75
+        "x": 371,
+        "y": 270,
+        "width": 281,
+        "height": 41
       },
       "labelBand": {
-        "x": 344,
-        "y": 732,
-        "width": 330,
-        "height": 54
+        "x": 379,
+        "y": 730,
+        "width": 251,
+        "height": 58
       },
-      "tearLineY": 198,
+      "tearLineY": 207,
+      "tearPath": [
+        {
+          "x": 240,
+          "y": 207
+        },
+        {
+          "x": 251,
+          "y": 208
+        },
+        {
+          "x": 267,
+          "y": 211
+        },
+        {
+          "x": 295,
+          "y": 213
+        },
+        {
+          "x": 329,
+          "y": 213
+        },
+        {
+          "x": 366,
+          "y": 212
+        },
+        {
+          "x": 401,
+          "y": 209
+        },
+        {
+          "x": 437,
+          "y": 208
+        },
+        {
+          "x": 472,
+          "y": 207
+        },
+        {
+          "x": 508,
+          "y": 207
+        },
+        {
+          "x": 543,
+          "y": 207
+        },
+        {
+          "x": 579,
+          "y": 208
+        },
+        {
+          "x": 614,
+          "y": 209
+        },
+        {
+          "x": 649,
+          "y": 212
+        },
+        {
+          "x": 685,
+          "y": 213
+        },
+        {
+          "x": 720,
+          "y": 213
+        },
+        {
+          "x": 749,
+          "y": 211
+        },
+        {
+          "x": 766,
+          "y": 209
+        },
+        {
+          "x": 775,
+          "y": 207
+        },
+        {
+          "x": 783,
+          "y": 206
+        }
+      ],
       "bodyPivot": {
         "x": 512,
-        "y": 642
+        "y": 657
       },
       "stripPivot": {
-        "x": 230,
-        "y": 198
+        "x": 251,
+        "y": 208
       },
       "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "turns": 1
+        }
+      ],
       "tearMs": 450,
       "openMs": 300,
       "releaseMs": 1150,
@@ -18087,17 +18176,6 @@
           "rotate": 0
         }
       ],
-      "idle": [
-        {
-          "type": "sway",
-          "deg": 2,
-          "pivot": {
-            "x": 512,
-            "y": 642
-          },
-          "turns": 1
-        }
-      ],
       "layers": [
         {
           "name": "body",
@@ -18105,7 +18183,7 @@
           "role": "slide",
           "pivot": {
             "x": 512,
-            "y": 642
+            "y": 657
           },
           "open": [
             {
@@ -18149,8 +18227,8 @@
           "file": "pack-taipei-strip.png",
           "role": "lift",
           "pivot": {
-            "x": 230,
-            "y": 198
+            "x": 251,
+            "y": 208
           },
           "tearDirection": "right-to-left",
           "tearProgress": [
@@ -18221,46 +18299,57 @@
           ]
         }
       ]
-    }
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target.",
+    "initial_prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nRedraw our Taipei foil sticker pack as a small physical keepsake in the SAME hand-inked illustration language as the tin. Reference 1 is the approved Time Capsule style sheet and controls the palette and line language. Reference 2 shows the tin close-up: match its warm plum #6E2B3F varied ink pressure, the paper-grain surface, one warm shadow tone with sparse hatching, the brushed brass on its rim, the engraved treatment of its front frame, the foil-style edge glint and the soft lavender-grey ground shadow just below it. Reference 3 is the previous flat pack only for identifying the four empty decoration fields and order; create a new illustration with volume, nothing like a flat UI card.\n\nOne 3:4-ish standing pillow pouch, centered, roughly 75% of a transparent square canvas height, with shadow and all edges fully visible. Turn the pack gently about 8 degrees off front to show a narrow RIGHT folded gusset with a softly shaded crease; give the pouch a slight 6–8 degree clockwise lean. Most of the front face remains visible for live text and a sticker. A genuinely puffy convex foil face, gently curved sides that pinch toward the short crimped seals, a handful of broad soft wrinkles at the seal corners. Both narrow crimp bands must have a fine pinking-shear zigzag cut along their far outer edges, fine horizontal crimp lines and a clear seam under the top band so it can be peeled, drawn with softly bowed edges rather than ruler lines. Do not draw an opened pouch or peeked contents.\n\nKeep the approved pastel exception: pale mint #E2F1EA at the upper front and pale sky blue #E3ECF8 at the lower front with a richer blue-mint shading tone on the narrow right gusset, localized paper grain and light ink hatching. A bright tapering diagonal foil highlight on the front, a short cream-white rim highlight on the bulge, and three to four small white four-point sparkles in the foil gutters. Pale pastel base, brighter toward the lit left front. Integrate the decoration into a tactile illustrated foil pack. One soft, local warm plum-grey ground shadow under the pouch like the tin, no dark graphic drop shadow, no frame or background. Exterior contour is warm plum and has visibly variable weight but is not thick uniform black or ink blue.\n\nPreserve four EMPTY, distinct app-placement fields, in a clear vertical arrangement. In the upper third use a cream ribbon banner with folded ends, a thin brass lip and gentle bulging curve, with a broad clear cream central span for a six-character title. Below it use a near-round medallion window about 54–56% of the pouch width with an engraved brass frame, restrained visible scallops or beads and a softly shaded cream center. Keep the window entirely plain and nearly circular in this perspective. At the lower right of that circle, overlap its edge with a small ROUND domed brass seal like a raised coin, with a clear rim and localized upper-left highlight, blank center. Above the lower crimp use a small printed cream candy-pack tag with a thin engraved brass edge and subtle clipped or scalloped corners, large enough for a two-character city name. Keep the window, badge, front span of the ribbon, and label blank and clearly distinct. No lettering, numbers, motifs inside fields, logos, illustration inside the window, mascot or face on the pack.",
+    "initial_reference_images": [
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp",
+      "https://github.com/royai202600-cyber/time-capsule/blob/1382653ae6f63a3de877ba7722d60e2520fd88c8/design/art/stickers/pack-taipei.png"
+    ]
   },
   {
     "path": "design/art/stickers/pack-taipei-body.png",
-    "what": "Taipei foil pack body below the top crimped seal",
+    "what": "Taipei puffed foil body and soft ground shadow under the upper crimp",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND supplied image, our closed mint-to-sky-blue Taipei foil sticker pack. The FIRST image remains the approved Time Capsule style sheet. Preserve the second image's feeling, exact ordered blank fields, drawn texture, light navy ink, brass, pale mint #E2F1EA to pale sky blue #E3ECF8 foil, modest white four-point sparkles, tiny dots, and soft diagonal sheen. Make this a very slightly wider and shorter-looking portrait pouch: its straight-sided bounding box must be close to 3:4 width to height. In a 1254 square image, for example, target an item 830 px wide by 1107 px tall, centered. The white central brass-ringed window should be a true circle about 55% of the wider pouch (about 455 px diameter if the pouch is 830 px wide), never an oval. Keep the smaller brass badge circular and specifically overlapping the lower right rim of the white circle. Keep the empty white title rounded rectangle in the upper third and separately keep the white city label pill above the lower seal. Both title and label have slim navy edges and stay completely blank. Slightly strengthen the exterior navy silhouette so it reads in a 64 px shop item; avoid oversized inking on the interior. Preserve both fine small sharp zigzag outer edges and the thin straight horizontal crimp lines in both crimped bands. Preserve the crisp horizontal seam separating the top crimped strip. Preserve the pale mint upper half and pale sky-blue lower half. Transparent around the object, one unobstructed squared front view only, no external shadow, no lettering or digits, no mascot, brand or other objects. This is Roy's approved pastel-palette exception for a flat front-view foil pack.",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
     "model": "gpt-image-2",
     "reference_images": [
-      "design/art/style-sheet.png"
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
     ],
     "web_export": "public/art/stickers/pack-taipei-body.webp",
-    "postprocess": "Cut the normalized assembled artwork under the upper crimp on its existing canvas. The body and strip use complementary pixel masks, including the visible hard shadow.",
+    "postprocess": "Kept the assembled pixels below the traced upper crimp. The ground shadow stays with the body.",
     "pivot": {
       "x": 512,
-      "y": 642
-    }
+      "y": 657
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target."
   },
   {
     "path": "design/art/stickers/pack-taipei-strip.png",
-    "what": "Taipei foil pack top seal strip, registered to the closed pack",
+    "what": "Taipei curved upper crimp, registered to the original closed silhouette",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND supplied image, our closed mint-to-sky-blue Taipei foil sticker pack. The FIRST image remains the approved Time Capsule style sheet. Preserve the second image's feeling, exact ordered blank fields, drawn texture, light navy ink, brass, pale mint #E2F1EA to pale sky blue #E3ECF8 foil, modest white four-point sparkles, tiny dots, and soft diagonal sheen. Make this a very slightly wider and shorter-looking portrait pouch: its straight-sided bounding box must be close to 3:4 width to height. In a 1254 square image, for example, target an item 830 px wide by 1107 px tall, centered. The white central brass-ringed window should be a true circle about 55% of the wider pouch (about 455 px diameter if the pouch is 830 px wide), never an oval. Keep the smaller brass badge circular and specifically overlapping the lower right rim of the white circle. Keep the empty white title rounded rectangle in the upper third and separately keep the white city label pill above the lower seal. Both title and label have slim navy edges and stay completely blank. Slightly strengthen the exterior navy silhouette so it reads in a 64 px shop item; avoid oversized inking on the interior. Preserve both fine small sharp zigzag outer edges and the thin straight horizontal crimp lines in both crimped bands. Preserve the crisp horizontal seam separating the top crimped strip. Preserve the pale mint upper half and pale sky-blue lower half. Transparent around the object, one unobstructed squared front view only, no external shadow, no lettering or digits, no mascot, brand or other objects. This is Roy's approved pastel-palette exception for a flat front-view foil pack.",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the THIRD reference image, our own newly illustrated Taipei foil sticker pouch. The FIRST supplied image is the exact Time Capsule style sheet. The SECOND is the actual hand-inked tin vessel reference for warm plum outline, paper grain, one shading tone with light hatching, small rim light and the soft warm grey-plum ground shadow. Preserve everything about the THIRD image that Roy approved: its hand-inked mint-to-sky-blue puffy foil, paper grain and soft volume, warm plum varied outlines #6E2B3F, subtle shading, selective hatching, bright diagonal highlight streak, small edge light, white four-point sparkles, thin horizontal crimp lines and small zigzag teeth, soft ground shadow, and the shapes and order of its blank cream and brass decorations.\n\nOnly change the camera and pose: the pouch is now truly FRONT FACING, upright and straight-on with zero yaw, roll, or in-plane lean. The front panel is parallel to the image plane; both ends of the top crimp are at the same height, same for bottom crimp, and the left and right edges pinch in softly and symmetrically. Do not show a side gusset or angle the package, but keep the convincing front-facing convex bulge, edge shading and light wrinkles near the corners and seals. Avoid ruler-straight sides. Keep the crease below the top crimp readable as a continuous, softly bowed horizontal seam.\n\nOne portrait pack with about 3:4 proportions, centered on transparent square at roughly 75% of the canvas height. Keep all four distinct empty application fields exactly in the existing order: top cream ribbon banner with two folded ends and thin brass trim; central near-round cream window with scalloped or beaded engraved brass frame; rounded brass seal badge with raised rim and glint overlapping the lower-right rim of the window; cream candy label below it with fine brass edging. Bring the title ribbon, beaded circular window and small city tag straight across their front plane so live text can sit on them. Preserve the softly curved banner arc. Badge remains an empty brass coin, window remains blank cream. No letters, figures, text, characters, logos or complete shop mock-up. Keep faint paper grain and the warm ground shadow, everything beyond it is true transparency. Roy’s approved pastel exception is mint fading into sky blue.",
     "model": "gpt-image-2",
     "reference_images": [
-      "design/art/style-sheet.png"
+      "design/art/style-sheet.png",
+      "public/art/vessels/vessel-tin.webp"
     ],
     "web_export": "public/art/stickers/pack-taipei-strip.webp",
-    "postprocess": "Cut the normalized assembled artwork above the upper crimp on its existing canvas. The body and strip use complementary pixel masks, including the visible hard shadow.",
+    "postprocess": "Kept the assembled pixels above the traced upper crimp and measured the bottom-left pivot on that seam.",
     "pivot": {
-      "x": 230,
-      "y": 198
-    }
+      "x": 251,
+      "y": 208
+    },
+    "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target."
   }
 ]
