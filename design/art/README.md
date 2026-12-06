@@ -30,6 +30,16 @@ The motion uses 3,000 ms idle, 450 ms tear, 300 ms open, and 1,150 ms release ph
 
 All three faces still read at 56 px. The eye highlights are faint at that size. Download and open the preview HTML in a browser, then tap the packet or use **Tear open**. The preview embeds the art and motion data.
 
+## Gold coin (金幣)
+
+| PNG master | WebP | Artwork |
+|---|---|---|
+| `coins/coin-gold.png` | `public/art/coins/coin-gold.webp` | Warm brass-gold coin with a raised rim, reeded edge and embossed laurel around a plain center |
+
+The coin uses the built-in `gpt-image-2` tool and style sheet A. The exact prompt is in the [art manifest](manifest.json). The transparent 1024 px master has a centered silhouette at about 80% of the canvas and a 512 px WebP export.
+
+The [size comparison](coins/review/coin-sizes.webp) shows the coin beside the standard and gold wax balls at 16, 20, 34, 44 and 120 px on paper `#F6F8FB` and navy `#16263F`. The gold disc and rim distinguish it from both wax balls at 16 px. The laurel and individual reeds are clearer at reward sizes. Art approval is pending in [draft PR #278](https://github.com/royai202600-cyber/time-capsule/pull/278).
+
 ## Default Landmark art (MB-A1)
 
 | PNG master | WebP | Design |

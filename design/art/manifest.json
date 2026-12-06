@@ -17981,5 +17981,21 @@
     ],
     "web_export": "public/art/stickers/pack-inside.webp",
     "postprocess": "Fit the isolated generated lip to the closed sidewalls. Shortened the three white peeks above the lip. Used the three test sticker drawings as additional silhouette references."
+  },
+  {
+    "path": "design/art/coins/coin-gold.png",
+    "what": "Gold coin currency artwork with a raised rim, reeded edge and embossed laurel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nIllustrate one real minted gold coin for a game currency icon. Use the approved image only as the style reference. A round, thin struck metal disc shown upright in a slight front three-quarter tilt, with a broad readable face (about 80–85% as wide as it is tall before accounting for thickness) and a narrow but clearly visible reeded metal side wall on the right and lower-right edge. Use a clear dark plum or navy outer ink line, crisp raised rim, warm matte brass-gold #C9A15A, pale cream-gold along the upper-left lip and one quiet darker gold shading tone on the side wall. Match the modest hand ink, texture, and brass from the reference tin's lid. Show an understated embossed laurel ring framing a completely plain center, with a few broad, spaced leaves. Keep the ring and reeds simple enough not to muddy a 16 px icon. The disc profile, contrasting raised rim and short parallel reeds should clearly read as a coin at that size. The metal face is planar and opaque. No swelling, spherical profile, keyhole, wax texture, fissures, gems, detached shine, sparkle, floating border, cast shadow, stacked coins, accompanying objects, text or denominations. Exactly one isolated object, centered at about 80% of a transparent square 1024 px canvas, with a clean true-alpha edge and fully transparent surroundings.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png"
+    ],
+    "web_export": "public/art/coins/coin-gold.webp",
+    "postprocess": "Removed isolated alpha residue and proportionally reduced the silhouette to 819 px on a centered square canvas."
   }
 ]

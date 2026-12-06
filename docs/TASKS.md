@@ -2,7 +2,7 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
-Sticker art test — Three Taipei sticker masters, the reusable foil pack and tear-open keyframes are in art review. [Review files and checks](../design/art/README.md#stickers-and-pack). The full series waits for Roy's approval.
+Sticker art test — Three Taipei sticker masters, the reusable foil pack, and tear-open keyframes are in art review. The gold coin is ready for review in the same [draft #278](https://github.com/royai202600-cyber/time-capsule/pull/278). [Review files and checks](../design/art/README.md#stickers-and-pack). The full series waits for Roy's approval.
 
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
