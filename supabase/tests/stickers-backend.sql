@@ -38,7 +38,7 @@ reset role;
 
 do $$
 begin
-  if (select count(*) from private.sticker_catalogue) <> 40 or exists (
+  if (select count(*) from private.sticker_catalogue) <> 36 or exists (
     select 1 from private.sticker_catalogue where vessel_id = 'landmark-keepsake'
   ) then raise exception 'Shared reward entered a city sticker series'; end if;
   if exists (select 1 from private.sticker_coin_events where user_id = auth.uid())
@@ -87,11 +87,14 @@ declare
   seen text[] := '{}';
   request_id uuid := gen_random_uuid();
 begin
-  if (catalogue->'pack') is distinct from
+  if catalogue ? 'level_ups' or to_regprocedure('public.level_up_sticker(text,text,text)') is not null
+    or (catalogue->'pack') is distinct from
     '{"cost":100,"size":3,"odds":{"grey":85,"blue":12,"yellow":2.7,"orange":0.3}}'
     or (catalogue->'coin_rewards') is distinct from '{"todays_hunt":40,"landmark":60,"catch":10,"spin":5}'
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
       where c->>'city_id' in ('tokyo','seoul','beijing'))
+    or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
+      where jsonb_array_length(c->'stickers') <> 6)
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
       cross join lateral jsonb_array_elements(c->'stickers') s
       where s->>'vessel_id' in ('landmark-keepsake', 'north-gate'))
@@ -123,7 +126,6 @@ begin
   then raise exception 'Pack retry charged twice'; end if;
   perform pg_temp.tc280_expect('select public.buy_sticker_pack(''taipei'',gen_random_uuid())', 'insufficient_coins');
   perform pg_temp.tc280_expect('select public.buy_sticker_pack(''beijing'',gen_random_uuid())', 'invalid_sticker_city');
-  perform pg_temp.tc280_expect('select public.level_up_sticker(''taipei'',''bubble-tea'',''yellow'')', 'invalid_sticker_upgrade');
 end;
 $$;
 reset role;
@@ -135,9 +137,7 @@ begin
   then raise exception 'Unexpected sticker reward event count'; end if;
 end;
 $$;
-select private.award_xp(auth.uid(), 'landmark_win', 'tc280:extra', 1);
-select private.add_sticker_copies(auth.uid(), 'taipei', 'bubble-tea', 'grey', 10);
-select private.add_sticker_copies(auth.uid(), 'taipei', 'bubble-tea', 'blue', 12);
+select private.add_sticker_copies(auth.uid(), 'taipei', 'bubble-tea', 12);
 update public.player_game set last_position_at = null where user_id = auth.uid();
 
 set local role authenticated;
@@ -145,31 +145,28 @@ do $$
 declare
   post tc280_waypost;
   result jsonb;
-  balance_before jsonb := public.sticker_wallet();
+  qty integer := (select (s->>'copies')::integer from jsonb_array_elements(public.sticker_wallet()->'owned') s
+                  where s->>'vessel_id' = 'bubble-tea');
 begin
   select * into strict post from tc280_waypost;
-  perform pg_temp.tc280_expect('select public.level_up_sticker(''taipei'',''teapot'',''blue'')', 'insufficient_stickers');
-  if public.sticker_wallet() is distinct from balance_before then raise exception 'Failed upgrade spent coins'; end if;
-  result := public.level_up_sticker('taipei', 'bubble-tea', 'grey');
-  if (result->>'gold_coins')::integer <> 55 or result->>'to_colour' <> 'blue'
-  then raise exception 'Grey upgrade was wrong: %', result; end if;
-  result := public.level_up_sticker('taipei', 'bubble-tea', 'blue');
-  if (result->>'gold_coins')::integer <> 5 or result->>'to_colour' <> 'yellow'
-  then raise exception 'Blue upgrade was wrong: %', result; end if;
+  perform pg_temp.tc280_expect(
+    'select public.admin_sticker_tier_save(''taipei'',''bubble-tea'',''grey'')', 'forbidden');
   perform pg_temp.tc280_expect(format(
-    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',''blue'',50,50,0,%s,%s,5)',
+    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',50,50,0,%s,%s,5)',
     post.id, post.lat + 0.001, post.lng), 'too_far');
   perform pg_temp.tc280_expect(format(
-    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',''blue'',101,50,0,%s,%s,5)',
+    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',101,50,0,%s,%s,5)',
     post.id, post.lat, post.lng), 'invalid_sticker_placement');
 
-  result := public.place_waypost_sticker(post.id,'taipei','bubble-tea','blue',50,45,-10,post.lat,post.lng,5);
+  result := public.place_waypost_sticker(post.id,'taipei','bubble-tea',50,45,-10,post.lat,post.lng,5);
   if result#>>'{placement,placer,name}' is distinct from 'Sticker player'
     or result#>>'{placement,placer,avatar,set}' is distinct from 'illus'
     or result#>>'{placement,is_mine}' is distinct from 'true' or (result->>'count')::integer <> 1
+    or result#>>'{placement,colour}' <> 'blue' or (result->>'copies')::integer <> qty - 1
   then raise exception 'Placement shape was wrong: %', result; end if;
-  result := public.place_waypost_sticker(post.id,'taipei','bubble-tea','yellow',55,47,12,post.lat,post.lng,5);
-  if (result->>'count')::integer <> 1 or result#>>'{placement,colour}' <> 'yellow'
+  result := public.place_waypost_sticker(post.id,'taipei','bubble-tea',55,47,12,post.lat,post.lng,5);
+  if (result->>'count')::integer <> 1 or result#>>'{placement,colour}' <> 'blue'
+    or (result->>'copies')::integer <> qty - 2 or public.sticker_wallet()->>'gold_coins' <> '15'
   then raise exception 'A second placement did not replace the first: %', result; end if;
   result := public.waypost_sticker_board(post.id,post.lat,post.lng,5);
   if jsonb_array_length(result->'placements') <> 1 or result#>>'{placements,0,x}' <> '55'
@@ -194,7 +191,7 @@ begin
     or public.waypost_sticker_board(post.id,post.lat,post.lng,5)#>>'{placements,0,is_mine}' is distinct from 'false'
   then raise exception 'Another player received private data or could not read the board'; end if;
   perform pg_temp.tc280_expect(format(
-    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',''yellow'',50,50,0,%s,%s,5)',
+    'select public.place_waypost_sticker(%L,''taipei'',''bubble-tea'',50,50,0,%s,%s,5)',
     post.id, post.lat, post.lng), 'insufficient_stickers');
 end;
 $$;
@@ -214,7 +211,7 @@ begin
   select q.pool_id, q.ordinal into strict target, ordinal from tc280_hunt q
     where q.pool_id is not null order by q.ordinal limit 1;
   select sticker into before_sticker from private.question_pool where id = target;
-  next_sticker := case when before_sticker = 'bubble-tea' then 'teapot' else 'bubble-tea' end;
+  next_sticker := case when before_sticker = 'bubble-tea' then 'sky-lantern' else 'bubble-tea' end;
   perform pg_temp.tc280_expect(format('select public.admin_question_pool_save(%L::jsonb)',
     jsonb_build_object('id', target, 'sticker', 'orchid')), 'invalid_sticker');
 
@@ -228,5 +225,70 @@ begin
   then raise exception 'Activity Undo did not restore the prior sticker'; end if;
   result := public.admin_question_pool_save(jsonb_build_object('id', target, 'sticker', null));
   if result->>'sticker' is not null then raise exception 'Explicit null did not clear the sticker'; end if;
+end;
+$$;
+
+-- Test many draws through the common opener without debiting coins. Random
+-- results are checked against broad bounds to tolerate normal variation.
+do $$
+declare
+  qty integer;
+  distribution jsonb;
+begin
+  perform set_config('request.jwt.claim.sub', (select id::text from tc280_users where label = 'other'), true);
+  with packs as materialized (
+    select private.open_sticker_pack(auth.uid(),'taipei') as pack from generate_series(1,4000)
+  ), tiers as (
+    select s->>'colour' as tier, count(*) as draws
+    from packs cross join lateral jsonb_array_elements(pack->'stickers') s
+    group by 1
+  )
+  select jsonb_object_agg(tier,draws) into distribution from tiers;
+  select sum(copies) into qty from private.owned_stickers where user_id = auth.uid();
+  if qty <> 12000
+    or coalesce((distribution->>'grey')::integer,0) not between 9950 and 10450
+    or coalesce((distribution->>'blue')::integer,0) not between 1260 and 1620
+    or coalesce((distribution->>'yellow')::integer,0) not between 242 and 405
+    or coalesce((distribution->>'orange')::integer,0) not between 14 and 62
+    or (public.sticker_wallet()->>'gold_coins')::integer <> 0
+    or (select count(*) from private.owned_stickers where user_id = auth.uid()) <> 6
+  then raise exception 'Fixed-tier draws, duplicates or balances are incorrect: %', distribution; end if;
+  raise notice 'Fixed-tier distribution: %', distribution;
+end;
+$$;
+
+select set_config('request.jwt.claim.sub', id::text, true) from tc280_users where label = 'editor';
+set local role authenticated;
+do $$
+declare
+  edit_id bigint;
+  post tc280_waypost;
+begin
+  select * into strict post from tc280_waypost;
+  if public.admin_sticker_tier_save('taipei','bubble-tea','yellow')->>'colour' <> 'yellow'
+    or public.waypost_sticker_board(post.id,post.lat,post.lng,5)#>>'{placements,0,colour}' <> 'yellow'
+  then raise exception 'Catalogue edit did not reach the existing placement'; end if;
+  select (a->>'id')::bigint into strict edit_id from jsonb_array_elements(public.admin_activity(10,null)) a
+    where a->>'target_type' = 'sticker_catalogue' and a->>'target_id' = 'taipei/bubble-tea' and a->>'action' = 'sticker.tier';
+  if public.admin_undo(edit_id)->>'colour' <> 'blue'
+    or public.waypost_sticker_board(post.id,post.lat,post.lng,5)#>>'{placements,0,colour}' <> 'blue'
+  then raise exception 'Tier Undo did not restore the existing placement'; end if;
+  perform pg_temp.tc280_expect(format('select public.admin_undo(%s)',edit_id),'stale');
+end;
+$$;
+reset role;
+
+-- Force almost all rolls to orange with orange and yellow unassigned. The
+-- nearest lower tier is blue. The three grey entries remain available.
+update private.sticker_catalogue set colour = 'blue'
+where city_id = 'taipei' and colour in ('orange','yellow');
+update private.stickers_config set grey_weight=1, blue_weight=1, yellow_weight=1, orange_weight=9997 where singleton;
+do $$
+declare pack jsonb;
+begin
+  pack := private.open_sticker_pack(auth.uid(),'taipei');
+  if not exists (select 1 from jsonb_array_elements(pack->'stickers') s where s->>'colour' = 'blue')
+    or exists (select 1 from jsonb_array_elements(pack->'stickers') s where s->>'colour' not in ('grey','blue'))
+  then raise exception 'Roll did not fall back to blue: %', pack; end if;
 end;
 $$;
