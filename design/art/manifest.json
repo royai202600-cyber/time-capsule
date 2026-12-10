@@ -18385,5 +18385,905 @@
       "design/art/stickers/sticker-bubble-tea.png"
     ],
     "prompt": "Edit reference image 2, the existing Time Capsule bubble tea idle sticker, to make the sad reaction frame in a three-pose sprite. Reference image 1 is the Time Capsule style sheet.\n\nundefined\n\nEdit the character expression: the navy eyes look down, with slanted downcast lids and visible small white highlights. A small downturned mouth and one small light-blue sweat drop on the viewer-right upper cheek. The face sits a touch lower for a slumped effect. Keep the drink, pearl pattern, straw, lid, cheeks and foot line matched to the idle reference.\nCrucial sprite registration: keep the same square canvas, cup-widest width, bottom centre, bottom foot line, original viewing angle, scale and mostly identical straw and lid outline. The body is art, not a new character. Canvas is fully transparent behind the cup. The eyes and mouth must read at 56 px. Still frame only. No outer rim, cast shadow, motion blur or wording."
+  },
+  {
+    "path": "design/art/stickers/pack-hongkong.png",
+    "what": "Hong Kong front-facing illustrated foil sticker pack",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Hong Kong variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Hong Kong row as motif references. Output a single assembled Hong Kong pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a soft rose pink foil made with paper tints of wax red, pale at the top and deeper dusty rose at the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the local double-decker tram upper left and green-and-white Harbour Ferry lower right, copied as small charming motif printings from the Hong Kong row's exact subjects; small egg-waffle honeycomb shapes in the outer margin. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-hongkong.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pack": {
+      "id": "hongkong",
+      "canvas": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pouchBounds": [
+        245,
+        128,
+        779,
+        896
+      ],
+      "window": {
+        "x": 508,
+        "y": 526,
+        "radius": 139
+      },
+      "badge": {
+        "x": 611,
+        "y": 644,
+        "radius": 46
+      },
+      "titleBox": {
+        "x": 383,
+        "y": 269,
+        "width": 256,
+        "height": 38
+      },
+      "labelBand": {
+        "x": 395,
+        "y": 736,
+        "width": 229,
+        "height": 37
+      },
+      "tearLineY": 212,
+      "tearPath": [
+        {
+          "x": 241,
+          "y": 216
+        },
+        {
+          "x": 271,
+          "y": 222
+        },
+        {
+          "x": 354,
+          "y": 215
+        },
+        {
+          "x": 512,
+          "y": 212
+        },
+        {
+          "x": 670,
+          "y": 216
+        },
+        {
+          "x": 752,
+          "y": 222
+        },
+        {
+          "x": 784,
+          "y": 216
+        }
+      ],
+      "bodyPivot": {
+        "x": 512,
+        "y": 657
+      },
+      "stripPivot": {
+        "x": 249,
+        "y": 218
+      },
+      "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "turns": 1
+        }
+      ],
+      "tearMs": 450,
+      "openMs": 300,
+      "releaseMs": 1150,
+      "shake": [
+        {
+          "at": 0,
+          "rotate": 0
+        },
+        {
+          "at": 0.09,
+          "rotate": -3
+        },
+        {
+          "at": 0.18,
+          "rotate": 3
+        },
+        {
+          "at": 0.26,
+          "rotate": -1.6
+        },
+        {
+          "at": 0.34,
+          "rotate": 0
+        },
+        {
+          "at": 1,
+          "rotate": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "pack-hongkong-body.png",
+          "role": "slide",
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "open": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 0.68,
+              "y": 0.047
+            },
+            {
+              "at": 1,
+              "y": 0.031
+            }
+          ],
+          "release": [
+            {
+              "at": 0,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.55,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.76,
+              "y": 0.1,
+              "opacity": 0.75
+            },
+            {
+              "at": 1,
+              "y": 0.34,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "strip",
+          "file": "pack-hongkong-strip.png",
+          "role": "lift",
+          "pivot": {
+            "x": 249,
+            "y": 218
+          },
+          "tearDirection": "right-to-left",
+          "tearProgress": [
+            {
+              "at": 0,
+              "progress": 0
+            },
+            {
+              "at": 0.26,
+              "progress": 0
+            },
+            {
+              "at": 0.48,
+              "progress": 0.42
+            },
+            {
+              "at": 0.66,
+              "progress": 1
+            },
+            {
+              "at": 1,
+              "progress": 1
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.26,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.48,
+              "x": 0.015,
+              "y": -0.022,
+              "rotate": -8,
+              "opacity": 1
+            },
+            {
+              "at": 0.66,
+              "x": 0.045,
+              "y": -0.11,
+              "rotate": -18,
+              "opacity": 1
+            },
+            {
+              "at": 0.85,
+              "x": 0.16,
+              "y": -0.24,
+              "rotate": -40,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "x": 0.28,
+              "y": -0.35,
+              "rotate": -64,
+              "opacity": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-hongkong-body.png",
+    "what": "Hong Kong pack body and shadow",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Hong Kong variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Hong Kong row as motif references. Output a single assembled Hong Kong pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a soft rose pink foil made with paper tints of wax red, pale at the top and deeper dusty rose at the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the local double-decker tram upper left and green-and-white Harbour Ferry lower right, copied as small charming motif printings from the Hong Kong row's exact subjects; small egg-waffle honeycomb shapes in the outer margin. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-hongkong-body.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 512,
+      "y": 657
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-hongkong-strip.png",
+    "what": "Hong Kong upper crimp on the shared pack canvas",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Hong Kong variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Hong Kong row as motif references. Output a single assembled Hong Kong pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a soft rose pink foil made with paper tints of wax red, pale at the top and deeper dusty rose at the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the local double-decker tram upper left and green-and-white Harbour Ferry lower right, copied as small charming motif printings from the Hong Kong row's exact subjects; small egg-waffle honeycomb shapes in the outer margin. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-hongkong-strip.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 249,
+      "y": 218
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-macau.png",
+    "what": "Macau front-facing illustrated foil sticker pack",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Macau variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Macau row as motif references. Output a single assembled Macau pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a warm pale honey/golden cream foil built from cream and brass, cream at the top and an antique gold tint in the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the blue Portuguese rooster with red comb upper left and the egg tart lower right as small print motifs based on the Macau row; the tiny flourishes echo the gold linework in St Paul's façade. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-macau.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pack": {
+      "id": "macau",
+      "canvas": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pouchBounds": [
+        245,
+        128,
+        779,
+        896
+      ],
+      "window": {
+        "x": 506,
+        "y": 526,
+        "radius": 132
+      },
+      "badge": {
+        "x": 605,
+        "y": 646,
+        "radius": 43
+      },
+      "titleBox": {
+        "x": 389,
+        "y": 268,
+        "width": 242,
+        "height": 38
+      },
+      "labelBand": {
+        "x": 403,
+        "y": 735,
+        "width": 215,
+        "height": 39
+      },
+      "tearLineY": 208,
+      "tearPath": [
+        {
+          "x": 241,
+          "y": 214
+        },
+        {
+          "x": 271,
+          "y": 219
+        },
+        {
+          "x": 354,
+          "y": 212
+        },
+        {
+          "x": 512,
+          "y": 208
+        },
+        {
+          "x": 670,
+          "y": 211
+        },
+        {
+          "x": 752,
+          "y": 219
+        },
+        {
+          "x": 784,
+          "y": 215
+        }
+      ],
+      "bodyPivot": {
+        "x": 512,
+        "y": 657
+      },
+      "stripPivot": {
+        "x": 249,
+        "y": 215
+      },
+      "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "turns": 1
+        }
+      ],
+      "tearMs": 450,
+      "openMs": 300,
+      "releaseMs": 1150,
+      "shake": [
+        {
+          "at": 0,
+          "rotate": 0
+        },
+        {
+          "at": 0.09,
+          "rotate": -3
+        },
+        {
+          "at": 0.18,
+          "rotate": 3
+        },
+        {
+          "at": 0.26,
+          "rotate": -1.6
+        },
+        {
+          "at": 0.34,
+          "rotate": 0
+        },
+        {
+          "at": 1,
+          "rotate": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "pack-macau-body.png",
+          "role": "slide",
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "open": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 0.68,
+              "y": 0.047
+            },
+            {
+              "at": 1,
+              "y": 0.031
+            }
+          ],
+          "release": [
+            {
+              "at": 0,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.55,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.76,
+              "y": 0.1,
+              "opacity": 0.75
+            },
+            {
+              "at": 1,
+              "y": 0.34,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "strip",
+          "file": "pack-macau-strip.png",
+          "role": "lift",
+          "pivot": {
+            "x": 249,
+            "y": 215
+          },
+          "tearDirection": "right-to-left",
+          "tearProgress": [
+            {
+              "at": 0,
+              "progress": 0
+            },
+            {
+              "at": 0.26,
+              "progress": 0
+            },
+            {
+              "at": 0.48,
+              "progress": 0.42
+            },
+            {
+              "at": 0.66,
+              "progress": 1
+            },
+            {
+              "at": 1,
+              "progress": 1
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.26,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.48,
+              "x": 0.015,
+              "y": -0.022,
+              "rotate": -8,
+              "opacity": 1
+            },
+            {
+              "at": 0.66,
+              "x": 0.045,
+              "y": -0.11,
+              "rotate": -18,
+              "opacity": 1
+            },
+            {
+              "at": 0.85,
+              "x": 0.16,
+              "y": -0.24,
+              "rotate": -40,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "x": 0.28,
+              "y": -0.35,
+              "rotate": -64,
+              "opacity": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-macau-body.png",
+    "what": "Macau pack body and shadow",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Macau variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Macau row as motif references. Output a single assembled Macau pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a warm pale honey/golden cream foil built from cream and brass, cream at the top and an antique gold tint in the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the blue Portuguese rooster with red comb upper left and the egg tart lower right as small print motifs based on the Macau row; the tiny flourishes echo the gold linework in St Paul's façade. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-macau-body.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 512,
+      "y": 657
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-macau-strip.png",
+    "what": "Macau upper crimp on the shared pack canvas",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Macau variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Macau row as motif references. Output a single assembled Macau pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a warm pale honey/golden cream foil built from cream and brass, cream at the top and an antique gold tint in the lower corners. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the blue Portuguese rooster with red comb upper left and the egg tart lower right as small print motifs based on the Macau row; the tiny flourishes echo the gold linework in St Paul's façade. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-macau-strip.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 249,
+      "y": 215
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-singapore.png",
+    "what": "Singapore front-facing illustrated foil sticker pack",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Singapore variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Singapore row as motif references. Output a single assembled Singapore pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a muted light lilac plum foil made with paper tints of plum and just a little light blue in the foil reflection. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the pink Vanda orchid upper left and the cream-and-blue Merlion fountain lower right as small print motifs based on the Singapore row; a few tiny ornament shapes echo the durian's facets. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-singapore.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pack": {
+      "id": "singapore",
+      "canvas": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pouchBounds": [
+        245,
+        128,
+        779,
+        896
+      ],
+      "window": {
+        "x": 504,
+        "y": 526,
+        "radius": 134
+      },
+      "badge": {
+        "x": 601,
+        "y": 647,
+        "radius": 43
+      },
+      "titleBox": {
+        "x": 387,
+        "y": 270,
+        "width": 239,
+        "height": 38
+      },
+      "labelBand": {
+        "x": 398,
+        "y": 738,
+        "width": 214,
+        "height": 38
+      },
+      "tearLineY": 210,
+      "tearPath": [
+        {
+          "x": 241,
+          "y": 217
+        },
+        {
+          "x": 271,
+          "y": 221
+        },
+        {
+          "x": 354,
+          "y": 214
+        },
+        {
+          "x": 512,
+          "y": 210
+        },
+        {
+          "x": 670,
+          "y": 212
+        },
+        {
+          "x": 752,
+          "y": 218
+        },
+        {
+          "x": 784,
+          "y": 216
+        }
+      ],
+      "bodyPivot": {
+        "x": 512,
+        "y": 657
+      },
+      "stripPivot": {
+        "x": 249,
+        "y": 218
+      },
+      "idleMs": 3000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 2,
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "turns": 1
+        }
+      ],
+      "tearMs": 450,
+      "openMs": 300,
+      "releaseMs": 1150,
+      "shake": [
+        {
+          "at": 0,
+          "rotate": 0
+        },
+        {
+          "at": 0.09,
+          "rotate": -3
+        },
+        {
+          "at": 0.18,
+          "rotate": 3
+        },
+        {
+          "at": 0.26,
+          "rotate": -1.6
+        },
+        {
+          "at": 0.34,
+          "rotate": 0
+        },
+        {
+          "at": 1,
+          "rotate": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "body",
+          "file": "pack-singapore-body.png",
+          "role": "slide",
+          "pivot": {
+            "x": 512,
+            "y": 657
+          },
+          "open": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 0.68,
+              "y": 0.047
+            },
+            {
+              "at": 1,
+              "y": 0.031
+            }
+          ],
+          "release": [
+            {
+              "at": 0,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.55,
+              "y": 0.031,
+              "opacity": 1
+            },
+            {
+              "at": 0.76,
+              "y": 0.1,
+              "opacity": 0.75
+            },
+            {
+              "at": 1,
+              "y": 0.34,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "strip",
+          "file": "pack-singapore-strip.png",
+          "role": "lift",
+          "pivot": {
+            "x": 249,
+            "y": 218
+          },
+          "tearDirection": "right-to-left",
+          "tearProgress": [
+            {
+              "at": 0,
+              "progress": 0
+            },
+            {
+              "at": 0.26,
+              "progress": 0
+            },
+            {
+              "at": 0.48,
+              "progress": 0.42
+            },
+            {
+              "at": 0.66,
+              "progress": 1
+            },
+            {
+              "at": 1,
+              "progress": 1
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.26,
+              "x": 0,
+              "y": 0,
+              "rotate": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.48,
+              "x": 0.015,
+              "y": -0.022,
+              "rotate": -8,
+              "opacity": 1
+            },
+            {
+              "at": 0.66,
+              "x": 0.045,
+              "y": -0.11,
+              "rotate": -18,
+              "opacity": 1
+            },
+            {
+              "at": 0.85,
+              "x": 0.16,
+              "y": -0.24,
+              "rotate": -40,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "x": 0.28,
+              "y": -0.35,
+              "rotate": -64,
+              "opacity": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-singapore-body.png",
+    "what": "Singapore pack body and shadow",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Singapore variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Singapore row as motif references. Output a single assembled Singapore pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a muted light lilac plum foil made with paper tints of plum and just a little light blue in the foil reflection. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the pink Vanda orchid upper left and the cream-and-blue Merlion fountain lower right as small print motifs based on the Singapore row; a few tiny ornament shapes echo the durian's facets. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-singapore-body.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 512,
+      "y": 657
+    }
+  },
+  {
+    "path": "design/art/stickers/pack-singapore-strip.png",
+    "what": "Singapore upper crimp on the shared pack canvas",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nEdit the SECOND image as the exact composition template for the Singapore variant of our collectible foil sticker pouch. The FIRST reference is the exact ink style; the THIRD is the city sticker atlas, use ONLY the subjects in its Singapore row as motif references. Output a single assembled Singapore pack, 1:1 transparent square. Use a perfectly straight-on, upright camera matching the Taipei pack template for this set; zero yaw, tilt or gusset. Keep the same two serrated horizontal crimp bands with fine parallel seal lines, centered hourglass-pillow silhouette, subtle convex volume, bowed top seam, foil glints, roughness, existing margin, and warm low ground shadow. Keep the sizes, position and silhouette of all four cream/brass overlay areas identical: blank cream title ribbon; blank large circular cream window with engraved beaded brass rim; blank gold coin badge overlapping the window lower right; blank cream gold-edged candy bar underneath. The app overlays sticker art and words later, so those four faces must stay empty.\n\nChange only the foil and the printed decoration on the package. Use a muted light lilac plum foil made with paper tints of plum and just a little light blue in the foil reflection. Replace some foil sparkles in the empty SIDE GUTTERS outside the four live overlay areas with the pink Vanda orchid upper left and the cream-and-blue Merlion fountain lower right as small print motifs based on the Singapore row; a few tiny ornament shapes echo the durian's facets. The motifs are miniature ink illustrations printed directly on the foil, sized to fit the narrow space outside the banner and central window, no outlines or ornament outside the pouch. Retain a few small white star glints and clean breathing room. Objects must not cover any reserved cream or brass face or obscure the tear seam. Show only this one sealed pack. No words or numbers anywhere, no backing card, border, or scene. Keep true transparent alpha around the product and its soft ground shadow.",
+    "model": "gpt-image-2",
+    "reference_images": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/pack-taipei.png",
+      "design/art/stickers/review/sticker-series.webp"
+    ],
+    "web_export": "public/art/stickers/pack-singapore-strip.webp",
+    "postprocess": "Registered the pouch to the Taipei bounds, cleaned and tapered the alpha edge, then split the registered PNG and the 512 px WebP along the traced upper crimp. Each layer pair reproduces its corresponding assembled pack.",
+    "pivot": {
+      "x": 249,
+      "y": 218
+    }
   }
 ]

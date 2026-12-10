@@ -57,13 +57,24 @@ The detail sheets use 56, 90 and 150 px canvas sizes. Rim examples apply roughly
 
 ## Taipei sticker pack
 
-The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vessels/vessel-tin.webp). Pinched crimps, shaded folds, warm plum linework, paper grain and a soft ground shadow give the upright, front-facing pouch volume. The blank cream ribbon, beaded brass window, domed badge and cream tag leave room for the app’s live text and sticker. Taipei awaits Roy’s approval before the Hong Kong, Macau and Singapore recolours.
+The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vessels/vessel-tin.webp). Pinched crimps, shaded folds, warm plum linework, paper grain and a soft ground shadow give the upright, front-facing pouch volume. The blank cream ribbon, beaded brass window, domed badge and cream tag leave room for the app’s live text and sticker. Taipei is the template for the Hong Kong, Macau and Singapore packs. All four are held for Roy’s art review.
 
 | PNG master | WebP | Artwork |
 |---|---|---|
 | `stickers/pack-taipei.png` | `public/art/stickers/pack-taipei.webp` | Closed front-facing mint-to-sky-blue pillow pack |
 | `stickers/pack-taipei-body.png` | `public/art/stickers/pack-taipei-body.webp` | Puff-shaped pouch and ground shadow |
 | `stickers/pack-taipei-strip.png` | `public/art/stickers/pack-taipei-strip.webp` | Curved upper crimp, lifting from the right |
+| `stickers/pack-hongkong.png` | `public/art/stickers/pack-hongkong.webp` | Hong Kong rose foil with tram, waffle and harbour ferry |
+| `stickers/pack-hongkong-body.png` | `public/art/stickers/pack-hongkong-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-hongkong-strip.png` | `public/art/stickers/pack-hongkong-strip.webp` | Upper crimp with the registered tear edge |
+| `stickers/pack-macau.png` | `public/art/stickers/pack-macau.webp` | Macau honey foil with rooster, egg tart and architectural ornaments |
+| `stickers/pack-macau-body.png` | `public/art/stickers/pack-macau-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-macau-strip.png` | `public/art/stickers/pack-macau-strip.webp` | Upper crimp with the registered tear edge |
+| `stickers/pack-singapore.png` | `public/art/stickers/pack-singapore.webp` | Singapore lilac foil with orchid, Merlion and durian facets |
+| `stickers/pack-singapore-body.png` | `public/art/stickers/pack-singapore-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-singapore-strip.png` | `public/art/stickers/pack-singapore-strip.webp` | Upper crimp with the registered tear edge |
+
+[City pack review sheet](stickers/review/city-sticker-packs.webp) shows the three new packs against Taipei at 64 and 120 px, with each new seal lifted 30°. Their overlay boxes and tear paths are in the manifest. The original Taipei pack and every sticker image are byte-identical.
 
 The [art manifest](manifest.json) records safe overlays in the 1024×1024 master. The cream window is centered at (512, 528) with a usable radius of 145 px. The badge is centered at (617, 649) with a usable radius of 51 px. The title rectangle starts at (371, 270) and measures 282×41 px. The city tag rectangle starts at (383, 730) and measures 250×58 px. The body pivot is (512, 657) and the strip’s bottom-left pivot is (251, 208). The manifest records the curved tear path and retains the 3 s sway, shake, strip lift and body drop.
 
