@@ -394,11 +394,11 @@ begin
   return jsonb_build_object(
     'count', private.sticker_waypost_count(p_waypost_id),
     'placements', coalesce((
-      select jsonb_agg(private.sticker_placement_json(s) order by s.placed_at desc, s.user_id)
+      select jsonb_agg(private.sticker_placement_json(s.placement) order by s.placed_at desc, s.user_id)
       from (
-        select * from private.waypost_stickers
-        where waypost_id = p_waypost_id and private.sticker_city_visible(city_id)
-        order by placed_at desc, user_id limit config.board_limit
+        select w as placement, w.placed_at, w.user_id from private.waypost_stickers w
+        where w.waypost_id = p_waypost_id and private.sticker_city_visible(w.city_id)
+        order by w.placed_at desc, w.user_id limit config.board_limit
       ) s
     ), '[]'::jsonb)
   );
