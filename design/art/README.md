@@ -69,6 +69,18 @@ The [art manifest](manifest.json) records safe overlays in the 1024×1024 master
 
 [Pack comparison](stickers/review/pack-taipei.webp) shows the tin, previous pack and redraw at matching 64 and 120 px heights, plus the closed layer stack with alignment guides, 30° lift and a Taipei mock-up. The PNG masters and lossless 512×512 WebP layers both match the assembled pack pixel for pixel.
 
+### Bubble tea reaction poses
+
+[Review at 56, 90 and 150 px](stickers/review/bubble-tea-poses.webp) · [Alpha and size checks](_checks/bubble-tea-poses.json)
+
+| File | Pose |
+| --- | --- |
+| `stickers/sticker-bubble-tea.png` | Original idle, eyes open |
+| `stickers/sticker-bubble-tea-happy.png` | Closed smiling eyes, raised expression and one brass sparkle |
+| `stickers/sticker-bubble-tea-sad.png` | Downcast eyes, frown and one sweat drop |
+
+GPT Image 2 drew the two new poses using the idle sticker and style sheet as references. Their 1024 × 1024 masters share the idle sticker’s solid-alpha bounds and y=920 cup baseline. WebP exports have the matching `sticker-bubble-tea[-happy|-sad].webp` names. The #278 idle PNG and WebP are byte-identical. The paper and wood comparisons show the faces at all three sizes. The demo art review is held for Roy before the rest of Taipei. [Sprite pose reference](https://github.com/Sunghwan0112/spritecast)
+
 ## Gold coin (金幣)
 
 | PNG master | WebP | Artwork |

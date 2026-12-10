@@ -18351,5 +18351,39 @@
       "y": 208
     },
     "source_study": "Angled Taipei pouch generated with the initial prompt and used as the final edit target."
+  },
+  {
+    "path": "design/art/stickers/sticker-bubble-tea-happy.png",
+    "kind": "sticker",
+    "description": "Bubble tea sticker, happy pose, aligned to the original idle canvas and baseline.",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "web_export": "public/art/stickers/sticker-bubble-tea-happy.webp",
+    "model": "gpt-image-2",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "prompt": "Edit reference image 2, the existing Time Capsule bubble tea idle sticker, to make the happy reaction frame in a three-pose sprite. Reference image 1 is the Time Capsule style sheet.\n\nundefined\n\nEdit the character expression: both eyes curved closed in a happy smile, the mouth a broad happy smile with the same ink weight. Slightly raise the upper straw edge or use an upward posture only within the cup's current geometry. Add one small, solid brass four-point sparkle near the top-right of the lid with no glow. Keep the drink, straw, lid, pearl pattern, cheeks, and foot line matched to the idle reference.\nCrucial sprite registration: keep the same square canvas, cup-widest width, bottom centre, bottom foot line, original viewing angle, scale and mostly identical straw and lid outline. The body is art, not a new character. Canvas is fully transparent behind the cup. The eyes and mouth must read at 56 px. Still frame only. No outer rim, cast shadow, motion blur or wording."
+  },
+  {
+    "path": "design/art/stickers/sticker-bubble-tea-sad.png",
+    "kind": "sticker",
+    "description": "Bubble tea sticker, sad pose, aligned to the original idle canvas and baseline.",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "web_export": "public/art/stickers/sticker-bubble-tea-sad.webp",
+    "model": "gpt-image-2",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/stickers/sticker-bubble-tea.png"
+    ],
+    "prompt": "Edit reference image 2, the existing Time Capsule bubble tea idle sticker, to make the sad reaction frame in a three-pose sprite. Reference image 1 is the Time Capsule style sheet.\n\nundefined\n\nEdit the character expression: the navy eyes look down, with slanted downcast lids and visible small white highlights. A small downturned mouth and one small light-blue sweat drop on the viewer-right upper cheek. The face sits a touch lower for a slumped effect. Keep the drink, pearl pattern, straw, lid, cheeks and foot line matched to the idle reference.\nCrucial sprite registration: keep the same square canvas, cup-widest width, bottom centre, bottom foot line, original viewing angle, scale and mostly identical straw and lid outline. The body is art, not a new character. Canvas is fully transparent behind the cup. The eyes and mouth must read at 56 px. Still frame only. No outer rim, cast shadow, motion blur or wording."
   }
 ]
