@@ -24,6 +24,7 @@ create type private.sticker_colour as enum ('grey', 'blue', 'yellow', 'orange');
 
 -- Stable city series. Map Builder visibility determines whether a series is
 -- available. New spawns can enter packs after their matching art is registered.
+-- The shared Landmark keepsake has no city series.
 create table private.sticker_catalogue (
   city_id text not null,
   vessel_id text not null references public.vessels(id),
@@ -36,7 +37,7 @@ insert into private.sticker_catalogue (city_id, vessel_id) values
   ('taipei', 'bamboo-tower'),
   ('hongkong', 'bolo-bun'), ('hongkong', 'dim-sum-steamer'), ('hongkong', 'phone-booth'),
   ('hongkong', 'postbox'), ('hongkong', 'rwb-bag'), ('hongkong', 'tram'),
-  ('hongkong', 'landmark-keepsake'), ('hongkong', 'red-bird'),
+  ('hongkong', 'red-bird'),
   ('macau', 'candy-box'), ('macau', 'egg-tart'), ('macau', 'musicbox'),
   ('macau', 'pedicab'), ('macau', 'pocket-watch'), ('macau', 'rooster'),
   ('macau', 'senado-fountain'),

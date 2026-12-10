@@ -38,6 +38,9 @@ reset role;
 
 do $$
 begin
+  if (select count(*) from private.sticker_catalogue) <> 40 or exists (
+    select 1 from private.sticker_catalogue where vessel_id = 'landmark-keepsake'
+  ) then raise exception 'Shared reward entered a city sticker series'; end if;
   if exists (select 1 from private.sticker_coin_events where user_id = auth.uid())
   then raise exception 'Disabled feature paid coins'; end if;
 end;
@@ -89,6 +92,9 @@ begin
     or (catalogue->'coin_rewards') is distinct from '{"todays_hunt":40,"landmark":60,"catch":10,"spin":5}'
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
       where c->>'city_id' in ('tokyo','seoul','beijing'))
+    or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
+      cross join lateral jsonb_array_elements(c->'stickers') s
+      where s->>'vessel_id' in ('landmark-keepsake', 'north-gate'))
   then raise exception 'Catalogue defaults or city visibility are wrong: %', catalogue; end if;
   for q in select * from tc280_hunt order by ordinal loop
     if not (public.todays_hunt_attempt('taipei', q.ordinal, q.answer)->>'done')::boolean
