@@ -3,6 +3,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/time-capsule/issues/279). Roy approved the release in #287. Migration `20261210061845` is applied. With the Create release active, all collected vessels can send 1→1, Trail and group capsules without spending copies. The prior balance rule remains recorded below.
 December 11 — [#280, Vessel stickers](https://github.com/royai202600-cyber/time-capsule/issues/280). The held backend uses one catalogue tier per sticker, a common pack opener and Activity Undo. The four drawn city series use the approved brief's 24 subjects. `STICKERS_BACKEND` stays off. The hosted read-only count found 13 unopened public capsules for Roy to decide.
 
+December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cyber/time-capsule/issues/286). Held on the fixed-tier sticker backend. Landmark wins, City Hunt Keeper claims and eligible private hunt guide claims open the same packs as the shop, with no charge. Passport history is preserved. The switch stays off.
+
 # Task board
 
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
