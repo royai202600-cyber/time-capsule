@@ -86,6 +86,7 @@ A mobile-first web app for sending someone a sealed **capsule** that can only be
 - To run the production web app locally: `cd mobile && npm install && npm run web` → http://localhost:8088. Legal pages are also copied by `npx expo export --platform web`.
 
 ## Decisions log
+- 2026-12-11 — Roy skipped the first art approval stop for [#292](https://github.com/royai202600-cyber/time-capsule/issues/292). Codex checks the first three at 56 px and continues through all four cities and the reserve. Roy retains whole-set art approval and the reserve tier choices. Phrase masters use blank speech bubbles. Local readers and Roy review the final copy.
 - 2026-12-06 — Roy chose an upright Taipei pillow pack with level seals and the tin vessel’s hand-inked finish. The pack uses warm plum ink, a soft ground shadow and blank cream and brass decorations for the app overlays. The curved seal keeps its bottom-left pivot. Roy reviews Taipei before the other city recolours.
 - 2026-12-06 — Roy switched the pack back to illustrated art. Taipei starts in pale mint and sky blue, with empty areas for the app’s sticker, title, count and city label. The upper crimp lifts from the right around its bottom-left pivot. The other cities wait for Roy’s Taipei review. See [Taipei sticker pack](design/art/README.md#taipei-sticker-pack).
 - 2026-12-06 — Roy chose the same sticker size for every rarity tier. Orange adds small glowing yellow four-point sparkles that twinkle around the sticker, alongside the shine and thicker rainbow edge.

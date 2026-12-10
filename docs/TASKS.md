@@ -2,6 +2,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 
 # Task board
 
+Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy reviews the art, and a local reader from each city checks the final copy.
+
 Sticker art — [Draft #278](https://github.com/royai202600-cyber/time-capsule/pull/278) has the four six-sticker city series, brighter eye highlights on the Taipei test art, and the gold coin. The [illustrated Taipei pack](../design/art/README.md#taipei-sticker-pack) uses an upright pillow pouch in the tin vessel’s hand-inked finish, with bilingual live overlays. The 64 and 120 px comparison awaits Roy’s review before the other cities. [Artwork and size checks](../design/art/README.md#stickers) await Roy’s whole-set approval.
 
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
