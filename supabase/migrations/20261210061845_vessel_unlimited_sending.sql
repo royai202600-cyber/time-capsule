@@ -1,3 +1,5 @@
+begin;
+
 -- #279: ownership unlocks unlimited sending. The public send overloads (including
 -- Trails and location locks) continue calling the existing private sender.
 
@@ -177,3 +179,5 @@ end;
 $$;
 
 alter table private.group_capsules drop column holds_copy;
+
+commit;

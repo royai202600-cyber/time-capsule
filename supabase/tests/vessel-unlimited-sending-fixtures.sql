@@ -1,4 +1,5 @@
--- Run before the held migration in the same rollback transaction.
+-- Run before the held migration body in a test transaction. Omit the
+-- migration file’s outer BEGIN and COMMIT for the rollback test.
 create temp table tc279_users (id uuid primary key, label text not null);
 insert into tc279_users values
   (gen_random_uuid(), 'sender'), (gen_random_uuid(), 'friend'), (gen_random_uuid(), 'stranger');
