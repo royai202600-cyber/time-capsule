@@ -816,3 +816,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 |---|---|---|
 | [Tanghulu](stickers/sticker-tanghulu.png) | [tanghulu](vessels/vessel-tanghulu.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG) |
 | [Peking Opera mask](stickers/sticker-opera-mask.png) | [opera-mask](vessels/vessel-opera-mask.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg) |
+| [Jingtailan vase](stickers/sticker-cloisonne-vase.png) | [cloisonne-vase](vessels/vessel-cloisonne-vase.png) | [Reference photograph](https://images.metmuseum.org/CRDImages/as/web-additional/DP228953.jpg) |
