@@ -25110,5 +25110,1565 @@
       1254
     ],
     "transparent": false
+  },
+  {
+    "path": "design/art/vessels/vessel-gat.png",
+    "what": "Gat hat / 笠子帽 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Gat hat / 笠子帽 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original plain traditional Korean black horsehair gat used as everyday outdoor dress. From a slightly elevated three-quarter front view, show the full wide flat perfectly circular fine-mesh brim with subtle thin navy radial weave, narrow straight and moderately tall cylinder crown, flat circular crown top with no decoration, and a very shallow round dark warm walnut hat rest just below. The rest is a real modest circular low wood pedestal, enough height to see it under the wide brim, holds spacing so a small letter could rest atop it after the hat lifts. Deep ink and navy for the hat, semi-transparent smoke-blue mesh in the brim, delicate restrained warm reflection. One secure brim edge, clearly distingushed from fur felt, no ribbon bow, beads, clothing, floating accessories, filigree, emblems, people or tiny floor. Closed hat seated on its stand. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat.webp",
+    "vessel": {
+      "opening": "B",
+      "idle": [],
+      "idleMs": 4300,
+      "mouth": {
+        "x": 517,
+        "y": 818
+      },
+      "sparkle": {
+        "x": 247,
+        "y": 600
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-gat-body.png"
+        },
+        {
+          "name": "stand",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.1,
+              "opacity": 0
+            },
+            {
+              "at": 0.34,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-gat-stand.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.24,
+              "opacity": 0
+            },
+            {
+              "at": 0.62,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-gat-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "hat",
+          "role": "lift",
+          "pivot": {
+            "x": 520,
+            "y": 805
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.019250000000000003,
+              "y": -0.141,
+              "rotate": -4.4
+            },
+            {
+              "at": 0.76,
+              "x": 0.035,
+              "y": -0.235,
+              "rotate": -8,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.0434,
+              "y": -0.2773,
+              "rotate": -8,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-gat-hat.png"
+        }
+      ],
+      "id": "gat",
+      "baseY": 900,
+      "glint": "vessel-gat-glint.png",
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "postprocess": "Reduced the fine brim mesh to 37.5% alpha, preserving the dark edge, crown and wood stand."
+  },
+  {
+    "path": "design/art/vessels/vessel-gat-hat.png",
+    "what": "Gat hat / 笠子帽 — hat",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Gat hat / 笠子帽 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original plain traditional Korean black horsehair gat used as everyday outdoor dress. From a slightly elevated three-quarter front view, show the full wide flat perfectly circular fine-mesh brim with subtle thin navy radial weave, narrow straight and moderately tall cylinder crown, flat circular crown top with no decoration, and a very shallow round dark warm walnut hat rest just below. The rest is a real modest circular low wood pedestal, enough height to see it under the wide brim, holds spacing so a small letter could rest atop it after the hat lifts. Deep ink and navy for the hat, semi-transparent smoke-blue mesh in the brim, delicate restrained warm reflection. One secure brim edge, clearly distingushed from fur felt, no ribbon bow, beads, clothing, floating accessories, filigree, emblems, people or tiny floor. Closed hat seated on its stand. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat-hat.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-gat-body.png",
+    "what": "Gat hat / 笠子帽 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Gat hat / 笠子帽 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original plain traditional Korean black horsehair gat used as everyday outdoor dress. From a slightly elevated three-quarter front view, show the full wide flat perfectly circular fine-mesh brim with subtle thin navy radial weave, narrow straight and moderately tall cylinder crown, flat circular crown top with no decoration, and a very shallow round dark warm walnut hat rest just below. The rest is a real modest circular low wood pedestal, enough height to see it under the wide brim, holds spacing so a small letter could rest atop it after the hat lifts. Deep ink and navy for the hat, semi-transparent smoke-blue mesh in the brim, delicate restrained warm reflection. One secure brim edge, clearly distingushed from fur felt, no ribbon bow, beads, clothing, floating accessories, filigree, emblems, people or tiny floor. Closed hat seated on its stand. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-gat-letter.png",
+    "what": "Gat hat / 笠子帽 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-gat-glint.png",
+    "what": "Gat hat / 笠子帽 — glint",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Gat hat / 笠子帽 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original plain traditional Korean black horsehair gat used as everyday outdoor dress. From a slightly elevated three-quarter front view, show the full wide flat perfectly circular fine-mesh brim with subtle thin navy radial weave, narrow straight and moderately tall cylinder crown, flat circular crown top with no decoration, and a very shallow round dark warm walnut hat rest just below. The rest is a real modest circular low wood pedestal, enough height to see it under the wide brim, holds spacing so a small letter could rest atop it after the hat lifts. Deep ink and navy for the hat, semi-transparent smoke-blue mesh in the brim, delicate restrained warm reflection. One secure brim edge, clearly distingushed from fur felt, no ribbon bow, beads, clothing, floating accessories, filigree, emblems, people or tiny floor. Closed hat seated on its stand. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat-glint.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-gat-stand.png",
+    "what": "Gat hat / 笠子帽 — stand",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The first input is the Time Capsule approved style sheet. The second input shows the exact closed assembled art. Make a component edit of this actual source for animation, matching the camera angle, top-left light, wood or metal tone, line thickness, viewing height and perspective precisely. Draw only the top surface of the low solid chestnut wooden hat stand from this exact gat illustration, now clearly visible with the hat entirely removed. One broad round flattened upper face seen as an ellipse from the same camera angle, quiet original brushed walnut grain, warm ink-dark edge and thin amber rim highlight, to fit over the supplied stand just beneath the navy brim. No extra legs, base below the rim, hat, jewellery, cloth, tools, letter, cords or markings. This is a fitted opening insert of only the empty flat top of the existing display stand. No words, symbols, letters, people, brands, additional objects, background, surface, floor, or drop shadow. Isolated on real alpha with generous margins.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/vessels/vessel-gat-stand.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-gat.png",
+    "what": "Gat hat / 笠子帽 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Gat hat / 笠子帽, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Match the same traditional navy Korean gat with a broad flat fine mesh circular brim, tall cylindrical navy gauze crown, and shallow round chestnut stand which remains visible underneath. Keep its original lack of ties and decorations. Simplify the mesh carefully and put the one original navy-eye sticker face on the front of the tall crown. A slightly lighter ink-blue crown patch can keep the face clear at 56 px, still the same material, never opaque black leather. Leave a clear low wood base and do not add fabric, a bobble or clothing. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-gat.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Black_gat3.jpg",
+    "web_export": "public/art/stickers/sticker-gat.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Mother-of-pearl box / 螺鈿漆盒 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One small rectangular shallow everyday Korean najeonchilgi keepsake box, closed, softly rounded corners, navy-black hand-lacquered surface, a visible lid seam, simple plain little brass hinge pins if visible at back. Make the original floral inlay clean, large and illuminated: original five-petal pearl blossom group and simple curled stems in paper cream, light blue and glass blue, a quiet narrow mother-of-pearl border, pale highlights against dark navy wood. No animals, phoenix, religious motif, lotus, insignia, labels, ornate external fittings, lock, extra decorative writing, national or royal emblems, dense copied pattern or outside shadows. The craft inlay itself is the focus at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box.webp",
+    "vessel": {
+      "opening": "A",
+      "idle": [],
+      "idleMs": 4210,
+      "mouth": {
+        "x": 536,
+        "y": 685
+      },
+      "sparkle": {
+        "x": 533,
+        "y": 612
+      },
+      "layers": [
+        {
+          "name": "inner-lid",
+          "role": "hinge",
+          "pivot": {
+            "x": 557,
+            "y": 548
+          },
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.29,
+              "opacity": 0,
+              "scaleY": 0.45
+            },
+            {
+              "at": 0.55,
+              "opacity": 1,
+              "scaleY": 0.92
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "scaleY": 1
+            }
+          ],
+          "file": "vessel-najeon-box-inner-lid.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "lining",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.12,
+              "opacity": 0
+            },
+            {
+              "at": 0.39,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-najeon-box-lining.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-najeon-box-body.png"
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.3,
+              "opacity": 0
+            },
+            {
+              "at": 0.65,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-najeon-box-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "role": "hinge",
+          "pivot": {
+            "x": 557,
+            "y": 552
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.11
+            },
+            {
+              "at": 0.44,
+              "scaleY": 0.31,
+              "scaleX": 0.995,
+              "rotate": 2,
+              "opacity": 1
+            },
+            {
+              "at": 0.63,
+              "scaleY": -0.1,
+              "rotate": 2,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "scaleY": -0.38,
+              "rotate": 2,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-najeon-box-lid.png"
+        }
+      ],
+      "id": "najeon-box",
+      "baseY": 900,
+      "glint": "vessel-najeon-box-glint.png",
+      "openGlow": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-lid.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — lid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Mother-of-pearl box / 螺鈿漆盒 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One small rectangular shallow everyday Korean najeonchilgi keepsake box, closed, softly rounded corners, navy-black hand-lacquered surface, a visible lid seam, simple plain little brass hinge pins if visible at back. Make the original floral inlay clean, large and illuminated: original five-petal pearl blossom group and simple curled stems in paper cream, light blue and glass blue, a quiet narrow mother-of-pearl border, pale highlights against dark navy wood. No animals, phoenix, religious motif, lotus, insignia, labels, ornate external fittings, lock, extra decorative writing, national or royal emblems, dense copied pattern or outside shadows. The craft inlay itself is the focus at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-lid.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-body.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Mother-of-pearl box / 螺鈿漆盒 from Seoul. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One small rectangular shallow everyday Korean najeonchilgi keepsake box, closed, softly rounded corners, navy-black hand-lacquered surface, a visible lid seam, simple plain little brass hinge pins if visible at back. Make the original floral inlay clean, large and illuminated: original five-petal pearl blossom group and simple curled stems in paper cream, light blue and glass blue, a quiet narrow mother-of-pearl border, pale highlights against dark navy wood. No animals, phoenix, religious motif, lotus, insignia, labels, ornate external fittings, lock, extra decorative writing, national or royal emblems, dense copied pattern or outside shadows. The craft inlay itself is the focus at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-letter.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-lining.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — lining",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The first input is the Time Capsule approved style sheet. The second input shows the exact closed assembled art. Make a component edit of this actual source for animation, matching the camera angle, top-left light, wood or metal tone, line thickness, viewing height and perspective precisely. Draw only a shaped and fitted opening insert that is the cream fabric-lined inside basin of the supplied exact navy-black rectangular lacquer box. Match the direction and slope of the box lid's front, left and right edges, seen from the same three-quarter camera above. Dark navy rim with rounded rectangular corners, then paper-cream quiltless bent inner textile walls and a very simple flat soft cream lining with one warm recess shade. No extra decoration, patterns in the well, exterior sides, pillars, lid, hinge, letter, furniture or props. No words, symbols, letters, people, brands, additional objects, background, surface, floor, or drop shadow. Isolated on real alpha with generous margins.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-lining.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-inner-lid.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — inner-lid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The first input is the Time Capsule approved style sheet. The second input shows the exact closed assembled art. Make a component edit of this actual source for animation, matching the camera angle, top-left light, wood or metal tone, line thickness, viewing height and perspective precisely. Draw only the underside of the same low navy lacquer hinged box lid once raised, facing the viewer as an upright wide rectangle foreshortened by the same camera above, with a plain cream inset backed edge and two simple brass hinges on the lower edge. Thin pearl white rim and navy outside line. Keep the landscape proportions about three times wide as high, from slightly above. It is the inside lid only, no base, no letter, no extra object, no new decorative inlay, no label or text. One plain fitted component. No words, symbols, letters, people, brands, additional objects, background, surface, floor, or drop shadow. Isolated on real alpha with generous margins.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-inner-lid.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-najeon-box-glint.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 — glint",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The pale inlaid details were isolated from the generated assembled lacquer box for a quiet idle gleam.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/vessels/vessel-najeon-box-glint.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-najeon-box.png",
+    "what": "Mother-of-pearl box / 螺鈿漆盒 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Mother-of-pearl box / 螺鈿漆盒, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the identical navy black closed rectangular low lacquer box, same proportions and original three paper-pearl flower clusters and glass-blue leaves on lid. Use fewer line facets and simple blue soft shade. Put the large #278 navy eyes and smile on an unobtrusive little light-blue pearl patch integrated into the front, or a lighter ink-blue front stripe, leaving the three top flowers and border clearly readable. The face and hatched blush is the only addition, no stamp, words, hinges drawn as symbols, off-object sparkle or shadow. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-najeon-box.png",
+    "photo_reference": "https://collections.lacma.org/object/99689",
+    "web_export": "public/art/stickers/sticker-najeon-box.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko.png",
+    "what": "Edo cut glass / 江戶切子 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko.webp",
+    "vessel": {
+      "opening": "B",
+      "idle": [],
+      "idleMs": 4280,
+      "mouth": {
+        "x": 511,
+        "y": 386
+      },
+      "sparkle": {
+        "x": 511,
+        "y": 316
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-kiriko-body.png"
+        },
+        {
+          "name": "rim",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.1,
+              "opacity": 0
+            },
+            {
+              "at": 0.35,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-kiriko-rim.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.25,
+              "opacity": 0
+            },
+            {
+              "at": 0.54,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-kiriko-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "role": "lift",
+          "pivot": {
+            "x": 512,
+            "y": 356
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.022000000000000002,
+              "y": -0.108,
+              "rotate": 3.8500000000000005
+            },
+            {
+              "at": 0.76,
+              "x": 0.04,
+              "y": -0.18,
+              "rotate": 7,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.0496,
+              "y": -0.21239999999999998,
+              "rotate": 7,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-kiriko-lid.png"
+        }
+      ],
+      "id": "kiriko",
+      "baseY": 900,
+      "glint": "vessel-kiriko-glint.png",
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "postprocess": "Reduced selected glass-blue fill to 37.5% alpha, preserving outlines, highlights and solid details."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-lid.png",
+    "what": "Edo cut glass / 江戶切子 — lid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-lid.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-body.png",
+    "what": "Edo cut glass / 江戶切子 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-letter.png",
+    "what": "Edo cut glass / 江戶切子 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-rim.png",
+    "what": "Edo cut glass / 江戶切子 — rim",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create a matching foreshortened open mouth of the original blue Edo cut-glass jar. A broad transparent blue rim and simple recessed blue well without a lid or letter.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-rim.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-glint.png",
+    "what": "Edo cut glass / 江戶切子 — glint",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Separated reflective highlights from the generated facets and knob for a soft glass gleam.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-glint.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-kiriko.png",
+    "what": "Edo cut glass / 江戶切子 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Tokyo cut-glass lidded jar, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the squat rounded crystal bowl, low dark ink-blue domed lid, crystal knob and two clearly defined sparse zigzag diamond-cut rows. Ink-blue and clear glass-blue and paper facet planes. The exact #278 face on the widest light pane between the diamond cuts. Simplify the pattern as needed to preserve the face and diamond silhouette at 56 px. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-kiriko.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/stickers/sticker-kiriko.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-yatai.png",
+    "what": "Street food cart / 屋台 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Street food cart / 屋台 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original compact old Japanese yatai food pushcart with exactly two warm wooden spoke wheels, left one angled behind, a plain rectangular wood frame, a counter along the full open service side, a short dark-navy traditional gently pitched canopy. A short blank wax-red noren hangs in two separate clean panels under the cart roof, alongside an open area under it. Simple wood-handle rods at one end and enough counter space for a letter later. All visible fabric is completely plain, no shop sign, kana, brush strokes, steam, lamps, dishes, stools, passengers, seller, temple, emblems or shadows. This is clearly a wheeled stand without a motor, open on one face and closed only at its capsule seam. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg",
+    "web_export": "public/art/vessels/vessel-yatai.webp",
+    "vessel": {
+      "opening": "B",
+      "idle": [
+        {
+          "type": "bob",
+          "amount": 0.024
+        }
+      ],
+      "idleMs": 4140,
+      "mouth": {
+        "x": 495,
+        "y": 552
+      },
+      "sparkle": {
+        "x": 615,
+        "y": 361
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-yatai-body.png"
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.24,
+              "opacity": 0
+            },
+            {
+              "at": 0.58,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-yatai-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "roof",
+          "role": "lift",
+          "pivot": {
+            "x": 505,
+            "y": 354
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.007700000000000001,
+              "y": -0.1014,
+              "rotate": -3.3000000000000003
+            },
+            {
+              "at": 0.76,
+              "x": 0.014,
+              "y": -0.169,
+              "rotate": -6,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.01736,
+              "y": -0.19942000000000001,
+              "rotate": -6,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-yatai-roof.png"
+        }
+      ],
+      "id": "yatai",
+      "baseY": 900,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-yatai-roof.png",
+    "what": "Street food cart / 屋台 — roof",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Street food cart / 屋台 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original compact old Japanese yatai food pushcart with exactly two warm wooden spoke wheels, left one angled behind, a plain rectangular wood frame, a counter along the full open service side, a short dark-navy traditional gently pitched canopy. A short blank wax-red noren hangs in two separate clean panels under the cart roof, alongside an open area under it. Simple wood-handle rods at one end and enough counter space for a letter later. All visible fabric is completely plain, no shop sign, kana, brush strokes, steam, lamps, dishes, stools, passengers, seller, temple, emblems or shadows. This is clearly a wheeled stand without a motor, open on one face and closed only at its capsule seam. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg",
+    "web_export": "public/art/vessels/vessel-yatai-roof.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-yatai-body.png",
+    "what": "Street food cart / 屋台 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Street food cart / 屋台 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. An original compact old Japanese yatai food pushcart with exactly two warm wooden spoke wheels, left one angled behind, a plain rectangular wood frame, a counter along the full open service side, a short dark-navy traditional gently pitched canopy. A short blank wax-red noren hangs in two separate clean panels under the cart roof, alongside an open area under it. Simple wood-handle rods at one end and enough counter space for a letter later. All visible fabric is completely plain, no shop sign, kana, brush strokes, steam, lamps, dishes, stools, passengers, seller, temple, emblems or shadows. This is clearly a wheeled stand without a motor, open on one face and closed only at its capsule seam. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg",
+    "web_export": "public/art/vessels/vessel-yatai-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-yatai-letter.png",
+    "what": "Street food cart / 屋台 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg",
+    "web_export": "public/art/vessels/vessel-yatai-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-yatai.png",
+    "what": "Street food cart / 屋台 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Street food cart / 屋台, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the exact same closed old wooden food cart, compact navy short roof, completely blank wax-red two-piece noren, wooden counter with a clear open bay, pair of cart wheels and its plain push handles. Put the one large #278 face on the plain wooden cart wall below the counter and keep the two red noren strips absolutely blank. Draw fewer rim spokes and large clear planes with a neat open bay on true alpha. No signs, people or menu lettering anywhere. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-yatai.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg",
+    "web_export": "public/art/stickers/sticker-yatai.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Formosan blue magpie / 台灣藍鵲 from Taipei. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original hand-inked glazed ceramic figurine of the natural Taiwan Blue Magpie, Urocissa caerulea, on a tiny single low warm-wood display foot or perch. Natural-looking profile with its very long sequence of clearly stepped strongly blue lateral tail feathers with separate cream-white tips. No additional feather spread, wings folded, ink-blue back and light-blue shoulders, darker almost navy head, wax-red slightly curved pointed beak and two wax-red feet. Original ceramic shape with one subtle curved back seam above one wing, like a tight lid, and a few soft pale reflections. This is an ordinary realistic bird figurine, no badge or heraldry, no feathers arranged like logo, no costume, no maple or twig and no cute character expression on vessel. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie.webp",
+    "vessel": {
+      "opening": "C",
+      "idle": [],
+      "idleMs": 4000,
+      "mouth": {
+        "x": 343,
+        "y": 643
+      },
+      "sparkle": {
+        "x": 343,
+        "y": 583
+      },
+      "layers": [
+        {
+          "name": "tail",
+          "role": "static",
+          "idle": [
+            {
+              "type": "sway",
+              "deg": 2.4,
+              "pivot": {
+                "x": 544,
+                "y": 713
+              }
+            }
+          ],
+          "file": "vessel-blue-magpie-tail.png"
+        },
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-blue-magpie-body.png"
+        },
+        {
+          "name": "well",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.12,
+              "opacity": 0
+            },
+            {
+              "at": 0.37,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-blue-magpie-well.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.22,
+              "opacity": 0
+            },
+            {
+              "at": 0.58,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-blue-magpie-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "back",
+          "role": "lift",
+          "pivot": {
+            "x": 350,
+            "y": 625
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.04675000000000001,
+              "y": -0.096,
+              "rotate": 5.5
+            },
+            {
+              "at": 0.76,
+              "x": 0.085,
+              "y": -0.16,
+              "rotate": 10,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.10540000000000001,
+              "y": -0.1888,
+              "rotate": 10,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-blue-magpie-back.png"
+        }
+      ],
+      "id": "blue-magpie",
+      "baseY": 900,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie-back.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — back",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Formosan blue magpie / 台灣藍鵲 from Taipei. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original hand-inked glazed ceramic figurine of the natural Taiwan Blue Magpie, Urocissa caerulea, on a tiny single low warm-wood display foot or perch. Natural-looking profile with its very long sequence of clearly stepped strongly blue lateral tail feathers with separate cream-white tips. No additional feather spread, wings folded, ink-blue back and light-blue shoulders, darker almost navy head, wax-red slightly curved pointed beak and two wax-red feet. Original ceramic shape with one subtle curved back seam above one wing, like a tight lid, and a few soft pale reflections. This is an ordinary realistic bird figurine, no badge or heraldry, no feathers arranged like logo, no costume, no maple or twig and no cute character expression on vessel. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie-back.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie-tail.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — tail",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Formosan blue magpie / 台灣藍鵲 from Taipei. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original hand-inked glazed ceramic figurine of the natural Taiwan Blue Magpie, Urocissa caerulea, on a tiny single low warm-wood display foot or perch. Natural-looking profile with its very long sequence of clearly stepped strongly blue lateral tail feathers with separate cream-white tips. No additional feather spread, wings folded, ink-blue back and light-blue shoulders, darker almost navy head, wax-red slightly curved pointed beak and two wax-red feet. Original ceramic shape with one subtle curved back seam above one wing, like a tight lid, and a few soft pale reflections. This is an ordinary realistic bird figurine, no badge or heraldry, no feathers arranged like logo, no costume, no maple or twig and no cute character expression on vessel. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie-tail.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie-body.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Formosan blue magpie / 台灣藍鵲 from Taipei. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original hand-inked glazed ceramic figurine of the natural Taiwan Blue Magpie, Urocissa caerulea, on a tiny single low warm-wood display foot or perch. Natural-looking profile with its very long sequence of clearly stepped strongly blue lateral tail feathers with separate cream-white tips. No additional feather spread, wings folded, ink-blue back and light-blue shoulders, darker almost navy head, wax-red slightly curved pointed beak and two wax-red feet. Original ceramic shape with one subtle curved back seam above one wing, like a tight lid, and a few soft pale reflections. This is an ordinary realistic bird figurine, no badge or heraldry, no feathers arranged like logo, no costume, no maple or twig and no cute character expression on vessel. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie-letter.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-blue-magpie-well.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 — well",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create only a narrow cream and ink-blue recess fitted beneath the original ceramic magpie’s hinged blue wing, broad at left and gently tapered at right, from the original three-quarter angle.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/vessels/vessel-blue-magpie-well.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-blue-magpie.png",
+    "what": "Formosan blue magpie / 台灣藍鵲 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Taiwan blue magpie, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the Taipei blue magpie's dark navy head and breast, paper lighter blue belly, wax-red beak and feet, long layered ivory-tipped blue tail and same plain low wood stand. Turn only the face enough to fit both black or navy dot eyes and tiny smile, set the features on a one-tone lighter forehead plane while retaining the dark head and wax red beak. Face belongs on head and no face on plinth. No crests, accessories or other bird. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.\n\nThe second pass removes the conspicuous pale mask from the forehead. It retains a continuous ink-blue and navy head, the highlighted navy eyes, wax-red blush and beak, long pale-tipped tail and original wood stand.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-blue-magpie.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg",
+    "web_export": "public/art/stickers/sticker-blue-magpie.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-junk-boat.png",
+    "what": "Red-sail junk / 紅帆船 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Red-sail junk / 紅帆船 from Hong Kong. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original traditional Hong Kong harbour wood sailing junk, side 3/4, a low wide dark chestnut flat-bottom hull with a sharply rising squared stern and open clear deck, fitted to TWO evenly separated masts and TWO characteristic broad, softly curved, wax-red battened lug sails with pale wood battens visible across both. Rounded fan edge and flat keel line, 40px readable. A couple of small glass-blue ripples below, water limited to the boat footprint. Invent every decorative element and proportions. Traditional generic design with NO modern sightseeing upper deck, number of sails and rail layout different from any named modern vessel, no lanterns, operator livery, bow eyes, signs, people, names, letters, flags, roof, background skyline, animals or emblems. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/vessels/vessel-junk-boat.webp",
+    "vessel": {
+      "opening": "A",
+      "idle": [
+        {
+          "type": "bob",
+          "amount": 0.007,
+          "turns": 1
+        }
+      ],
+      "idleMs": 4550,
+      "mouth": {
+        "x": 568,
+        "y": 694
+      },
+      "sparkle": {
+        "x": 558,
+        "y": 636
+      },
+      "layers": [
+        {
+          "name": "water",
+          "role": "static",
+          "ground": true,
+          "file": "vessel-junk-boat-water.png"
+        },
+        {
+          "name": "sails",
+          "role": "hinge",
+          "pivot": {
+            "x": 510,
+            "y": 630
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.11
+            },
+            {
+              "at": 0.42,
+              "scaleY": 0.6,
+              "rotate": -1.5
+            },
+            {
+              "at": 0.74,
+              "scaleY": 0.21,
+              "rotate": -2
+            },
+            {
+              "at": 1,
+              "scaleY": 0.085,
+              "rotate": -2
+            }
+          ],
+          "file": "vessel-junk-boat-sails.png"
+        },
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-junk-boat-body.png"
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.28,
+              "opacity": 0
+            },
+            {
+              "at": 0.54,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-junk-boat-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        }
+      ],
+      "id": "junk-boat",
+      "baseY": 900,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-junk-boat-water.png",
+    "what": "Red-sail junk / 紅帆船 — water",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Red-sail junk / 紅帆船 from Hong Kong. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original traditional Hong Kong harbour wood sailing junk, side 3/4, a low wide dark chestnut flat-bottom hull with a sharply rising squared stern and open clear deck, fitted to TWO evenly separated masts and TWO characteristic broad, softly curved, wax-red battened lug sails with pale wood battens visible across both. Rounded fan edge and flat keel line, 40px readable. A couple of small glass-blue ripples below, water limited to the boat footprint. Invent every decorative element and proportions. Traditional generic design with NO modern sightseeing upper deck, number of sails and rail layout different from any named modern vessel, no lanterns, operator livery, bow eyes, signs, people, names, letters, flags, roof, background skyline, animals or emblems. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/vessels/vessel-junk-boat-water.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-junk-boat-sails.png",
+    "what": "Red-sail junk / 紅帆船 — sails",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Red-sail junk / 紅帆船 from Hong Kong. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original traditional Hong Kong harbour wood sailing junk, side 3/4, a low wide dark chestnut flat-bottom hull with a sharply rising squared stern and open clear deck, fitted to TWO evenly separated masts and TWO characteristic broad, softly curved, wax-red battened lug sails with pale wood battens visible across both. Rounded fan edge and flat keel line, 40px readable. A couple of small glass-blue ripples below, water limited to the boat footprint. Invent every decorative element and proportions. Traditional generic design with NO modern sightseeing upper deck, number of sails and rail layout different from any named modern vessel, no lanterns, operator livery, bow eyes, signs, people, names, letters, flags, roof, background skyline, animals or emblems. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/vessels/vessel-junk-boat-sails.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-junk-boat-body.png",
+    "what": "Red-sail junk / 紅帆船 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Red-sail junk / 紅帆船 from Hong Kong. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One original traditional Hong Kong harbour wood sailing junk, side 3/4, a low wide dark chestnut flat-bottom hull with a sharply rising squared stern and open clear deck, fitted to TWO evenly separated masts and TWO characteristic broad, softly curved, wax-red battened lug sails with pale wood battens visible across both. Rounded fan edge and flat keel line, 40px readable. A couple of small glass-blue ripples below, water limited to the boat footprint. Invent every decorative element and proportions. Traditional generic design with NO modern sightseeing upper deck, number of sails and rail layout different from any named modern vessel, no lanterns, operator livery, bow eyes, signs, people, names, letters, flags, roof, background skyline, animals or emblems. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/vessels/vessel-junk-boat-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-junk-boat-letter.png",
+    "what": "Red-sail junk / 紅帆船 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/vessels/vessel-junk-boat-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-junk-boat.png",
+    "what": "Red-sail junk / 紅帆船 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Hong Kong two-masted junk, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Match the two wax-red fan-shaped batten sails exactly in arrangement, one taller to the left and one shorter to the right, and the curved three-quarter dark wood hull and ink-blue wake. Keep three pale battens each and no flag or painted bow eyes. Place the face on the broad clear plank of the warm wooden hull so its cheeks and eyes stay readable. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-junk-boat.png",
+    "photo_reference": "https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg",
+    "web_export": "public/art/stickers/sticker-junk-boat.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-street-lamp.png",
+    "what": "Portuguese street lamp / 葡式街燈 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Portuguese street lamp / 葡式街燈 from Macau. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One old public roadway Portuguese-style cast iron lamp post as in the secular streets of Taipa Village. Long subtly tapered visible navy iron post with a bell-shaped cast foot and simple acanthus-free collars, one compact faceted four-glass lantern above, three panes visible with warm cream softly glowing light inside, fine deep navy mullions, small simple brass underside collar and a low cap with a single plain round finial. One robust solitary lamp from base upward, about 2.6 times taller than its top width, visible base, no signs, road names, coats of arms, civic engravings, crosses, wires, walls, religious context, people, glyphs or additional street items. Enough separate room inside the lantern to reveal a letter under the cap. Deep navy rather than featureless black. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/vessels/vessel-street-lamp.webp",
+    "vessel": {
+      "opening": "C",
+      "idle": [],
+      "idleMs": 3850,
+      "mouth": {
+        "x": 504,
+        "y": 294
+      },
+      "sparkle": {
+        "x": 505,
+        "y": 222
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-street-lamp-body.png"
+        },
+        {
+          "name": "glow",
+          "role": "fade",
+          "pivot": {
+            "x": 505,
+            "y": 280
+          },
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0.24,
+              "flicker": 0.04
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.09,
+              "opacity": 0
+            },
+            {
+              "at": 0.46,
+              "opacity": 0.78,
+              "scale": 1.18,
+              "y": -0.042
+            },
+            {
+              "at": 0.86,
+              "opacity": 0.7,
+              "scale": 1.12,
+              "y": -0.024
+            },
+            {
+              "at": 1,
+              "opacity": 0.69,
+              "scale": 1.12,
+              "y": -0.02
+            }
+          ],
+          "file": "vessel-street-lamp-glow.png"
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.22,
+              "opacity": 0
+            },
+            {
+              "at": 0.52,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-street-lamp-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "cap",
+          "role": "lift",
+          "pivot": {
+            "x": 509,
+            "y": 205
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.0187,
+              "y": -0.06,
+              "rotate": -4.4
+            },
+            {
+              "at": 0.76,
+              "x": 0.034,
+              "y": -0.1,
+              "rotate": -8,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.04216,
+              "y": -0.118,
+              "rotate": -8,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-street-lamp-cap.png"
+        }
+      ],
+      "openGlow": {
+        "x": 505,
+        "y": 242
+      },
+      "id": "street-lamp",
+      "baseY": 900,
+      "glint": null,
+      "readyPulse": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-street-lamp-cap.png",
+    "what": "Portuguese street lamp / 葡式街燈 — cap",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Portuguese street lamp / 葡式街燈 from Macau. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One old public roadway Portuguese-style cast iron lamp post as in the secular streets of Taipa Village. Long subtly tapered visible navy iron post with a bell-shaped cast foot and simple acanthus-free collars, one compact faceted four-glass lantern above, three panes visible with warm cream softly glowing light inside, fine deep navy mullions, small simple brass underside collar and a low cap with a single plain round finial. One robust solitary lamp from base upward, about 2.6 times taller than its top width, visible base, no signs, road names, coats of arms, civic engravings, crosses, wires, walls, religious context, people, glyphs or additional street items. Enough separate room inside the lantern to reveal a letter under the cap. Deep navy rather than featureless black. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/vessels/vessel-street-lamp-cap.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-street-lamp-body.png",
+    "what": "Portuguese street lamp / 葡式街燈 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Portuguese street lamp / 葡式街燈 from Macau. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One old public roadway Portuguese-style cast iron lamp post as in the secular streets of Taipa Village. Long subtly tapered visible navy iron post with a bell-shaped cast foot and simple acanthus-free collars, one compact faceted four-glass lantern above, three panes visible with warm cream softly glowing light inside, fine deep navy mullions, small simple brass underside collar and a low cap with a single plain round finial. One robust solitary lamp from base upward, about 2.6 times taller than its top width, visible base, no signs, road names, coats of arms, civic engravings, crosses, wires, walls, religious context, people, glyphs or additional street items. Enough separate room inside the lantern to reveal a letter under the cap. Deep navy rather than featureless black. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/vessels/vessel-street-lamp-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-street-lamp-letter.png",
+    "what": "Portuguese street lamp / 葡式街燈 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/vessels/vessel-street-lamp-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-street-lamp-glow.png",
+    "what": "Portuguese street lamp / 葡式街燈 — glow",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Hand-fitted warm cream interior illumination follows the generated pane and fades before the cast-iron frame.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/vessels/vessel-street-lamp-glow.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-street-lamp.png",
+    "what": "Portuguese street lamp / 葡式街燈 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE standalone idle sticker for Taipa iron street lamp, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep profile and colours of this exact single old Taipa iron street light with its dark navy scalloped cap, one warm cream/brass glazed lantern and slender navy post. Reserve the ivory lower glazing as a clean area for the #278 face. Use broad lines, thick enough post and simple frame arrangement to remain visible at 56 px. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-street-lamp.png",
+    "photo_reference": "https://www.leue-photo.com/macau/image/mo-0029.jpg",
+    "web_export": "public/art/stickers/sticker-street-lamp.webp"
   }
 ]

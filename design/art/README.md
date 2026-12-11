@@ -990,3 +990,35 @@ All three frames come from one faceted source with one alpha mask. On the master
 The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
 The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
+
+## V3 Treasures and journeys vessels
+
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Seven vessel and sticker pairs](_checks/stickers-v3-contact.webp) · [Sticker review at 56, 90 and 150 px](_checks/stickers-v3-review.webp) · [40 px silhouette comparison](_checks/v3-silhouette-comparison.png) · [Gat test beside the approved pairs](_checks/v3-test-comparison.jpg).
+
+| Vessel | City | Motion review | Photo reference |
+|---|---|---|---|
+| [Gat hat / 笠子帽](vessels/vessel-gat.png) | Seoul | The fine navy mesh hat lifts from the walnut display stand. Its dark brim catches one soft gleam and the letter rests on the uncovered wood. [Motion](_checks/gat-motion.png) · [Stack](_checks/gat-stack.png) · [40 and 120 px](_checks/gat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
+| [Mother-of-pearl box / 螺鈿漆盒](vessels/vessel-najeon-box.png) | Seoul | The lacquer lid hinges back on its brass pins. The open box shows its cream lining and the sealed letter. A glint catches the shell inlay when it rests closed. [Motion](_checks/najeon-box-motion.png) · [Stack](_checks/najeon-box-stack.png) · [40 and 120 px](_checks/najeon-box-at-120px.png) | [Reference photograph](https://collections.lacma.org/object/99689) |
+| [Edo cut glass / 江戶切子](vessels/vessel-kiriko.png) | Tokyo | The ink-blue glass lid lifts from the diamond-cut jar. A wax-sealed letter rests inside the pale rim, and a quiet reflection travels across the glass at rest. [Motion](_checks/kiriko-motion.png) · [Stack](_checks/kiriko-stack.png) · [40 and 120 px](_checks/kiriko-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG) |
+| [Street food cart / 屋台](vessels/vessel-yatai.png) | Tokyo | The navy roof and its blank red noren lift together, leaving the sealed letter on the wooden counter. The closed cart bobs lightly. [Motion](_checks/yatai-motion.png) · [Stack](_checks/yatai-stack.png) · [40 and 120 px](_checks/yatai-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
+| [Formosan blue magpie / 台灣藍鵲](vessels/vessel-blue-magpie.png) | Taipei | The ceramic magpie’s folded wing and back lift along the glazed seam, revealing a shallow carved recess and wax-sealed letter. Its long, pale-tipped tail sways at rest. [Motion](_checks/blue-magpie-motion.png) · [Stack](_checks/blue-magpie-stack.png) · [40 and 120 px](_checks/blue-magpie-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
+| [Red-sail junk / 紅帆船](vessels/vessel-junk-boat.png) | Hong Kong | The two red fan sails fold down along their mast lines, revealing the wax-sealed letter on the deck. The timber hull bobs above fixed blue ripples. [Motion](_checks/junk-boat-motion.png) · [Stack](_checks/junk-boat-stack.png) · [40 and 120 px](_checks/junk-boat-at-120px.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
+| [Portuguese street lamp / 葡式街燈](vessels/vessel-street-lamp.png) | Macau | The iron cap rises, warm light spills from the open lantern, and the wax-sealed letter rests in the front pane. [Motion](_checks/street-lamp-motion.png) · [Stack](_checks/street-lamp-stack.png) · [40 and 120 px](_checks/street-lamp-at-120px.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |
+
+Additional reference photographs show the [Edo cut-glass lid](https://commons.wikimedia.org/wiki/File:Edokiriko.jpg), [two-masted Hong Kong junks](https://commons.wikimedia.org/wiki/File:Two_Chinese_Junk_outside_Hong_Kong_Museum_of_Art.jpg), and the [iron posts on the Taipa Village stairway](https://www.taipavillagemacau.com/wp-content/uploads/2016/04/hdp-photographyservices-com_taipa_high-res-5061-683x1024.jpg).
+
+The Singapore river bumboat pair is held for Roy's decision about the protective bow-eye motif. [Singapore River Walk, page 11](https://www.roots.gov.sg/~/media/Roots/Files/singapore-river-walk/nhb_sgrw-booklet-%282017%29.pdf#page=11).
+
+## V3 paired stickers
+
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Vessel and sticker review](_checks/stickers-v3-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Gat hat / 笠子帽](stickers/sticker-gat.png) | [gat](vessels/vessel-gat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
+| [Mother-of-pearl box / 螺鈿漆盒](stickers/sticker-najeon-box.png) | [najeon-box](vessels/vessel-najeon-box.png) | [Reference photograph](https://collections.lacma.org/object/99689) |
+| [Edo cut glass / 江戶切子](stickers/sticker-kiriko.png) | [kiriko](vessels/vessel-kiriko.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG) |
+| [Street food cart / 屋台](stickers/sticker-yatai.png) | [yatai](vessels/vessel-yatai.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
+| [Formosan blue magpie / 台灣藍鵲](stickers/sticker-blue-magpie.png) | [blue-magpie](vessels/vessel-blue-magpie.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
+| [Red-sail junk / 紅帆船](stickers/sticker-junk-boat.png) | [junk-boat](vessels/vessel-junk-boat.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
+| [Portuguese street lamp / 葡式街燈](stickers/sticker-street-lamp.png) | [street-lamp](vessels/vessel-street-lamp.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |
