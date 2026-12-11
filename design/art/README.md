@@ -837,3 +837,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
 | [Pocket watch](stickers/sticker-pocket-watch.png) | [pocket-watch](vessels/vessel-pocket-watch.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg) |
 | [Senado fountain keepsake](stickers/sticker-senado-fountain.png) | [senado-fountain](vessels/vessel-senado-fountain.png) | [Reference photograph](https://imagel.sekainavi.com/images/templates/HONGKONG/1001428/a7ce8264bcdf262f_S.jpg) |
+| [Tiffin carrier](stickers/sticker-tiffin.png) | [tiffin](vessels/vessel-tiffin.png) | [Reference photograph](https://media.karousell.com/media/photos/products/2024/8/11/vintage_tiffin_carriers_for_sa_1723348531_dba8fec6_progressive.jpg) |
