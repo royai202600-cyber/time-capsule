@@ -815,3 +815,11 @@ All three frames come from one faceted source with one alpha mask. On the master
 | Vessel | City | Opening and idle | Reference photo |
 |---|---|---|---|
 | [Tuk-tuk / 嘟嘟車](vessels/vessel-tuk-tuk.png) | Bangkok | The navy canopy lifts to reveal the letter on the cream bench. The body bobs and gives a small tick in idle. [Motion](_checks/tuk-tuk-motion.png) · [Stack](_checks/tuk-tuk-stack.png) · [40 and 120 px](_checks/tuk-tuk-at-120px.png) | [Bangkok tuk-tuk photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
+
+## N1 paired stickers
+
+[Issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303). [Vessel and sticker review](_checks/stickers-n1-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Tuk-tuk / 嘟嘟車](stickers/sticker-tuk-tuk.png) | [tuk-tuk](vessels/vessel-tuk-tuk.png) | [Reference photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
