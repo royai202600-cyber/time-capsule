@@ -1,10 +1,29 @@
 {
-  "count": 23,
-  "passed": 23,
+  "count": 24,
+  "passed": 24,
   "failed": [],
   "assets": [
     {
       "path": "stickers/sticker-angklung.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-jamu-bottles.png",
       "size": [
         1024,
         1024
