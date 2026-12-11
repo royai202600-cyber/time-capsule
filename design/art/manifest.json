@@ -17563,5 +17563,173 @@
     "style_reference": "design/art/style-sheet.png",
     "postprocess": "Isolated from the scaled closed image at the same fitted cap seam.",
     "web_export": "public/art/vessels/vessel-cloisonne-vase-lid.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-taiyaki-bed.png",
+    "what": "Taiyaki — bed",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT attachment 2, the assembled taiyaki. Attachment 1 is style only; attachment 3 shows real red bean filling. Draw ONLY the lower pastry shell now exposed by removing its upper pastry half. Preserve exact subject position, shape, scale, proportions and orientation, with the same tapered fish tail on the right and broad head on the left. The entire fish footprint is now one broad shallow warm golden cream tray of baked cake rim around a full red bean paste center in dark muted plum and tea brown, with a clean complete surface. The underside and the small edge visible in the closed pose remain exactly in place. Do not float a lid, draw a paper roll or add objects. Fully transparent outside the one lower shell. No cast shadow. Approved muted food colours apply.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-taiyaki-bed.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-taiyaki-letter.png",
+    "what": "Taiyaki — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT attachment 2 of the taiyaki vessel. Remove the pastry entirely and keep ONLY the one small diagonally rolled cream paper letter with a slim wax-red tie which would be revealed inside that taiyaki, sitting horizontally across the wider middle of the fish where the filling would be. Use the restrained textured plum linework of the bottle scroll in attachment 1. Blank paper and no writing. One isolated letter on truly transparent square canvas, no shadow or other elements.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-taiyaki-letter.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-taiyaki-crust.png",
+    "what": "Taiyaki — crust",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Asset: closed assembled Time Capsule vessel for Tokyo street food, one original golden taiyaki cake. Full side-facing fish silhouette, head left tail right, slightly slanted upwards from left to right by around ten degrees, slight front three-quarter thickness. The cake is a single entirely closed pastry with a subtle molding seam along the near lower edge; the top face has a simple embossed eye, a few rows of crisp scalloped scales and a thick fan tail. Material reads immediately as softly baked golden waffle, with cream and brass highlights and one warm toasted tone, no metal. Subject shape adapted from the second attachment (real taiyaki, silhouette and crust only). No plate, no cloth, no cute face, no background, no cast shadow. Keep the flat dark plum linework and tactile storybook materials of the first reference. The object is horizontally centered with transparent space all around. The approved muted food colours apply to the crust.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-taiyaki-crust.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-taiyaki.png",
+    "what": "Taiyaki closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Asset: closed assembled Time Capsule vessel for Tokyo street food, one original golden taiyaki cake. Full side-facing fish silhouette, head left tail right, slightly slanted upwards from left to right by around ten degrees, slight front three-quarter thickness. The cake is a single entirely closed pastry with a subtle molding seam along the near lower edge; the top face has a simple embossed eye, a few rows of crisp scalloped scales and a thick fan tail. Material reads immediately as softly baked golden waffle, with cream and brass highlights and one warm toasted tone, no metal. Subject shape adapted from the second attachment (real taiyaki, silhouette and crust only). No plate, no cloth, no cute face, no background, no cast shadow. Keep the flat dark plum linework and tactile storybook materials of the first reference. The object is horizontally centered with transparent space all around. The approved muted food colours apply to the crust.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-taiyaki.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "taiyaki",
+      "opening": "H",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "bob",
+          "amount": 0.028
+        }
+      ],
+      "layers": [
+        {
+          "name": "bed",
+          "file": "vessel-taiyaki-bed.png",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.24,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "rotate": 5,
+              "x": 0.042
+            }
+          ],
+          "pivot": {
+            "x": 757,
+            "y": 751
+          }
+        },
+        {
+          "name": "letter",
+          "file": "vessel-taiyaki-letter.png",
+          "role": "slide",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.21,
+              "opacity": 0,
+              "y": 0
+            },
+            {
+              "at": 0.55,
+              "opacity": 1,
+              "y": -0.035
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "y": -0.08
+            }
+          ]
+        },
+        {
+          "name": "crust",
+          "file": "vessel-taiyaki-crust.png",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.45,
+              "y": -0.19,
+              "rotate": 9,
+              "scaleY": 0.82
+            },
+            {
+              "at": 1,
+              "y": -0.37,
+              "rotate": 14,
+              "scaleY": 0.69
+            }
+          ],
+          "pivot": {
+            "x": 733,
+            "y": 689
+          }
+        }
+      ],
+      "mouth": {
+        "x": 484,
+        "y": 665
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 325,
+        "y": 601
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Taiyaki_005.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-taiyaki.png",
+    "what": "Taiyaki idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE idle sticker of the taiyaki waffle in attachment 2, matching the established friendly pineapple-cake and egg-tart sticker faces in attachments 3–4. Same fish shape with rounded left head and short broad right fan tail, same golden baked crust and tiny plum seams. Simplify to a few shallow scalloped scales on the right of the body; the blank left/central body has two navy dot eyes, large enough to read at 56 px, a clear white highlight per eye, a small curved smile and two soft wax-red blush marks. These replace the molded fish eye and fish mouth. Keep broad tail lines and baked edge, no fins poking out, no body parts added. True transparent alpha and no cast shadow, white die-cut rim, glows, glints, decoration, crumbs or lettering. Sticker occupies about 80% of the square. The approved muted food colours apply.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-taiyaki.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
