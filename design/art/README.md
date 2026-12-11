@@ -998,3 +998,11 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
 | [Gat hat / 笠子帽](vessels/vessel-gat.png) | Seoul | The fine navy mesh hat lifts from the walnut display stand. Its dark brim catches one soft gleam and the letter rests on the uncovered wood. [Motion](_checks/gat-motion.png) · [Stack](_checks/gat-stack.png) · [40 and 120 px](_checks/gat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
+
+## V3 paired stickers
+
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Vessel and sticker review](_checks/stickers-v3-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Gat hat / 笠子帽](stickers/sticker-gat.png) | [gat](vessels/vessel-gat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
