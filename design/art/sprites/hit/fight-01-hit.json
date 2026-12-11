@@ -1,0 +1,14 @@
+{
+  "frames": [
+    "fight-01-hit-1.png",
+    "fight-01-hit-2.png"
+  ],
+  "fps": 8,
+  "loop": false,
+  "canvas": 1024,
+  "feet": [
+    512,
+    900
+  ],
+  "facing": "back"
+}

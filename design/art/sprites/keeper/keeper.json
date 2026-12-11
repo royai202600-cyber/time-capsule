@@ -1,0 +1,36 @@
+{
+  "clips": {
+    "talk": {
+      "frames": [
+        "keeper-talk-1.png",
+        "keeper-talk-2.png"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "yay": {
+      "frames": [
+        "keeper-yay-1.png",
+        "keeper-yay-2.png",
+        "keeper-yay-3.png"
+      ],
+      "fps": 5,
+      "loop": false
+    },
+    "oops": {
+      "frames": [
+        "keeper-oops-1.png",
+        "keeper-oops-2.png"
+      ],
+      "fps": 3,
+      "loop": false,
+      "hold_last": true
+    }
+  },
+  "canvas": 1024,
+  "feet": [
+    512,
+    900
+  ],
+  "facing": "right"
+}
