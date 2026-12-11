@@ -1,6 +1,6 @@
 {
-  "count": 58,
-  "passed": 58,
+  "count": 59,
+  "passed": 59,
   "failed": [],
   "assets": [
     {
@@ -119,6 +119,25 @@
     },
     {
       "path": "stickers/sticker-pinisi.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-rice-terrace.png",
       "size": [
         1024,
         1024
