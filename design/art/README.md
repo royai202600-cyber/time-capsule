@@ -835,3 +835,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Clock Tower keepsake](stickers/sticker-clock-tower.png) | [clock-tower](vessels/vessel-clock-tower.png) | [Reference photograph](https://newsstatic.rthk.hk/images/mfile_1832413_1_20251119192432.jpg) |
 | [Red Bird sundial keepsake](stickers/sticker-red-bird.png) | [red-bird](vessels/vessel-red-bird.png) | [Reference photograph](https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg) |
 | [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
+| [Pocket watch](stickers/sticker-pocket-watch.png) | [pocket-watch](vessels/vessel-pocket-watch.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg) |
