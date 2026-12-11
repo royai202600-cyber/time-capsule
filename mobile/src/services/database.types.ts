@@ -2091,6 +2091,7 @@ export type Database = {
           expires_at: string
           gold_balls: number
           is_new: boolean
+          pack: Json
           result: string
           stars: number
           vessel: string

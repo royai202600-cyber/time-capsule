@@ -4,7 +4,7 @@
 import { supabase } from "./supabase";
 
 /** Codex's sticker backend (#283). Switch on in the release that applies its migration. */
-export const STICKERS_BACKEND = false;
+export const STICKERS_BACKEND = true;
 export const STICKERS_SAMPLE = !STICKERS_BACKEND && typeof __DEV__ !== "undefined" && __DEV__;
 export const STICKERS = STICKERS_BACKEND || STICKERS_SAMPLE;
 
