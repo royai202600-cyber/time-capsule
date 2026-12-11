@@ -1,6 +1,6 @@
 {
-  "count": 48,
-  "passed": 48,
+  "count": 49,
+  "passed": 49,
   "failed": [],
   "assets": [
     {
@@ -62,6 +62,25 @@
     },
     {
       "path": "stickers/sticker-nasi-lemak-kl.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-nutmeg.png",
       "size": [
         1024,
         1024
