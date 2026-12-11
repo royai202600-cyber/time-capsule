@@ -829,3 +829,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Bento](stickers/sticker-bento.png) | [bento](vessels/vessel-bento.png) | [Reference photograph](https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg) |
 | [North Gate keepsake](stickers/sticker-north-gate.png) | [north-gate](vessels/vessel-north-gate.png) | [Reference photograph](https://cdn.walkerland.com.tw/images/upload/poi/p86651/m62014/65036b17e29fce553d0279c5d0a1b291f11381ed.jpg) |
 | [Red-white-blue woven tote](stickers/sticker-rwb-bag.png) | [rwb-bag](vessels/vessel-rwb-bag.png) | [Reference photograph](https://orientaldaily.on.cc/cnt/lifestyle/20170809/photo/0809-00321-001b6.jpg) |
+| [Dim sum steamer](stickers/sticker-dim-sum-steamer.png) | [dim-sum-steamer](vessels/vessel-dim-sum-steamer.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Dim_Sum_Steam_Baskets_by_tracyhunter_in_HK.jpg) |
