@@ -1025,3 +1025,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Dragon fruit / 火龍果](stickers/sticker-dragon-fruit.png) | [dragon-fruit](vessels/vessel-dragon-fruit.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hylocereus_undatus_red_pitahaya.jpg) |
 | [Scooter / 機車](stickers/sticker-scooter.png) | [scooter](vessels/vessel-scooter.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Saigon_street_Scooters.jpg) |
 | [Bánh chưng / 粽子方糕](stickers/sticker-banh-chung.png) | [banh-chung](vessels/vessel-banh-chung.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Banh_chung_1.JPG) |
+| [Nón lá / 斗笠](stickers/sticker-non-la.png) | [non-la](vessels/vessel-non-la.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_conical_hat_nonla.jpg) |
