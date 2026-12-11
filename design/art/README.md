@@ -993,7 +993,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 
 ## V3 Treasures and journeys vessels
 
-[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309).
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Seven vessel and sticker pairs](_checks/stickers-v3-contact.webp) · [Sticker review at 56, 90 and 150 px](_checks/stickers-v3-review.webp) · [40 px silhouette comparison](_checks/v3-silhouette-comparison.png) · [Gat test beside the approved pairs](_checks/v3-test-comparison.jpg).
 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
@@ -1004,6 +1004,10 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Formosan blue magpie / 台灣藍鵲](vessels/vessel-blue-magpie.png) | Taipei | The ceramic magpie’s folded wing and back lift along the glazed seam, revealing a shallow carved recess and wax-sealed letter. Its long, pale-tipped tail sways at rest. [Motion](_checks/blue-magpie-motion.png) · [Stack](_checks/blue-magpie-stack.png) · [40 and 120 px](_checks/blue-magpie-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
 | [Red-sail junk / 紅帆船](vessels/vessel-junk-boat.png) | Hong Kong | The two red fan sails fold down along their mast lines, revealing the wax-sealed letter on the deck. The timber hull bobs above fixed blue ripples. [Motion](_checks/junk-boat-motion.png) · [Stack](_checks/junk-boat-stack.png) · [40 and 120 px](_checks/junk-boat-at-120px.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
 | [Portuguese street lamp / 葡式街燈](vessels/vessel-street-lamp.png) | Macau | The iron cap rises, warm light spills from the open lantern, and the wax-sealed letter rests in the front pane. [Motion](_checks/street-lamp-motion.png) · [Stack](_checks/street-lamp-stack.png) · [40 and 120 px](_checks/street-lamp-at-120px.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |
+
+Additional reference photographs show the [Edo cut-glass lid](https://commons.wikimedia.org/wiki/File:Edokiriko.jpg), [two-masted Hong Kong junks](https://commons.wikimedia.org/wiki/File:Two_Chinese_Junk_outside_Hong_Kong_Museum_of_Art.jpg), and the [iron posts on the Taipa Village stairway](https://www.taipavillagemacau.com/wp-content/uploads/2016/04/hdp-photographyservices-com_taipa_high-res-5061-683x1024.jpg).
+
+The Singapore river bumboat pair is held for Roy's decision about the protective bow-eye motif. [Singapore River Walk, page 11](https://www.roots.gov.sg/~/media/Roots/Files/singapore-river-walk/nhb_sgrw-booklet-%282017%29.pdf#page=11).
 
 ## V3 paired stickers
 

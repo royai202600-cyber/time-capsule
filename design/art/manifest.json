@@ -25353,14 +25353,7 @@
     "web_export": "public/art/vessels/vessel-najeon-box.webp",
     "vessel": {
       "opening": "A",
-      "idle": [
-        {
-          "part": "lid",
-          "type": "glow",
-          "base": 1,
-          "range": 0
-        }
-      ],
+      "idle": [],
       "idleMs": 4210,
       "mouth": {
         "x": 536,
