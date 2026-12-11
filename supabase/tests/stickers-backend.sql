@@ -38,7 +38,7 @@ reset role;
 
 do $$
 begin
-  if (select count(*) from private.sticker_catalogue) <> 36 or exists (
+  if (select count(*) from private.sticker_catalogue) <> 60 or exists (
     select 1 from private.sticker_catalogue where vessel_id = 'landmark-keepsake'
   ) then raise exception 'Shared reward entered a city sticker series'; end if;
   if exists (select 1 from private.sticker_coin_events where user_id = auth.uid())
@@ -94,7 +94,7 @@ begin
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
       where c->>'city_id' in ('tokyo','seoul','beijing'))
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
-      where jsonb_array_length(c->'stickers') <> 6)
+      where jsonb_array_length(c->'stickers') <> 12)
     or exists (select 1 from jsonb_array_elements(catalogue->'cities') c
       cross join lateral jsonb_array_elements(c->'stickers') s
       where s->>'vessel_id' in ('landmark-keepsake', 'north-gate'))
@@ -115,6 +115,7 @@ begin
   for i in select value from jsonb_array_elements(receipt->'stickers') loop
     if i->>'city_id' <> 'taipei' or i->>'colour' not in ('grey','blue','yellow','orange')
       or i->>'art_key' is distinct from i->>'vessel_id'
+      or i->>'kind' is distinct from case when i->>'vessel_id' like 'phrase-%' then 'phrase' else 'thing' end
       or (i->>'is_new')::boolean is distinct from (not (i->>'vessel_id' = any(seen)))
     then raise exception 'Pack roll shape incorrect: %', i; end if;
     seen := array_append(seen, i->>'vessel_id');
@@ -196,37 +197,6 @@ begin
 end;
 $$;
 reset role;
-
--- Test the pool save and the full Activity Undo chain in effect on main.
-select set_config('request.jwt.claim.sub', id::text, true) from tc280_users where label = 'editor';
-do $$
-declare
-  target uuid;
-  ordinal integer;
-  before_sticker text;
-  next_sticker text;
-  action_id bigint;
-  result jsonb;
-begin
-  select q.pool_id, q.ordinal into strict target, ordinal from tc280_hunt q
-    where q.pool_id is not null order by q.ordinal limit 1;
-  select sticker into before_sticker from private.question_pool where id = target;
-  next_sticker := case when before_sticker = 'bubble-tea' then 'sky-lantern' else 'bubble-tea' end;
-  perform pg_temp.tc280_expect(format('select public.admin_question_pool_save(%L::jsonb)',
-    jsonb_build_object('id', target, 'sticker', 'orchid')), 'invalid_sticker');
-
-  result := public.admin_question_pool_save(jsonb_build_object('id', target, 'sticker', next_sticker));
-  if result->>'sticker' is distinct from next_sticker
-    or public.todays_hunt('taipei')->'quests'->(ordinal - 1)->>'sticker' is distinct from next_sticker
-  then raise exception 'Pool edit did not reach Today''s Hunt'; end if;
-  select a.id into strict action_id from private.admin_actions a
-    where a.actor = auth.uid() and a.target_id = target::text and a.action = 'question_pool.edit';
-  if public.admin_undo(action_id)->>'sticker' is distinct from before_sticker
-  then raise exception 'Activity Undo did not restore the prior sticker'; end if;
-  result := public.admin_question_pool_save(jsonb_build_object('id', target, 'sticker', null));
-  if result->>'sticker' is not null then raise exception 'Explicit null did not clear the sticker'; end if;
-end;
-$$;
 
 -- Test many draws through the common opener without debiting coins. Random
 -- results are checked against broad bounds to tolerate normal variation.
