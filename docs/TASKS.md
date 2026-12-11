@@ -7,6 +7,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 # Task board
 
+Malaysia vessel and sticker art — [#304](https://github.com/royai202600-cyber/time-capsule/issues/304) has 12 Kuala Lumpur and Penang pairs in [draft #325](https://github.com/royai202600-cyber/time-capsule/pull/325). The [contact sheet](../design/art/_checks/stickers-n2-contact.webp) pairs the art. The [display-size review](../design/art/_checks/stickers-n2-review.webp) shows each sticker on paper and wood. Roy reviews the whole batch.
+
 Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy reviews the art, and a local reader from each city checks the final copy.
 
 Sticker art — [Draft #278](https://github.com/royai202600-cyber/time-capsule/pull/278) has the four six-sticker city series, brighter eye highlights on the Taipei test art, and the gold coin. The [illustrated Taipei pack](../design/art/README.md#taipei-sticker-pack) uses an upright pillow pouch in the tin vessel’s hand-inked finish, with bilingual live overlays. The 64 and 120 px comparison awaits Roy’s review before the other cities. [Artwork and size checks](../design/art/README.md#stickers) await Roy’s whole-set approval.

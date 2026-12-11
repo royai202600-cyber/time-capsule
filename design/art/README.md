@@ -993,6 +993,8 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 
 ## N2 Malaysia vessels
 
+[Batch contact sheet](_checks/stickers-n2-contact.webp) · [40 px silhouette comparison](_checks/n2-silhouette-comparison.png).
+
 [Issue #304](https://github.com/royai202600-cyber/time-capsule/issues/304). This batch adds art for Kuala Lumpur and Penang.
 
 | Vessel | City | Opening and idle | Reference photo |
