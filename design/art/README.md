@@ -999,6 +999,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|---|
 | [Nasi lemak / 椰漿飯](vessels/vessel-nasi-lemak.png) | Kuala Lumpur | The tie fades and the front leaf folds down, revealing rice, egg, sambal and the letter. The closed leaf catches the idle sparkle. [Motion](_checks/nasi-lemak-motion.png) · [Stack](_checks/nasi-lemak-stack.png) · [40 and 120 px](_checks/nasi-lemak-at-120px.png) | [Reference photograph](https://www.singaporeanmalaysianrecipes.com/wp-content/uploads/2023/01/nasi-lemak-bungkus.jpg) |
 | [Teh tarik / 拉茶](vessels/vessel-teh-tarik.png) | Kuala Lumpur | A wax-sealed letter pops up through the thick cream froth. Loose foam bubbles drift above the glass in the idle loop. [Motion](_checks/teh-tarik-motion.png) · [Stack](_checks/teh-tarik-stack.png) · [40 and 120 px](_checks/teh-tarik-at-120px.png) | [Reference photograph](https://3.bp.blogspot.com/_0tYK7bD0xV0/SwTaNiz235I/AAAAAAAAAGI/BAVGkIRNrL8/s1600/IMG_5020.JPG) |
+| [Pewter jar / 錫鑞罐](vessels/vessel-pewter-jar.png) | Kuala Lumpur | The fitted lid lifts off, exposing the silver-grey rim and the letter. A top-left highlight marks the hammered pewter. [Motion](_checks/pewter-jar-motion.png) · [Stack](_checks/pewter-jar-stack.png) · [40 and 120 px](_checks/pewter-jar-at-120px.png) | [Reference photograph](https://www.gongboocha.com/data/editor/2004/38532cdde86977a02d13e866f5d8794e_1588041394.1808.jpg) |
 
 ## N2 paired stickers
 
