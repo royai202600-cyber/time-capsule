@@ -998,3 +998,11 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Opening, idle and checks | Photo reference |
 |---|---|---|---|
 | [Phin coffee / 越南滴漏咖啡](vessels/vessel-phin-coffee.png) | Ho Chi Minh City | The phin's lid lifts to reveal the letter in the filter. A single coffee drop drifts down through the clear glass above the iced coffee. [Motion](_checks/phin-coffee-motion.png) · [Stack](_checks/phin-coffee-stack.png) · [40 and 120 px](_checks/phin-coffee-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
+
+## N4 paired stickers
+
+[Issue #306](https://github.com/royai202600-cyber/time-capsule/issues/306). [Vessel and sticker review](_checks/stickers-n4-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Phin coffee / 越南滴漏咖啡](stickers/sticker-phin-coffee.png) | [phin-coffee](vessels/vessel-phin-coffee.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
