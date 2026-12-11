@@ -1,6 +1,6 @@
 {
-  "count": 54,
-  "passed": 54,
+  "count": 55,
+  "passed": 55,
   "failed": [],
   "assets": [
     {
@@ -43,6 +43,25 @@
     },
     {
       "path": "stickers/sticker-congkak.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-kuih-lapis.png",
       "size": [
         1024,
         1024
