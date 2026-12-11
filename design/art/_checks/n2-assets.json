@@ -1,6 +1,6 @@
 {
-  "count": 27,
-  "passed": 27,
+  "count": 28,
+  "passed": 28,
   "failed": [],
   "assets": [
     {
@@ -24,6 +24,25 @@
     },
     {
       "path": "stickers/sticker-pewter-jar.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-rumah-kampung.png",
       "size": [
         1024,
         1024
