@@ -824,3 +824,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | Sticker | Vessel | Photo reference |
 |---|---|---|
 | [Tuk-tuk / 嘟嘟車](stickers/sticker-tuk-tuk.png) | [tuk-tuk](vessels/vessel-tuk-tuk.png) | [Reference photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
+| [Coconut ice cream / 椰子雪糕](stickers/sticker-coconut-ice-cream.png) | [coconut-ice-cream](vessels/vessel-coconut-ice-cream.png) | [Reference photograph](https://1.bp.blogspot.com/-_2hlM5LGF9c/UiIeP1eML6I/AAAAAAAACqE/YPa6BVpJyEI/s640/DSC_0758.JPG) |
