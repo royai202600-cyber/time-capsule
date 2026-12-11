@@ -3,6 +3,8 @@ CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566
 December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/time-capsule/issues/279). Roy approved the release in #287. Migration `20261210061845` is applied. With the Create release active, all collected vessels can send 1→1, Trail and group capsules without spending copies. The prior balance rule remains recorded below.
 December 11 — [#280, Vessel stickers](https://github.com/royai202600-cyber/time-capsule/issues/280). Roy approved Series 1 mint and Series 2 rose with 48 stickers across Taipei, Hong Kong, Macau and Singapore. #283 and #291 are held for Claude’s review. `STICKERS_BACKEND` stays off.
 
+December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cyber/time-capsule/issues/286). Held on the fixed-tier sticker backend. Landmark wins, City Hunt Keeper claims and eligible private hunt guide claims open the same packs as the shop, with no charge. Passport history is preserved. The switch stays off.
+
 # Task board
 
 Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy reviews the art, and a local reader from each city checks the final copy.
