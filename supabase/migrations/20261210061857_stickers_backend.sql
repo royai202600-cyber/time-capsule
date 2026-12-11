@@ -21,6 +21,16 @@ insert into private.stickers_config default values;
 
 create type private.sticker_colour as enum ('grey', 'blue', 'yellow', 'orange');
 
+create table private.sticker_packs (
+  series integer primary key check (series > 0),
+  pack_id text not null unique,
+  foil text not null,
+  cover text not null
+);
+insert into private.sticker_packs (series, pack_id, foil, cover) values
+  (1, 'series-1', 'mint', 'bubble-tea'),
+  (2, 'series-2', 'rose', 'mango-ice');
+
 -- Sticker IDs use the art slugs. Illustrated subjects need not have a vessel
 -- in the capsule shop. Map Builder still controls city visibility.
 create table private.sticker_catalogue (
@@ -28,57 +38,61 @@ create table private.sticker_catalogue (
   vessel_id text not null,
   art_key text generated always as (vessel_id) stored,
   colour private.sticker_colour not null,
-  kind text not null default 'thing' check (kind in ('thing', 'phrase')),
+  kind text not null check (kind in ('thing', 'phrase')),
+  series integer not null references private.sticker_packs,
   primary key (city_id, vessel_id)
 );
-insert into private.sticker_catalogue (city_id, vessel_id, colour) values
-  ('taipei', 'beef-noodles', 'grey'), ('taipei', 'soup-dumplings', 'grey'),
-  ('taipei', 'pineapple-cake', 'grey'), ('taipei', 'bubble-tea', 'blue'),
-  ('taipei', 'sky-lantern', 'yellow'), ('taipei', 'taipei-101', 'orange'),
-  ('hongkong', 'egg-waffle', 'grey'), ('hongkong', 'milk-tea', 'grey'),
-  ('hongkong', 'har-gow', 'grey'), ('hongkong', 'bolo-bun', 'blue'),
-  ('hongkong', 'harbour-ferry', 'yellow'), ('hongkong', 'tram', 'orange'),
-  ('macau', 'almond-cookie', 'grey'), ('macau', 'pork-chop-bun', 'grey'),
-  ('macau', 'rooster', 'grey'), ('macau', 'egg-tart', 'blue'),
-  ('macau', 'pedicab', 'yellow'), ('macau', 'st-pauls', 'orange'),
-  ('singapore', 'kaya-toast', 'grey'), ('singapore', 'ice-kacang', 'grey'),
-  ('singapore', 'chilli-crab', 'grey'), ('singapore', 'durian', 'blue'),
-  ('singapore', 'orchid', 'yellow'), ('singapore', 'merlion', 'orange'),
-  -- The three existing Staff-only series use common, uncommon, rare and
-  -- Landmark order until their art is reviewed.
-  ('tokyo', 'ramen', 'grey'), ('tokyo', 'lucky-cat', 'blue'),
-  ('tokyo', 'arcade', 'yellow'), ('tokyo', 'gate-lantern', 'orange'),
-  ('seoul', 'photo-strip', 'grey'), ('seoul', 'love-padlock', 'blue'),
-  ('seoul', 'instant-camera', 'yellow'), ('seoul', 'palace-pavilion', 'orange'),
-  ('beijing', 'tanghulu', 'grey'), ('beijing', 'opera-mask', 'blue'),
-  ('beijing', 'cloisonne-vase', 'yellow'), ('beijing', 'gate-lacquer', 'orange');
 
--- Four reviewed city additions. Reserve artwork has no catalogue row.
-insert into private.sticker_catalogue (city_id, vessel_id, colour, kind) values
-  ('taipei', 'lu-rou-fan', 'grey', 'thing'),
-  ('taipei', 'phrase-zan', 'grey', 'phrase'),
-  ('taipei', 'phrase-to-sia', 'grey', 'phrase'),
-  ('taipei', 'mango-ice', 'blue', 'thing'),
-  ('taipei', 'phrase-tsiah-pa-bue', 'blue', 'phrase'),
-  ('taipei', 'phrase-koo-tsui', 'yellow', 'phrase'),
-  ('hongkong', 'fish-balls', 'grey', 'thing'),
-  ('hongkong', 'phrase-add-oil', 'grey', 'phrase'),
-  ('hongkong', 'phrase-m-goi', 'grey', 'phrase'),
-  ('hongkong', 'minibus', 'blue', 'thing'),
-  ('hongkong', 'phrase-do-ze', 'blue', 'phrase'),
-  ('hongkong', 'phrase-yum-cha', 'yellow', 'phrase'),
-  ('macau', 'serradura', 'grey', 'thing'),
-  ('macau', 'phrase-obrigado', 'grey', 'phrase'),
-  ('macau', 'phrase-zou-san', 'grey', 'phrase'),
-  ('macau', 'azulejo', 'blue', 'thing'),
-  ('macau', 'phrase-hou-zeng', 'blue', 'phrase'),
-  ('macau', 'phrase-saudade', 'yellow', 'phrase'),
-  ('singapore', 'chicken-rice', 'grey', 'thing'),
-  ('singapore', 'phrase-can-lah', 'grey', 'phrase'),
-  ('singapore', 'phrase-shiok', 'grey', 'phrase'),
-  ('singapore', 'kopi', 'blue', 'thing'),
-  ('singapore', 'phrase-terima-kasih', 'blue', 'phrase'),
-  ('singapore', 'phrase-chope', 'yellow', 'phrase');
+-- The two approved series only. Reserve artwork has no catalogue row.
+insert into private.sticker_catalogue (city_id, vessel_id, colour, series, kind) values
+  ('taipei', 'beef-noodles', 'grey', 1, 'thing'),
+  ('taipei', 'soup-dumplings', 'grey', 1, 'thing'),
+  ('taipei', 'pineapple-cake', 'grey', 1, 'thing'),
+  ('taipei', 'lu-rou-fan', 'grey', 2, 'thing'),
+  ('taipei', 'phrase-zan', 'grey', 2, 'phrase'),
+  ('taipei', 'phrase-to-sia', 'grey', 2, 'phrase'),
+  ('taipei', 'bubble-tea', 'blue', 1, 'thing'),
+  ('taipei', 'mango-ice', 'blue', 2, 'thing'),
+  ('taipei', 'phrase-tsiah-pa-bue', 'blue', 2, 'phrase'),
+  ('taipei', 'sky-lantern', 'yellow', 1, 'thing'),
+  ('taipei', 'phrase-koo-tsui', 'yellow', 2, 'phrase'),
+  ('taipei', 'taipei-101', 'orange', 1, 'thing'),
+  ('hongkong', 'egg-waffle', 'grey', 1, 'thing'),
+  ('hongkong', 'milk-tea', 'grey', 1, 'thing'),
+  ('hongkong', 'har-gow', 'grey', 1, 'thing'),
+  ('hongkong', 'fish-balls', 'grey', 2, 'thing'),
+  ('hongkong', 'phrase-add-oil', 'grey', 2, 'phrase'),
+  ('hongkong', 'phrase-m-goi', 'grey', 2, 'phrase'),
+  ('hongkong', 'bolo-bun', 'blue', 1, 'thing'),
+  ('hongkong', 'minibus', 'blue', 2, 'thing'),
+  ('hongkong', 'phrase-do-ze', 'blue', 2, 'phrase'),
+  ('hongkong', 'harbour-ferry', 'yellow', 1, 'thing'),
+  ('hongkong', 'phrase-yum-cha', 'yellow', 2, 'phrase'),
+  ('hongkong', 'tram', 'orange', 1, 'thing'),
+  ('macau', 'almond-cookie', 'grey', 1, 'thing'),
+  ('macau', 'pork-chop-bun', 'grey', 1, 'thing'),
+  ('macau', 'rooster', 'grey', 1, 'thing'),
+  ('macau', 'serradura', 'grey', 2, 'thing'),
+  ('macau', 'phrase-obrigado', 'grey', 2, 'phrase'),
+  ('macau', 'phrase-zou-san', 'grey', 2, 'phrase'),
+  ('macau', 'egg-tart', 'blue', 1, 'thing'),
+  ('macau', 'azulejo', 'blue', 2, 'thing'),
+  ('macau', 'phrase-hou-zeng', 'blue', 2, 'phrase'),
+  ('macau', 'pedicab', 'yellow', 1, 'thing'),
+  ('macau', 'phrase-saudade', 'yellow', 2, 'phrase'),
+  ('macau', 'st-pauls', 'orange', 1, 'thing'),
+  ('singapore', 'kaya-toast', 'grey', 1, 'thing'),
+  ('singapore', 'ice-kacang', 'grey', 1, 'thing'),
+  ('singapore', 'chilli-crab', 'grey', 1, 'thing'),
+  ('singapore', 'chicken-rice', 'grey', 2, 'thing'),
+  ('singapore', 'phrase-can-lah', 'grey', 2, 'phrase'),
+  ('singapore', 'phrase-shiok', 'grey', 2, 'phrase'),
+  ('singapore', 'durian', 'blue', 1, 'thing'),
+  ('singapore', 'kopi', 'blue', 2, 'thing'),
+  ('singapore', 'phrase-terima-kasih', 'blue', 2, 'phrase'),
+  ('singapore', 'orchid', 'yellow', 1, 'thing'),
+  ('singapore', 'phrase-chope', 'yellow', 2, 'phrase'),
+  ('singapore', 'merlion', 'orange', 1, 'thing');
 
 create table private.sticker_wallets (
   user_id uuid primary key references public.profiles(id) on delete cascade,
@@ -102,7 +116,7 @@ create table private.owned_stickers (
 create table private.sticker_pack_receipts (
   user_id uuid not null references public.profiles(id) on delete cascade,
   request_id uuid not null,
-  city_id text not null,
+  pack_id text not null references private.sticker_packs(pack_id),
   receipt jsonb not null,
   primary key (user_id, request_id)
 );
@@ -122,13 +136,14 @@ create index waypost_stickers_recent on private.waypost_stickers (waypost_id, pl
 create index waypost_stickers_user on private.waypost_stickers (user_id);
 
 alter table private.stickers_config enable row level security;
+alter table private.sticker_packs enable row level security;
 alter table private.sticker_catalogue enable row level security;
 alter table private.sticker_wallets enable row level security;
 alter table private.sticker_coin_events enable row level security;
 alter table private.owned_stickers enable row level security;
 alter table private.sticker_pack_receipts enable row level security;
 alter table private.waypost_stickers enable row level security;
-revoke all on private.stickers_config, private.sticker_catalogue, private.sticker_wallets,
+revoke all on private.stickers_config, private.sticker_packs, private.sticker_catalogue, private.sticker_wallets,
   private.sticker_coin_events, private.owned_stickers, private.sticker_pack_receipts, private.waypost_stickers
   from public, anon, authenticated, service_role;
 
@@ -213,17 +228,22 @@ begin
     'cities', coalesce((
       select jsonb_agg(jsonb_build_object(
         'city_id', c.city_id, 'name_zh', r.name_zh, 'name_en', r.name_en, 'stickers', c.stickers
-      ) order by c.city_id)
+      ) order by array_position(array['taipei', 'hongkong', 'macau', 'singapore'], c.city_id))
       from (
         select city_id, jsonb_agg(jsonb_build_object(
-          'vessel_id', vessel_id, 'art_key', art_key, 'colour', colour, 'kind', kind
-        ) order by vessel_id) as stickers
+          'vessel_id', vessel_id, 'art_key', art_key, 'colour', colour, 'kind', kind, 'series', series
+        ) order by colour, series, vessel_id) as stickers
         from private.sticker_catalogue
         group by city_id
       ) c
       join private.game_regions r on private.city_key(r.id) = c.city_id
       where private.sticker_city_visible(c.city_id)
     ), '[]'::jsonb),
+    'packs', (
+      select jsonb_agg(jsonb_build_object('pack_id', pack_id, 'series', series, 'foil', foil, 'cover', cover)
+        order by series)
+      from private.sticker_packs
+    ),
     'pack', jsonb_build_object('cost', config.pack_cost, 'size', config.pack_size, 'odds',
       jsonb_build_object('grey', config.grey_weight / 100.0, 'blue', config.blue_weight / 100.0,
         'yellow', config.yellow_weight / 100.0, 'orange', config.orange_weight / 100.0)),
@@ -242,7 +262,7 @@ begin
     'gold_coins', coalesce((select gold_coins from private.sticker_wallets where user_id = actor), 0),
     'owned', coalesce((
       select jsonb_agg((to_jsonb(s) - 'user_id') || jsonb_build_object(
-        'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind) order by s.city_id, s.vessel_id)
+        'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind, 'series', c.series) order by s.city_id, s.vessel_id)
       from private.owned_stickers s join private.sticker_catalogue c using (city_id, vessel_id)
       where s.user_id = actor
     ), '[]'::jsonb)
@@ -252,7 +272,7 @@ $$;
 
 -- The buy and reward paths share this opener. Its wallet lock serializes
 -- inventory updates and first-copy status for simultaneous opens.
-create function private.open_sticker_pack(p_user uuid, p_city_id text)
+create function private.open_sticker_pack(p_user uuid, p_series integer)
 returns jsonb language plpgsql set search_path = '' as $$
 declare
   config private.stickers_config := private.require_stickers();
@@ -264,8 +284,8 @@ declare
   is_new boolean;
   copies integer;
 begin
-  if not private.sticker_city_visible(p_city_id) or not exists (
-    select 1 from private.sticker_catalogue where city_id = p_city_id
+  if not exists (
+    select 1 from private.sticker_catalogue where series = p_series and private.sticker_city_visible(city_id)
   ) then return null; end if;
 
   insert into private.sticker_wallets (user_id) values (p_user) on conflict do nothing;
@@ -283,18 +303,19 @@ begin
     -- Prefer the rolled tier, then the nearest lower one. A series with no
     -- lower tier uses its lowest available tier.
     select * into strict sticker
-    from private.sticker_catalogue where city_id = p_city_id
+    from private.sticker_catalogue where series = p_series and private.sticker_city_visible(city_id)
     order by case when colour <= rolled_tier then colour end desc nulls last,
       case when colour > rolled_tier then colour end asc nulls last, random()
     limit 1;
 
     is_new := not exists (
       select 1 from private.owned_stickers
-      where user_id = p_user and city_id = p_city_id and vessel_id = sticker.vessel_id
+      where user_id = p_user and city_id = sticker.city_id and vessel_id = sticker.vessel_id
     );
-    copies := private.add_sticker_copies(p_user, p_city_id, sticker.vessel_id, 1);
-    results := results || jsonb_build_array(jsonb_build_object('city_id', p_city_id,
-      'vessel_id', sticker.vessel_id, 'art_key', sticker.art_key, 'colour', sticker.colour, 'kind', sticker.kind,
+    copies := private.add_sticker_copies(p_user, sticker.city_id, sticker.vessel_id, 1);
+    results := results || jsonb_build_array(jsonb_build_object('city_id', sticker.city_id,
+      'vessel_id', sticker.vessel_id, 'art_key', sticker.art_key, 'colour', sticker.colour,
+      'kind', sticker.kind, 'series', sticker.series,
       'copies', copies, 'is_new', is_new));
   end loop;
   return jsonb_build_object('gold_coins', balance, 'stickers', results);
@@ -309,6 +330,7 @@ declare
   balance bigint;
   previous private.sticker_pack_receipts;
   result jsonb;
+  pack_series integer;
 begin
   if p_request_id is null then raise exception 'invalid_pack_request'; end if;
 
@@ -316,18 +338,20 @@ begin
   select * into previous from private.sticker_pack_receipts
     where user_id = actor and request_id = p_request_id;
   if found then
-    if previous.city_id is distinct from p_city_id then raise exception 'invalid_pack_request'; end if;
+    if previous.pack_id is distinct from p_city_id then raise exception 'invalid_pack_request'; end if;
     return previous.receipt;
   end if;
-  if not private.sticker_city_visible(p_city_id) or not exists (
-    select 1 from private.sticker_catalogue where city_id = p_city_id
+  -- p_city_id is the existing RPC argument name. Its value is the pack ID.
+  select series into pack_series from private.sticker_packs where pack_id = p_city_id;
+  if pack_series is null or not exists (
+    select 1 from private.sticker_catalogue where series = pack_series and private.sticker_city_visible(city_id)
   ) then raise exception 'invalid_sticker_city'; end if;
   if coalesce(balance, 0) < config.pack_cost then raise exception 'insufficient_coins'; end if;
 
   update private.sticker_wallets set gold_coins = gold_coins - config.pack_cost where user_id = actor;
-  result := private.open_sticker_pack(actor, p_city_id);
+  result := private.open_sticker_pack(actor, pack_series);
   if result is null then raise exception 'invalid_sticker_city'; end if;
-  insert into private.sticker_pack_receipts (user_id, request_id, city_id, receipt)
+  insert into private.sticker_pack_receipts (user_id, request_id, pack_id, receipt)
     values (actor, p_request_id, p_city_id, result);
   return result;
 end;
@@ -357,7 +381,7 @@ $$;
 create function private.sticker_placement_json(p_row private.waypost_stickers)
 returns jsonb language sql stable set search_path = '' as $$
   select (to_jsonb(p_row) - 'user_id') || jsonb_build_object(
-    'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind, 'is_mine', p_row.user_id = auth.uid(),
+    'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind, 'series', c.series, 'is_mine', p_row.user_id = auth.uid(),
     'placer', jsonb_build_object('id', p.id, 'name', p.name, 'avatar', p.avatar)
   )
   from private.sticker_catalogue c join public.profiles p on p.id = p_row.user_id
@@ -440,7 +464,7 @@ $$;
 
 revoke all on function private.credit_sticker_coins(uuid, text, text), private.require_stickers(),
   private.sticker_city_visible(text), private.add_sticker_copies(uuid, text, text, integer),
-  private.spend_sticker_copies(uuid, text, text, integer), private.open_sticker_pack(uuid, text),
+  private.spend_sticker_copies(uuid, text, text, integer), private.open_sticker_pack(uuid, integer),
   private.sticker_waypost_visible(public.public_capsule_spots),
   private.check_sticker_waypost_reach(uuid, double precision, double precision, double precision),
   private.sticker_placement_json(private.waypost_stickers), private.sticker_waypost_count(uuid)
@@ -601,5 +625,180 @@ revoke all on function public.admin_sticker_tier_save(text, text, text), public.
   from public, anon, authenticated, service_role;
 grant execute on function public.admin_sticker_tier_save(text, text, text), public.admin_undo(bigint, text)
   to authenticated;
+
+-- #294. A sticker link is city-scoped and independent of the CE1 vessel.
+
+alter table private.question_pool
+  add column sticker_id text,
+  add constraint question_pool_sticker_fkey foreign key (city, sticker_id)
+    references private.sticker_catalogue (city_id, vessel_id);
+create index question_pool_sticker on private.question_pool (city, sticker_id)
+  where sticker_id is not null;
+
+-- admin_question_pool_list already projects p.* and automatically returns
+-- sticker_id. Keep the existing save signature and Activity audit chain.
+create or replace function public.admin_question_pool_save(payload jsonb)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  prior private.question_pool;
+  saved private.question_pool;
+  prior_secret private.question_pool_secrets;
+  secret private.question_pool_secrets;
+  target uuid := (payload->>'id')::uuid;
+  choice numeric;
+begin
+  perform private.require_game_editor();
+  if jsonb_typeof(payload) is distinct from 'object' then raise exception 'bad_rule'; end if;
+  if target is not null then
+    select * into prior from private.question_pool where id = target for update;
+    if not found then raise exception 'not_found'; end if;
+    select * into strict prior_secret from private.question_pool_secrets where id = target;
+  end if;
+  saved := jsonb_populate_record(prior,payload);
+  saved.id := coalesce(target,gen_random_uuid());
+  if saved.sticker_id is not null and (
+    (payload ? 'sticker_id' and jsonb_typeof(payload->'sticker_id') <> 'string') or not exists (
+      select 1 from private.sticker_catalogue s
+      where (s.city_id, s.vessel_id) = (saved.city, saved.sticker_id)
+        and (saved.type <> 'price' or s.kind = 'thing')
+    )
+  ) then raise exception 'invalid_sticker'; end if;
+  saved.status := coalesce(prior.status,'draft');
+  saved.legacy_price_id := prior.legacy_price_id;
+  saved.outside_coverage := coalesce(saved.outside_coverage, false);
+  secret := jsonb_populate_record(prior_secret,payload);
+  secret.id := saved.id;
+  if saved.type = 'price' then
+    saved.kind := null;
+    saved.choices := null;
+    secret.answer := null;
+    secret.typed_aliases := null;
+    if saved.rate is null or saved.rate <= 0 or secret.local_amount is null then raise exception 'bad_rule'; end if;
+    secret.usd := round(secret.local_amount / saved.rate,2);
+  elsif saved.type = 'question' then
+    saved.currency := null;
+    saved.rate := null;
+    secret.usd := null;
+    secret.local_amount := null;
+    if saved.kind = 'choice' then
+      secret.typed_aliases := null;
+      if jsonb_typeof(saved.choices) is distinct from 'array' or jsonb_typeof(secret.answer) is distinct from 'number'
+      then raise exception 'bad_rule'; end if;
+      choice := (secret.answer #>> '{}')::numeric;
+      if choice <> trunc(choice) or choice < 0 or choice >= jsonb_array_length(saved.choices)
+        or jsonb_array_length(saved.choices) not between 2 and 6
+        or exists (select 1 from jsonb_array_elements(saved.choices) c
+          where jsonb_typeof(c->'zh') is distinct from 'string' or jsonb_typeof(c->'en') is distinct from 'string'
+            or length(btrim(c->>'zh')) not between 1 and 120 or length(btrim(c->>'en')) not between 1 and 120)
+      then raise exception 'bad_rule'; end if;
+      -- Rebuild choices so unknown client fields cannot enter a player payload.
+      select jsonb_agg(jsonb_build_object('zh',c->>'zh','en',c->>'en') order by ord)
+      into saved.choices from jsonb_array_elements(saved.choices) with ordinality as a(c,ord);
+    elsif saved.kind = 'text' then
+      saved.choices := null;
+      if jsonb_typeof(secret.answer) is distinct from 'string'
+        or length(btrim(secret.answer #>> '{}')) not between 1 and 120
+        or cardinality(secret.typed_aliases) > 20
+        or exists (select 1 from unnest(secret.typed_aliases) a where a is null or length(btrim(a)) not between 1 and 120)
+      then raise exception 'bad_rule'; end if;
+    else raise exception 'bad_rule';
+    end if;
+  else raise exception 'bad_rule';
+  end if;
+  begin
+    insert into private.question_pool select saved.*
+    on conflict (id) do update set
+      (city,type,place_zh,place_en,location_lat,location_lng,prompt_zh,prompt_en,kind,choices,currency,rate,
+       source_url,checked_on,photo,photo_credit,photo_license,photo_link,vessel,sticker_id) =
+      (saved.city,saved.type,saved.place_zh,saved.place_en,saved.location_lat,saved.location_lng,
+       saved.prompt_zh,saved.prompt_en,saved.kind,saved.choices,saved.currency,saved.rate,saved.source_url,
+       saved.checked_on,saved.photo,saved.photo_credit,saved.photo_license,saved.photo_link,saved.vessel,saved.sticker_id);
+    insert into private.question_pool_secrets select secret.*
+    on conflict (id) do update set (answer,typed_aliases,usd,local_amount) =
+      (secret.answer,secret.typed_aliases,secret.usd,secret.local_amount);
+  exception when check_violation or not_null_violation then raise exception 'bad_rule';
+  end;
+  perform private.log_question_pool(case when target is null then 'question_pool.add' else 'question_pool.edit' end,
+    saved.id,saved.prompt_en,case when target is not null then to_jsonb(prior) end,to_jsonb(saved),
+    case when target is not null then to_jsonb(prior_secret) end);
+  return to_jsonb(saved);
+end $$;
+
+create or replace function private.admin_undo_before_todays_hunt(p_action_id bigint, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare event private.admin_actions;
+declare prior private.question_pool;
+declare restored private.question_pool;
+declare secret private.question_pool_secrets;
+begin
+  select * into event from private.admin_actions where id = p_action_id;
+  if event.target_type is distinct from 'question_pool' then
+    return private.admin_undo_before_question_pool(p_action_id,p_note);
+  end if;
+  perform private.require_game_editor();
+  if event.action not in ('question_pool.add','question_pool.edit','question_pool.status')
+  then raise exception 'not_undoable'; end if;
+
+  select * into prior from private.question_pool where id = event.target_id::uuid for update;
+  if not found or (to_jsonb(prior) - 'sticker_id') is distinct from (event.after - 'sticker_id')
+    or (event.after ? 'sticker_id' and (to_jsonb(prior)->'sticker_id') is distinct from (event.after->'sticker_id'))
+    or exists (
+    select 1 from private.admin_actions a where a.target_type = event.target_type
+      and a.target_id = event.target_id and a.id > event.id
+  ) then raise exception 'stale'; end if;
+
+  if event.before is null then
+    update private.question_pool set status = 'hidden' where id = prior.id returning * into restored;
+  else
+    restored := jsonb_populate_record(null::private.question_pool,event.before);
+    -- Older Activity snapshots omit the link. Keep it when compatible with
+    -- the city and type being restored.
+    if not (event.before ? 'sticker_id') and exists (
+      select 1 from private.sticker_catalogue s
+      where (s.city_id, s.vessel_id) = (restored.city, prior.sticker_id)
+        and (restored.type <> 'price' or s.kind = 'thing')
+    ) then restored.sticker_id := prior.sticker_id; end if;
+    select (jsonb_populate_record(null::private.question_pool_secrets,before)).*
+    into secret from private.question_pool_audit_secrets where action_id = event.id;
+    update private.question_pool set
+      (city,type,place_zh,place_en,location_lat,location_lng,prompt_zh,prompt_en,kind,choices,currency,rate,
+       source_url,checked_on,photo,photo_credit,photo_license,photo_link,vessel,status,sticker_id) =
+      (restored.city,restored.type,restored.place_zh,restored.place_en,restored.location_lat,restored.location_lng,
+       restored.prompt_zh,restored.prompt_en,restored.kind,restored.choices,restored.currency,restored.rate,
+       restored.source_url,restored.checked_on,restored.photo,restored.photo_credit,restored.photo_license,
+       restored.photo_link,restored.vessel,restored.status,restored.sticker_id)
+    where id = prior.id;
+    update private.question_pool_secrets set (answer,typed_aliases,usd,local_amount) =
+      (secret.answer,secret.typed_aliases,secret.usd,secret.local_amount) where id = prior.id;
+  end if;
+  perform private.log_question_pool('undo',prior.id,prior.prompt_en,to_jsonb(prior),
+    to_jsonb(restored) || jsonb_build_object('undo_of',event.id),null,p_note);
+  return to_jsonb(restored);
+end $$;
+
+-- All four player contexts use this renderer. Only the presentation
+-- metadata comes from the current pool row. Rules and answers stay frozen.
+create or replace function private.quest_json(p_id uuid, p_ordinal int, r private.quest_rules,
+  p_points int, p_done boolean, p_locked boolean, p_tries int)
+returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object(
+    'quest_id',p_id,'ordinal',p_ordinal,'type',r.type,
+    'location_lat',r.location_lat,'location_lng',r.location_lng,
+    'name_zh',r.name_zh,'name_en',r.name_en,'image',r.image,
+    'points',p_points,'done',p_done,'locked',p_locked)
+    || case when r.question is not null then jsonb_build_object('question',r.question) else '{}' end
+    || case when r.price is not null then jsonb_build_object('price',r.price ||
+       jsonb_build_object('tries_left',greatest(0,3-coalesce(p_tries,0)))) else '{}' end
+    || case when r.catch_count is not null then jsonb_build_object('catch_count',r.catch_count) else '{}' end
+    || case when r.landmark_id is not null then jsonb_build_object('landmark_id',r.landmark_id) else '{}' end
+    || case when r.pool_id is not null and r.type in ('question', 'price') then coalesce((
+      select jsonb_build_object('sticker', c.vessel_id, 'sticker_colour', c.colour)
+      from private.question_pool p
+      join private.sticker_catalogue c on (c.city_id, c.vessel_id) = (p.city, p.sticker_id)
+      where p.id = r.pool_id
+        and (r.type <> 'price' or c.kind = 'thing')
+        and (select enabled from private.stickers_config where singleton)
+    ), '{}'::jsonb) else '{}'::jsonb end
+$$;
 
 commit;
