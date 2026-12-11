@@ -1006,6 +1006,10 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Beaded slipper / 娘惹珠鞋](vessels/vessel-beaded-slipper.png) | Singapore | The letter slides from beneath the beaded toe into the exposed footbed. A small sparkle catches the brass and cream glass beads. [Motion](_checks/beaded-slipper-motion.png) · [Stack](_checks/beaded-slipper-stack.png) · [40 and 120 px](_checks/beaded-slipper-at-120px.png) | [Reference photograph](https://www.peranakan.org.sg/magazine/2016/PA_1_2016.pdf#page=20) |
 | [Sardine can / 葡國沙甸魚罐頭](vessels/vessel-sardine-can.png) | Macau | The ring pull peels the lid back toward the short edge. The exposed silver sardines surround the sealed letter, and a quiet glint crosses the pull tab in the closed pose. [Motion](_checks/sardine-can-motion.png) · [Stack](_checks/sardine-can-stack.png) · [40 and 120 px](_checks/sardine-can-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:2006_sardines_can_open_top.jpg) |
 
+[Crafts and keepsakes pair contact sheet](_checks/stickers-v2-contact.webp) · [40 px silhouette comparisons](_checks/v2-silhouette-comparison.png) · [Onggi test beside approved pairs](_checks/v2-test-comparison.jpg).
+
+The Macau tourism guide records Portuguese canned seafood sold as local souvenirs. The sardine tin uses its own blue-wave artwork on an unmarked cream lid. [Macau tourism guide, p. 42](https://content.macaotourism.gov.mo/uploads/mgto_brochures/044aba81d9a64ede49812858e8e27f8af7f23b94.pdf#page=42).
+
 ## V2 paired stickers
 
 [Issue #308](https://github.com/royai202600-cyber/time-capsule/issues/308). [Vessel and sticker review](_checks/stickers-v2-review.webp).
