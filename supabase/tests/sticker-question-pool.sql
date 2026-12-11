@@ -25,6 +25,8 @@ begin
         p.status <> 'draft' or p.type <> 'question' or p.kind <> 'choice'
         or p.checked_on is distinct from date '2026-12-11'
         or p.source_url is null or c.lat is null
+        or p.location_lat is null or p.location_lng is null
+        or jsonb_array_length(p.choices) is distinct from 3
         or public.distance_m(c.lat,c.lng,p.location_lat,p.location_lng) not between 0 and 1500
         or jsonb_typeof(s.answer) is distinct from 'number'
         or (s.answer #>> '{}')::int not between 0 and jsonb_array_length(p.choices) - 1
@@ -35,11 +37,21 @@ begin
       group by city, sticker_id having count(*) = 2
     ) paired) <> 48
     or exists (
+      select city, location_lat, location_lng from private.question_pool where sticker_id is not null
+      group by city, location_lat, location_lng having count(*) > 4
+    )
+    or (select count(*) from (
+      select p.city, s.answer
+      from private.question_pool p join private.question_pool_secrets s using (id)
+      where p.sticker_id is not null
+      group by p.city, s.answer having count(*) = 8
+    ) balanced) <> 12
+    or exists (
       select 1 from (values ('taipei'), ('hongkong'), ('macau'), ('singapore')) cities(city)
       cross join lateral private.todays_hunt_pool(cities.city) p
       where p.sticker_id is not null
     )
-  then raise exception 'Draft seed, answers, distance, or scheduling eligibility are wrong'; end if;
+  then raise exception 'Draft seed, answer balance, pin distribution, or scheduling eligibility is wrong'; end if;
 end $$;
 
 create temp table tc294_people (id uuid primary key, label text not null);
