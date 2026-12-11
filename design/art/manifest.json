@@ -19275,5 +19275,178 @@
       "readyPulse": null
     },
     "reference": "https://commons.wikimedia.org/wiki/File:Almond_cookies_being_made_in_Macau.jpg"
+  },
+  {
+    "path": "design/art/vessels/vessel-kopi-bag-letter.png",
+    "what": "Kopi in a bag — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT attachment 2 of the taiyaki vessel. Remove the pastry entirely and keep ONLY the one small diagonally rolled cream paper letter with a slim wax-red tie which would be revealed inside that taiyaki, sitting horizontally across the wider middle of the fish where the filling would be. Use the restrained textured plum linework of the bottle scroll in attachment 1. Blank paper and no writing. One isolated letter on truly transparent square canvas, no shadow or other elements.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-kopi-bag-letter.webp",
+    "postprocess": "The same generated blank stationery used for Taiyaki, rotated and registered behind the plastic lip."
+  },
+  {
+    "path": "design/art/vessels/vessel-kopi-bag-open-bag.png",
+    "what": "Kopi in a bag — open-bag",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, removing the cream string handle and knot completely. Newly opened, the upper clear plastic unfurls just at the very top into a small horizontally oval mouth, with a near lip across the front and a rear lip higher up. Preserve exact outline, scale, placement and lighting from the shoulders down; same opaque iced kopi and the three ice cubes, same pillow-shaped foot. Very pale glass blue translucent plastic interrupted by blank clear interior, keep dark ink edges, no letter or secondary object in this layer, no shadow or words. Genuine transparent canvas.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-kopi-bag-open-bag.webp",
+    "postprocess": "Matched the original bag footprint. Set the pale upper plastic interior to 38% alpha, preserving folds, ice and warm coffee."
+  },
+  {
+    "path": "design/art/vessels/vessel-kopi-bag-tied-bag.png",
+    "what": "Kopi in a bag — tied-bag",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw a single cutout of iced Singapore hawker kopi served in a pillow-bottom clear plastic takeaway bag. Attachment 2 is a real serving, use the translucent crinkled bag silhouette and opaque tea-brown coffee only; no hand, arm, straws or other reference surroundings. Our bag is about two thirds filled with rich warm tea-brown coffee and a few unmistakable large blue-white ice cubes at its dark liquid line. Blank plastic above it is transparent pale glass blue with lightly inked folds and a small gathered neck. Tie one cream / brass-colored short string at the neck, with a simple clearly visible chunky rounded carry loop above the knot, not a handle attached to the bag edges. Slight front-three-quarter view, plump blunt bottom, dark plum outline only where necessary, top-left light. It must look like cold coffee in thin plastic, no boba pearls, print, face, shadow, logo or other embellishments. True transparent alpha outside the bag. Approved tea brown and ice in glass blue and paper.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-kopi-bag-tied-bag.webp",
+    "postprocess": "Tied form with the pale upper plastic interior at 38% alpha. Cord, ink outlines, highlights and iced coffee retain opacity."
+  },
+  {
+    "path": "design/art/vessels/vessel-kopi-bag.png",
+    "what": "Kopi in a bag closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw a single cutout of iced Singapore hawker kopi served in a pillow-bottom clear plastic takeaway bag. Attachment 2 is a real serving, use the translucent crinkled bag silhouette and opaque tea-brown coffee only; no hand, arm, straws or other reference surroundings. Our bag is about two thirds filled with rich warm tea-brown coffee and a few unmistakable large blue-white ice cubes at its dark liquid line. Blank plastic above it is transparent pale glass blue with lightly inked folds and a small gathered neck. Tie one cream / brass-colored short string at the neck, with a simple clearly visible chunky rounded carry loop above the knot, not a handle attached to the bag edges. Slight front-three-quarter view, plump blunt bottom, dark plum outline only where necessary, top-left light. It must look like cold coffee in thin plastic, no boba pearls, print, face, shadow, logo or other embellishments. True transparent alpha outside the bag. Approved tea brown and ice in glass blue and paper.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-kopi-bag.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "kopi-bag",
+      "opening": "K",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 4,
+          "pivot": {
+            "x": 525,
+            "y": 176
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "letter",
+          "file": "vessel-kopi-bag-letter.png",
+          "role": "pop",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.18,
+              "opacity": 0
+            },
+            {
+              "at": 0.67,
+              "opacity": 1,
+              "y": -0.231,
+              "scale": 1.07
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "y": -0.195
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "open-bag",
+          "file": "vessel-kopi-bag-open-bag.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.21,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "tied-bag",
+          "file": "vessel-kopi-bag-tied-bag.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.21,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 520,
+        "y": 322
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 454,
+        "y": 524
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://www.forbes.com/sites/lelalondon/2025/12/22/how-to-eat-like-a-local-at-singapore-hawker-centres-and-the-best-dishes/"
+  },
+  {
+    "path": "design/art/stickers/sticker-kopi-bag.png",
+    "what": "Kopi in a bag idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one idle sticker to match the Singapore iced kopi bag in attachment 2. Same pouch with a pillow-shaped bottom, 3 pale-blue ice cubes above the tea-brown coffee line, crisp transparent-looking crinkled neck and sturdy short rounded cream carry loop tied at the gathered neck. Simplify the plastic folds, preserve the light-versus-brown break. On the center brown area add two navy dot eyes with big white highlights, one small navy curved smile and two soft wax-red blush cheeks in the #278 style of attachment 3, clearly visible at 56 px. No sparkle, lettering, shadow, glow or white rim. Thick ink outline and true-alpha exterior. Object fits about 80% of square. Tea brown is approved.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-kopi-bag.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
