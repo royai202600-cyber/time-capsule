@@ -4,6 +4,8 @@ December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/t
 
 # Task board
 
+S1 stickers for existing vessels — [issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302), [draft PR #314](https://github.com/royai202600-cyber/time-capsule/pull/314). All 28 idle stickers are drawn and visually checked at 56, 90 and 150 px beside their approved vessels. PNG and WebP validation passed for all 28 entries. The draft is ready for Roy to inspect when he returns.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.

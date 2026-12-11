@@ -810,7 +810,7 @@ All three frames come from one faceted source with one alpha mask. On the master
 
 ## S1 stickers for existing vessels
 
-[Issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302). [Vessel and sticker review](_checks/stickers-s1-review.webp).
+[Issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302). [Paired contact sheet](_checks/stickers-s1-contact.webp) · [Full-size and die-cut review](_checks/stickers-s1-review.webp).
 
 | Sticker | Approved vessel | Photo reference |
 |---|---|---|
