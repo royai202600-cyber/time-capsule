@@ -1009,3 +1009,4 @@ The Kuala Lumpur pair uses `sticker-nasi-lemak-kl`. The Singapore sticker alread
 | Sticker | Vessel | Photo reference |
 |---|---|---|
 | [Nasi lemak / 椰漿飯](stickers/sticker-nasi-lemak-kl.png) | [nasi-lemak](vessels/vessel-nasi-lemak.png) | [Reference photograph](https://www.singaporeanmalaysianrecipes.com/wp-content/uploads/2023/01/nasi-lemak-bungkus.jpg) |
+| [Teh tarik / 拉茶](stickers/sticker-teh-tarik.png) | [teh-tarik](vessels/vessel-teh-tarik.png) | [Reference photograph](https://3.bp.blogspot.com/_0tYK7bD0xV0/SwTaNiz235I/AAAAAAAAAGI/BAVGkIRNrL8/s1600/IMG_5020.JPG) |
