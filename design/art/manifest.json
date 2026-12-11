@@ -25621,5 +25621,161 @@
     "vessel_reference": "design/art/vessels/vessel-banh-mi.png",
     "photo_reference": "https://upload.wikimedia.org/wikipedia/commons/b/b9/02_Baoguette_Pork_Banh_Mi.jpg",
     "web_export": "public/art/stickers/sticker-banh-mi.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-che-glass.png",
+    "what": "Chè ba màu / 三色冰 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Chè ba màu / 三色冰 from Ho Chi Minh City. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One tall straight clear faceted 3-colour dessert tumbler without any footed stem or handle, with distinct horizontal layer bands of soft wax red-brown whole red beans below, pale cream coconut milk above, and thick short leafy-green pandan jelly ribbons emerging through the translucent crushed ice. Make a nearly horizontal rim and a modest low even ice layer at the top. No puffy ice mound, no foot, no drink utensil, no straw, no spoon, logos or labels. Glazed blue transparent accents at glass rim and base, cream reflection, broad deep navy line. Glass and food are unmistakable as sweet layered Vietnamese chè, with flat colored bands at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg",
+    "web_export": "public/art/vessels/vessel-che-glass.webp",
+    "vessel": {
+      "opening": "K",
+      "idle": [],
+      "idleMs": 4100,
+      "mouth": {
+        "x": 517,
+        "y": 209
+      },
+      "sparkle": {
+        "x": 683,
+        "y": 845
+      },
+      "layers": [
+        {
+          "name": "letter",
+          "role": "pop",
+          "pivot": {
+            "x": 513,
+            "y": 251
+          },
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.22,
+              "opacity": 0
+            },
+            {
+              "at": 0.44,
+              "y": -0.10164000000000001,
+              "scale": 0.94,
+              "opacity": 0.9
+            },
+            {
+              "at": 0.72,
+              "y": -0.16940000000000002,
+              "rotate": -5,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "y": -0.154,
+              "rotate": -3,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-che-glass-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-che-glass-body.png"
+        },
+        {
+          "name": "ice",
+          "role": "fade",
+          "idle": [
+            {
+              "type": "drift",
+              "amount": 0.06
+            }
+          ],
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.6,
+              "y": -0.03,
+              "opacity": 0.25
+            },
+            {
+              "at": 1,
+              "y": -0.076,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-che-glass-ice.png"
+        }
+      ],
+      "id": "che-glass",
+      "baseY": 900,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "postprocess": "Reduced selected glass-blue fill to 37.5% alpha, preserving outlines, highlights, food and ice."
+  },
+  {
+    "path": "design/art/vessels/vessel-che-glass-body.png",
+    "what": "Chè ba màu / 三色冰 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Chè ba màu / 三色冰 from Ho Chi Minh City. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One tall straight clear faceted 3-colour dessert tumbler without any footed stem or handle, with distinct horizontal layer bands of soft wax red-brown whole red beans below, pale cream coconut milk above, and thick short leafy-green pandan jelly ribbons emerging through the translucent crushed ice. Make a nearly horizontal rim and a modest low even ice layer at the top. No puffy ice mound, no foot, no drink utensil, no straw, no spoon, logos or labels. Glazed blue transparent accents at glass rim and base, cream reflection, broad deep navy line. Glass and food are unmistakable as sweet layered Vietnamese chè, with flat colored bands at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg",
+    "web_export": "public/art/vessels/vessel-che-glass-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-che-glass-letter.png",
+    "what": "Chè ba màu / 三色冰 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg",
+    "web_export": "public/art/vessels/vessel-che-glass-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-che-glass-ice.png",
+    "what": "Chè ba màu / 三色冰 — ice",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The first input is the Time Capsule approved style sheet. The second input shows the exact closed assembled art. Make a component edit of this actual source for animation, matching the camera angle, top-left light, wood or metal tone, line thickness, viewing height and perspective precisely. Draw only a compact loose handful of six tiny square rice-white and pale glass-blue crushed ice flecks, most small and some translucent, like crystals shedding from the peak in the source. No vessel, ice pile, letter or objects, only the few individual detached specks loosely floating diagonally. No black outline; just a soft pale shadow on each. No words, symbols, letters, people, brands, additional objects, background, surface, floor, or drop shadow. Isolated on real alpha with generous margins.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg",
+    "web_export": "public/art/vessels/vessel-che-glass-ice.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
   }
 ]

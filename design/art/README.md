@@ -999,6 +999,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|---|
 | [Phin coffee / 越南滴漏咖啡](vessels/vessel-phin-coffee.png) | Ho Chi Minh City | The phin's lid lifts to reveal the letter in the filter. A single coffee drop drifts down through the clear glass above the iced coffee. [Motion](_checks/phin-coffee-motion.png) · [Stack](_checks/phin-coffee-stack.png) · [40 and 120 px](_checks/phin-coffee-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
 | [Bánh mì / 越南法包](vessels/vessel-banh-mi.png) | Ho Chi Minh City | The scored baguette half opens to reveal the letter among cilantro and pickles. A soft separate wisp drifts above the crust. [Motion](_checks/banh-mi-motion.png) · [Stack](_checks/banh-mi-stack.png) · [40 and 120 px](_checks/banh-mi-at-120px.png) | [Reference photograph](https://upload.wikimedia.org/wikipedia/commons/b/b9/02_Baoguette_Pork_Banh_Mi.jpg) |
+| [Chè ba màu / 三色冰](vessels/vessel-che-glass.png) | Ho Chi Minh City | The letter pops through the ice and green jelly, with a few crumbs of shaved ice drifting above the clear glass. [Motion](_checks/che-glass-motion.png) · [Stack](_checks/che-glass-stack.png) · [40 and 120 px](_checks/che-glass-at-120px.png) | [Reference photograph](https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg) |
 
 ## N4 paired stickers
 
