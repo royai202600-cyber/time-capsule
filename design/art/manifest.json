@@ -18958,5 +18958,158 @@
       "readyPulse": null
     },
     "reference": "https://commons.wikimedia.org/wiki/File:Mango_shaved_ice_Taipei.jpg"
+  },
+  {
+    "path": "design/art/vessels/vessel-egg-waffle-back.png",
+    "what": "Egg waffle — back",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw oneHong Kong gai daan jai as its closed Time Capsule vessel: a flexible golden egg-waffle sheet rolled into an open fan/cone with a short, completely plain cream paper cone holding just its bottom third. The waffle is the hero, not its wrapper. Match the large honey-gold oval cells connected by thin baked seams from attachment 2, the existing flat egg-waffle sticker, but bend the sheet into the serving shape seen in photo 3. No face on the vessel. Several large round bubbles catch soft gold light and have brown ink shading. Show enough of the waffle seam to identify the connected sheet at 40 px. The near row of bubbles overlaps a narrow opening at its mouth from which a letter can pop later; no letter is visible closed. No steam, cast shadow, print, brand marks, decorations or facial features. True alpha around the silhouette. Muted natural food golds.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-egg-waffle-back.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-egg-waffle-steam.png",
+    "what": "Egg waffle — steam",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, keeping ONLY one tiny loose cluster of two soft translucent pale-glass-blue curling steam wisps rising over the rice cakes. Remove the cup, rice cakes and pick entirely. The two wisps are broad faint forms, broken at the top in the air, no hard contour, no solid smoke, no lettering, transparent outside. The isolated steam is a separate movement layer, fades out at its corners and base.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-egg-waffle-steam.webp",
+    "postprocess": "Same generated steam treatment as tteokbokki, registered above the right side of the waffle."
+  },
+  {
+    "path": "design/art/vessels/vessel-egg-waffle-letter.png",
+    "what": "Egg waffle — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT attachment 2 of the taiyaki vessel. Remove the pastry entirely and keep ONLY the one small diagonally rolled cream paper letter with a slim wax-red tie which would be revealed inside that taiyaki, sitting horizontally across the wider middle of the fish where the filling would be. Use the restrained textured plum linework of the bottle scroll in attachment 1. Blank paper and no writing. One isolated letter on truly transparent square canvas, no shadow or other elements.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-egg-waffle-letter.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-egg-waffle-front.png",
+    "what": "Egg waffle — front",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw oneHong Kong gai daan jai as its closed Time Capsule vessel: a flexible golden egg-waffle sheet rolled into an open fan/cone with a short, completely plain cream paper cone holding just its bottom third. The waffle is the hero, not its wrapper. Match the large honey-gold oval cells connected by thin baked seams from attachment 2, the existing flat egg-waffle sticker, but bend the sheet into the serving shape seen in photo 3. No face on the vessel. Several large round bubbles catch soft gold light and have brown ink shading. Show enough of the waffle seam to identify the connected sheet at 40 px. The near row of bubbles overlaps a narrow opening at its mouth from which a letter can pop later; no letter is visible closed. No steam, cast shadow, print, brand marks, decorations or facial features. True alpha around the silhouette. Muted natural food golds.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-egg-waffle-front.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-egg-waffle.png",
+    "what": "Egg waffle closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw oneHong Kong gai daan jai as its closed Time Capsule vessel: a flexible golden egg-waffle sheet rolled into an open fan/cone with a short, completely plain cream paper cone holding just its bottom third. The waffle is the hero, not its wrapper. Match the large honey-gold oval cells connected by thin baked seams from attachment 2, the existing flat egg-waffle sticker, but bend the sheet into the serving shape seen in photo 3. No face on the vessel. Several large round bubbles catch soft gold light and have brown ink shading. Show enough of the waffle seam to identify the connected sheet at 40 px. The near row of bubbles overlaps a narrow opening at its mouth from which a letter can pop later; no letter is visible closed. No steam, cast shadow, print, brand marks, decorations or facial features. True alpha around the silhouette. Muted natural food golds.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-egg-waffle.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "egg-waffle",
+      "opening": "K",
+      "idleMs": 4000,
+      "idle": [],
+      "layers": [
+        {
+          "name": "back",
+          "file": "vessel-egg-waffle-back.png",
+          "role": "static"
+        },
+        {
+          "name": "steam",
+          "file": "vessel-egg-waffle-steam.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.44,
+              "opacity": 0.9,
+              "y": -0.045
+            },
+            {
+              "at": 1,
+              "opacity": 0.5,
+              "y": -0.092
+            }
+          ],
+          "idle": [
+            {
+              "type": "drift",
+              "amount": 0.049
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "file": "vessel-egg-waffle-letter.png",
+          "role": "pop",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.15,
+              "opacity": 0
+            },
+            {
+              "at": 0.66,
+              "opacity": 1,
+              "y": -0.221,
+              "scale": 1.065
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "y": -0.187
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "front",
+          "file": "vessel-egg-waffle-front.png",
+          "role": "static"
+        }
+      ],
+      "mouth": {
+        "x": 506,
+        "y": 479
+      },
+      "baseY": 898,
+      "sparkle": null,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:HK_Gai-Daan-Jai.jpg"
   }
 ]
