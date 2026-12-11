@@ -18395,5 +18395,163 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-tteokbokki.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-beijing-yogurt-jar.png",
+    "what": "Beijing yogurt jar — jar",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2. Give only the white porcelain yogurt jar, with the blue stripe and exact same registered body and base, but remove paper cap and all twine. Draw a white ceramic mouth completely open, its rim just below the old paper top, with thick white yogurt visible in the oval opening and one small rolled blank cream paper letter tucked within (a slim red tie). Keep body position and scale unchanged, white ceramic and one ink-blue band only. Truly transparent outside, no cap, no other decorations, no cast shadow.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-beijing-yogurt-jar.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-beijing-yogurt-paper-cap.png",
+    "what": "Beijing yogurt jar — paper-cap",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Precisely edit attachment 2. Remove ONLY the brown twine band, knot and dangling twine tips. The blank cream fluted-paper cover stays on the jar, including all its lower paper folds and its gold-cream color. Repair the tiny removed line by seamlessly continuing the original paper folds. Keep the shape, size, placement, navy band, texture and ceramic outline precisely identical. Keep single transparent PNG square, no other changes, no cast shadow.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-beijing-yogurt-paper-cap.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-beijing-yogurt-tied-paper.png",
+    "what": "Beijing yogurt jar — tied-paper",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one historical old-Beijing yogurt return jar. Attachment 2 is a photo for general ceramic silhouette and the traditional paper-over-mouth wrap only; use our own proportions and draw no graphic marks, straw, brand details or printed paper. Make it squat and widest low in the belly, paper white warm ceramic with one matte ink-blue band neatly painted around the lower third. Form a shallow cap from blank cream paper neatly folded around the small round neck. A visible thin tea-brown twine is tied around the neck just under its paper lip, with a tiny neat twist and two short ends on the front-right. Paper cap and twine must read as discrete pieces. Thin plum contour and restrained highlights like the style sheet, true alpha, no cast shadow, no character face, no writing.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-beijing-yogurt-tied-paper.webp",
+    "postprocess": "Original tied registration. Fades into matching paper with the twine removed before the paper cap lifts."
+  },
+  {
+    "path": "design/art/vessels/vessel-beijing-yogurt.png",
+    "what": "Beijing yogurt jar closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one historical old-Beijing yogurt return jar. Attachment 2 is a photo for general ceramic silhouette and the traditional paper-over-mouth wrap only; use our own proportions and draw no graphic marks, straw, brand details or printed paper. Make it squat and widest low in the belly, paper white warm ceramic with one matte ink-blue band neatly painted around the lower third. Form a shallow cap from blank cream paper neatly folded around the small round neck. A visible thin tea-brown twine is tied around the neck just under its paper lip, with a tiny neat twist and two short ends on the front-right. Paper cap and twine must read as discrete pieces. Thin plum contour and restrained highlights like the style sheet, true alpha, no cast shadow, no character face, no writing.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-beijing-yogurt.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "beijing-yogurt",
+      "opening": "C",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "bob",
+          "amount": 0.029
+        }
+      ],
+      "layers": [
+        {
+          "name": "jar",
+          "file": "vessel-beijing-yogurt-jar.png",
+          "role": "static",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.17,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "name": "paper-cap",
+          "file": "vessel-beijing-yogurt-paper-cap.png",
+          "role": "lift",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.17,
+              "opacity": 1,
+              "y": 0
+            },
+            {
+              "at": 0.65,
+              "opacity": 1,
+              "y": -0.104,
+              "rotate": -5
+            },
+            {
+              "at": 1,
+              "opacity": 0,
+              "y": -0.115,
+              "rotate": -7
+            }
+          ],
+          "pivot": {
+            "x": 510,
+            "y": 367
+          }
+        },
+        {
+          "name": "tied-paper",
+          "file": "vessel-beijing-yogurt-tied-paper.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.18,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 521,
+        "y": 303
+      },
+      "baseY": 897,
+      "sparkle": null,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://pbs.twimg.com/media/F3G417YXkAAIGZ3.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-beijing-yogurt.png",
+    "what": "Beijing yogurt jar idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw exactly one idle sticker of the old-Beijing yogurt jar in attachment 2. Same squat white ceramic shape, single blue lower band, plain cream cap with tidy folds, and tied brown twine with short tips. Simplify ribbing and hatching. Place two navy dot eyes and crisp white eye highlights, small curved smile and wax-red blush on the blank white belly above the blue band, matching attachment 3. About 80% of square, transparent and no rim, shadow, glow, sparkles, characters, logo or type.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-beijing-yogurt.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
