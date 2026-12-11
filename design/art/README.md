@@ -998,3 +998,11 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
 | [Jeepney / 吉普尼](vessels/vessel-jeepney.png) | Manila | The blue roof and side-window frame lift together. The cabin bench is exposed with the letter on it. The closed jeepney bobs gently. [Motion](_checks/jeepney-motion.png) · [Stack](_checks/jeepney-stack.png) · [40 and 120 px](_checks/jeepney-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
+
+## N5 paired stickers
+
+[Issue #307](https://github.com/royai202600-cyber/time-capsule/issues/307). [Vessel and sticker review](_checks/stickers-n5-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Jeepney / 吉普尼](stickers/sticker-jeepney.png) | [jeepney](vessels/vessel-jeepney.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
