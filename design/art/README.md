@@ -1021,3 +1021,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Phở / 越南河粉](stickers/sticker-pho.png) | [pho](vessels/vessel-pho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg) |
 | [Flower bicycle / 賣花單車](stickers/sticker-flower-bicycle.png) | [flower-bicycle](vessels/vessel-flower-bicycle.png) | [Reference photograph](https://images.pexels.com/photos/29827313/pexels-photo-29827313.jpeg?w=650) |
 | [Dragon fruit / 火龍果](stickers/sticker-dragon-fruit.png) | [dragon-fruit](vessels/vessel-dragon-fruit.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hylocereus_undatus_red_pitahaya.jpg) |
+| [Scooter / 機車](stickers/sticker-scooter.png) | [scooter](vessels/vessel-scooter.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Saigon_street_Scooters.jpg) |

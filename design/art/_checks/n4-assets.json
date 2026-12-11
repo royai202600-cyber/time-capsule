@@ -1,6 +1,6 @@
 {
-  "count": 52,
-  "passed": 52,
+  "count": 53,
+  "passed": 53,
   "failed": [],
   "assets": [
     {
@@ -138,6 +138,25 @@
     },
     {
       "path": "stickers/sticker-pho.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-scooter.png",
       "size": [
         1024,
         1024
