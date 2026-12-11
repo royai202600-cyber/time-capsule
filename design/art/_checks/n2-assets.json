@@ -1,6 +1,6 @@
 {
-  "count": 21,
-  "passed": 21,
+  "count": 22,
+  "passed": 22,
   "failed": [],
   "assets": [
     {
@@ -43,6 +43,25 @@
     },
     {
       "path": "stickers/sticker-teh-tarik.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-wau-kite.png",
       "size": [
         1024,
         1024

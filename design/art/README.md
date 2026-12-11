@@ -1013,3 +1013,4 @@ The Kuala Lumpur pair uses `sticker-nasi-lemak-kl`. The Singapore sticker alread
 | [Nasi lemak / 椰漿飯](stickers/sticker-nasi-lemak-kl.png) | [nasi-lemak](vessels/vessel-nasi-lemak.png) | [Reference photograph](https://www.singaporeanmalaysianrecipes.com/wp-content/uploads/2023/01/nasi-lemak-bungkus.jpg) |
 | [Teh tarik / 拉茶](stickers/sticker-teh-tarik.png) | [teh-tarik](vessels/vessel-teh-tarik.png) | [Reference photograph](https://3.bp.blogspot.com/_0tYK7bD0xV0/SwTaNiz235I/AAAAAAAAAGI/BAVGkIRNrL8/s1600/IMG_5020.JPG) |
 | [Pewter jar / 錫鑞罐](stickers/sticker-pewter-jar.png) | [pewter-jar](vessels/vessel-pewter-jar.png) | [Reference photograph](https://www.gongboocha.com/data/editor/2004/38532cdde86977a02d13e866f5d8794e_1588041394.1808.jpg) |
+| [Wau kite / 月亮風箏](stickers/sticker-wau-kite.png) | [wau-kite](vessels/vessel-wau-kite.png) | [Reference photograph](https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg) |
