@@ -807,3 +807,21 @@ Roy approved question and price on 2026-11-18, then approved the revised arrive 
 All three frames come from one faceted source with one alpha mask. On the master canvas, the transparent circular window is centered at (506, 399) with radius 237 px. The tip anchor is (506, 955). The same values are in each manifest entry. The frames have a light rim. The app supplies the done tick and order number.
 
 [Pin review at 46 px and 138 px](_checks/quest-types-review.png) · [Asset audit](_checks/quest-types-assets.json) · [Contact sheet](_checks/contact-sheet.png). Roy approved the full set in PR #153 at `e91fb44`, including the final cracked bottle catch picture.
+
+## Figure 01 walk and Letter Keeper sprite test
+
+[Offline preview](_checks/sprites/preview.html) · [Walk A contact sheet](_checks/sprites/walk-a-contact.png) · [Walk A GIF](_checks/sprites/walk-a.gif) · [Walk B contact sheet](_checks/sprites/walk-b-contact.png) · [Walk B GIF](_checks/sprites/walk-b.gif) · [Keeper contact sheet](_checks/sprites/keeper-contact.png)
+
+| Files | Contents |
+|---|---|
+| `sprites/walk/figure-01-walk-{a,b}-{1..4}.png` | Two four-frame Figure 01 walks. A came from one 1536×1024 generation, and B used one grey mannequin guide per frame. |
+| `sprites/walk/_raw/figure-01-walk-a-strip.png` and `figure-01-walk-b-guide-{1..4}.png` in the same folder | Original generated strip and the four scripted guides. |
+| `sprites/keeper/keeper-talk-1.png`, `keeper-yay-2.png`, `keeper-oops-2.png` in the same folder | Three gesture and expression keys for the Letter Keeper. |
+| [Walk metadata](sprites/walk/figure-01-walk.json) and [Keeper metadata](sprites/keeper/keeper.json) | The walk's `variants` give the two independent playback sequences within the frame inventory. Both loop at 10 fps. The Keeper keys share the anchor and have no timing yet. |
+| `public/art/sprites/walk/figure-01-walk-{a,b}-{1..4}.webp` and `public/art/sprites/keeper/keeper-{talk-1,yay-2,oops-2}.webp` | Individual 512×512 exports. |
+| `public/art/sprites/walk/figure-01-walk-{a,b}.webp` | Horizontal strips with four 256×256 cells each. |
+| [Alpha and size](_checks/sprites/assets.json), [Geometry](_checks/sprites/geometry.json), [Palette](_checks/sprites/palette.json) | Transparent corners, measured size and shoe line, and hair, top and trouser samples against the approved masters. |
+
+Walk A held the bob, face and outline steadier across the four poses. Its two passing keys read as planting the same leg. The guides in B produced a clearer alternation. B1 lightened the bob and trousers slightly, and B3 turned the upper body farther toward profile. The Keeper's three gestures read beside the speech bubble at 58×80 px. The Oops hair sample is darker and the Yay jacket is darker in the sampled fold.
+
+All frame masters are 1024×1024. The torso anchor is x=512 and shoe contact is y=900, with the Keeper's Yay soles intentionally at y=880. The passing silhouettes rise 14 px. The exact built-in `gpt-image-2` prompts and source links are in [the manifest](manifest.json). The guide and frame [scripts](scripts/) document the normalization and check generation. This trial awaits Roy's approval.

@@ -521,7 +521,30 @@ def append_vessels(batch_path: Path) -> None:
     print(f"Registered {len(added)} new vessel masters")
 
 
+def append_sprites(batch_path: Path) -> None:
+    """Append the sprite trial inventory without rebuilding existing entries."""
+    manifest_path = ROOT / "manifest.json"
+    raw = manifest_path.read_text()
+    known = {entry["path"] for entry in json.loads(raw)}
+    inventory = json.loads(batch_path.read_text())
+    repo = ROOT.parents[1]
+    prefixes = ("design/art/sprites/", "public/art/sprites/", "design/art/_checks/sprites/")
+    for entry in inventory:
+        path = entry["path"]
+        if (not path.startswith(prefixes) or ".." in Path(path).parts
+                or path in known or not (repo / path).is_file()):
+            raise ValueError(f"Invalid, missing, or already registered sprite asset: {path}")
+        known.add(path)
+    if inventory:
+        snippet = json.dumps(inventory, ensure_ascii=False, indent=2)[2:-2]
+        manifest_path.write_text(raw[:raw.rfind("]")].rstrip() + ",\n" + snippet + "\n]\n")
+    print(f"Registered {len(inventory)} sprite test assets")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--append-sprites":
+        append_sprites(Path(sys.argv[2]))
+        raise SystemExit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "--append-vessels":
         append_vessels(Path(sys.argv[2]))
         raise SystemExit(0)

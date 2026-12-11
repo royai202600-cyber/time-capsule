@@ -1,0 +1,14 @@
+{
+  "frames": [
+    "keeper-talk-1.png",
+    "keeper-yay-2.png",
+    "keeper-oops-2.png"
+  ],
+  "loop": false,
+  "canvas": 1024,
+  "feet": [
+    512,
+    900
+  ],
+  "facing": "right"
+}
