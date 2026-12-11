@@ -17653,5 +17653,20 @@
     "vessel_reference": "design/art/vessels/vessel-lucky-cat.png",
     "photo_reference": "https://commons.wikimedia.org/wiki/File:Maneki_neko_close-up.jpg",
     "web_export": "public/art/stickers/sticker-lucky-cat.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-arcade.png",
+    "what": "Arcade cabinet idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Tokyo arcade cabinet. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Colour fidelity is critical. The large monitor stays DEEP NAVY #16263F across the whole screen, with only two or three quiet blue and plum reflections. Do not lighten the screen or put a face on it. Put the full sticker face centered INSIDE THE LOWER CREAM cabinet access door instead, using the broad pale section as its face. Preserve the blue marquee outlined in brass, red-plum frame, cream side panel, closed cream access hatch flush with the bottom facade, and its simple brass controls. Original unbranded cabinet, no game graphics, score, marks, letters, extra face or numbers. Keep a bold light face on the cream lower door that reads at 56 px. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-arcade.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg",
+    "web_export": "public/art/stickers/sticker-arcade.webp"
   }
 ]
