@@ -815,3 +815,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | Sticker | Approved vessel | Photo reference |
 |---|---|---|
 | [Tanghulu](stickers/sticker-tanghulu.png) | [tanghulu](vessels/vessel-tanghulu.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG) |
+| [Peking Opera mask](stickers/sticker-opera-mask.png) | [opera-mask](vessels/vessel-opera-mask.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg) |
