@@ -990,3 +990,11 @@ All three frames come from one faceted source with one alpha mask. On the master
 The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
 The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
+
+## V3 Treasures and journeys vessels
+
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309).
+
+| Vessel | City | Motion review | Photo reference |
+|---|---|---|---|
+| [Gat hat / 笠子帽](vessels/vessel-gat.png) | Seoul | The fine navy mesh hat lifts from the walnut display stand. Its dark brim catches one soft gleam and the letter rests on the uncovered wood. [Motion](_checks/gat-motion.png) · [Stack](_checks/gat-stack.png) · [40 and 120 px](_checks/gat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
