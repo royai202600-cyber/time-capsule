@@ -16,7 +16,7 @@ Map Builder R6 — live in owner build `4692e45`, migration `20261204012506`, pr
 
 Hunt editor and Beijing card — [#266](https://github.com/royai202600-cyber/time-capsule/pull/266) and [#264](https://github.com/royai202600-cyber/time-capsule/pull/264) shipped together in `b941c5e`. The editor waits for a future end before autosaving an unlocked hunt and Beijing shows its three Known-for vessels. Both passed at 375 px in Traditional Chinese and English. The disposable account and hunts were removed, with zero rows across 145 reference checks.
 
-Today’s Hunt pin spacing — migration `20261211030438` is held for Roy. Hosted rollback rebooked Seoul on December 11, 12 and 14 and Singapore on December 17. Each change has Activity Undo. The forecast passed all 364 city-days through January 31, and local signed-in API checks passed in all seven cities.
+Today’s Hunt pin spacing — Roy approved releasing #296 and migration `20261211030438`. Hosted rollback rebooked Seoul on December 11, 12 and 14 and Singapore on December 17. Each change has Activity Undo. The forecast passed all 364 city-days through January 31, and local signed-in API checks passed in all seven cities.
 
 Today’s Hunt booking — Tokyo, Seoul and Beijing have 14 booked dates each through December 18. The installed scheduler can book all 44 additional dates through January 31 as the dates are requested. Hosted rollback verified complete days, published pools and the reuse rule for all seven cities. [City review](review/map-builder-r4-three-cities.md)
 
