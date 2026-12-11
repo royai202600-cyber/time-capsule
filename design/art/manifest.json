@@ -18236,5 +18236,164 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-gimbap.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-tteokbokki-back.png",
+    "what": "Tteokbokki — back",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw a street serving of Seoul tteokbokki in a small plain cream paper cup, upright front three-quarter view that clearly shows the open rim and the food rising above it. The vessel's top is naturally closed by the food: several substantial white Korean cylindrical rice cakes with rounded tips, some points of rice white visible through a muted glossy wax-red coating, one folded tan fish-cake slice, and one short wooden pick leaning toward the far right. Use the second image only for the real rice-cake shape, wax-red sauce and fish cake. Make the top visibly food-heavy and slightly wider than the tapered paper cup. Thin plum line, lightly textured, very restrained highlights. Cup is plain folded paper with no sleeve, brand, print, face, lettering, shadow, steam or garnish. Transparent background. Approved rice white, tea brown and wax red.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-tteokbokki-back.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-tteokbokki-steam.png",
+    "what": "Tteokbokki — steam",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, keeping ONLY one tiny loose cluster of two soft translucent pale-glass-blue curling steam wisps rising over the rice cakes. Remove the cup, rice cakes and pick entirely. The two wisps are broad faint forms, broken at the top in the air, no hard contour, no solid smoke, no lettering, transparent outside. The isolated steam is a separate movement layer, fades out at its corners and base.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-tteokbokki-steam.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-tteokbokki-letter.png",
+    "what": "Tteokbokki — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT attachment 2 of the taiyaki vessel. Remove the pastry entirely and keep ONLY the one small diagonally rolled cream paper letter with a slim wax-red tie which would be revealed inside that taiyaki, sitting horizontally across the wider middle of the fish where the filling would be. Use the restrained textured plum linework of the bottle scroll in attachment 1. Blank paper and no writing. One isolated letter on truly transparent square canvas, no shadow or other elements.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-tteokbokki-letter.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-tteokbokki-front.png",
+    "what": "Tteokbokki — front",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw a street serving of Seoul tteokbokki in a small plain cream paper cup, upright front three-quarter view that clearly shows the open rim and the food rising above it. The vessel's top is naturally closed by the food: several substantial white Korean cylindrical rice cakes with rounded tips, some points of rice white visible through a muted glossy wax-red coating, one folded tan fish-cake slice, and one short wooden pick leaning toward the far right. Use the second image only for the real rice-cake shape, wax-red sauce and fish cake. Make the top visibly food-heavy and slightly wider than the tapered paper cup. Thin plum line, lightly textured, very restrained highlights. Cup is plain folded paper with no sleeve, brand, print, face, lettering, shadow, steam or garnish. Transparent background. Approved rice white, tea brown and wax red.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-tteokbokki-front.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-tteokbokki.png",
+    "what": "Tteokbokki closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw a street serving of Seoul tteokbokki in a small plain cream paper cup, upright front three-quarter view that clearly shows the open rim and the food rising above it. The vessel's top is naturally closed by the food: several substantial white Korean cylindrical rice cakes with rounded tips, some points of rice white visible through a muted glossy wax-red coating, one folded tan fish-cake slice, and one short wooden pick leaning toward the far right. Use the second image only for the real rice-cake shape, wax-red sauce and fish cake. Make the top visibly food-heavy and slightly wider than the tapered paper cup. Thin plum line, lightly textured, very restrained highlights. Cup is plain folded paper with no sleeve, brand, print, face, lettering, shadow, steam or garnish. Transparent background. Approved rice white, tea brown and wax red.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-tteokbokki.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "tteokbokki",
+      "opening": "K",
+      "idleMs": 4000,
+      "idle": [],
+      "layers": [
+        {
+          "name": "back",
+          "file": "vessel-tteokbokki-back.png",
+          "role": "static"
+        },
+        {
+          "name": "steam",
+          "file": "vessel-tteokbokki-steam.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.5,
+              "opacity": 0.8,
+              "y": -0.037
+            },
+            {
+              "at": 1,
+              "opacity": 0.45,
+              "y": -0.091
+            }
+          ],
+          "idle": [
+            {
+              "type": "drift",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "file": "vessel-tteokbokki-letter.png",
+          "role": "pop",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.12,
+              "opacity": 0
+            },
+            {
+              "at": 0.7,
+              "opacity": 1,
+              "y": -0.168,
+              "scale": 1.06
+            },
+            {
+              "at": 1,
+              "opacity": 1,
+              "y": -0.142
+            }
+          ]
+        },
+        {
+          "name": "front",
+          "file": "vessel-tteokbokki-front.png",
+          "role": "static"
+        }
+      ],
+      "mouth": {
+        "x": 480,
+        "y": 353
+      },
+      "baseY": 898,
+      "sparkle": null,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Korean_snack-Tteokbokki-02.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-tteokbokki.png",
+    "what": "Tteokbokki idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw ONE idle sticker of the Seoul tteokbokki cup in attachment 2. One plain short cream paper cup filled with plump pale rice-cake cylinders coated in muted wax-red #A3364F sauce, one golden folded fish cake and one short broad wooden pick at right. Simplify the food close to attachment 2, dark navy outlines. On the front of the cup draw the two navy dot eyes with clear white highlights, small curved smile and soft wax-red blush from attachment 3. At 56 px the food must dominate and the face must read. Use true alpha outside the shape. No rim, glow, steam, shadow, letters, branding or sparkles. About 80% of square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-tteokbokki.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
