@@ -4,6 +4,8 @@ December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/t
 
 # Task board
 
+N1 Thailand art — [issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303), [draft PR #316](https://github.com/royai202600-cyber/time-capsule/pull/316). Twelve new vessels and their idle stickers are drawn and visually reviewed. All closed and idle-start stacks match the assembled art. Roy reviews the whole art batch.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.

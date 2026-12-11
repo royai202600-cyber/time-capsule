@@ -810,7 +810,7 @@ All three frames come from one faceted source with one alpha mask. On the master
 
 ## N1 Thailand vessels
 
-[Issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303). This batch adds art for Bangkok and Chiang Mai.
+[Issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303). This batch adds art for Bangkok and Chiang Mai. [Paired contact sheet](_checks/stickers-n1-contact.webp) · [40 and 120 px vessel comparisons](_checks/n1-silhouettes.webp).
 
 | Vessel | City | Opening and idle | Reference photo |
 |---|---|---|---|
@@ -826,6 +826,8 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Painted paper parasol / 手繪紙傘](vessels/vessel-bo-sang-umbrella.png) | Chiang Mai | The scroll slides out to the left from under the open paper canopy. The canopy spins around its hub in idle. [Motion](_checks/bo-sang-umbrella-motion.png) · [Stack](_checks/bo-sang-umbrella-stack.png) · [40 and 120 px](_checks/bo-sang-umbrella-at-120px.png) | [Reference photograph](https://images.ufostravel.com/thailand/chiangmai/guideline/chiang%20mai/record_262666/image_3.jpg) |
 | [Songthaew / 雙條車](vessels/vessel-songthaew.png) | Chiang Mai | The red passenger canopy lifts to reveal the letter on the blue bench. The pickup bobs in idle. [Motion](_checks/songthaew-motion.png) · [Stack](_checks/songthaew-stack.png) · [40 and 120 px](_checks/songthaew-at-120px.png) | [Reference photograph](https://image.bangkokbiznews.com/uploads/images/contents/w1024/2024/02/AnJ2d9MbanI4AxPL0Zjv.webp?x-image-process=style%2Flg-webp) |
 | [Silver bowl / 銀器缽](vessels/vessel-silver-bowl.png) | Chiang Mai | The flower-topped silver lid lifts, exposing the letter in the vessel. The idle sparkle catches the embossed metal. [Motion](_checks/silver-bowl-motion.png) · [Stack](_checks/silver-bowl-stack.png) · [40 and 120 px](_checks/silver-bowl-at-120px.png) | [Reference photograph](https://static.wixstatic.com/media/2afda8_a99bcdce35844ec98f8efe7190e79c7b~mv2.jpg) |
+
+The market boat silhouette was also compared with a [Singapore River bumboat photograph](https://a.cdn-hotels.com/gdcs/production16/d498/ba3348b9-492f-4559-8d0e-99134c495b30.jpg) and a [Hong Kong junk photograph](https://www.magiclub.com/magiclub/visuals/header-chine.jpg). The comparison uses photos because those two vessel masters are absent from the branch base. The market boat has an uncovered fruit cargo and an empty woven hat.
 
 ## N1 paired stickers
 
