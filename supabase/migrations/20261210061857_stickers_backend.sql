@@ -40,59 +40,61 @@ create table private.sticker_catalogue (
   colour private.sticker_colour not null,
   kind text not null check (kind in ('thing', 'phrase')),
   series integer not null references private.sticker_packs,
-  primary key (city_id, vessel_id)
+  position smallint not null check (position > 0),
+  primary key (city_id, vessel_id),
+  unique (city_id, position)
 );
 
 -- The two approved series only. Reserve artwork has no catalogue row.
-insert into private.sticker_catalogue (city_id, vessel_id, colour, series, kind) values
-  ('taipei', 'beef-noodles', 'grey', 1, 'thing'),
-  ('taipei', 'soup-dumplings', 'grey', 1, 'thing'),
-  ('taipei', 'pineapple-cake', 'grey', 1, 'thing'),
-  ('taipei', 'lu-rou-fan', 'grey', 2, 'thing'),
-  ('taipei', 'phrase-zan', 'grey', 2, 'phrase'),
-  ('taipei', 'phrase-to-sia', 'grey', 2, 'phrase'),
-  ('taipei', 'bubble-tea', 'blue', 1, 'thing'),
-  ('taipei', 'mango-ice', 'blue', 2, 'thing'),
-  ('taipei', 'phrase-tsiah-pa-bue', 'blue', 2, 'phrase'),
-  ('taipei', 'sky-lantern', 'yellow', 1, 'thing'),
-  ('taipei', 'phrase-koo-tsui', 'yellow', 2, 'phrase'),
-  ('taipei', 'taipei-101', 'orange', 1, 'thing'),
-  ('hongkong', 'egg-waffle', 'grey', 1, 'thing'),
-  ('hongkong', 'milk-tea', 'grey', 1, 'thing'),
-  ('hongkong', 'har-gow', 'grey', 1, 'thing'),
-  ('hongkong', 'fish-balls', 'grey', 2, 'thing'),
-  ('hongkong', 'phrase-add-oil', 'grey', 2, 'phrase'),
-  ('hongkong', 'phrase-m-goi', 'grey', 2, 'phrase'),
-  ('hongkong', 'bolo-bun', 'blue', 1, 'thing'),
-  ('hongkong', 'minibus', 'blue', 2, 'thing'),
-  ('hongkong', 'phrase-do-ze', 'blue', 2, 'phrase'),
-  ('hongkong', 'harbour-ferry', 'yellow', 1, 'thing'),
-  ('hongkong', 'phrase-yum-cha', 'yellow', 2, 'phrase'),
-  ('hongkong', 'tram', 'orange', 1, 'thing'),
-  ('macau', 'almond-cookie', 'grey', 1, 'thing'),
-  ('macau', 'pork-chop-bun', 'grey', 1, 'thing'),
-  ('macau', 'rooster', 'grey', 1, 'thing'),
-  ('macau', 'serradura', 'grey', 2, 'thing'),
-  ('macau', 'phrase-obrigado', 'grey', 2, 'phrase'),
-  ('macau', 'phrase-zou-san', 'grey', 2, 'phrase'),
-  ('macau', 'egg-tart', 'blue', 1, 'thing'),
-  ('macau', 'azulejo', 'blue', 2, 'thing'),
-  ('macau', 'phrase-hou-zeng', 'blue', 2, 'phrase'),
-  ('macau', 'pedicab', 'yellow', 1, 'thing'),
-  ('macau', 'phrase-saudade', 'yellow', 2, 'phrase'),
-  ('macau', 'st-pauls', 'orange', 1, 'thing'),
-  ('singapore', 'kaya-toast', 'grey', 1, 'thing'),
-  ('singapore', 'ice-kacang', 'grey', 1, 'thing'),
-  ('singapore', 'chilli-crab', 'grey', 1, 'thing'),
-  ('singapore', 'chicken-rice', 'grey', 2, 'thing'),
-  ('singapore', 'phrase-can-lah', 'grey', 2, 'phrase'),
-  ('singapore', 'phrase-shiok', 'grey', 2, 'phrase'),
-  ('singapore', 'durian', 'blue', 1, 'thing'),
-  ('singapore', 'kopi', 'blue', 2, 'thing'),
-  ('singapore', 'phrase-terima-kasih', 'blue', 2, 'phrase'),
-  ('singapore', 'orchid', 'yellow', 1, 'thing'),
-  ('singapore', 'phrase-chope', 'yellow', 2, 'phrase'),
-  ('singapore', 'merlion', 'orange', 1, 'thing');
+insert into private.sticker_catalogue (city_id, vessel_id, colour, series, kind, position) values
+  ('taipei', 'beef-noodles', 'grey', 1, 'thing', 1),
+  ('taipei', 'soup-dumplings', 'grey', 1, 'thing', 2),
+  ('taipei', 'pineapple-cake', 'grey', 1, 'thing', 3),
+  ('taipei', 'lu-rou-fan', 'grey', 2, 'thing', 4),
+  ('taipei', 'phrase-zan', 'grey', 2, 'phrase', 5),
+  ('taipei', 'phrase-to-sia', 'grey', 2, 'phrase', 6),
+  ('taipei', 'bubble-tea', 'blue', 1, 'thing', 7),
+  ('taipei', 'mango-ice', 'blue', 2, 'thing', 8),
+  ('taipei', 'phrase-tsiah-pa-bue', 'blue', 2, 'phrase', 9),
+  ('taipei', 'sky-lantern', 'yellow', 1, 'thing', 10),
+  ('taipei', 'phrase-koo-tsui', 'yellow', 2, 'phrase', 11),
+  ('taipei', 'taipei-101', 'orange', 1, 'thing', 12),
+  ('hongkong', 'egg-waffle', 'grey', 1, 'thing', 1),
+  ('hongkong', 'milk-tea', 'grey', 1, 'thing', 2),
+  ('hongkong', 'har-gow', 'grey', 1, 'thing', 3),
+  ('hongkong', 'fish-balls', 'grey', 2, 'thing', 4),
+  ('hongkong', 'phrase-add-oil', 'grey', 2, 'phrase', 5),
+  ('hongkong', 'phrase-m-goi', 'grey', 2, 'phrase', 6),
+  ('hongkong', 'bolo-bun', 'blue', 1, 'thing', 7),
+  ('hongkong', 'minibus', 'blue', 2, 'thing', 8),
+  ('hongkong', 'phrase-do-ze', 'blue', 2, 'phrase', 9),
+  ('hongkong', 'harbour-ferry', 'yellow', 1, 'thing', 10),
+  ('hongkong', 'phrase-yum-cha', 'yellow', 2, 'phrase', 11),
+  ('hongkong', 'tram', 'orange', 1, 'thing', 12),
+  ('macau', 'almond-cookie', 'grey', 1, 'thing', 1),
+  ('macau', 'pork-chop-bun', 'grey', 1, 'thing', 2),
+  ('macau', 'rooster', 'grey', 1, 'thing', 3),
+  ('macau', 'serradura', 'grey', 2, 'thing', 4),
+  ('macau', 'phrase-obrigado', 'grey', 2, 'phrase', 5),
+  ('macau', 'phrase-zou-san', 'grey', 2, 'phrase', 6),
+  ('macau', 'egg-tart', 'blue', 1, 'thing', 7),
+  ('macau', 'azulejo', 'blue', 2, 'thing', 8),
+  ('macau', 'phrase-hou-zeng', 'blue', 2, 'phrase', 9),
+  ('macau', 'pedicab', 'yellow', 1, 'thing', 10),
+  ('macau', 'phrase-saudade', 'yellow', 2, 'phrase', 11),
+  ('macau', 'st-pauls', 'orange', 1, 'thing', 12),
+  ('singapore', 'kaya-toast', 'grey', 1, 'thing', 1),
+  ('singapore', 'ice-kacang', 'grey', 1, 'thing', 2),
+  ('singapore', 'chilli-crab', 'grey', 1, 'thing', 3),
+  ('singapore', 'chicken-rice', 'grey', 2, 'thing', 4),
+  ('singapore', 'phrase-can-lah', 'grey', 2, 'phrase', 5),
+  ('singapore', 'phrase-shiok', 'grey', 2, 'phrase', 6),
+  ('singapore', 'durian', 'blue', 1, 'thing', 7),
+  ('singapore', 'kopi', 'blue', 2, 'thing', 8),
+  ('singapore', 'phrase-terima-kasih', 'blue', 2, 'phrase', 9),
+  ('singapore', 'orchid', 'yellow', 1, 'thing', 10),
+  ('singapore', 'phrase-chope', 'yellow', 2, 'phrase', 11),
+  ('singapore', 'merlion', 'orange', 1, 'thing', 12);
 
 create table private.sticker_wallets (
   user_id uuid primary key references public.profiles(id) on delete cascade,
@@ -232,7 +234,7 @@ begin
       from (
         select city_id, jsonb_agg(jsonb_build_object(
           'vessel_id', vessel_id, 'art_key', art_key, 'colour', colour, 'kind', kind, 'series', series
-        ) order by colour, series, vessel_id) as stickers
+        ) order by position) as stickers
         from private.sticker_catalogue
         group by city_id
       ) c
@@ -262,7 +264,8 @@ begin
     'gold_coins', coalesce((select gold_coins from private.sticker_wallets where user_id = actor), 0),
     'owned', coalesce((
       select jsonb_agg((to_jsonb(s) - 'user_id') || jsonb_build_object(
-        'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind, 'series', c.series) order by s.city_id, s.vessel_id)
+        'art_key', c.art_key, 'colour', c.colour, 'kind', c.kind, 'series', c.series)
+        order by array_position(array['taipei', 'hongkong', 'macau', 'singapore'], s.city_id), c.position)
       from private.owned_stickers s join private.sticker_catalogue c using (city_id, vessel_id)
       where s.user_id = actor
     ), '[]'::jsonb)
