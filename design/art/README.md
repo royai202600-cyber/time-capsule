@@ -998,6 +998,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
 | [Onggi kimchi jar / 泡菜甕](vessels/vessel-onggi.png) | Seoul | The shallow clay lid lifts from the mouth to show a letter resting in the crock. A small sparkle marks the glazed shoulder. [Motion](_checks/onggi-motion.png) · [Stack](_checks/onggi-stack.png) · [40 and 120 px](_checks/onggi-at-120px.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
+| [Lucky pouch / 福袋](vessels/vessel-bokjumeoni.png) | Seoul | The blue drawstring and brass knot fade. The silk mouth relaxes and the sealed letter rises above it. The tied pouch sways gently. [Motion](_checks/bokjumeoni-motion.png) · [Stack](_checks/bokjumeoni-stack.png) · [40 and 120 px](_checks/bokjumeoni-at-120px.png) | [Reference photograph](https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279) |
 
 ## V2 paired stickers
 
