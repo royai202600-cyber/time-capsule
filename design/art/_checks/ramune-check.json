@@ -25,9 +25,9 @@
       ],
       "center_alpha": 96,
       "visible_bbox_alpha_gt_20": [
-        368,
+        327,
         153,
-        658,
+        698,
         899
       ]
     },
@@ -45,9 +45,9 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        475,
+        464,
         279,
-        566,
+        582,
         356
       ]
     },
@@ -65,9 +65,9 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        437,
+        415,
         625,
-        582,
+        602,
         731
       ]
     },
@@ -85,9 +85,9 @@
       ],
       "center_alpha": 96,
       "visible_bbox_alpha_gt_20": [
-        368,
+        327,
         199,
-        658,
+        698,
         899
       ]
     },
@@ -105,9 +105,9 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        439,
+        419,
         153,
-        599,
+        624,
         223
       ]
     },
@@ -125,9 +125,9 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        496,
+        491,
         200,
-        541,
+        550,
         311
       ]
     }

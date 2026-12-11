@@ -4,6 +4,8 @@ December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/t
 
 # Task board
 
+V1 street food art — [#301](https://github.com/royai202600-cyber/time-capsule/issues/301) has 11 animated vessel designs, eight new idle stickers and three existing sticker pairings in draft [#312](https://github.com/royai202600-cyber/time-capsule/pull/312). Seoul’s second common is tteokbokki. Roy reviews the full art batch before a separate app registration and catalogue task.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.
