@@ -36,8 +36,10 @@ function ThrowLayer({ pose, index, part, motion }: { pose: ThrowPose; index: num
   return <Animated.Image source={pose[part]} resizeMode="contain" style={[styles.layer, style]} />;
 }
 
-export function DodgePlayer({ figure, width, height, motion, reduced }: {
+export function DodgePlayer({ figure, width, height, motion, reduced, runFrame = null }: {
   figure: FightRig; width: number; height: number; motion: SharedValue<FightFrame>; reduced: boolean;
+  /** Dungeon: which drawn run frame to show between stages, or null for the normal pose. */
+  runFrame?: number | null;
 }) {
   const size = width * RIG_WIDTH;
   const feet = size * RIG_FEET / RIG_CANVAS;
@@ -80,6 +82,10 @@ export function DodgePlayer({ figure, width, height, motion, reduced }: {
     <Animated.View style={[styles.figure, {
       width: size, height: size, top: height * GROUND - feet,
     }, player]}>
+      {/* All run frames stay mounted and decoded; only the current one shows (see ThrowLayer). */}
+      {figure.run?.map((frame, i) => <Image key={`r${i}`} source={frame} resizeMode="contain"
+        style={[styles.layer, { opacity: runFrame === i ? 1 : 0 }]} />)}
+      <View style={[StyleSheet.absoluteFill, { opacity: runFrame === null ? 1 : 0 }]}>
       <StandingLeg leg={figure.legLeft} direction={-1} size={size} motion={motion} reduced={reduced} whole={whole} />
       <StandingLeg leg={figure.legRight} direction={1} size={size} motion={motion} reduced={reduced} whole={whole} />
       <Animated.Image source={figure.legsJump} resizeMode="contain" style={[styles.layer, jumpLegs]} />
@@ -94,6 +100,7 @@ export function DodgePlayer({ figure, width, height, motion, reduced }: {
         <Image source={figure.body} resizeMode="contain" style={styles.layer} />
       </Animated.View>
       {figure.throw?.map((pose, index) => <ThrowLayer key={`u${index}`} pose={pose} index={index} part="upper" motion={motion} />)}
+      </View>
     </Animated.View>
   </View>;
 }

@@ -10,6 +10,8 @@ export type FightRig = {
   legLeft: Limb; legRight: Limb; legsJump: ImageSourcePropType; hand: HandGeometry;
   /** Cock, release, follow-through, recover (PR #189). A rig without them throws with the single raised arm. */
   throw?: readonly [ThrowPose, ThrowPose, ThrowPose, ThrowPose];
+  /** The drawn back-view run (PR #310): six frames on the same canvas and feet line, played at RUN_FPS. */
+  run?: readonly ImageSourcePropType[];
 };
 
 /**
@@ -32,6 +34,8 @@ export const RIG_CANVAS = 1024;
 export const RIG_FEET = 900;
 export const RIG_WIDTH = .46;
 export const RELEASE_ANGLE = -15;
+/** The run cycle's playback rate (design/art/sprites/run/fight-NN-run.json). */
+export const RUN_FPS = 18;
 
 const rigs: Record<string, FightRig> = {
   "01": {
@@ -155,6 +159,74 @@ const rigs: Record<string, FightRig> = {
     ],
   },
 };
+
+const runs: Record<string, readonly ImageSourcePropType[]> = {
+  "01": [
+    require("../../../../public/art/sprites/run/fight-01-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-01-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-01-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-01-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-01-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-01-run-6.webp"),
+  ],
+  "02": [
+    require("../../../../public/art/sprites/run/fight-02-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-02-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-02-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-02-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-02-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-02-run-6.webp"),
+  ],
+  "03": [
+    require("../../../../public/art/sprites/run/fight-03-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-03-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-03-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-03-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-03-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-03-run-6.webp"),
+  ],
+  "04": [
+    require("../../../../public/art/sprites/run/fight-04-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-04-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-04-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-04-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-04-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-04-run-6.webp"),
+  ],
+  "05": [
+    require("../../../../public/art/sprites/run/fight-05-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-05-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-05-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-05-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-05-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-05-run-6.webp"),
+  ],
+  "06": [
+    require("../../../../public/art/sprites/run/fight-06-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-06-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-06-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-06-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-06-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-06-run-6.webp"),
+  ],
+  "07": [
+    require("../../../../public/art/sprites/run/fight-07-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-07-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-07-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-07-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-07-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-07-run-6.webp"),
+  ],
+  "08": [
+    require("../../../../public/art/sprites/run/fight-08-run-1.webp"),
+    require("../../../../public/art/sprites/run/fight-08-run-2.webp"),
+    require("../../../../public/art/sprites/run/fight-08-run-3.webp"),
+    require("../../../../public/art/sprites/run/fight-08-run-4.webp"),
+    require("../../../../public/art/sprites/run/fight-08-run-5.webp"),
+    require("../../../../public/art/sprites/run/fight-08-run-6.webp"),
+  ],
+};
+for (const id of Object.keys(rigs)) rigs[id] = { ...rigs[id]!, run: runs[id] };
 
 export function fightRigFor(avatar: unknown): FightRig {
   const choice = avatar as { set?: string; id?: string } | null;
