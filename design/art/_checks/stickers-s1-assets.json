@@ -1,6 +1,6 @@
 {
-  "count": 8,
-  "passed": 8,
+  "count": 9,
+  "passed": 9,
   "failed": [],
   "assets": [
     {
@@ -100,6 +100,25 @@
     },
     {
       "path": "stickers/sticker-opera-mask.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-photo-strip.png",
       "size": [
         1024,
         1024

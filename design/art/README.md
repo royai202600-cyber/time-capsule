@@ -822,3 +822,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Maneki-neko figurine](stickers/sticker-lucky-cat.png) | [lucky-cat](vessels/vessel-lucky-cat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Maneki_neko_close-up.jpg) |
 | [Arcade cabinet](stickers/sticker-arcade.png) | [arcade](vessels/vessel-arcade.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg) |
 | [Red paper lantern](stickers/sticker-gate-lantern.png) | [gate-lantern](vessels/vessel-gate-lantern.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Chochin_izakaya_kyoto.jpg) |
+| [Photo strip sleeve](stickers/sticker-photo-strip.png) | [photo-strip](vessels/vessel-photo-strip.png) | [Reference photograph](https://www.ciee.org/sites/default/files/blog/2023-12/IMG_5637.jpg) |
