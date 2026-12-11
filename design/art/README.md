@@ -1015,3 +1015,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Edo cut glass / 江戶切子](stickers/sticker-kiriko.png) | [kiriko](vessels/vessel-kiriko.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG) |
 | [Street food cart / 屋台](stickers/sticker-yatai.png) | [yatai](vessels/vessel-yatai.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
 | [Formosan blue magpie / 台灣藍鵲](stickers/sticker-blue-magpie.png) | [blue-magpie](vessels/vessel-blue-magpie.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
+| [Red-sail junk / 紅帆船](stickers/sticker-junk-boat.png) | [junk-boat](vessels/vessel-junk-boat.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
