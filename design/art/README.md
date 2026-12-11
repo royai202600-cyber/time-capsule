@@ -1007,3 +1007,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Sticker | Vessel | Photo reference |
 |---|---|---|
 | [Onggi kimchi jar / 泡菜甕](stickers/sticker-onggi.png) | [onggi](vessels/vessel-onggi.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
+| [Lucky pouch / 福袋](stickers/sticker-bokjumeoni.png) | [bokjumeoni](vessels/vessel-bokjumeoni.png) | [Reference photograph](https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279) |
