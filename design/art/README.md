@@ -1010,7 +1010,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Nón lá / 斗笠](vessels/vessel-non-la.png) | Hanoi | The conical leaf hat lifts off its three-peg rest, leaving the letter on the plain wood. The closed hat rocks gently. [Motion](_checks/non-la-motion.png) · [Stack](_checks/non-la-stack.png) · [40 and 120 px](_checks/non-la-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_conical_hat_nonla.jpg) |
 | [Tube house / 筒屋](vessels/vessel-tube-house.png) | Hanoi | The red tile roof lifts from the narrow house, showing a letter in its attic. A soft glint passes over the closed roof. [Motion](_checks/tube-house-motion.png) · [Stack](_checks/tube-house-stack.png) · [40 and 120 px](_checks/tube-house-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hanoi_old_quarter_shophouse.jpg) |
 
-[Vietnam pair contact sheet](_checks/stickers-n4-contact.webp) · [40 px silhouette comparisons](_checks/n4-silhouette-comparison.png) · [Phin test beside approved pairs](_checks/n4-test-comparison.jpg). The comparison uses the [Hong Kong junk photograph](https://commons.wikimedia.org/wiki/File:Dukling_Dec_2007.JPG) and [Singapore bumboat photograph](https://commons.wikimedia.org/wiki/File:Bumboat_on_Singapore_River_2009.jpg).
+[Vietnam pair contact sheet](_checks/stickers-n4-contact.webp) · [40 px silhouette comparisons](_checks/n4-silhouette-comparison.png) · [Phin test beside approved pairs](_checks/n4-test-comparison.jpg).
 
 ## N4 paired stickers
 
