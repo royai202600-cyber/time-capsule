@@ -836,3 +836,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Red Bird sundial keepsake](stickers/sticker-red-bird.png) | [red-bird](vessels/vessel-red-bird.png) | [Reference photograph](https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg) |
 | [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
 | [Pocket watch](stickers/sticker-pocket-watch.png) | [pocket-watch](vessels/vessel-pocket-watch.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg) |
+| [Senado fountain keepsake](stickers/sticker-senado-fountain.png) | [senado-fountain](vessels/vessel-senado-fountain.png) | [Reference photograph](https://imagel.sekainavi.com/images/templates/HONGKONG/1001428/a7ce8264bcdf262f_S.jpg) |
