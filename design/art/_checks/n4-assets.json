@@ -1,8 +1,27 @@
 {
-  "count": 59,
-  "passed": 59,
+  "count": 60,
+  "passed": 60,
   "failed": [],
   "assets": [
+    {
+      "path": "stickers/sticker-banh-chung.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
     {
       "path": "stickers/sticker-banh-mi.png",
       "size": [
