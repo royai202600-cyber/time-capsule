@@ -1011,3 +1011,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Phin coffee / 越南滴漏咖啡](stickers/sticker-phin-coffee.png) | [phin-coffee](vessels/vessel-phin-coffee.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
 | [Bánh mì / 越南法包](stickers/sticker-banh-mi.png) | [banh-mi](vessels/vessel-banh-mi.png) | [Reference photograph](https://upload.wikimedia.org/wikipedia/commons/b/b9/02_Baoguette_Pork_Banh_Mi.jpg) |
 | [Chè ba màu / 三色冰](stickers/sticker-che-glass.png) | [che-glass](vessels/vessel-che-glass.png) | [Reference photograph](https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg) |
+| [Basket boat / 籃船](stickers/sticker-basket-boat.png) | [basket-boat](vessels/vessel-basket-boat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Basket_boat.JPG) |
