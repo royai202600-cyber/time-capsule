@@ -18796,5 +18796,167 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-copper-hotpot.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-mango-ice-ice-and-letter.png",
+    "what": "Mango shaved ice — ice-and-letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, the assembled mango shaved ice. Remove the golden mango crown including all cubes and its yellow puree. Retain exact position and outline of the bowl and its navy line, blue stripe, ring foot and lower snow white shaved ice. Redraw the top of the lower white ice as a fully illustrated shallow recess containing a little blank cream rolled paper letter with thin red thread. Keep the entire drawing registered to the original; the bowl dimensions and height stay unchanged, and white ice remains modestly above the rim. No hovering pieces, face, cast shadow or marks. True transparent background.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-mango-ice-ice-and-letter.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-mango-ice-mango-crown.png",
+    "what": "Mango shaved ice — mango-crown",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit assembly attachment 2 to provide one precisely registered transparent layer. Keep only the entire mango crown: all golden mango cubes together with the waxy yellow mango puree that drips below them. Follow the exact lower wavy mango-versus-white-ice dividing line of the original. Remove all white ice and the whole bowl, leaving genuine empty alpha around the mango. Preserve exact shape and position, including the seven or eight recognizable cubed mango pieces and the drips. No new extras, letters or shadow.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-mango-ice-mango-crown.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-mango-ice-closed-dessert.png",
+    "what": "Mango shaved ice — closed-dessert",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw the Taipei mango shaved ice as a closed collectible vessel. Match the existing sticker in attachment 2 exactly in dish design and food silhouette, remove its cute face, add slightly finer linework for the vessel. A single shallow cream bowl with an ink blue narrow rim band and low ring foot, a shaped mound of coarse snow-white shaved ice, then a crown of seven irregularly stacked large warm egg-yellow and mango-orange cubes and a ribbon of mango puree. Reference 3 is real Taipei shaved ice for size and shape of the mango cubes. The division between the yellow crown and lower bare ice should be visually clear enough for the top crown to be a separate lift-off layer. Front three-quarter with gentle top-left light. No spoon, second scoop, face, plate, writing, logo, cast shadow or sparkles. True alpha. Approved food colours.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-mango-ice-closed-dessert.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-mango-ice.png",
+    "what": "Mango shaved ice closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw the Taipei mango shaved ice as a closed collectible vessel. Match the existing sticker in attachment 2 exactly in dish design and food silhouette, remove its cute face, add slightly finer linework for the vessel. A single shallow cream bowl with an ink blue narrow rim band and low ring foot, a shaped mound of coarse snow-white shaved ice, then a crown of seven irregularly stacked large warm egg-yellow and mango-orange cubes and a ribbon of mango puree. Reference 3 is real Taipei shaved ice for size and shape of the mango cubes. The division between the yellow crown and lower bare ice should be visually clear enough for the top crown to be a separate lift-off layer. Front three-quarter with gentle top-left light. No spoon, second scoop, face, plate, writing, logo, cast shadow or sparkles. True alpha. Approved food colours.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-mango-ice.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "mango-ice",
+      "opening": "B",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "breathe",
+          "amount": 0.025
+        }
+      ],
+      "layers": [
+        {
+          "name": "ice-and-letter",
+          "file": "vessel-mango-ice-ice-and-letter.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.21,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "mango-crown",
+          "file": "vessel-mango-ice-mango-crown.png",
+          "role": "lift",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.19,
+              "opacity": 1,
+              "y": -0.022
+            },
+            {
+              "at": 0.57,
+              "opacity": 1,
+              "y": -0.146,
+              "rotate": -4
+            },
+            {
+              "at": 1,
+              "opacity": 0,
+              "y": -0.179,
+              "rotate": -6
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ],
+          "pivot": {
+            "x": 520,
+            "y": 522
+          }
+        },
+        {
+          "name": "closed-dessert",
+          "file": "vessel-mango-ice-closed-dessert.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.22,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 517,
+        "y": 556
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 514,
+        "y": 293
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Mango_shaved_ice_Taipei.jpg"
   }
 ]
