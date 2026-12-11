@@ -19111,5 +19111,169 @@
       "readyPulse": null
     },
     "reference": "https://commons.wikimedia.org/wiki/File:HK_Gai-Daan-Jai.jpg"
+  },
+  {
+    "path": "design/art/vessels/vessel-almond-cookie-bottom-cookie.png",
+    "what": "Almond cookies — bottom-cookie",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2. Remove red ribbon and the top two cookies, and make ONLY the exact lowest single scalloped almond cookie, original same width, at the same base height and original front three-quarter angle. Keep its ring of small scallops and pale matte crust. Its now-revealed top face has a shallow rounded hollow with fine baked crumbs inside and a small blank tightly rolled cream notebook letter with tiny wax-red tie asleep in the hollow. The bottom cookie remains whole, no hole cuts through it. Only one cookie, no lid, no box, no writing, no cast shadow. Transparent.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-almond-cookie-bottom-cookie.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-almond-cookie-top-cookies.png",
+    "what": "Almond cookies — top-cookies",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit assembly attachment 2. Keep ONLY the top TWO scalloped cookies of the three-cookie stack, preserving their exact top face, both profiles and thickness and scale. Remove the lowest third cookie at its dark seam, and remove ALL red ribbon and the bow entirely. Repaint the tiny area under the ribbon using the same crumb texture and pale almond color, preserve the dark scalloped edge and real transparency outside. No other objects, not a paper package, no text or shadow.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-almond-cookie-top-cookies.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-almond-cookie-tied-stack.png",
+    "what": "Almond cookies — tied-stack",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one closed Time Capsule vessel: a short stack of three round traditional Macau almond cookies, angled in front three-quarter view so the top face is very visible. Attachment 2 is the existing single-cookie sticker; keep exactly that plump round scalloped edge, soft pale toasted cream color and small crumb flecks. Attachment 3 is the real traditional shop making them. Stack exactly three with clear narrow horizontal separation seams and keep them slightly irregular, hand-inked with a navy-plum outline and light shading. Tie with a single very slim wax-red ribbon and a tiny flat bow off center; the ribbon is a plain keepsake tying the cookies, no wrapper, commercial waste, label, print or decorative motif. No cute face, plate, scattered crumbs, text, ground shadow or logo. Real transparent alpha. Approved muted natural food colours.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-almond-cookie-tied-stack.webp",
+    "postprocess": "The tied closed appearance transitions to the registered cookies with the ribbon removed, then the top two lift."
+  },
+  {
+    "path": "design/art/vessels/vessel-almond-cookie.png",
+    "what": "Almond cookies closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one closed Time Capsule vessel: a short stack of three round traditional Macau almond cookies, angled in front three-quarter view so the top face is very visible. Attachment 2 is the existing single-cookie sticker; keep exactly that plump round scalloped edge, soft pale toasted cream color and small crumb flecks. Attachment 3 is the real traditional shop making them. Stack exactly three with clear narrow horizontal separation seams and keep them slightly irregular, hand-inked with a navy-plum outline and light shading. Tie with a single very slim wax-red ribbon and a tiny flat bow off center; the ribbon is a plain keepsake tying the cookies, no wrapper, commercial waste, label, print or decorative motif. No cute face, plate, scattered crumbs, text, ground shadow or logo. Real transparent alpha. Approved muted natural food colours.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-almond-cookie.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "almond-cookie",
+      "opening": "B",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "breathe",
+          "amount": 0.029
+        }
+      ],
+      "layers": [
+        {
+          "name": "bottom-cookie",
+          "file": "vessel-almond-cookie-bottom-cookie.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.19,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "top-cookies",
+          "file": "vessel-almond-cookie-top-cookies.png",
+          "role": "lift",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.18,
+              "opacity": 1,
+              "y": 0
+            },
+            {
+              "at": 0.56,
+              "opacity": 1,
+              "y": -0.147,
+              "rotate": -4,
+              "scaleY": 0.72
+            },
+            {
+              "at": 1,
+              "opacity": 0,
+              "y": -0.205,
+              "rotate": -6,
+              "scaleY": 0.67
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ],
+          "pivot": {
+            "x": 515,
+            "y": 585
+          }
+        },
+        {
+          "name": "tied-stack",
+          "file": "vessel-almond-cookie-tied-stack.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.2,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 498,
+        "y": 661
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 337,
+        "y": 416
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Almond_cookies_being_made_in_Macau.jpg"
   }
 ]
