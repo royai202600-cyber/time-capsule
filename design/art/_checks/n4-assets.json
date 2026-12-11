@@ -1,6 +1,6 @@
 {
-  "count": 39,
-  "passed": 39,
+  "count": 40,
+  "passed": 40,
   "failed": [],
   "assets": [
     {
@@ -62,6 +62,25 @@
     },
     {
       "path": "stickers/sticker-egg-coffee.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-flower-bicycle.png",
       "size": [
         1024,
         1024
