@@ -1,7 +1,7 @@
 CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566462. Migration `20261119000708` applied directly in one transaction between 00:01:00 and 00:01:04 Macau time. Exactly one row changed; seq 15 remains unpublished, Macau has 19 published questions, other city catalogs are unchanged, today returns published seq 4, and no fixtures remain. History gained only this version; hunt-loop versions were already applied by the combined release.
 
 December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/time-capsule/issues/279). Roy approved the release in #287. Migration `20261210061845` is applied. With the Create release active, all collected vessels can send 1→1, Trail and group capsules without spending copies. The prior balance rule remains recorded below.
-December 11 — [#280, Vessel stickers](https://github.com/royai202600-cyber/time-capsule/issues/280). The held backend uses one catalogue tier per sticker, a common pack opener and Activity Undo. The four drawn city series use the approved brief's 24 subjects. `STICKERS_BACKEND` stays off. The hosted read-only count found 13 unopened public capsules for Roy to decide.
+December 11 — [#280, Vessel stickers](https://github.com/royai202600-cyber/time-capsule/issues/280). Roy approved Series 1 mint and Series 2 rose with 48 stickers across Taipei, Hong Kong, Macau and Singapore. #283 and #291 are held for Claude’s review. `STICKERS_BACKEND` stays off.
 
 December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cyber/time-capsule/issues/286). Held on the fixed-tier sticker backend. Landmark wins, City Hunt Keeper claims and eligible private hunt guide claims open the same packs as the shop, with no charge. Passport history is preserved. The switch stays off.
 
@@ -18,6 +18,8 @@ Group capsules (一起寫) — Done 2026-12-06. [Plan](design/group-capsules.md)
 Map Builder R6 — live in owner build `4692e45`, migration `20261204012506`, production switch on. [Production acceptance](review/map-builder-r6.md#production-release--2026-12-05) passed for the three roles, Questions and city-map question creation. All 57 cleanup checks returned zero.
 
 Hunt editor and Beijing card — [#266](https://github.com/royai202600-cyber/time-capsule/pull/266) and [#264](https://github.com/royai202600-cyber/time-capsule/pull/264) shipped together in `b941c5e`. The editor waits for a future end before autosaving an unlocked hunt and Beijing shows its three Known-for vessels. Both passed at 375 px in Traditional Chinese and English. The disposable account and hunts were removed, with zero rows across 145 reference checks.
+
+Today’s Hunt pin spacing — Roy approved releasing #296 and migration `20261211030438`. Hosted rollback rebooked Seoul on December 11, 12 and 14 and Singapore on December 17. Each change has Activity Undo. The forecast passed all 364 city-days through January 31, and local signed-in API checks passed in all seven cities.
 
 Today’s Hunt booking — Tokyo, Seoul and Beijing have 14 booked dates each through December 18. The installed scheduler can book all 44 additional dates through January 31 as the dates are requested. Hosted rollback verified complete days, published pools and the reuse rule for all seven cities. [City review](review/map-builder-r4-three-cities.md)
 

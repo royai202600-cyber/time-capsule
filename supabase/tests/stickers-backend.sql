@@ -38,7 +38,7 @@ reset role;
 
 do $$
 begin
-  if (select count(*) from private.sticker_catalogue) <> 60 or exists (
+  if (select count(*) from private.sticker_catalogue) <> 48 or exists (
     select 1 from private.sticker_catalogue where vessel_id = 'landmark-keepsake'
   ) then raise exception 'Shared reward entered a city sticker series'; end if;
   if exists (select 1 from private.sticker_coin_events where user_id = auth.uid())
@@ -87,7 +87,21 @@ declare
   seen text[] := '{}';
   request_id uuid := gen_random_uuid();
 begin
-  if catalogue ? 'level_ups' or to_regprocedure('public.level_up_sticker(text,text,text)') is not null
+  if (select array_agg(c->>'city_id' order by n)
+      from jsonb_array_elements(catalogue->'cities') with ordinality c(c,n)
+    ) is distinct from array['taipei','hongkong','macau','singapore']
+    or catalogue->'packs' is distinct from
+      '[{"pack_id":"series-1","series":1,"foil":"mint","cover":"bubble-tea"},
+        {"pack_id":"series-2","series":2,"foil":"rose","cover":"mango-ice"}]'::jsonb
+    or exists (
+      select 1 from jsonb_array_elements(catalogue->'cities') c
+      cross join lateral jsonb_array_elements(c->'stickers') with ordinality a(sticker,pos)
+      cross join lateral jsonb_array_elements(c->'stickers') with ordinality b(sticker,pos)
+      where a.pos < b.pos and
+        (array_position(array['grey','blue','yellow','orange'], a.sticker->>'colour'),(a.sticker->>'series')::integer)
+          > (array_position(array['grey','blue','yellow','orange'], b.sticker->>'colour'),(b.sticker->>'series')::integer)
+    )
+    or catalogue ? 'level_ups' or to_regprocedure('public.level_up_sticker(text,text,text)') is not null
     or (catalogue->'pack') is distinct from
     '{"cost":100,"size":3,"odds":{"grey":85,"blue":12,"yellow":2.7,"orange":0.3}}'
     or (catalogue->'coin_rewards') is distinct from '{"todays_hunt":40,"landmark":60,"catch":10,"spin":5}'
@@ -109,24 +123,27 @@ begin
     (public.sticker_wallet()->>'gold_coins')::integer is distinct from 115
   then raise exception 'Expected one reward for each source'; end if;
 
-  receipt := public.buy_sticker_pack('taipei', request_id);
+  receipt := public.buy_sticker_pack('series-1', request_id);
   if jsonb_array_length(receipt->'stickers') <> 3 or (receipt->>'gold_coins')::integer <> 15
   then raise exception 'Pack cost or size incorrect: %', receipt; end if;
   for i in select value from jsonb_array_elements(receipt->'stickers') loop
-    if i->>'city_id' <> 'taipei' or i->>'colour' not in ('grey','blue','yellow','orange')
+    if i->>'city_id' not in ('taipei','hongkong','macau','singapore') or i->>'series' is distinct from '1' or i->>'colour' not in ('grey','blue','yellow','orange')
       or i->>'art_key' is distinct from i->>'vessel_id'
       or i->>'kind' is distinct from (case when i->>'vessel_id' like 'phrase-%' then 'phrase' else 'thing' end)
-      or (i->>'is_new')::boolean is distinct from (not (i->>'vessel_id' = any(seen)))
+      or (i->>'is_new')::boolean is distinct from (not ((i->>'city_id' || '/' || i->>'vessel_id') = any(seen)))
     then raise exception 'Pack roll shape incorrect: %', i; end if;
-    seen := array_append(seen, i->>'vessel_id');
+    seen := array_append(seen, i->>'city_id' || '/' || i->>'vessel_id');
   end loop;
   after_buy := public.sticker_wallet();
   if (select sum((s->>'copies')::integer) from jsonb_array_elements(after_buy->'owned') s) <> 3
-    or public.buy_sticker_pack('taipei', request_id) is distinct from receipt
+    or public.buy_sticker_pack('series-1', request_id) is distinct from receipt
     or public.sticker_wallet() is distinct from after_buy
   then raise exception 'Pack retry charged twice'; end if;
-  perform pg_temp.tc280_expect('select public.buy_sticker_pack(''taipei'',gen_random_uuid())', 'insufficient_coins');
-  perform pg_temp.tc280_expect('select public.buy_sticker_pack(''beijing'',gen_random_uuid())', 'invalid_sticker_city');
+  perform pg_temp.tc280_expect(format('select public.buy_sticker_pack(''series-2'',%L)', request_id),
+    'invalid_pack_request');
+  perform pg_temp.tc280_expect('select public.buy_sticker_pack(''series-2'',gen_random_uuid())', 'insufficient_coins');
+  perform pg_temp.tc280_expect('select public.buy_sticker_pack(''taipei'',gen_random_uuid())', 'invalid_sticker_city');
+  perform pg_temp.tc280_expect('select public.buy_sticker_pack(''series-3'',gen_random_uuid())', 'invalid_sticker_city');
 end;
 $$;
 reset role;
@@ -207,7 +224,7 @@ declare
 begin
   perform set_config('request.jwt.claim.sub', (select id::text from tc280_users where label = 'other'), true);
   with packs as materialized (
-    select private.open_sticker_pack(auth.uid(),'taipei') as pack from generate_series(1,4000)
+    select private.open_sticker_pack(auth.uid(),1) as pack from generate_series(1,4000)
   ), tiers as (
     select s->>'colour' as tier, count(*) as draws
     from packs cross join lateral jsonb_array_elements(pack->'stickers') s
@@ -221,9 +238,9 @@ begin
     or coalesce((distribution->>'yellow')::integer,0) not between 242 and 405
     or coalesce((distribution->>'orange')::integer,0) not between 14 and 62
     or (public.sticker_wallet()->>'gold_coins')::integer <> 0
-    or (select count(*) from private.owned_stickers where user_id = auth.uid()) <> 12
+    or (select count(*) from private.owned_stickers where user_id = auth.uid()) <> 24
   then raise exception 'Fixed-tier draws, duplicates or balances are incorrect: %', distribution; end if;
-  raise notice 'Fixed-tier distribution: %', distribution;
+  raise notice 'Series 1 fixed-tier distribution: %', distribution;
 end;
 $$;
 
@@ -248,17 +265,33 @@ end;
 $$;
 reset role;
 
--- Force almost all rolls to orange with orange and yellow unassigned. The
--- nearest lower tier is blue. The original grey tier remains available.
-update private.sticker_catalogue set colour = 'blue'
-where city_id = 'taipei' and colour in ('orange','yellow');
+-- Series 2 has no orange sticker. Force almost all rolls to orange
+-- and verify that the existing nearest-lower-tier rule returns yellow.
 update private.stickers_config set grey_weight=1, blue_weight=1, yellow_weight=1, orange_weight=9997 where singleton;
 do $$
-declare pack jsonb;
+declare
+  pack jsonb;
+  seen_cities integer;
+  request_id uuid := gen_random_uuid();
 begin
-  pack := private.open_sticker_pack(auth.uid(),'taipei');
-  if not exists (select 1 from jsonb_array_elements(pack->'stickers') s where s->>'colour' = 'blue')
-    or exists (select 1 from jsonb_array_elements(pack->'stickers') s where s->>'colour' not in ('grey','blue'))
-  then raise exception 'Roll did not fall back to blue: %', pack; end if;
+  perform set_config('request.jwt.claim.sub', (select id::text from tc280_users where label = 'other'), true);
+  update private.sticker_wallets set gold_coins=100 where user_id=auth.uid();
+  pack := public.buy_sticker_pack('series-2',request_id);
+  if (pack->>'gold_coins')::integer <> 0 or jsonb_array_length(pack->'stickers') <> 3
+    or not exists (select 1 from jsonb_array_elements(pack->'stickers') s where s->>'colour' = 'yellow')
+    or exists (select 1 from jsonb_array_elements(pack->'stickers') s
+      where s->>'series' is distinct from '2' or s->>'colour' = 'orange')
+  then raise exception 'Series 2 purchase or fallback failed: %', pack; end if;
+  if public.buy_sticker_pack('series-2',request_id) is distinct from pack
+  then raise exception 'Series 2 receipt changed on retry'; end if;
+
+  with packs as materialized (
+    select private.open_sticker_pack(auth.uid(),2) as pack from generate_series(1,40)
+  )
+  select count(distinct s->>'city_id') into seen_cities from packs
+  cross join lateral jsonb_array_elements(packs.pack->'stickers') s
+  where s->>'series'='2' and s->>'colour'='yellow';
+  if seen_cities <> 4 then raise exception 'Series 2 did not draw from all four cities'; end if;
 end;
 $$;
+select 'PASS catalogue, Series 1 and Series 2 packs, coins and Waypost board' as result;
