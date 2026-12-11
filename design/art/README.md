@@ -998,3 +998,13 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Opening and idle | Reference photo |
 |---|---|---|---|
 | [Nasi lemak / 椰漿飯](vessels/vessel-nasi-lemak.png) | Kuala Lumpur | The tie fades and the front leaf folds down, revealing rice, egg, sambal and the letter. The closed leaf catches the idle sparkle. [Motion](_checks/nasi-lemak-motion.png) · [Stack](_checks/nasi-lemak-stack.png) · [40 and 120 px](_checks/nasi-lemak-at-120px.png) | [Reference photograph](https://www.singaporeanmalaysianrecipes.com/wp-content/uploads/2023/01/nasi-lemak-bungkus.jpg) |
+
+## N2 paired stickers
+
+The Kuala Lumpur pair uses `sticker-nasi-lemak-kl`. The Singapore sticker already catalogued above uses `sticker-nasi-lemak`.
+
+[Issue #304](https://github.com/royai202600-cyber/time-capsule/issues/304). [Vessel and sticker review](_checks/stickers-n2-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Nasi lemak / 椰漿飯](stickers/sticker-nasi-lemak-kl.png) | [nasi-lemak](vessels/vessel-nasi-lemak.png) | [Reference photograph](https://www.singaporeanmalaysianrecipes.com/wp-content/uploads/2023/01/nasi-lemak-bungkus.jpg) |
