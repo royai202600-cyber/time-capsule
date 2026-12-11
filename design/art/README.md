@@ -834,3 +834,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Telephone kiosk](stickers/sticker-phone-booth.png) | [phone-booth](vessels/vessel-phone-booth.png) | [Reference photograph](https://images1.epochhk.com/pictures/326683/HK-telephone-booth-%E7%B4%80%E8%BC%89%E9%A6%99%E6%B8%AF-%E9%9B%BB%E8%A9%B1%E4%BA%AD-20230706-02%401200x1200.JPG) |
 | [Clock Tower keepsake](stickers/sticker-clock-tower.png) | [clock-tower](vessels/vessel-clock-tower.png) | [Reference photograph](https://newsstatic.rthk.hk/images/mfile_1832413_1_20251119192432.jpg) |
 | [Red Bird sundial keepsake](stickers/sticker-red-bird.png) | [red-bird](vessels/vessel-red-bird.png) | [Reference photograph](https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg) |
+| [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
