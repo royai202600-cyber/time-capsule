@@ -1004,6 +1004,10 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Yo-yo / 溜溜球](vessels/vessel-yoyo.png) | Manila | The two wood discs part along the axle to expose the sealed letter. The front disc's grain spins slowly while the hanging string stays still. [Motion](_checks/yoyo-motion.png) · [Stack](_checks/yoyo-stack.png) · [40 and 120 px](_checks/yoyo-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Wooden_yo-yo.jpg) |
 | [Carabao / 水牛](vessels/vessel-carabao.png) | Manila | The ceramic back cap lifts, with the horn and shoulders fixed. A sealed letter is visible in the shallow blue cavity. [Motion](_checks/carabao-motion.png) · [Stack](_checks/carabao-stack.png) · [40 and 120 px](_checks/carabao-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Philippine_Carabao.jpg) |
 
+[Manila pair contact sheet](_checks/stickers-n5-contact.webp) · [40 px silhouette comparisons](_checks/n5-silhouette-comparison.png) · [Jeepney test beside approved pairs](_checks/n5-test-comparison.jpg).
+
+The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo-ups-and-downs) documents the Filipino toy and Pedro Flores. The [National Museum of the Philippines carabao exhibit](https://www.nationalmuseum.gov.ph/exhibitions/natural-history/carabao-family/) documents the adult animal’s broad, backward-curving horns. The carabao here is an ordinary ceramic animal figure.
+
 ## N5 paired stickers
 
 [Issue #307](https://github.com/royai202600-cyber/time-capsule/issues/307). [Vessel and sticker review](_checks/stickers-n5-review.webp).
