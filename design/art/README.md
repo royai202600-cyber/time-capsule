@@ -1017,3 +1017,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Jamu bottles / 佳木藥草飲](stickers/sticker-jamu-bottles.png) | [jamu-bottles](vessels/vessel-jamu-bottles.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jamu_Gendong.JPG) |
 | [Pinisi schooner / 皮尼西帆船](stickers/sticker-pinisi.png) | [pinisi](vessels/vessel-pinisi.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_prauw_met_volle_zeilen_op_zee_bij_Makassar_TMnr_10027859.jpg) |
 | [Joglo house / 爪哇木亭](stickers/sticker-joglo.png) | [joglo](vessels/vessel-joglo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Front_Facade_of_Joglo_Muhadi.jpg) |
+| [Young coconut / 椰青](stickers/sticker-young-coconut.png) | [young-coconut](vessels/vessel-young-coconut.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Coconut_Drink,_Pangandaran.JPG) |
