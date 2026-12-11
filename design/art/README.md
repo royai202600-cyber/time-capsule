@@ -807,3 +807,15 @@ Roy approved question and price on 2026-11-18, then approved the revised arrive 
 All three frames come from one faceted source with one alpha mask. On the master canvas, the transparent circular window is centered at (506, 399) with radius 237 px. The tip anchor is (506, 955). The same values are in each manifest entry. The frames have a light rim. The app supplies the done tick and order number.
 
 [Pin review at 46 px and 138 px](_checks/quest-types-review.png) · [Asset audit](_checks/quest-types-assets.json) · [Contact sheet](_checks/contact-sheet.png). Roy approved the full set in PR #153 at `e91fb44`, including the final cracked bottle catch picture.
+
+## V1 street food
+
+Draft vessel and sticker art for [#301](https://github.com/royai202600-cyber/time-capsule/issues/301). See the [paired contact sheet](_checks/street-food-contact.png), [sticker sizes and die-cut rims](_checks/street-food-sticker-review.png) and [taiyaki comparison with the approved pairs](_checks/street-food-test-pairs.png).
+
+| Vessel | City | Opening and idle | Sticker | Photo references | Motion |
+|---|---|---|---|---|---|
+| `taiyaki` | Tokyo | H · two pastry shells separate, with red bean and a rolled letter inside. Small bob and crust glint. | New | [Taiyaki 005.jpg](https://commons.wikimedia.org/wiki/File:Taiyaki_005.jpg), [Taiyaki Japanese Fish-shaped Cake (cut in half) – Kitokito 2025-09-23.jpg](https://commons.wikimedia.org/wiki/File:Taiyaki_Japanese_Fish-shaped_Cake_(cut_in_half)_-_Kitokito_2025-09-23.jpg) | [Closed, half and open](_checks/taiyaki-motion.png) |
+| `onigiri` | Tokyo | E · lower nori flap folds down and reveals the letter pressed into rice. Gentle breathing. | New | [Onigiri 001.jpg](https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg) | [Closed, half and open](_checks/onigiri-motion.png) |
+| `ramune` | Tokyo | D · the glass marble drops, the brass cap lifts and the letter rises through the neck. Small bubbles drift. | New | [Ramune-lemonade,japan.JPG](https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG) | [Closed, half and open](_checks/ramune-motion.png) |
+| `gimbap` | Seoul | H · sesame-dotted roll splits along its side seam and shows a rolled letter in the rice. Gentle breathing and sesame glint. | New | [Gimbap.jpg](https://commons.wikimedia.org/wiki/File:Gimbap.jpg) | [Closed, half and open](_checks/gimbap-motion.png) |
+| `tteokbokki` | Seoul | K · a tied letter springs up from the wax-red rice cakes and folded fish cake. Steam drifts over the food. | New | [Korean snack-Tteokbokki-02.jpg](https://commons.wikimedia.org/wiki/File:Korean_snack-Tteokbokki-02.jpg) | [Closed, half and open](_checks/tteokbokki-motion.png) |

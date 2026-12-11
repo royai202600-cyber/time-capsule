@@ -1,0 +1,135 @@
+{
+  "style_reference": "design/art/style-sheet.png",
+  "layer_order": [
+    "marble",
+    "bubbles",
+    "glass",
+    "cap",
+    "letter"
+  ],
+  "assembled_vs_stack_mae_rgb_on_paper_0_to_255": 0.0,
+  "exact_pixel_match": true,
+  "all_corners_alpha_zero": true,
+  "layer_checks": {
+    "assembled": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 96,
+      "visible_bbox_alpha_gt_20": [
+        368,
+        153,
+        658,
+        899
+      ]
+    },
+    "marble": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        475,
+        279,
+        566,
+        356
+      ]
+    },
+    "bubbles": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        437,
+        625,
+        582,
+        731
+      ]
+    },
+    "glass": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 96,
+      "visible_bbox_alpha_gt_20": [
+        368,
+        199,
+        658,
+        899
+      ]
+    },
+    "cap": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        439,
+        153,
+        599,
+        223
+      ]
+    },
+    "letter": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        496,
+        200,
+        541,
+        311
+      ]
+    }
+  }
+}
