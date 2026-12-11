@@ -18080,5 +18080,161 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-ramune.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-gimbap-bottom.png",
+    "what": "Gimbap — bottom",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one Seoul gimbap serving as the closed vessel. One short plump Korean gimbap log lies lengthwise on a slight diagonal, its left cut end facing us, with exactly three thick oval slices visibly grouped in front. Reference photo is the second attachment (use it for sesame-speckled navy nori, cream-white rice ring and neatly packed egg-yellow, muted carrot-orange and leafy-green filling). Keep a clear separation between the hero roll and the three smaller slices. Make the intact log's long dark navy shell have a subtle side seam along the length so its upper and lower halves can split. No plate, garnish, utensils, backdrop, face or shadow. Original hand-inked illustration. Approved natural food colours, nori in navy.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-gimbap-bottom.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-gimbap-letter-in-rice.png",
+    "what": "Gimbap — letter-in-rice",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, the closed Seoul gimbap. Keep the three small cut slices exactly unchanged and in the same positions. The large long roll is split lengthwise along its visible seam, and remove the entire upper half of that large roll, leaving just the lower navy seaweed half-shell with a completely drawn open rice-filled inner channel. The lower two corners and the outer silhouette below the seam stay stationary. Nestle one slim rolled blank cream paper letter with wax-red tie in the channel as a filling, aligned lengthwise with the roll. Draw the back of the half-shell neatly; no floating lid, no additional objects, no plate or shadow. Keep all scaling, rotation, canvas and registration unchanged. Transparent alpha. Approved rice and muted food colours.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-gimbap-letter-in-rice.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-gimbap-top.png",
+    "what": "Gimbap — top",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one Seoul gimbap serving as the closed vessel. One short plump Korean gimbap log lies lengthwise on a slight diagonal, its left cut end facing us, with exactly three thick oval slices visibly grouped in front. Reference photo is the second attachment (use it for sesame-speckled navy nori, cream-white rice ring and neatly packed egg-yellow, muted carrot-orange and leafy-green filling). Keep a clear separation between the hero roll and the three smaller slices. Make the intact log's long dark navy shell have a subtle side seam along the length so its upper and lower halves can split. No plate, garnish, utensils, backdrop, face or shadow. Original hand-inked illustration. Approved natural food colours, nori in navy.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-gimbap-top.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-gimbap.png",
+    "what": "Gimbap closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one Seoul gimbap serving as the closed vessel. One short plump Korean gimbap log lies lengthwise on a slight diagonal, its left cut end facing us, with exactly three thick oval slices visibly grouped in front. Reference photo is the second attachment (use it for sesame-speckled navy nori, cream-white rice ring and neatly packed egg-yellow, muted carrot-orange and leafy-green filling). Keep a clear separation between the hero roll and the three smaller slices. Make the intact log's long dark navy shell have a subtle side seam along the length so its upper and lower halves can split. No plate, garnish, utensils, backdrop, face or shadow. Original hand-inked illustration. Approved natural food colours, nori in navy.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-gimbap.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "gimbap",
+      "opening": "H",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "breathe",
+          "amount": 0.029
+        }
+      ],
+      "layers": [
+        {
+          "name": "bottom",
+          "file": "vessel-gimbap-bottom.png",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.38,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ],
+          "pivot": {
+            "x": 710,
+            "y": 445
+          }
+        },
+        {
+          "name": "letter-in-rice",
+          "file": "vessel-gimbap-letter-in-rice.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.35,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "name": "top",
+          "file": "vessel-gimbap-top.png",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.48,
+              "y": -0.12,
+              "rotate": 7
+            },
+            {
+              "at": 1,
+              "y": -0.166,
+              "rotate": 3
+            }
+          ],
+          "pivot": {
+            "x": 781,
+            "y": 428
+          }
+        }
+      ],
+      "mouth": {
+        "x": 443,
+        "y": 475
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 590,
+        "y": 347
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Gimbap.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-gimbap.png",
+    "what": "Gimbap idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one simplified idle sticker of the same Seoul gimbap from attachment 2. Keep the whole short sesame-speckled navy roll diagonally behind three canary-yellow, orange and leafy-green cut slices; similar angles and proportions but simpler food detail. Add exactly two navy dot eyes with white highlights, small curved navy smile and soft wax-red cheek blush on the biggest front-facing round slice, clean enough to read at 56 px; other slices and the roll have no faces. Keep material hand-inked, not shiny, and a strong grouped silhouette. No outlines outside the art, shadow, glow, sparkle, plate, text or labels. True transparent square, about 80% usage. Muted food colours approved.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-gimbap.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
