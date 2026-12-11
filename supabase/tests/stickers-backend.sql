@@ -221,7 +221,7 @@ begin
     or coalesce((distribution->>'yellow')::integer,0) not between 242 and 405
     or coalesce((distribution->>'orange')::integer,0) not between 14 and 62
     or (public.sticker_wallet()->>'gold_coins')::integer <> 0
-    or (select count(*) from private.owned_stickers where user_id = auth.uid()) <> 6
+    or (select count(*) from private.owned_stickers where user_id = auth.uid()) <> 12
   then raise exception 'Fixed-tier draws, duplicates or balances are incorrect: %', distribution; end if;
   raise notice 'Fixed-tier distribution: %', distribution;
 end;
@@ -249,7 +249,7 @@ $$;
 reset role;
 
 -- Force almost all rolls to orange with orange and yellow unassigned. The
--- nearest lower tier is blue. The three grey entries remain available.
+-- nearest lower tier is blue. The original grey tier remains available.
 update private.sticker_catalogue set colour = 'blue'
 where city_id = 'taipei' and colour in ('orange','yellow');
 update private.stickers_config set grey_weight=1, blue_weight=1, yellow_weight=1, orange_weight=9997 where singleton;
