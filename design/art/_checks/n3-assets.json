@@ -1,10 +1,29 @@
 {
-  "count": 12,
-  "passed": 12,
+  "count": 13,
+  "passed": 13,
   "failed": [],
   "assets": [
     {
       "path": "stickers/sticker-kerupuk-tin.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-martabak.png",
       "size": [
         1024,
         1024
