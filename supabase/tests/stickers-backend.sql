@@ -130,9 +130,9 @@ begin
     if i->>'city_id' not in ('taipei','hongkong','macau','singapore') or i->>'series' is distinct from '1' or i->>'colour' not in ('grey','blue','yellow','orange')
       or i->>'art_key' is distinct from i->>'vessel_id'
       or i->>'kind' is distinct from (case when i->>'vessel_id' like 'phrase-%' then 'phrase' else 'thing' end)
-      or (i->>'is_new')::boolean is distinct from (not ((i->>'city_id' || '/' || i->>'vessel_id') = any(seen)))
+      or (i->>'is_new')::boolean is distinct from (not (((i->>'city_id') || '/' || (i->>'vessel_id')) = any(seen)))
     then raise exception 'Pack roll shape incorrect: %', i; end if;
-    seen := array_append(seen, i->>'city_id' || '/' || i->>'vessel_id');
+    seen := array_append(seen, (i->>'city_id') || '/' || (i->>'vessel_id'));
   end loop;
   after_buy := public.sticker_wallet();
   if (select sum((s->>'copies')::integer) from jsonb_array_elements(after_buy->'owned') s) <> 3
