@@ -38,7 +38,7 @@ def main() -> None:
     args = parser.parse_args()
     results = []
     for path in sorted(ROOT.rglob("*.png")):
-        if "_checks" in path.parts or "_raw" in path.parts:
+        if {"_checks", "_raw", "_references"}.intersection(path.parts):
             continue
         rel = str(path.relative_to(ROOT))
         if args.only and rel not in args.only:

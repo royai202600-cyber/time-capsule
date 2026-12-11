@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 entries = [
     entry for entry in json.loads((ROOT / "manifest.json").read_text())
     if entry["path"].startswith("design/art/") and entry["path"].endswith(".png")
-    and not {"_checks", "_raw"}.intersection(Path(entry["path"]).parts)
+    and not {"_checks", "_raw", "_references"}.intersection(Path(entry["path"]).parts)
 ]
 COLS, CARD_W, CARD_H = 6, 220, 220
 ROWS = math.ceil(len(entries) / COLS)

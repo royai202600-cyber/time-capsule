@@ -1,13 +1,9 @@
 {
   "frames": [
-    "figure-01-walk-a-1.png",
-    "figure-01-walk-a-2.png",
-    "figure-01-walk-a-3.png",
-    "figure-01-walk-a-4.png",
-    "figure-01-walk-b-1.png",
-    "figure-01-walk-b-2.png",
-    "figure-01-walk-b-3.png",
-    "figure-01-walk-b-4.png"
+    "figure-01-walk-1.png",
+    "figure-01-walk-2.png",
+    "figure-01-walk-3.png",
+    "figure-01-walk-4.png"
   ],
   "fps": 10,
   "loop": true,
@@ -16,25 +12,5 @@
     512,
     900
   ],
-  "facing": "right",
-  "variants": {
-    "a": {
-      "frames": [
-        "figure-01-walk-a-1.png",
-        "figure-01-walk-a-2.png",
-        "figure-01-walk-a-3.png",
-        "figure-01-walk-a-4.png"
-      ],
-      "webp_strip": "figure-01-walk-a.webp"
-    },
-    "b": {
-      "frames": [
-        "figure-01-walk-b-1.png",
-        "figure-01-walk-b-2.png",
-        "figure-01-walk-b-3.png",
-        "figure-01-walk-b-4.png"
-      ],
-      "webp_strip": "figure-01-walk-b.webp"
-    }
-  }
+  "facing": "right"
 }

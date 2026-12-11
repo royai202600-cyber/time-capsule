@@ -1,108 +1,8 @@
 {
-  "alpha_threshold": 64,
-  "baseline_px": 900,
+  "threshold_alpha": 64,
+  "ground_y_px": 900,
   "frames": {
-    "figure-01-walk-a-1.png": {
-      "size_px": [
-        1024,
-        1024
-      ],
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "visible_bounds_px": [
-        352,
-        170,
-        657,
-        900
-      ],
-      "sole_line_px": 900,
-      "master_height_px": 730,
-      "height_px": 730,
-      "height_delta_percent": 0.0,
-      "native_scale": 0.9733,
-      "source_torso_x": 221,
-      "torso_x": 512
-    },
-    "figure-01-walk-a-2.png": {
-      "size_px": [
-        1024,
-        1024
-      ],
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "visible_bounds_px": [
-        410,
-        156,
-        613,
-        900
-      ],
-      "sole_line_px": 900,
-      "master_height_px": 730,
-      "height_px": 744,
-      "height_delta_percent": 1.918,
-      "native_scale": 0.9725,
-      "source_torso_x": 207,
-      "torso_x": 512
-    },
-    "figure-01-walk-a-3.png": {
-      "size_px": [
-        1024,
-        1024
-      ],
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "visible_bounds_px": [
-        347,
-        170,
-        678,
-        900
-      ],
-      "sole_line_px": 900,
-      "master_height_px": 730,
-      "height_px": 730,
-      "height_delta_percent": 0.0,
-      "native_scale": 0.9682,
-      "source_torso_x": 199,
-      "torso_x": 512
-    },
-    "figure-01-walk-a-4.png": {
-      "size_px": [
-        1024,
-        1024
-      ],
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "visible_bounds_px": [
-        411,
-        156,
-        603,
-        900
-      ],
-      "sole_line_px": 900,
-      "master_height_px": 730,
-      "height_px": 744,
-      "height_delta_percent": 1.918,
-      "native_scale": 0.9675,
-      "source_torso_x": 189,
-      "torso_x": 512
-    },
-    "figure-01-walk-b-1.png": {
+    "figure-01-walk-1": {
       "size_px": [
         1024,
         1024
@@ -120,14 +20,14 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 730,
       "height_px": 730,
+      "master_height_px": 730,
       "height_delta_percent": 0.0,
-      "native_scale": 0.7464,
-      "source_torso_x": 624,
-      "torso_x": 512
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
     },
-    "figure-01-walk-b-2.png": {
+    "figure-01-walk-2": {
       "size_px": [
         1024,
         1024
@@ -145,14 +45,14 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 730,
       "height_px": 744,
+      "master_height_px": 730,
       "height_delta_percent": 1.918,
-      "native_scale": 0.7154,
-      "source_torso_x": 630,
-      "torso_x": 512
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
     },
-    "figure-01-walk-b-3.png": {
+    "figure-01-walk-3": {
       "size_px": [
         1024,
         1024
@@ -170,14 +70,14 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 730,
       "height_px": 731,
+      "master_height_px": 730,
       "height_delta_percent": 0.137,
-      "native_scale": 0.8066,
-      "source_torso_x": 625,
-      "torso_x": 512
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
     },
-    "figure-01-walk-b-4.png": {
+    "figure-01-walk-4": {
       "size_px": [
         1024,
         1024
@@ -195,14 +95,2341 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 730,
       "height_px": 744,
+      "master_height_px": 730,
       "height_delta_percent": 1.918,
-      "native_scale": 0.7462,
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
+    },
+    "fight-01-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        392,
+        171,
+        608,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 729,
+      "master_height_px": 729,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.71261,
+      "source_torso_x": 632,
+      "torso_x": 512
+    },
+    "fight-01-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        368,
+        183,
+        619,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 729,
+      "height_delta_percent": -1.646,
+      "native_scale": 0.83179,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "fight-01-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        388,
+        146,
+        623,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 729,
+      "master_height_px": 729,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.73785,
+      "source_torso_x": 633,
+      "torso_x": 512
+    },
+    "fight-01-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        395,
+        170,
+        633,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 730,
+      "master_height_px": 729,
+      "height_delta_percent": 0.137,
+      "native_scale": 0.71471,
+      "source_torso_x": 622,
+      "torso_x": 512,
+      "arm_pose_sources": [
+        "fight-01-hit-1",
+        "fight-01-hit-2"
+      ],
+      "counter_swing_donor": "fight-01-run-4"
+    },
+    "fight-01-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        395,
+        183,
+        633,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 729,
+      "height_delta_percent": -1.646,
+      "native_scale": 0.7949,
+      "source_torso_x": 625,
+      "torso_x": 512,
+      "arm_pose_sources": [
+        "fight-01-hit-1",
+        "fight-01-hit-2"
+      ],
+      "counter_swing_donor": "fight-01-run-4"
+    },
+    "fight-01-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        395,
+        145,
+        633,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 730,
+      "master_height_px": 729,
+      "height_delta_percent": 0.137,
+      "native_scale": 0.67814,
+      "source_torso_x": 628,
+      "torso_x": 512,
+      "arm_pose_sources": [
+        "fight-01-hit-1",
+        "fight-01-hit-2"
+      ],
+      "counter_swing_donor": "fight-01-run-4"
+    },
+    "fight-01-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        383,
+        183,
+        639,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 729,
+      "height_delta_percent": -1.646,
+      "native_scale": 0.78618,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-01-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        387,
+        174,
+        633,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 726,
+      "master_height_px": 729,
+      "height_delta_percent": -0.412,
+      "native_scale": 0.75078,
+      "source_torso_x": 624,
+      "torso_x": 512
+    },
+    "figure-02-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        371,
+        199,
+        665,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 701,
+      "master_height_px": 701,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.68658,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "figure-02-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        413,
+        187,
+        613,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 713,
+      "master_height_px": 701,
+      "height_delta_percent": 1.712,
+      "native_scale": 0.66141,
+      "source_torso_x": 624,
+      "torso_x": 512
+    },
+    "figure-02-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        384,
+        199,
+        676,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 701,
+      "master_height_px": 701,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.64968,
+      "source_torso_x": 608,
+      "torso_x": 512
+    },
+    "figure-02-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        423,
+        186,
+        601,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 714,
+      "master_height_px": 701,
+      "height_delta_percent": 1.854,
+      "native_scale": 0.69765,
+      "source_torso_x": 626,
+      "torso_x": 512
+    },
+    "fight-02-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        387,
+        200,
+        618,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 700,
+      "master_height_px": 701,
+      "height_delta_percent": -0.143,
+      "native_scale": 0.68457,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-02-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        392,
+        211,
+        638,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 689,
+      "master_height_px": 701,
+      "height_delta_percent": -1.712,
+      "native_scale": 0.82416,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-02-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        390,
+        174,
+        630,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 701,
+      "master_height_px": 701,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.67992,
+      "source_torso_x": 629,
+      "torso_x": 512
+    },
+    "fight-02-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        413,
+        199,
+        640,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 701,
+      "master_height_px": 701,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.66889,
+      "source_torso_x": 617,
+      "torso_x": 512
+    },
+    "fight-02-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        413,
+        211,
+        640,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 689,
+      "master_height_px": 701,
+      "height_delta_percent": -1.712,
+      "native_scale": 0.80869,
+      "source_torso_x": 627,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-02-run-4"
+    },
+    "fight-02-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        404,
+        174,
+        636,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 701,
+      "master_height_px": 701,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.66762,
+      "source_torso_x": 623,
+      "torso_x": 512
+    },
+    "fight-02-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        393,
+        211,
+        652,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 689,
+      "master_height_px": 701,
+      "height_delta_percent": -1.712,
+      "native_scale": 0.71031,
+      "source_torso_x": 612,
+      "torso_x": 512
+    },
+    "fight-02-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        385,
+        202,
+        638,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 698,
+      "master_height_px": 701,
+      "height_delta_percent": -0.428,
+      "native_scale": 0.66287,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "figure-03-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        360,
+        183,
+        679,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 717,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.63395,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "figure-03-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        427,
+        171,
+        607,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 729,
+      "master_height_px": 717,
+      "height_delta_percent": 1.674,
+      "native_scale": 0.73266,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "figure-03-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        373,
+        183,
+        686,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 717,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.66022,
+      "source_torso_x": 603,
+      "torso_x": 512
+    },
+    "figure-03-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        418,
+        171,
+        607,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 729,
+      "master_height_px": 717,
+      "height_delta_percent": 1.674,
+      "native_scale": 0.71681,
+      "source_torso_x": 636,
+      "torso_x": 512
+    },
+    "fight-03-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        387,
+        183,
+        615,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 718,
+      "height_delta_percent": -0.139,
+      "native_scale": 0.66359,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-03-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        367,
+        194,
+        646,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 706,
+      "master_height_px": 718,
+      "height_delta_percent": -1.671,
+      "native_scale": 0.81243,
+      "source_torso_x": 621,
+      "torso_x": 512
+    },
+    "fight-03-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        393,
+        156,
+        613,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 719,
+      "master_height_px": 718,
+      "height_delta_percent": 0.139,
+      "native_scale": 0.70323,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-03-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        401,
+        182,
+        637,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 718,
+      "master_height_px": 718,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.75818,
+      "source_torso_x": 626,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-03-run-5"
+    },
+    "fight-03-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        401,
+        193,
+        637,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 707,
+      "master_height_px": 718,
+      "height_delta_percent": -1.532,
+      "native_scale": 0.80963,
+      "source_torso_x": 618,
+      "torso_x": 512,
+      "support_leg_donor": "fight-03-run-4"
+    },
+    "fight-03-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        401,
+        157,
+        637,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 718,
+      "master_height_px": 718,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.67418,
+      "source_torso_x": 624,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-03-run-5"
+    },
+    "fight-03-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        370,
+        194,
+        652,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 706,
+      "master_height_px": 718,
+      "height_delta_percent": -1.671,
+      "native_scale": 0.79684,
+      "source_torso_x": 626,
+      "torso_x": 512
+    },
+    "fight-03-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        386,
+        185,
+        644,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 715,
+      "master_height_px": 718,
+      "height_delta_percent": -0.418,
+      "native_scale": 0.76964,
+      "source_torso_x": 624,
+      "torso_x": 512
+    },
+    "figure-04-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        345,
+        156,
+        702,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 744,
+      "master_height_px": 743,
+      "height_delta_percent": 0.135,
+      "native_scale": 0.79043,
+      "source_torso_x": 612,
+      "torso_x": 512
+    },
+    "figure-04-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        398,
+        143,
+        633,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 757,
+      "master_height_px": 743,
+      "height_delta_percent": 1.884,
+      "native_scale": 0.76728,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "figure-04-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        363,
+        158,
+        694,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 742,
+      "master_height_px": 743,
+      "height_delta_percent": -0.135,
+      "native_scale": 0.74004,
+      "source_torso_x": 612,
+      "torso_x": 512
+    },
+    "figure-04-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        418,
+        145,
+        609,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 755,
+      "master_height_px": 743,
+      "height_delta_percent": 1.615,
+      "native_scale": 0.7323,
+      "source_torso_x": 631,
+      "torso_x": 512
+    },
+    "fight-04-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        370,
+        155,
+        632,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 745,
+      "master_height_px": 745,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.80628,
+      "source_torso_x": 624,
+      "torso_x": 512
+    },
+    "fight-04-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        352,
+        167,
+        658,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 733,
+      "master_height_px": 745,
+      "height_delta_percent": -1.611,
+      "native_scale": 0.8358,
+      "source_torso_x": 626,
+      "torso_x": 512,
+      "support_leg_donor": "fight-04-run-1"
+    },
+    "fight-04-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        379,
+        130,
+        641,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 745,
+      "master_height_px": 745,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.74129,
+      "source_torso_x": 626,
+      "torso_x": 512
+    },
+    "fight-04-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        383,
+        153,
+        664,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 747,
+      "master_height_px": 745,
+      "height_delta_percent": 0.268,
+      "native_scale": 0.81066,
+      "source_torso_x": 622,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-04-run-5"
+    },
+    "fight-04-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        383,
+        167,
+        664,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 733,
+      "master_height_px": 745,
+      "height_delta_percent": -1.611,
+      "native_scale": 0.81535,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-04-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        395,
+        130,
+        650,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 745,
+      "master_height_px": 745,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.76804,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "fight-04-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        371,
+        167,
+        666,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 733,
+      "master_height_px": 745,
+      "height_delta_percent": -1.611,
+      "native_scale": 0.83201,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-04-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        377,
+        157,
+        644,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 743,
+      "master_height_px": 745,
+      "height_delta_percent": -0.268,
+      "native_scale": 0.81449,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "figure-05-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        369,
+        210,
+        657,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 690,
+      "master_height_px": 689,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.65123,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "figure-05-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        428,
+        199,
+        599,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 701,
+      "master_height_px": 689,
+      "height_delta_percent": 1.742,
+      "native_scale": 0.64755,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "figure-05-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        382,
+        211,
+        683,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 689,
+      "master_height_px": 689,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.80585,
+      "source_torso_x": 611,
+      "torso_x": 512
+    },
+    "figure-05-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        426,
+        200,
+        602,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 700,
+      "master_height_px": 689,
+      "height_delta_percent": 1.597,
+      "native_scale": 0.67961,
+      "source_torso_x": 626,
+      "torso_x": 512
+    },
+    "fight-05-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        388,
+        211,
+        616,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 689,
+      "master_height_px": 690,
+      "height_delta_percent": -0.145,
+      "native_scale": 0.74034,
       "source_torso_x": 630,
       "torso_x": 512
     },
-    "keeper-talk-1.png": {
+    "fight-05-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        385,
+        220,
+        617,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 680,
+      "master_height_px": 690,
+      "height_delta_percent": -1.449,
+      "native_scale": 0.80071,
+      "source_torso_x": 619,
+      "torso_x": 512
+    },
+    "fight-05-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        405,
+        184,
+        604,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 691,
+      "master_height_px": 690,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.65033,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-05-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        415,
+        209,
+        632,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 691,
+      "master_height_px": 690,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.63889,
+      "source_torso_x": 620,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-05-run-5"
+    },
+    "fight-05-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        415,
+        221,
+        632,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 679,
+      "master_height_px": 690,
+      "height_delta_percent": -1.594,
+      "native_scale": 0.63104,
+      "source_torso_x": 616,
+      "torso_x": 512
+    },
+    "fight-05-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        419,
+        184,
+        625,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 691,
+      "master_height_px": 690,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.65341,
+      "source_torso_x": 614,
+      "torso_x": 512
+    },
+    "fight-05-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        401,
+        220,
+        625,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 680,
+      "master_height_px": 690,
+      "height_delta_percent": -1.449,
+      "native_scale": 0.69356,
+      "source_torso_x": 617,
+      "torso_x": 512
+    },
+    "fight-05-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        388,
+        214,
+        634,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 686,
+      "master_height_px": 690,
+      "height_delta_percent": -0.58,
+      "native_scale": 0.68976,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "figure-06-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        342,
+        163,
+        695,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 737,
+      "master_height_px": 737,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.71484,
+      "source_torso_x": 621,
+      "torso_x": 512
+    },
+    "figure-06-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        390,
+        150,
+        588,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 750,
+      "master_height_px": 737,
+      "height_delta_percent": 1.764,
+      "native_scale": 0.66875,
+      "source_torso_x": 659,
+      "torso_x": 512
+    },
+    "figure-06-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        359,
+        163,
+        688,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 737,
+      "master_height_px": 737,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.80459,
+      "source_torso_x": 625,
+      "torso_x": 512
+    },
+    "figure-06-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        414,
+        150,
+        616,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 750,
+      "master_height_px": 737,
+      "height_delta_percent": 1.764,
+      "native_scale": 0.69096,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "fight-06-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        369,
+        161,
+        640,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 739,
+      "master_height_px": 739,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.73241,
+      "source_torso_x": 621,
+      "torso_x": 512
+    },
+    "fight-06-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        379,
+        172,
+        630,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 728,
+      "master_height_px": 739,
+      "height_delta_percent": -1.488,
+      "native_scale": 0.80331,
+      "source_torso_x": 624,
+      "torso_x": 512
+    },
+    "fight-06-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        384,
+        135,
+        634,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 740,
+      "master_height_px": 739,
+      "height_delta_percent": 0.135,
+      "native_scale": 0.75485,
+      "source_torso_x": 619,
+      "torso_x": 512
+    },
+    "fight-06-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        402,
+        160,
+        654,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 740,
+      "master_height_px": 739,
+      "height_delta_percent": 0.135,
+      "native_scale": 0.77626,
+      "source_torso_x": 623,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-06-run-6"
+    },
+    "fight-06-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        404,
+        173,
+        656,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 727,
+      "master_height_px": 739,
+      "height_delta_percent": -1.624,
+      "native_scale": 0.81777,
+      "source_torso_x": 626,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-06-run-6"
+    },
+    "fight-06-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        398,
+        136,
+        650,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 739,
+      "master_height_px": 739,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.77059,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-06-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        382,
+        173,
+        660,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 727,
+      "master_height_px": 739,
+      "height_delta_percent": -1.624,
+      "native_scale": 0.82333,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "fight-06-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        378,
+        163,
+        643,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 737,
+      "master_height_px": 739,
+      "height_delta_percent": -0.271,
+      "native_scale": 0.70769,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "figure-07-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        364,
+        208,
+        665,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 692,
+      "master_height_px": 692,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.62568,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "figure-07-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        399,
+        196,
+        621,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 704,
+      "master_height_px": 692,
+      "height_delta_percent": 1.734,
+      "native_scale": 0.64733,
+      "source_torso_x": 629,
+      "torso_x": 512
+    },
+    "figure-07-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        382,
+        208,
+        704,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 692,
+      "master_height_px": 692,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.69269,
+      "source_torso_x": 598,
+      "torso_x": 512
+    },
+    "figure-07-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        393,
+        196,
+        621,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 704,
+      "master_height_px": 692,
+      "height_delta_percent": 1.734,
+      "native_scale": 0.71082,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-07-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        385,
+        208,
+        621,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 692,
+      "master_height_px": 692,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.68787,
+      "source_torso_x": 634,
+      "torso_x": 512
+    },
+    "fight-07-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        364,
+        218,
+        643,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 682,
+      "master_height_px": 692,
+      "height_delta_percent": -1.445,
+      "native_scale": 0.75751,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "fight-07-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        401,
+        182,
+        620,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 693,
+      "master_height_px": 692,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.68719,
+      "source_torso_x": 630,
+      "torso_x": 512
+    },
+    "fight-07-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        409,
+        207,
+        623,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 693,
+      "master_height_px": 692,
+      "height_delta_percent": 0.145,
+      "native_scale": 0.68379,
+      "source_torso_x": 621,
+      "torso_x": 512
+    },
+    "fight-07-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        407,
+        219,
+        626,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 681,
+      "master_height_px": 692,
+      "height_delta_percent": -1.59,
+      "native_scale": 0.75499,
+      "source_torso_x": 616,
+      "torso_x": 512
+    },
+    "fight-07-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        409,
+        183,
+        623,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 692,
+      "master_height_px": 692,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.64794,
+      "source_torso_x": 624,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-07-run-4"
+    },
+    "fight-07-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        399,
+        218,
+        642,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 682,
+      "master_height_px": 692,
+      "height_delta_percent": -1.445,
+      "native_scale": 0.76174,
+      "source_torso_x": 618,
+      "torso_x": 512
+    },
+    "fight-07-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        396,
+        210,
+        629,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 690,
+      "master_height_px": 692,
+      "height_delta_percent": -0.289,
+      "native_scale": 0.69878,
+      "source_torso_x": 620,
+      "torso_x": 512
+    },
+    "figure-08-walk-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        362,
+        183,
+        666,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 717,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.7064,
+      "source_torso_x": 623,
+      "torso_x": 512
+    },
+    "figure-08-walk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        418,
+        171,
+        608,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 729,
+      "master_height_px": 717,
+      "height_delta_percent": 1.674,
+      "native_scale": 0.70708,
+      "source_torso_x": 622,
+      "torso_x": 512
+    },
+    "figure-08-walk-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        383,
+        183,
+        685,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 717,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.68481,
+      "source_torso_x": 596,
+      "torso_x": 512
+    },
+    "figure-08-walk-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        423,
+        170,
+        603,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 730,
+      "master_height_px": 717,
+      "height_delta_percent": 1.813,
+      "native_scale": 0.68969,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-08-run-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        389,
+        180,
+        621,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 720,
+      "master_height_px": 720,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.72435,
+      "source_torso_x": 630,
+      "torso_x": 512
+    },
+    "fight-08-run-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        386,
+        192,
+        616,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 708,
+      "master_height_px": 720,
+      "height_delta_percent": -1.667,
+      "native_scale": 0.79372,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "fight-08-run-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        402,
+        154,
+        625,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 721,
+      "master_height_px": 720,
+      "height_delta_percent": 0.139,
+      "native_scale": 0.70039,
+      "source_torso_x": 627,
+      "torso_x": 512
+    },
+    "fight-08-run-4": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        408,
+        179,
+        631,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 721,
+      "master_height_px": 720,
+      "height_delta_percent": 0.139,
+      "native_scale": 0.77253,
+      "source_torso_x": 626,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-08-run-6"
+    },
+    "fight-08-run-5": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        408,
+        192,
+        631,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 708,
+      "master_height_px": 720,
+      "height_delta_percent": -1.667,
+      "native_scale": 0.82135,
+      "source_torso_x": 624,
+      "torso_x": 512,
+      "counter_swing_donor": "fight-08-run-6"
+    },
+    "fight-08-run-6": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        408,
+        155,
+        631,
+        875
+      ],
+      "sole_line_px": 875,
+      "height_px": 720,
+      "master_height_px": 720,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.69565,
+      "source_torso_x": 614,
+      "torso_x": 512
+    },
+    "fight-08-hit-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        409,
+        192,
+        634,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 708,
+      "master_height_px": 720,
+      "height_delta_percent": -1.667,
+      "native_scale": 0.69344,
+      "source_torso_x": 614,
+      "torso_x": 512
+    },
+    "fight-08-hit-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        378,
+        183,
+        643,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 717,
+      "master_height_px": 720,
+      "height_delta_percent": -0.417,
+      "native_scale": 0.72424,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "keeper-talk-1": {
       "size_px": [
         1024,
         1024
@@ -220,14 +2447,64 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 740,
       "height_px": 740,
+      "master_height_px": 740,
       "height_delta_percent": 0.0,
-      "native_scale": 0.815,
-      "source_torso_x": 635,
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
+    },
+    "keeper-talk-2": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        396,
+        159,
+        781,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 741,
+      "master_height_px": 740,
+      "height_delta_percent": 0.135,
+      "native_scale": 0.81498,
+      "source_torso_x": 603,
       "torso_x": 512
     },
-    "keeper-yay-2.png": {
+    "keeper-yay-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        366,
+        171,
+        639,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 729,
+      "master_height_px": 740,
+      "height_delta_percent": -1.486,
+      "native_scale": 0.76551,
+      "source_torso_x": 628,
+      "torso_x": 512
+    },
+    "keeper-yay-2": {
       "size_px": [
         1024,
         1024
@@ -245,14 +2522,64 @@
         880
       ],
       "sole_line_px": 880,
-      "master_height_px": 740,
       "height_px": 741,
+      "master_height_px": 740,
       "height_delta_percent": 0.135,
-      "native_scale": 0.8132,
-      "source_torso_x": 627,
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
+    },
+    "keeper-yay-3": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        334,
+        160,
+        698,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 740,
+      "master_height_px": 740,
+      "height_delta_percent": 0.0,
+      "native_scale": 0.69224,
+      "source_torso_x": 620,
       "torso_x": 512
     },
-    "keeper-oops-2.png": {
+    "keeper-oops-1": {
+      "size_px": [
+        1024,
+        1024
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_bounds_px": [
+        409,
+        172,
+        629,
+        900
+      ],
+      "sole_line_px": 900,
+      "height_px": 728,
+      "master_height_px": 740,
+      "height_delta_percent": -1.622,
+      "native_scale": 0.80176,
+      "source_torso_x": 615,
+      "torso_x": 512
+    },
+    "keeper-oops-2": {
       "size_px": [
         1024,
         1024
@@ -270,12 +2597,13 @@
         900
       ],
       "sole_line_px": 900,
-      "master_height_px": 740,
       "height_px": 741,
+      "master_height_px": 740,
       "height_delta_percent": 0.135,
-      "native_scale": 0.8222,
-      "source_torso_x": 628,
-      "torso_x": 512
+      "native_scale": 1,
+      "torso_x": 512,
+      "retained_test_frame": true
     }
-  }
+  },
+  "issues": []
 }

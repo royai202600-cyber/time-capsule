@@ -521,29 +521,96 @@ def append_vessels(batch_path: Path) -> None:
     print(f"Registered {len(added)} new vessel masters")
 
 
-def append_sprites(batch_path: Path) -> None:
-    """Append the sprite trial inventory without rebuilding existing entries."""
+def register_sprite_batch(batch_path: Path) -> None:
+    """Register only the full sprite batch and its review inventory."""
+    from PIL import Image
+
     manifest_path = ROOT / "manifest.json"
-    raw = manifest_path.read_text()
-    known = {entry["path"] for entry in json.loads(raw)}
-    inventory = json.loads(batch_path.read_text())
     repo = ROOT.parents[1]
+    entries = json.loads(manifest_path.read_text())
+    existing = {entry["path"]: entry for entry in entries}
+    jobs = {job["name"]: job for job in json.loads(batch_path.read_text())}
+    geometry = json.loads((CHECKS / "sprites/geometry.json").read_text())["frames"]
     prefixes = ("design/art/sprites/", "public/art/sprites/", "design/art/_checks/sprites/")
-    for entry in inventory:
-        path = entry["path"]
-        if (not path.startswith(prefixes) or ".." in Path(path).parts
-                or path in known or not (repo / path).is_file()):
-            raise ValueError(f"Invalid, missing, or already registered sprite asset: {path}")
-        known.add(path)
-    if inventory:
-        snippet = json.dumps(inventory, ensure_ascii=False, indent=2)[2:-2]
-        manifest_path.write_text(raw[:raw.rfind("]")].rstrip() + ",\n" + snippet + "\n]\n")
-    print(f"Registered {len(inventory)} sprite test assets")
+    records = {}
+
+    def add(path, what, **metadata):
+        record = {"path": path, "what": what, **metadata}
+        file = repo / path
+        if file.suffix in {".png", ".webp", ".gif"} and file.is_file():
+            with Image.open(file) as image:
+                has_alpha = "A" in image.getbands() and image.getchannel("A").getextrema()[0] < 255
+                record.update(size_px=list(image.size), transparent=has_alpha)
+        records[path] = record
+
+    for folder, description in (
+            ("walk", "Map figure walk"), ("keeper", "Letter Keeper reaction"),
+            ("run", "Back-view fight run"), ("hit", "Back-view hit flinch")):
+        for file in sorted((ROOT / "sprites" / folder).glob("*.png")):
+            path = str(file.relative_to(repo))
+            name = file.stem
+            if name in jobs:
+                job = jobs[name]
+                prompt = job["prompt"]
+                references = [f"design/art/{ref}" for ref in job["refs"]]
+            else:
+                previous = existing.get(path) or existing[path.replace("figure-01-walk-", "figure-01-walk-b-")]
+                prompt, references = previous["prompt"], previous["references"]
+            webp = "public/art/" + str(file.with_suffix(".webp").relative_to(ROOT))
+            postprocess = ("Aligned without enlargement to the approved standing scale and ground anchor. "
+                           "Hair, top, trousers and shoe uppers matched to measured master colors. "
+                           "The geometry and palette reports record the per-frame values.")
+            if donor := geometry[name].get("counter_swing_donor"):
+                postprocess += f" Corrected the arm counter-swing with {donor}'s upper pose across the trousers."
+            if arms := geometry[name].get("arm_pose_sources"):
+                postprocess += " Reposed the sleeves from " + ", ".join(arms) + "."
+            if legs := geometry[name].get("support_leg_donor"):
+                postprocess += f" Corrected the down-step support leg from {legs}."
+            add(path, f"{description} · {name}",
+                model="gpt-image-2", prompt=prompt, references=references, web_export=webp, postprocess=postprocess)
+            add(webp, f"512 px WebP export · {name}", prompt_source=path)
+
+    for file in sorted((ROOT / "sprites").glob("*/*.json")):
+        path = str(file.relative_to(repo))
+        add(path, f"Sprite clip timing and ground anchor · {file.stem}", prompt=None)
+    for file in sorted((ROOT / "sprites").glob("_references/*.png")) + sorted(
+            (ROOT / "sprites/walk/_raw").glob("*-guide-*.png")):
+        path = str(file.relative_to(repo))
+        if file.name.endswith("-standing.png"):
+            prefix = file.stem.removesuffix("-standing")
+            rig = existing[f"design/art/characters/{prefix}.png"]
+            add(path, f"Standing back-view rig composite · {prefix}", prompt=None,
+                sources=[f"design/art/characters/{prefix}-{layer}.png" for layer in rig["pose_layers"]["idle"]])
+        else:
+            add(path, f"Scripted grey pose guide · {file.stem}", prompt=None,
+                source="design/art/scripts/draw-sprite-pose-guides.py")
+    for file in sorted((repo / "public/art/sprites/walk").glob("figure-*-walk.webp")):
+        sources = [f"design/art/sprites/walk/{file.stem}-{n}.png" for n in range(1, 5)]
+        add(str(file.relative_to(repo)), f"Four horizontal 256 px cells · {file.stem}", prompt_sources=sources)
+    for file in sorted((CHECKS / "sprites").rglob("*")):
+        if not file.is_file():
+            continue
+        path = str(file.relative_to(repo))
+        if file.suffix == ".gif":
+            name = file.stem
+            sources = sorted(record for record in records
+                             if record.startswith("design/art/sprites/") and Path(record).stem.startswith(name + "-")
+                             and not Path(record).stem.endswith("-guide"))
+            sources = [item for item in sources if Path(item).parent.name in ("walk", "run", "hit", "keeper")]
+            add(path, f"Timed GIF review · {name}", prompt_sources=sources)
+        elif file.suffix == ".png":
+            add(path, f"Sprite contact sheet · {file.stem}", prompt=None)
+        else:
+            add(path, f"Offline sprite check · {file.stem}", prompt=None)
+
+    preserved = [entry for entry in entries if not entry["path"].startswith(prefixes)]
+    manifest_path.write_text(json.dumps([*preserved, *records.values()], ensure_ascii=False, indent=2) + "\n")
+    print(f"Registered {len(records)} sprite assets, exports and review files; preserved {len(preserved)} other entries")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--append-sprites":
-        append_sprites(Path(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == "--sprite-batch":
+        register_sprite_batch(Path(sys.argv[2]))
         raise SystemExit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "--append-vessels":
         append_vessels(Path(sys.argv[2]))

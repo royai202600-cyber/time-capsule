@@ -808,20 +808,20 @@ All three frames come from one faceted source with one alpha mask. On the master
 
 [Pin review at 46 px and 138 px](_checks/quest-types-review.png) · [Asset audit](_checks/quest-types-assets.json) · [Contact sheet](_checks/contact-sheet.png). Roy approved the full set in PR #153 at `e91fb44`, including the final cracked bottle catch picture.
 
-## Figure 01 walk and Letter Keeper sprite test
+## Sprite animations for map walks, the Letter Keeper, and fights
 
-[Offline preview](_checks/sprites/preview.html) · [Walk A contact sheet](_checks/sprites/walk-a-contact.png) · [Walk A GIF](_checks/sprites/walk-a.gif) · [Walk B contact sheet](_checks/sprites/walk-b-contact.png) · [Walk B GIF](_checks/sprites/walk-b.gif) · [Keeper contact sheet](_checks/sprites/keeper-contact.png)
+[Offline preview](_checks/sprites/preview.html) · [Walk contact sheet](_checks/sprites/walk-contact.png) · [Keeper contact sheet](_checks/sprites/keeper-contact.png) · [Run contact sheet](_checks/sprites/run-contact.png) · [Hit contact sheet](_checks/sprites/hit-contact.png) · [GIFs](_checks/sprites/gifs/)
 
-| Files | Contents |
+| Masters and metadata | Review scale and timing |
 |---|---|
-| `sprites/walk/figure-01-walk-{a,b}-{1..4}.png` | Two four-frame Figure 01 walks. A came from one 1536×1024 generation, and B used one grey mannequin guide per frame. |
-| `sprites/walk/_raw/figure-01-walk-a-strip.png` and `figure-01-walk-b-guide-{1..4}.png` in the same folder | Original generated strip and the four scripted guides. |
-| `sprites/keeper/keeper-talk-1.png`, `keeper-yay-2.png`, `keeper-oops-2.png` in the same folder | Three gesture and expression keys for the Letter Keeper. |
-| [Walk metadata](sprites/walk/figure-01-walk.json) and [Keeper metadata](sprites/keeper/keeper.json) | The walk's `variants` give the two independent playback sequences within the frame inventory. Both loop at 10 fps. The Keeper keys share the anchor and have no timing yet. |
-| `public/art/sprites/walk/figure-01-walk-{a,b}-{1..4}.webp` and `public/art/sprites/keeper/keeper-{talk-1,yay-2,oops-2}.webp` | Individual 512×512 exports. |
-| `public/art/sprites/walk/figure-01-walk-{a,b}.webp` | Horizontal strips with four 256×256 cells each. |
-| [Alpha and size](_checks/sprites/assets.json), [Geometry](_checks/sprites/geometry.json), [Palette](_checks/sprites/palette.json) | Transparent corners, measured size and shoe line, and hair, top and trouser samples against the approved masters. |
+| `sprites/walk/figure-NN-walk-{1..4}.png` and `figure-NN-walk.json` | Eight right-facing walks. Each uses right contact, right passing, left contact and left passing at 10 fps. The map preview shows them at 86 px and mirrors the return trip. |
+| `sprites/keeper/keeper-{talk-1,talk-2,yay-1,yay-2,yay-3,oops-1,oops-2}.png` and `keeper.json` | Talk loops at 6 fps. Yay plays once at 5 fps. Oops plays once at 3 fps, holding the recovery. The preview shows 58×80 px and 3×. |
+| `sprites/run/fight-NN-run-{1..6}.png` and `fight-NN-run.json` | Eight straight back-view runs. Each plays 4½ loops at 18 fps during a 1.5-second run. The 180 px preview returns to the standing reference. |
+| `sprites/hit/fight-NN-hit-{1,2}.png` and `fight-NN-hit.json` | Eight back-view jolt and recover pairs, played at 8 fps. Compare each with its standing reference in the preview. |
+| `sprites/_references/*-guide.png`, `sprites/_references/fight-NN-standing.png`, `sprites/walk/_raw/figure-01-walk-b-guide-{1..4}.png` | Scripted mannequin poses and the eight fight standing composites. The composites follow the existing rig's idle order, with the fixed left arm already included in the body layer. |
+| `public/art/sprites/{walk,keeper,run,hit}/*.webp` | Individual 512 px exports and one horizontal strip of four 256×256 cells per map figure. |
+| [Alpha and size](_checks/sprites/assets.json), [Geometry](_checks/sprites/geometry.json), [Palette](_checks/sprites/palette.json), [Identity and pose review](_checks/sprites/identity-review.md) | Frame dimensions, alpha corners, height and sole positions, before-and-after material samples and same-figure pose corrections. |
 
-Walk A held the bob, face and outline steadier across the four poses. Its two passing keys read as planting the same leg. The guides in B produced a clearer alternation. B1 lightened the bob and trousers slightly, and B3 turned the upper body farther toward profile. The Keeper's three gestures read beside the speech bubble at 58×80 px. The Oops hair sample is darker and the Yay jacket is darker in the sampled fold.
+The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
-All frame masters are 1024×1024. The torso anchor is x=512 and shoe contact is y=900, with the Keeper's Yay soles intentionally at y=880. The passing silhouettes rise 14 px. The exact built-in `gpt-image-2` prompts and source links are in [the manifest](manifest.json). The guide and frame [scripts](scripts/) document the normalization and check generation. This trial awaits Roy's approval.
+The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
