@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canSend, copiesOf, STARTING_COPIES, COPIES_BACKEND } from './copies';
+import { copiesOf, STARTING_COPIES, COPIES_BACKEND } from './copies';
 
 describe('vessel copies (sample rules until HL-C2)', () => {
   it.skipIf(COPIES_BACKEND)('gives starters and earned Landmark vessels unlimited copies', () => {
@@ -9,11 +9,6 @@ describe('vessel copies (sample rules until HL-C2)', () => {
   it.skipIf(COPIES_BACKEND)('counts other vessels, including one at zero', () => {
     expect(copiesOf({ id: 'ramen', price_mop: 8 }, [])).toBe(STARTING_COPIES);
     expect(copiesOf({ id: 'gashapon', price_mop: 8 }, [])).toBe(0);
-  });
-  it('lets unlimited and positive counts be sent, but not zero', () => {
-    expect(canSend(null)).toBe(true);
-    expect(canSend(3)).toBe(true);
-    expect(canSend(0)).toBe(false);
   });
 });
 

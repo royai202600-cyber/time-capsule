@@ -1,5 +1,7 @@
 CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566462. Migration `20261119000708` applied directly in one transaction between 00:01:00 and 00:01:04 Macau time. Exactly one row changed; seq 15 remains unpublished, Macau has 19 published questions, other city catalogs are unchanged, today returns published seq 4, and no fixtures remain. History gained only this version; hunt-loop versions were already applied by the combined release.
 
+December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/time-capsule/issues/279). Roy approved the release in #287. Migration `20261210061845` is applied. With the Create release active, all collected vessels can send 1→1, Trail and group capsules without spending copies. The prior balance rule remains recorded below.
+
 # Task board
 
 Sticker art — [Draft #278](https://github.com/royai202600-cyber/time-capsule/pull/278) has the four six-sticker city series, brighter eye highlights on the Taipei test art, and the gold coin. The [illustrated Taipei pack](../design/art/README.md#taipei-sticker-pack) uses an upright pillow pouch in the tin vessel’s hand-inked finish, with bilingual live overlays. The 64 and 120 px comparison awaits Roy’s review before the other cities. [Artwork and size checks](../design/art/README.md#stickers) await Roy’s whole-set approval.

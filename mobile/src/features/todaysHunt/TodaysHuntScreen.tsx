@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { Animated, Easing, Image, type ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { stamps } from "../../art/manifest";
+import { gameArt, vesselParts } from "../../art/manifest";
 import { ArtIcon } from "../../components/ArtIcon";
 import { Avatar } from "../../components/Avatar";
 import { haptics } from "../../components/haptics";
@@ -9,7 +9,7 @@ import { useAuth } from "../../services/auth";
 import { localPriceText, localText, parseGuess, usdText, type ExplorerCity, type GuessMark } from "../../services/cityPuzzle";
 import { type CorruptedCapsule, type GameState } from "../../services/game";
 import { guessHint, type Quest, type QuestResult } from "../../services/quests";
-import { CITY_STAMP, HOME_CATCH_VESSELS, todaysHunt, TODAYS_HUNT_REWARD, TODAYS_HUNT_SAMPLE, TodaysHuntError, type HuntFriend, type TodaysHunt } from "../../services/todaysHunt";
+import { HOME_CATCH_VESSELS, todaysHunt, TODAYS_HUNT_REWARD, TODAYS_HUNT_SAMPLE, TodaysHuntError, type HuntFriend, type TodaysHunt } from "../../services/todaysHunt";
 import { C, radii, sans, serif, shadows, spacing } from "../../theme";
 import { useReducedMotion } from "../../useReducedMotion";
 import { useExplorerText } from "../explorer/strings";
@@ -22,6 +22,7 @@ import type { LiveMapHandle, LivePin } from "../journey/live/types";
 import { useTodaysHuntText } from "./strings";
 import { questPinFace } from "../quests/questArt";
 import { QuestCard, questCardStyle as card } from "../quests/QuestCard";
+import { ArrivalStamp, ChestReward, Combo, Confetti, ResultBar, type Mood } from "../quests/LessonFx";
 
 type Spot = { lat: number; lng: number };
 /** What Today's Hunt puts on the Journey map: its three blue quest pins and where the figure stands. */
@@ -34,7 +35,7 @@ const FALLBACK_STATE: GameState = { xp: 0, level: 1, xp_to_next: 0, wax_balls: 0
 
 /**
  * Today's Hunt over the Journey map (docs/design/hunt-loop.md, section 1): the pins drop in, the figure hops
- * along a trail to each one, its quest card flips up, the pin turns purple, and the city's stamp lands at the end.
+ * along a trail to each one, its quest card flips up, the pin turns purple, and a treasure chest opens at the end.
  * Played from anywhere; nothing here checks location.
  */
 export function TodaysHuntScreen({ city, language, map, gameState, onState, onMap, onFinish, onClose }: {
@@ -49,11 +50,15 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
   const reduced = useReducedMotion();
   const { profile, session } = useAuth();
   const isMe = (f: HuntFriend) => f.user.id === session?.user.id || (TODAYS_HUNT_SAMPLE && f.user.id === "me");
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
   const [day, setDay] = useState<TodaysHunt | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [active, setActive] = useState<number | null>(null);
   const [result, setResult] = useState<QuestResult | null>(null);
+  // The capsules a won dungeon restored, shown as reward boxes under the result (one per stage).
+  const [restored, setRestored] = useState<string[] | null>(null);
+  // The whole-screen chest when the day is finished just now (not when you come back to look at a finished day).
+  const [chest, setChest] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [marks, setMarks] = useState<GuessMark[]>([]);
   const [text, setText] = useState("");
@@ -68,6 +73,12 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
   const stageCards = useRef<Cards>({});
   const [score, setScore] = useState(0);
   const [flying, setFlying] = useState<number | null>(null);
+  // The demo's lively bits: the Keeper's reaction, answers right in a row, confetti and the arrival stamp.
+  const [mood, setMood] = useState<Mood>("idle");
+  const [combo, setCombo] = useState(0);
+  const [shot, setShot] = useState(0);
+  const [arriving, setArriving] = useState<string | null>(null);
+  const arrived = useRef<() => void>(() => {});
   const speed = useRef(1);
   const alive = useRef(true);
   const start = useRef<Spot>({ lat: city.lat, lng: city.lng });
@@ -115,18 +126,26 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
 
   const next = async (d: TodaysHunt) => {
     const i = d.quests.findIndex((q) => !q.done);
-    if (i < 0) { void finale(d); return; }
+    if (i < 0) { void finale(d, true); return; }
     const q = d.quests[i];
     setPhase("moving");
-    setActive(null); setResult(null); setPicked(null); setMarks([]); setText("");
+    setActive(null); setResult(null); setRestored(null); setPicked(null); setMarks([]); setText(""); setMood("idle");
     // The figure hops along the trail it draws; the camera turns toward the pin.
-    map.current?.motion({ type: "hop", lat: q.location_lat, lng: q.location_lng, ms: 1200 });
-    await wait(1300);
+    // Walk time follows the distance, like the demo: short hops are quick, far pins take up to 3 seconds.
+    const from = start.current ?? { lat: city.lat, lng: city.lng };
+    const metres = Math.hypot((q.location_lat - from.lat) * 111_320, (q.location_lng - from.lng) * 111_320 * Math.cos(from.lat * Math.PI / 180));
+    const walk = Math.round(Math.min(3000, Math.max(1100, metres * 2.2)));
+    map.current?.motion({ type: "hop", lat: q.location_lat, lng: q.location_lng, ms: walk });
+    await wait(walk + 100);
     if (!alive.current) return;
     start.current = spot(q);
     map.current?.motion({ type: "ping", id: pinId(q), kind: "arrive" });
-    void haptics.tick();
-    await wait(380);
+    void haptics.success();
+    // "Arrived!" lands like a stamp before the card flips up (skipped at ×4 speed).
+    if (speed.current === 1) {
+      await new Promise<void>((done) => { arrived.current = done; setArriving(zh ? q.name_zh : q.name_en); });
+      setArriving(null);
+    } else await wait(380);
     if (!alive.current) return;
     setActive(i);
     setPhase("card");
@@ -134,10 +153,11 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
     await run(Animated.timing(flip, { toValue: 1, duration: ms(520), easing: Easing.out(Easing.back(1.4)), useNativeDriver: true }));
   };
 
-  const finale = async (d: TodaysHunt) => {
+  const finale = async (d: TodaysHunt, fresh = false) => {
     setPhase("finale");
+    setChest(fresh);
     setActive(null);
-    // Pull back to show the whole trail, then the city's stamp slams onto the result.
+    // Pull back to show the whole trail, then the day's result pops up (the chest covers it the first time).
     map.current?.fit(everything(d), { padding: { top: 120, bottom: Math.round(height * .5), left: 50, right: 50 }, pitch: 30, bearing: 0, ms: 1400 });
     void todaysHunt.friends(city.id).then((f) => { if (alive.current) setFriends(f); }).catch(() => {});
     stamp.setValue(0);
@@ -153,6 +173,9 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
   const settle = async (q: Quest, out: QuestResult) => {
     setResult(out);
     if (out.ok) void haptics.success(); else { void haptics.warn(); void shakeCard(); }
+    setMood(out.ok ? "yay" : "sad");
+    setCombo((n) => out.ok ? n + 1 : 0);
+    if (out.ok) setShot((n) => n + 1);
     map.current?.motion({ type: "ping", id: pinId(q), kind: out.ok ? "burst" : "shake" });
     const d = day!;
     const updated: TodaysHunt = { ...d, quests: d.quests.map((x) => x.quest_id === q.quest_id ? { ...x, done: true } : x) };
@@ -209,7 +232,12 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
       const next = { ...catching, n: catching.n + 1, caught: catching.caught + 1, results: [...catching.results, true],
         cards: stageCards.current, lives: livesIntoStage(stageLives.current, stageCards.current) };
       setCatching(next);
-      if (next.n >= DUNGEON_STAGES) void endCatch(catchCount);
+      if (next.n >= DUNGEON_STAGES) {
+        // One restored capsule per stage, from the city's catch vessels (the same ones the dungeon's elites use).
+        const vs = HOME_CATCH_VESSELS[city.id] ?? HOME_CATCH_VESSELS.taipei;
+        setRestored(Array.from({ length: DUNGEON_STAGES }, (_, i) => vs[i % vs.length]));
+        void endCatch(catchCount);
+      }
       return;
     }
     const now = { n: catching.n + 1, caught: catching.caught + (caught ? 1 : 0), results: [...catching.results, caught] };
@@ -280,6 +308,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
           <Text numberOfLines={1} style={{ fontFamily: serif, fontSize: 16, color: C.ink }}>{t.title} · {cityName}</Text>
         </View>
         <View style={{ flex: 1 }} pointerEvents="none" />
+        <Combo n={combo} label={t.combo(combo)} />
         <View accessibilityRole="text" accessibilityLabel={t.score(score)} style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: C.blue, justifyContent: "center", ...shadows.card }}>
           <Text style={{ fontFamily: serif, fontSize: 16, color: C.white }}>{t.score(score)}</Text>
         </View>
@@ -301,7 +330,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
       <SafeAreaView edges={["bottom"]} pointerEvents="box-none" style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
         {phase === "card" && quest && <Animated.View style={[card, cardStyle]}>
           <QuestCard quest={quest} zh={zh} result={result} picked={picked} marks={marks} text={text} busy={busy} catchCount={catchCount}
-            caught={catching.caught} onText={setText} onChoose={choose} onGuess={guess} onCatch={() => {
+            caught={catching.caught} mood={mood} onText={setText} onChoose={choose} onGuess={guess} onCatch={() => {
               const vessels = HOME_CATCH_VESSELS[city.id] ?? HOME_CATCH_VESSELS.taipei;
               stageCards.current = {};
               setCatching(FIGHT_DUNGEON
@@ -309,22 +338,19 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
                 : { n: 0, caught: 0, results: [] });
               setPhase("catch");
             }} />
-          {result && <View style={{ gap: 8 }}>
-            <Text style={{ fontFamily: serif, fontSize: 17, color: result.ok ? C.plum : C.ink }}>{result.ok ? t.right : t.wrong} · +{result.points}</Text>
-            {!(result.ok && quest.type === "question") && !!answerText(quest, result) && <Text style={{ fontFamily: sans, fontSize: 14, color: C.ink }}>{t.answerWas(answerText(quest, result))}</Text>}
-            <Btn title={last ? t.result : t.next} onPress={() => { if (day) void next(day); }} />
-          </View>}
+          {result && <ResultBar key={quest.quest_id} ok={result.ok} title={result.ok ? t.cheers[(quest.ordinal - 1) % t.cheers.length] : t.wrong}
+            sub={[t.points(result.points), !(result.ok && quest.type === "question") && answerText(quest, result) ? t.answerWas(answerText(quest, result)) : ""].filter(Boolean).join(" · ")}
+            action={last ? t.result : t.next} still={reduced} onPress={() => { if (day) void next(day); }} />}
         </Animated.View>}
 
         {phase === "finale" && day && <View style={[card, { gap: 12 }]}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-            <Animated.View style={{ opacity: stamp, transform: [{ scale: stamp.interpolate({ inputRange: [0, 1], outputRange: [2.6, 1] }) }, { rotate: stamp.interpolate({ inputRange: [0, 1], outputRange: ["-28deg", "-8deg"] }) }] }}>
-              <Image source={stamps[CITY_STAMP[city.id]] ?? stamps.taipei101} style={{ width: 84, height: 84 }} accessibilityIgnoresInvertColors />
+            <Animated.View style={{ opacity: stamp, transform: [{ scale: stamp.interpolate({ inputRange: [0, 1], outputRange: [1.8, 1] }) }] }}>
+              <Image source={vesselParts["treasure-chest"].assembled} resizeMode="contain" style={{ width: 84, height: 72 }} accessibilityIgnoresInvertColors />
             </Animated.View>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ fontFamily: serif, fontSize: 20, color: C.ink }}>{t.doneTitle}</Text>
               <Text style={{ fontFamily: serif, fontSize: 26, color: C.plum }}>{t.score(score)}</Text>
-              <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>{[t.reward(TODAYS_HUNT_REWARD), day.streak > 0 ? x.streak(day.streak) : ""].filter(Boolean).join(" · ")}</Text>
             </View>
           </View>
           {!!friends?.length && <View style={{ gap: 6, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 10 }}>
@@ -349,6 +375,19 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
         {!!note && <Text accessibilityRole="alert" style={{ alignSelf: "center", marginTop: 8, backgroundColor: C.ink, color: C.white, fontFamily: sans, fontSize: 13, paddingHorizontal: 16, paddingVertical: 9, borderRadius: radii.pill, overflow: "hidden" }}>{note}</Text>}
       </SafeAreaView>
     </KeyboardAvoidingView>
+    {phase === "card" && quest?.type === "catch" && result?.ok && restored && <ChestReward still={reduced} small={t.dunSmall} title={t.dunTitle}
+      items={[...restored.map((v, i) => ({ key: `restored-${i}`, rarity: (["grey", "blue", "yellow"] as const)[Math.min(i, 2)],
+        image: (vesselParts as Record<string, { assembled?: ImageSourcePropType }>)[v]?.assembled ?? gameArt.ball.wax, name: t.rewardRestored, sub: t.stage(i + 1) })),
+        { key: "points", rarity: "orange" as const, icon: <Text style={{ fontFamily: serif, fontSize: 26, color: C.plum }}>+{result.points}</Text>, name: t.rewardPoints, sub: t.points(result.points) }]}
+      actions={[{ label: last ? t.result : t.next, onPress: () => { setRestored(null); if (day) void next(day); } }]} />}
+    {phase === "finale" && day && chest && <ChestReward chest still={reduced} small={t.chestSmall} title={t.chestTitle} tapLabel={t.tapChest}
+      items={[
+        { key: "wax", rarity: "grey", image: gameArt.ball.wax, name: t.rewardWax, sub: `×${TODAYS_HUNT_REWARD}` },
+        { key: "score", rarity: "blue", icon: <Text style={{ fontFamily: serif, fontSize: 26, color: C.blue }}>{score}</Text>, name: t.rewardScore, sub: t.score(score) },
+        ...(day.streak > 0 ? [{ key: "streak", rarity: "yellow" as const, icon: <Text style={{ fontSize: 34 }}>🔥</Text>, name: t.rewardStreak, sub: t.days(day.streak) }] : []),
+      ]} actions={[{ label: t.collect, onPress: () => { void haptics.tap(); setChest(false); } }]} />}
+    {arriving != null && <ArrivalStamp title={t.arrived} place={arriving} onDone={() => arrived.current()} still={reduced} />}
+    <Confetti shot={shot} width={width} still={reduced} />
   </View>;
 }
 

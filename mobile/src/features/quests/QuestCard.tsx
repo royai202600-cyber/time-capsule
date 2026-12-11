@@ -11,6 +11,7 @@ import { useExplorerText } from "../explorer/strings";
 import { questImageSource } from "../hunt/questImage";
 import { useTodaysHuntText } from "../todaysHunt/strings";
 import { questPicture } from "./questArt";
+import { KeeperSay, optStyle, optText, type Mood } from "./LessonFx";
 import { useQuestText } from "./strings";
 
 export const questCardStyle = { width: "100%" as const, maxWidth: 560, alignSelf: "center" as const, gap: spacing.sm, backgroundColor: "rgba(255,255,255,.97)", borderRadius: 22, padding: spacing.md, borderWidth: 1, borderColor: C.line, ...shadows.card };
@@ -18,13 +19,15 @@ export const questCardStyle = { width: "100%" as const, maxWidth: 560, alignSelf
 /** At the pin: how far away the player is (null when close enough), and the actions only a pin has. */
 export type PinPlay = { away: string | null; onArrive: () => void; onStart: () => void; started: boolean };
 
-export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, busy, catchCount, caught, onText, onChoose, onGuess, onCatch, pin }: {
+export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, busy, catchCount, caught, onText, onChoose, onGuess, onCatch, pin, mood = "idle" }: {
   quest: Quest; zh: boolean; result: QuestResult | null; picked: number | null; marks: GuessMark[]; text: string; busy: boolean; catchCount: number; caught: number;
   onText: (v: string) => void; onChoose: (i: number) => void; onGuess: () => void; onCatch: () => void;
   /** Choices already missed (a pin's question allows more than one try). */
   wrong?: number[];
   /** Played at the pin rather than from home. */
   pin?: PinPlay;
+  /** Today's Hunt: how the Letter Keeper reacts to the last answer. */
+  mood?: Mood;
 }) {
   const t = useTodaysHuntText();
   const x = useExplorerText();
@@ -42,6 +45,13 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
       <Text numberOfLines={1} style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{zh ? quest.name_zh : quest.name_en}</Text>
     </View>
   </View>;
+  // Today's Hunt (played from home): the Letter Keeper asks the question in a speech bubble, as in the demo.
+  const tag = <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+    <Image source={face} style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: quest.done ? C.plum : tint }} />
+    <Text numberOfLines={1} style={{ flex: 1, fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: tint }}>{quest.ordinal} · {t.kind[quest.type]} · {zh ? quest.name_zh : quest.name_en}</Text>
+  </View>;
+  const ask = (line: string) => pin ? <>{head}<Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 27, color: C.ink }}>{line}</Text></>
+    : <>{tag}<KeeperSay mood={mood}><Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 26, fontWeight: "700", color: C.ink }}>{line}</Text></KeeperSay></>;
   const awayLine = far && !result && <Text style={{ fontFamily: sans, fontSize: 13, color: C.wax }}>{pin!.away}</Text>;
   const action = (title: string, onPress: () => void, color: string = C.blue) => <Pressable accessibilityRole="button" disabled={busy || far} onPress={onPress}
     style={({ pressed }) => ({ alignItems: "center", backgroundColor: far ? "#E6EBF1" : color, borderRadius: radii.pill, paddingVertical: 12, opacity: busy ? .6 : pressed ? .88 : 1 })}>
@@ -51,8 +61,7 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
   if (quest.type === "question" && quest.question) {
     const qq = quest.question;
     return <>
-      {head}
-      <Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 27, color: C.ink }}>{zh ? qq.prompt_zh : qq.prompt_en}</Text>
+      {ask(zh ? qq.prompt_zh : qq.prompt_en)}
       {awayLine}
       {qq.kind === "text" ? !result && <View style={{ flexDirection: "row", gap: 8 }}>
         <TextInput accessibilityLabel={q.answerPlaceholder} value={text} onChangeText={onText} onSubmitEditing={onGuess} placeholder={q.answerPlaceholder} placeholderTextColor="#A5AFBD" returnKeyType="done"
@@ -66,11 +75,12 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
         {(qq.choices ?? []).map((c, i) => {
           const isRight = correct === i, isWrong = (result && picked === i && correct !== i) || wrong.includes(i);
           const off = !!result || busy || far || wrong.includes(i);
+          const look = isRight ? "right" : isWrong ? "wrong" : picked === i ? "picked" : "plain";
+          // A result greys out the choices nobody picked, so the right and wrong ones stand out.
+          const faded = !!result && look === "plain";
           return <Pressable key={i} accessibilityRole="button" accessibilityState={{ selected: picked === i, disabled: off }} disabled={off} onPress={() => onChoose(i)}
-            style={({ pressed }) => ({ borderRadius: 14, borderWidth: 1.5, paddingVertical: 11, paddingHorizontal: 14,
-              borderColor: isRight ? C.brass : isWrong ? C.wax : picked === i ? C.blue : C.line,
-              backgroundColor: isRight ? "#FBF4E6" : C.white, opacity: pressed ? .85 : 1 })}>
-            <Text style={{ fontFamily: sans, fontSize: 15, color: isWrong ? C.wax : C.ink }}>{zh ? c.zh : c.en}{isRight ? "  ✓" : ""}</Text>
+            style={({ pressed }) => [optStyle(look, pressed, off), faded ? { opacity: .35 } : null]}>
+            <Text style={optText(look)}>{zh ? c.zh : c.en}{isRight ? "  ✓" : ""}</Text>
           </Pressable>;
         })}
       </View>}
@@ -80,8 +90,7 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
   if (quest.type === "price" && quest.price) {
     const p = quest.price;
     return <>
-      {head}
-      <Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 27, color: C.ink }}>{zh ? p.prompt_zh : p.prompt_en}</Text>
+      {ask(zh ? p.prompt_zh : p.prompt_en)}
       {(zh ? p.place_zh : p.place_en) !== (zh ? quest.name_zh : quest.name_en) && <Venue text={zh ? p.place_zh : p.place_en} />}
       {awayLine}
       {marks.map((m, i) => <GuessRow key={i} n={i + 1} mark={m} puzzle={p} />)}
@@ -124,8 +133,8 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
 
   // Catch from home (Today's Hunt).
   return <>
-    {head}
-    <Text style={{ fontFamily: sans, fontSize: 14, lineHeight: 21, color: C.ink }}>{result ? t.caught(caught, catchCount) : t.catchBody(catchCount)}</Text>
+    {tag}
+    <KeeperSay mood={mood}><Text style={{ fontFamily: sans, fontSize: 15, lineHeight: 22, color: C.ink }}>{result ? t.caught(caught, catchCount) : t.catchBody(catchCount)}</Text></KeeperSay>
     {!result && <Pressable accessibilityRole="button" disabled={busy} onPress={onCatch} style={({ pressed }) => ({ alignItems: "center", backgroundColor: C.wax, borderRadius: radii.pill, paddingVertical: 12, opacity: busy ? .6 : pressed ? .88 : 1 })}>
       <Text style={{ fontFamily: serif, fontSize: 16, color: C.white }}>{t.start}</Text>
     </Pressable>}

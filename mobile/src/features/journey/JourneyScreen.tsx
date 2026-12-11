@@ -676,17 +676,14 @@ export default function JourneyScreen() {
           onStart={() => startPrivate(openGuide.hunt)} onCollect={() => collectPrivate(openGuide.hunt)} onClose={() => setGuideOpen(null)} />}
         {you && !selected && !keeperOpen && !openGuide && gameCard && <GameCard card={gameCard} busy={busy} g={g} language={language} onChallenge={startLandmark}
           rackCount={RACKS && gameCard.waypost.kind === "common" ? gameCard.count ?? null : undefined} />}
+        {/* No "what's waiting" badge any more (Roy, 2026-12-11): a tapped pin still opens its card here. */}
         {you && !gameCard && !keeperOpen && !openGuide && (selected
           ? <View style={{ width: "100%", maxWidth: 560, alignSelf: "center", backgroundColor: "rgba(255,255,255,.96)", borderRadius: 22, padding: spacing.md, borderWidth: 1, borderColor: C.line, ...shadows.card }}>
             <SelectedCard item={selected} busy={busy} onPickUp={pickUp} onDirections={directions}
               onView={(item) => router.push({ pathname: "/capsule/[id]", params: { id: item.capsuleId } })}
               onMap={setMapPlace} onStep={step} count={items.length} index={items.findIndex((i) => i.id === selected.id)} />
           </View>
-          : <Pressable accessibilityRole="button" accessibilityLabel={s("kicker")} disabled={!items.length}
-              onPress={() => select(items[0].id)}
-              style={{ alignSelf: "flex-end", marginRight: -spacing.md - insets.right, backgroundColor: "rgba(255,255,255,.9)", borderTopLeftRadius: 12, borderBottomLeftRadius: 12, padding: 12, paddingRight: 12 + insets.right, borderWidth: 1, borderRightWidth: 0, borderColor: C.line, ...shadows.card }}>
-            <Text style={{ fontFamily: sans, fontSize: 11, fontWeight: "700", letterSpacing: 1.2, color: C.blue }}>{s("kicker")}</Text>
-          </Pressable>)}
+          : null)}
         {!selected && !gameCard && !keeperOpen && !openGuide && homeDock}
       </View>
     </SafeAreaView>
