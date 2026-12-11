@@ -5,6 +5,8 @@ December 11 — [#280, Vessel stickers](https://github.com/royai202600-cyber/tim
 
 # Task board
 
+Sticker content — [#294](https://github.com/royai202600-cyber/time-capsule/issues/294) holds catalogue kinds and 24 stickers in #283, the same-city pool link in `20261211012241`, and 96 choice drafts in `20261211012243`. [Question review](review/sticker-questions.md). Hosted rollback and local real-JWT checks passed. Roy and local readers review the drafts before they are published. The art rename merged only into #278’s branch.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.
