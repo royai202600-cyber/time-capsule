@@ -816,6 +816,7 @@ All three frames come from one faceted source with one alpha mask. On the master
 |---|---|---|---|
 | [Tuk-tuk / 嘟嘟車](vessels/vessel-tuk-tuk.png) | Bangkok | The navy canopy lifts to reveal the letter on the cream bench. The body bobs and gives a small tick in idle. [Motion](_checks/tuk-tuk-motion.png) · [Stack](_checks/tuk-tuk-stack.png) · [40 and 120 px](_checks/tuk-tuk-at-120px.png) | [Bangkok tuk-tuk photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
 | [Coconut ice cream / 椰子雪糕](vessels/vessel-coconut-ice-cream.png) | Bangkok | The seated husk cap lifts away, revealing the rolled letter on the scoops. The vessel bobs in idle. [Motion](_checks/coconut-ice-cream-motion.png) · [Stack](_checks/coconut-ice-cream-stack.png) · [40 and 120 px](_checks/coconut-ice-cream-at-120px.png) | [Reference photograph](https://1.bp.blogspot.com/-_2hlM5LGF9c/UiIeP1eML6I/AAAAAAAACqE/YPa6BVpJyEI/s640/DSC_0758.JPG) |
+| [Mango sticky rice / 芒果糯米飯](vessels/vessel-mango-sticky-rice.png) | Bangkok | The three mango slices lift together. The letter appears beside the rice as the golden mango catches the idle sparkle. [Motion](_checks/mango-sticky-rice-motion.png) · [Stack](_checks/mango-sticky-rice-stack.png) · [40 and 120 px](_checks/mango-sticky-rice-at-120px.png) | [Reference photograph](https://viedasie.com/pic/news/images/Thailande/Bangkok/street-food-tour/1440-6-mango-sticky-rice.jpg) |
 
 ## N1 paired stickers
 
