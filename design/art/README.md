@@ -1009,3 +1009,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|
 | [Jeepney / 吉普尼](stickers/sticker-jeepney.png) | [jeepney](vessels/vessel-jeepney.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
 | [Halo-halo / 哈囉哈囉](stickers/sticker-halo-halo.png) | [halo-halo](vessels/vessel-halo-halo.png) | [Reference photograph](https://www.bonappetit.com/recipe/halo-halo) |
+| [Taho / 豆花甜品](stickers/sticker-taho.png) | [taho](vessels/vessel-taho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Morning_taho.jpg) |
