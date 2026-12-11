@@ -113,6 +113,12 @@ begin
       cross join lateral jsonb_array_elements(c->'stickers') s
       where s->>'vessel_id' in ('landmark-keepsake', 'north-gate'))
   then raise exception 'Catalogue defaults or city visibility are wrong: %', catalogue; end if;
+  if (select array_agg(s->>'vessel_id' order by n)
+      from jsonb_array_elements(catalogue->'cities'->0->'stickers') with ordinality a(s,n))
+    is distinct from array[
+      'beef-noodles','soup-dumplings','pineapple-cake','lu-rou-fan','phrase-zan','phrase-to-sia',
+      'bubble-tea','mango-ice','phrase-tsiah-pa-bue','sky-lantern','phrase-koo-tsui','taipei-101'
+    ] then raise exception 'Taipei catalogue no longer matches the approved sticker numbers'; end if;
   for q in select * from tc280_hunt order by ordinal loop
     if not (public.todays_hunt_attempt('taipei', q.ordinal, q.answer)->>'done')::boolean
     then raise exception 'Fixture quest did not finish'; end if;
