@@ -990,3 +990,37 @@ All three frames come from one faceted source with one alpha mask. On the master
 The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
 The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
+
+## V2 Crafts and keepsakes vessels
+
+[Issue #308](https://github.com/royai202600-cyber/time-capsule/issues/308).
+
+| Vessel | City | Motion review | Photo reference |
+|---|---|---|---|
+| [Onggi kimchi jar / 泡菜甕](vessels/vessel-onggi.png) | Seoul | The shallow clay lid lifts from the mouth to show a letter resting in the crock. A small sparkle marks the glazed shoulder. [Motion](_checks/onggi-motion.png) · [Stack](_checks/onggi-stack.png) · [40 and 120 px](_checks/onggi-at-120px.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
+| [Lucky pouch / 福袋](vessels/vessel-bokjumeoni.png) | Seoul | The blue drawstring and brass knot fade. The silk mouth relaxes and the sealed letter rises above it. The tied pouch sways gently. [Motion](_checks/bokjumeoni-motion.png) · [Stack](_checks/bokjumeoni-stack.png) · [40 and 120 px](_checks/bokjumeoni-at-120px.png) | [Reference photograph](https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279) |
+| [Wind chime / 風鈴](vessels/vessel-furin.png) | Tokyo | The blank paper strip slips down from the hook and turns into a sealed letter. The glass bell sways from the short hanging cord and catches the light. [Motion](_checks/furin-motion.png) · [Stack](_checks/furin-stack.png) · [40 and 120 px](_checks/furin-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Fuurin.jpg) |
+| [Cricket gourd / 蟈蟈葫蘆](vessels/vessel-cricket-gourd.png) | Beijing | The pierced chestnut cap lifts to reveal a letter just inside the gourd. The closed gourd gives a small tick. [Motion](_checks/cricket-gourd-motion.png) · [Stack](_checks/cricket-gourd-stack.png) · [40 and 120 px](_checks/cricket-gourd-at-120px.png) | [Reference photograph](https://www.metmuseum.org/art/collection/search/60728) |
+| [Diabolo / 扯鈴](vessels/vessel-diabolo.png) | Taipei | The wax-red and ink-blue cups twist apart, exposing a letter on the cream axle. The cup interior rotates in the idle loop and both wood sticks stay still. [Motion](_checks/diabolo-motion.png) · [Stack](_checks/diabolo-stack.png) · [40 and 120 px](_checks/diabolo-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Diabolo_large_and_small.jpg) |
+| [Songbird cage / 雀籠](vessels/vessel-bird-cage.png) | Hong Kong | The small bamboo door swings out on its right-side hinges. The letter rests just inside the doorway, with the porcelain water cup still clipped to the side. [Motion](_checks/bird-cage-motion.png) · [Stack](_checks/bird-cage-stack.png) · [40 and 120 px](_checks/bird-cage-at-120px.png) | [Reference photograph](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/y/yuen-po-street-bird-garden/yuen-po-street-bird-garden-03.jpg) |
+| [Beaded slipper / 娘惹珠鞋](vessels/vessel-beaded-slipper.png) | Singapore | The letter slides from beneath the beaded toe into the exposed footbed. A small sparkle catches the brass and cream glass beads. [Motion](_checks/beaded-slipper-motion.png) · [Stack](_checks/beaded-slipper-stack.png) · [40 and 120 px](_checks/beaded-slipper-at-120px.png) | [Reference photograph](https://www.peranakan.org.sg/magazine/2016/PA_1_2016.pdf#page=20) |
+| [Sardine can / 葡國沙甸魚罐頭](vessels/vessel-sardine-can.png) | Macau | The ring pull peels the lid back toward the short edge. The exposed silver sardines surround the sealed letter, and a quiet glint crosses the pull tab in the closed pose. [Motion](_checks/sardine-can-motion.png) · [Stack](_checks/sardine-can-stack.png) · [40 and 120 px](_checks/sardine-can-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:2006_sardines_can_open_top.jpg) |
+
+[Crafts and keepsakes pair contact sheet](_checks/stickers-v2-contact.webp) · [40 px silhouette comparisons](_checks/v2-silhouette-comparison.png) · [Onggi test beside approved pairs](_checks/v2-test-comparison.jpg).
+
+The Macau tourism guide records Portuguese canned seafood sold as local souvenirs. The sardine tin uses its own blue-wave artwork on an unmarked cream lid. [Macau tourism guide, p. 42](https://content.macaotourism.gov.mo/uploads/mgto_brochures/044aba81d9a64ede49812858e8e27f8af7f23b94.pdf#page=42).
+
+## V2 paired stickers
+
+[Issue #308](https://github.com/royai202600-cyber/time-capsule/issues/308). [Vessel and sticker review](_checks/stickers-v2-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Onggi kimchi jar / 泡菜甕](stickers/sticker-onggi.png) | [onggi](vessels/vessel-onggi.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
+| [Lucky pouch / 福袋](stickers/sticker-bokjumeoni.png) | [bokjumeoni](vessels/vessel-bokjumeoni.png) | [Reference photograph](https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279) |
+| [Wind chime / 風鈴](stickers/sticker-furin.png) | [furin](vessels/vessel-furin.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Fuurin.jpg) |
+| [Cricket gourd / 蟈蟈葫蘆](stickers/sticker-cricket-gourd.png) | [cricket-gourd](vessels/vessel-cricket-gourd.png) | [Reference photograph](https://www.metmuseum.org/art/collection/search/60728) |
+| [Diabolo / 扯鈴](stickers/sticker-diabolo.png) | [diabolo](vessels/vessel-diabolo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Diabolo_large_and_small.jpg) |
+| [Songbird cage / 雀籠](stickers/sticker-bird-cage.png) | [bird-cage](vessels/vessel-bird-cage.png) | [Reference photograph](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/y/yuen-po-street-bird-garden/yuen-po-street-bird-garden-03.jpg) |
+| [Beaded slipper / 娘惹珠鞋](stickers/sticker-beaded-slipper.png) | [beaded-slipper](vessels/vessel-beaded-slipper.png) | [Reference photograph](https://www.peranakan.org.sg/magazine/2016/PA_1_2016.pdf#page=20) |
+| [Sardine can / 葡國沙甸魚罐頭](stickers/sticker-sardine-can.png) | [sardine-can](vessels/vessel-sardine-can.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:2006_sardines_can_open_top.jpg) |
