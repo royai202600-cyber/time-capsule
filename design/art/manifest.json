@@ -17563,5 +17563,20 @@
     "style_reference": "design/art/style-sheet.png",
     "postprocess": "Isolated from the scaled closed image at the same fitted cap seam.",
     "web_export": "public/art/vessels/vessel-cloisonne-vase-lid.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-tanghulu.png",
+    "what": "Tanghulu idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one final, standalone idle collectible sticker for the Beijing tanghulu in Time Capsule batch S1. Input 1 is the mandatory Time Capsule style sheet. Input 2 is the approved closed tanghulu vessel, authoritative for the subject, colours, orientation and count. Input 3 is an approved sticker, authoritative for face and line weight. Follow the vessel image itself: exactly four red candied hawthorns threaded on one short warm brass-brown wooden skewer, diagonal from bottom left to top right, rounded distinct fruits touching, slim cream sugar highlights. Preserve the rich muted wax-red and plum of the vessel. Simplify shading and hatching and use a slightly bolder single outer ink contour. Put ONE tiny friendly face on the upper of the two middle fruits, unobstructed: two navy dot eyes with white point highlights, one shallow curved navy smile and two small soft wax-red blush ovals with subtle hatching, matching input 3. The other three fruits have no face. The face should read clearly when the entire canvas is 56 px. A single object covering about 80% of the square transparent canvas along its longest dimension, centered. Make the skewer short and clear without spindly projections. No ground, shadow, halo, white sticker border, glitter, prominent reflection effects, sparkles, gloss effects, hands, packaging, letters, numbers, people or other objects. No extra layer or alternate pose. Wax red and brass wood are the approved vessel colours, with cream hatching accents.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker format overrides only the vessel padding guideline: target roughly 80% occupied, with true alpha at the corners and between contour details.\n\nInput 4 is the test to edit. Copy its art exactly except for the face on the upper middle fruit. Make the two eye dots, white dot highlights, curved mouth and blush geometrically about 1.7× larger, and space the two eyes farther apart so the face looks like the approved pineapple cake at 56 px. Keep the mouth a broad smile with strong deep navy contrast and the eye dots easily seen on wood. The navy details are more important than the blush. Keep the face on exactly one fruit. Preserve the four original fruit shapes, red colour, position, skewer, orientation, white sugar highlight, and every other detail, all on a fully transparent background.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-tanghulu.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG",
+    "web_export": "public/art/stickers/sticker-tanghulu.webp"
   }
 ]
