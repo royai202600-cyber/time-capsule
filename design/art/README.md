@@ -818,3 +818,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Peking Opera mask](stickers/sticker-opera-mask.png) | [opera-mask](vessels/vessel-opera-mask.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg) |
 | [Jingtailan vase](stickers/sticker-cloisonne-vase.png) | [cloisonne-vase](vessels/vessel-cloisonne-vase.png) | [Reference photograph](https://images.metmuseum.org/CRDImages/as/web-additional/DP228953.jpg) |
 | [Red lacquer gate](stickers/sticker-gate-lacquer.png) | [gate-lacquer](vessels/vessel-gate-lacquer.png) | [Reference photograph](https://r1.visitbeijing.com.cn/vbj-s/2017/0920/20170920043920593.jpg) |
+| [Ramen bowl](stickers/sticker-ramen.png) | [ramen](vessels/vessel-ramen.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyoramen.jpg) |
