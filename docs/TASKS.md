@@ -1,5 +1,7 @@
 CE1 Macau correction (2026-11-20): PR #166 merged as `1ef5d61` after CI 44426566462. Migration `20261119000708` applied directly in one transaction between 00:01:00 and 00:01:04 Macau time. Exactly one row changed; seq 15 remains unpublished, Macau has 19 published questions, other city catalogs are unchanged, today returns published seq 4, and no fixtures remain. History gained only this version; hunt-loop versions were already applied by the combined release.
 
+December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/time-capsule/issues/279). Roy approved the release in #287. Migration `20261210061845` is applied. With the Create release active, all collected vessels can send 1→1, Trail and group capsules without spending copies. The prior balance rule remains recorded below.
+
 # Task board
 
 Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy reviews the art, and a local reader from each city checks the final copy.

@@ -410,11 +410,15 @@ const bearingTo=(a,b)=>Math.atan2((b.lng-a.lng)*Math.cos(a.lat*Math.PI/180),b.la
 function hop(to,ms0){if(!youMark)return;const from=youMark.getLngLat(),f={lat:from.lat,lng:from.lng};if(!trail.length)trail=[f];
   const a=map.project([f.lng,f.lat]),b=map.project([to.lng,to.lat]);if(Math.abs(b.x-a.x)>4)walkLeft=b.x<a.x;
   const ms=still?0:ms0/speed,t0=performance.now(),yel=youMark.getElement(),id=++strollId;strolling=true;yel.classList.add('hopping');render();
-  // The camera follows to the next pin and turns a little toward it as the figure sets off.
-  const turn=Math.max(-40,Math.min(40,bearingTo(f,to)));
-  map.easeTo({center:[to.lng,to.lat],bearing:turn,pitch:55,duration:ms,essential:true});
+  // The camera comes down close (as in the city-colour demo, about the pickup zoom) and rides along with the
+  // figure, turning a little toward the pin, so you watch the walk instead of a far-away overview.
+  const turn=Math.max(-40,Math.min(40,bearingTo(f,to))),z0=map.getZoom(),b0=map.getBearing(),p0=map.getPitch(),zt=pickupZoom(to.lat,100)-.3;
+  const db=((turn-b0+540)%360)-180,ce=Math.min(1,ms?300/ms:1);
   let lastStep=0;
   const step=now=>{if(id!==strollId)return;const k=ms?Math.min(1,(now-t0)/ms):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p={lng:f.lng+(to.lng-f.lng)*e,lat:f.lat+(to.lat-f.lat)*e};
+    // Zoom, turn and tilt settle in the first part of the walk; the centre stays on the figure the whole way.
+    const c=Math.min(1,k/(ce+.25)),ce2=1-Math.pow(1-c,3);
+    map.jumpTo({center:[p.lng,p.lat],zoom:z0+(zt-z0)*ce2,bearing:b0+db*ce2,pitch:p0+(55-p0)*ce2});
     youMark.setLngLat([p.lng,p.lat]);setTrail([...trail,p]);
     if(!still&&now-lastStep>140/speed){lastStep=now;const d=document.createElement('div');d.className='step';const s=new maplibregl.Marker({element:d}).setLngLat([p.lng,p.lat]).addTo(map);setTimeout(()=>s.remove(),1700/speed)}
     if(k<1)requestAnimationFrame(step);else{strolling=false;yel.classList.remove('hopping');hopAt={lat:to.lat,lng:to.lng};trail.push(hopAt);setTrail(trail);render()}};

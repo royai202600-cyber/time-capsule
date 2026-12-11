@@ -33,7 +33,6 @@ import { DRIFT_CHOICES, publicCapsule, PublicCapsuleError, PUBLIC_CAPSULE_ENABLE
 import { shortDate, usePublicCapsuleText } from '../publicCapsule/strings';
 import { RACKS, RackError, racks } from '../../services/racks';
 import { useRackText } from '../racks/strings';
-import { canSend, copiesOf, COPIES, COPIES_SAMPLE, sampleUseCopy } from '../../services/copies';
 import { useCopiesText } from '../copies/strings';
 import { openingCoordinates, useForegroundLocation } from '../journey/location';
 import { RouteError, routes, ROUTES_BACKEND, stopForSend, stopProblems, type RouteStop } from '../../services/routes';
@@ -166,9 +165,6 @@ export default function CreateScreen() {
   const ownsVessel = (id: string) => !!owned.data?.some(o => o.vessel === id);
   // Once the game is on, you send what you've collected plus the four starters.
   const canUseVessel = (v: { id: string; price_mop: number }) => GAME_ENABLED ? isCollected(v, ownsVessel(v.id), true) : canAccessVessel(v, ownsVessel(v.id));
-  // With copies, a collected vessel at ×0 stays on the list but can't be sent until it's caught again.
-  const copiesFor = (v: { id: string; price_mop: number }) => copiesOf(v, owned.data);
-  const sendable = (v: { id: string; price_mop: number }) => !COPIES || canSend(copiesFor(v));
   const recipientRow = friends.data?.find(f => f.friend_id === recipient);
   const me: GroupPerson = { id, name: profile?.name ?? '', avatar: (profile?.avatar as Record<string, unknown>) ?? null };
   const toAll = together && recipient === ALL;
@@ -233,7 +229,6 @@ export default function CreateScreen() {
     if (step >= 2 && !predicting && !(hasText && message.trim()) && !inked && !together && !pageFor) return t('create.needMessage');
     if (step >= 3 && !vessel) return t('create.chooseFirst');
     if (step >= 3 && chosenVessel && !canUseVessel(chosenVessel)) return t('create.notOwned');
-    if (step >= 3 && chosenVessel && !sendable(chosenVessel)) return cp.noCopies;
     if (step >= 4 && !openAt) return t('create.badDate');
     if (step >= 4 && together && deadline().getTime() <= Date.now()) return g.pastDeadline;
     if (step >= 4 && together && openAt && deadline() >= openAt) return g.badDeadline;
@@ -379,7 +374,6 @@ export default function CreateScreen() {
       // Until HL-C5 is live, the development sample keeps the route on this device.
       if (placeMode === 'route' && !ROUTES_BACKEND && capsuleId) await routes.keepSample(String(capsuleId), stops, language === 'zh');
       sentOnce.current = true;
-      if (COPIES_SAMPLE && chosenVessel && copiesFor(chosenVessel) !== null) sampleUseCopy(vessel);
       setSealedAt(openAt);
       await contact;
       setStamped(true);
@@ -643,13 +637,12 @@ export default function CreateScreen() {
         <Pressable accessibilityRole='button' onPress={() => { setVessel('fortune-cookie'); void haptics.tick(); }}><Text style={{ color: C.blue, fontFamily: sans }}>{t('create2.use')}</Text></Pressable>
       </View>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {shownVessels.map(v => { const usable = canUseVessel(v), on = vessel === v.id, copies = COPIES && usable ? copiesFor(v) : undefined, empty = copies === 0; return <Pressable key={v.id} accessibilityRole='button' accessibilityState={{ selected: on, disabled: empty }} accessibilityHint={copies !== undefined ? cp.label(copies) : undefined} onPress={() => { if (empty) { setError(cp.noCopies); void haptics.warn(); return; } setVessel(v.id as VesselKind); if (usable) void haptics.tick(); else router.push({ pathname: '/shop', params: { focus: v.id, returnTo: 'create' } }); }}
-          style={{ width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 14, borderWidth: 1.5, borderColor: on ? C.blue : C.line, backgroundColor: C.white, opacity: usable && !empty ? 1 : .55 }}>
+        {shownVessels.map(v => { const usable = canUseVessel(v), on = vessel === v.id; return <Pressable key={v.id} accessibilityRole='button' accessibilityState={{ selected: on }} onPress={() => { setVessel(v.id as VesselKind); if (usable) void haptics.tick(); else router.push({ pathname: '/shop', params: { focus: v.id, returnTo: 'create' } }); }}
+          style={{ width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 14, borderWidth: 1.5, borderColor: on ? C.blue : C.line, backgroundColor: C.white, opacity: usable ? 1 : .55 }}>
           {on && <View style={{ position: 'absolute', top: 6, right: 6, width: 20, height: 20, borderRadius: 10, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center', zIndex: 1 }}><ArtIcon name="check" size={12} color={C.white} /></View>}
           <Vessel kind={v.id as VesselKind} size={78} idle={on} />
           <Text numberOfLines={2} style={{ fontFamily: serif, color: C.ink, fontSize: 13, textAlign: 'center' }}>{t(`shop.vessel.${v.id}`)}</Text>
           {!usable && <Text style={{ color: C.plum, fontSize: 10.5 }}>{t('create.getShop')}</Text>}
-          {copies !== undefined && <Text style={{ fontFamily: serif, color: empty ? C.plum : C.brass, fontSize: 11.5 }}>{empty ? cp.none : cp.count(copies)}</Text>}
         </Pressable>; })}
         {!catalog.loading && !shownVessels.length && <Text style={[muted, { width: '100%', textAlign: 'center', paddingVertical: 24 }]}>{t('create2.none')}</Text>}
       </View>

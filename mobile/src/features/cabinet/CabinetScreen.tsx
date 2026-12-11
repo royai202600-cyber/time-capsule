@@ -335,7 +335,7 @@ export function CabinetView({ items, notice, error }: { items: CabinetItem[]; no
               <Pressable accessibilityRole="button" onPress={close} style={{ alignSelf: "flex-end", minHeight: 44, justifyContent: "center" }}><Text style={{ color: C.blue }}>{t("cabinet.close")}</Text></Pressable>
               <Text style={{ fontFamily: serif, color: C.ink, fontSize: 24, textAlign: "center" }}>{label(sel.kind).name[language]}</Text>
               {!!sel.no && <Text style={{ fontFamily: serif, color: C.brass, letterSpacing: 2 }}>No.{String(sel.no).padStart(3, "0")}{sel.copies !== undefined ? `  ${cp.count(sel.copies)}` : sel.stars ? `  ${"★".repeat(sel.stars)}` : ""}</Text>}
-              {sel.copies !== undefined && <Text style={{ fontFamily: sans, fontSize: 13, color: sel.copies === 0 ? C.plum : C.muted }}>{sel.copies === 0 ? cp.noCopies : cp.label(sel.copies)}</Text>}
+              {sel.copies != null && <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>{cp.label(sel.copies)}</Text>}
               <Text style={{ fontFamily: sans, color: C.muted, textAlign: "center" }}>{label(sel.kind).desc[language]}</Text>
               {!!sel.editionNo && <Text style={{ color: C.brass, fontFamily: serif }}>{t("cabinet.edition", String(sel.editionNo).padStart(3, "0"), sel.editionTotal)}</Text>}
               {!!sel.acquiredAt && <Text style={{ color: C.muted }}>{t("cabinet.acquired", new Date(sel.acquiredAt).toLocaleDateString(language === "zh" ? "zh-TW" : "en-US"))}</Text>}
