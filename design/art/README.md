@@ -8,6 +8,171 @@ PNG masters live in `design/art/`. WebP copies live at matching paths in `public
 
 The original SVG art remains in `src/art.js` and is recoverable from Git tag `art-svg-v1`. These bitmap assets are not wired into app screens yet.
 
+## Stickers
+
+The four city series each have six stickers and await Roy’s whole-set review in [draft PR #278](https://github.com/royai202600-cyber/time-capsule/pull/278). The masters use the built-in `gpt-image-2` tool and approved style sheet A. Each image has a 1024×1024 transparent PNG master and a 512×512 WebP export. Its silhouette fills about 80% of the square.
+
+| City | Sticker | PNG master | WebP |
+|---|---|---|---|
+| Taipei | Bubble tea | `stickers/sticker-bubble-tea.png` | `public/art/stickers/sticker-bubble-tea.webp` |
+| Taipei | Pineapple cake | `stickers/sticker-pineapple-cake.png` | `public/art/stickers/sticker-pineapple-cake.webp` |
+| Taipei | Pingxi sky lantern | `stickers/sticker-sky-lantern.png` | `public/art/stickers/sticker-sky-lantern.webp` |
+| Taipei | Soup dumplings | `stickers/sticker-soup-dumplings.png` | `public/art/stickers/sticker-soup-dumplings.webp` |
+| Taipei | Beef noodle bowl | `stickers/sticker-beef-noodles.png` | `public/art/stickers/sticker-beef-noodles.webp` |
+| Taipei | Taipei 101 | `stickers/sticker-taipei-101.png` | `public/art/stickers/sticker-taipei-101.webp` |
+| Hong Kong | Pineapple bun | `stickers/sticker-bolo-bun.png` | `public/art/stickers/sticker-bolo-bun.webp` |
+| Hong Kong | Ding-ding tram | `stickers/sticker-tram.png` | `public/art/stickers/sticker-tram.webp` |
+| Hong Kong | Egg waffle | `stickers/sticker-egg-waffle.png` | `public/art/stickers/sticker-egg-waffle.webp` |
+| Hong Kong | Hong Kong milk tea | `stickers/sticker-milk-tea.png` | `public/art/stickers/sticker-milk-tea.webp` |
+| Hong Kong | Harbour ferry | `stickers/sticker-harbour-ferry.png` | `public/art/stickers/sticker-harbour-ferry.webp` |
+| Hong Kong | Har gow | `stickers/sticker-har-gow.png` | `public/art/stickers/sticker-har-gow.webp` |
+| Macau | Portuguese egg tart | `stickers/sticker-egg-tart.png` | `public/art/stickers/sticker-egg-tart.webp` |
+| Macau | Portuguese rooster | `stickers/sticker-rooster.png` | `public/art/stickers/sticker-rooster.webp` |
+| Macau | Ruins of St. Paul’s | `stickers/sticker-st-pauls.png` | `public/art/stickers/sticker-st-pauls.webp` |
+| Macau | Pork chop bun | `stickers/sticker-pork-chop-bun.png` | `public/art/stickers/sticker-pork-chop-bun.webp` |
+| Macau | Almond cookie | `stickers/sticker-almond-cookie.png` | `public/art/stickers/sticker-almond-cookie.webp` |
+| Macau | Pedicab | `stickers/sticker-pedicab.png` | `public/art/stickers/sticker-pedicab.webp` |
+| Singapore | Merlion-inspired fountain | `stickers/sticker-merlion.png` | `public/art/stickers/sticker-merlion.webp` |
+| Singapore | Kaya toast | `stickers/sticker-kaya-toast.png` | `public/art/stickers/sticker-kaya-toast.webp` |
+| Singapore | Chilli crab | `stickers/sticker-chilli-crab.png` | `public/art/stickers/sticker-chilli-crab.webp` |
+| Singapore | Vanda Miss Joaquim | `stickers/sticker-orchid.png` | `public/art/stickers/sticker-orchid.webp` |
+| Singapore | Durian | `stickers/sticker-durian.png` | `public/art/stickers/sticker-durian.webp` |
+| Singapore | Ice kacang | `stickers/sticker-ice-kacang.png` | `public/art/stickers/sticker-ice-kacang.webp` |
+
+### Photo checks
+
+| Sticker | Reference photo | Details checked |
+|---|---|---|
+| Taipei 101 | [Taipei Financial Center corporate governance report, p. 4](https://cgc.twse.com.tw/static/20250109/8a828e179448c93b0194490b85830010_2020%20Corporate%20Governance%20Report.pdf#page=4) | Stacked outward-flaring glass modules, tapering lower shaft and a rooftop spire. The palette translates the blue-green glass to the guide’s blues. |
+| Ding-ding tram | [Hong Kong Tourism Board tram photo](https://www.discoverhongkong.com/content/dam/dhk-cloud/main/attractions/hong-kong-tramways-everything-to-know-about-the-city-beloved-ding-ding/hk-tram-green-960x720.jpg) | Rounded roof, two horizontal window rows and tucked rail wheels. Paint uses ink blue and cream. |
+| Harbour ferry | [Hong Kong Tourism Board harbour ferry photo](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/s/star-ferry-pier/star-ferry-pier-06.jpg) | Low green hull, two passenger decks, white upper cabin and a short stack. The panels are plain. |
+| Ruins of St. Paul’s | [Macao Government Tourism Office review, p. 5](https://masterplan.macaotourism.gov.mo/2025/download/2025/Review_Report_en.pdf#page=5) | Freestanding stepped façade, three main doors, open upper bays, triangular pediment and a short cross. |
+| Merlion-inspired fountain | [Singapore Tourism Board Merlion Park photo](https://www.visitsingapore.com/content/dam/visitsingapore/neighbourhoods/marina-bay/page-image-merlion-park_756x560.jpg) | Stone head, mane, fish scales and fountain water. The original character faces right, with a low oval basin and a short water flow. |
+
+### Size and edge checks
+
+[All 24 stickers, one city per row](stickers/review/sticker-series.webp) · [Bare artwork](stickers/review/sticker-sizes.webp) · [White rim on paper](stickers/review/sticker-die-cut.webp) · [White rim on warm wood](stickers/review/sticker-die-cut-wood.webp)
+
+The detail sheets use 56, 90 and 150 px canvas sizes. Rim examples apply roughly 3% alpha dilation and a soft shadow over paper `#F6F8FB` and warm wood `#8A5A3B`. Bubble tea, pineapple cake and Pingxi sky lantern have brighter scripted eye highlights. The three masters and three exports preserve the original decoded pixels outside the highlights and their resampling footprint. All 24 faces remain visible at 56 px. Taipei 101 has the smallest face because of its narrow profile.
+
+## Sticker content additions
+
+[Issue #292](https://github.com/royai202600-cyber/time-capsule/issues/292) adds 24 stickers to the [original set in #278](https://github.com/royai202600-cyber/time-capsule/pull/278), plus 12 reserve candidates. The city tables in [draft #290](https://github.com/royai202600-cyber/time-capsule/pull/290) define the eight things and sixteen phrases. Reserve stickers await Roy’s selection and have no tier.
+
+Every new drawing uses Codex’s built-in GPT Image 2, style sheet A and the original sticker series for comparison. The transparent 1024 px PNG masters and 512 px WebP exports share an ID. The [art manifest](manifest.json) records the exact prompts and references. Each phrase entry’s `sticker_content.bubbleTextBox` gives the measured safe inner rectangle as `{x, y, w, h}` from the top-left of the 1024 px master. The bubble is an upper-right cream field with a plum outline. Measurements follow the individual inset edges and keep the lettering clear of the rounded corners and tail.
+
+### Inventory
+
+| City | Sticker | Kind | PNG master | WebP |
+| --- | --- | --- | --- | --- |
+| Taipei | Braised pork rice | Thing | [PNG](stickers/sticker-lu-rou-fan.png) | [WebP](../../public/art/stickers/sticker-lu-rou-fan.webp) |
+| Taipei | Mango shaved ice | Thing | [PNG](stickers/sticker-mango-ice.png) | [WebP](../../public/art/stickers/sticker-mango-ice.webp) |
+| Taipei | Soup dumpling with a thumbs-up | Phrase | [PNG](stickers/sticker-phrase-zan.png) | [WebP](../../public/art/stickers/sticker-phrase-zan.webp) |
+| Taipei | Bowing tea cup | Phrase | [PNG](stickers/sticker-phrase-to-sia.png) | [WebP](../../public/art/stickers/sticker-phrase-to-sia.webp) |
+| Taipei | Rice bowl with chopsticks | Phrase | [PNG](stickers/sticker-phrase-tsiah-pa-bue.png) | [WebP](../../public/art/stickers/sticker-phrase-tsiah-pa-bue.webp) |
+| Taipei | Taiwan blue magpie chick | Phrase | [PNG](stickers/sticker-phrase-koo-tsui.png) | [WebP](../../public/art/stickers/sticker-phrase-koo-tsui.webp) |
+| Taipei | Sweet tofu pudding | Reserve | [PNG](stickers/sticker-douhua.png) | [WebP](../../public/art/stickers/sticker-douhua.webp) |
+| Taipei | Scallion pancake | Reserve | [PNG](stickers/sticker-scallion-pancake.png) | [WebP](../../public/art/stickers/sticker-scallion-pancake.webp) |
+| Taipei | Gua bao | Reserve | [PNG](stickers/sticker-gua-bao.png) | [WebP](../../public/art/stickers/sticker-gua-bao.webp) |
+| Hong Kong | Curry fish balls | Thing | [PNG](stickers/sticker-fish-balls.png) | [WebP](../../public/art/stickers/sticker-fish-balls.webp) |
+| Hong Kong | Green public light bus | Thing | [PNG](stickers/sticker-minibus.png) | [WebP](../../public/art/stickers/sticker-minibus.webp) |
+| Hong Kong | Brass oil can | Phrase | [PNG](stickers/sticker-phrase-add-oil.png) | [WebP](../../public/art/stickers/sticker-phrase-add-oil.webp) |
+| Hong Kong | Dim sum teapot | Phrase | [PNG](stickers/sticker-phrase-m-goi.png) | [WebP](../../public/art/stickers/sticker-phrase-m-goi.webp) |
+| Hong Kong | Ribboned gift box | Phrase | [PNG](stickers/sticker-phrase-do-ze.png) | [WebP](../../public/art/stickers/sticker-phrase-do-ze.webp) |
+| Hong Kong | Steamers and teapot | Phrase | [PNG](stickers/sticker-phrase-yum-cha.png) | [WebP](../../public/art/stickers/sticker-phrase-yum-cha.webp) |
+| Hong Kong | Wonton noodles | Reserve | [PNG](stickers/sticker-wonton-noodles.png) | [WebP](../../public/art/stickers/sticker-wonton-noodles.webp) |
+| Hong Kong | Siu mai | Reserve | [PNG](stickers/sticker-siu-mai.png) | [WebP](../../public/art/stickers/sticker-siu-mai.webp) |
+| Hong Kong | Peak Tram | Reserve | [PNG](stickers/sticker-peak-tram.png) | [WebP](../../public/art/stickers/sticker-peak-tram.webp) |
+| Macau | Serradura | Thing | [PNG](stickers/sticker-serradura.png) | [WebP](../../public/art/stickers/sticker-serradura.webp) |
+| Macau | Azulejo tile | Thing | [PNG](stickers/sticker-azulejo.png) | [WebP](../../public/art/stickers/sticker-azulejo.webp) |
+| Macau | Bowing Portuguese rooster | Phrase | [PNG](stickers/sticker-phrase-obrigado.png) | [WebP](../../public/art/stickers/sticker-phrase-obrigado.webp) |
+| Macau | 早晨 · Morning sun over Senado paving | Phrase | [PNG](stickers/sticker-phrase-zou-san.png) | [WebP](../../public/art/stickers/sticker-phrase-zou-san.webp) |
+| Macau | Pork chop bun with starry eyes | Phrase | [PNG](stickers/sticker-phrase-hou-zeng.png) | [WebP](../../public/art/stickers/sticker-phrase-hou-zeng.webp) |
+| Macau | Wax-sealed letter with Guia Lighthouse | Phrase | [PNG](stickers/sticker-phrase-saudade.png) | [WebP](../../public/art/stickers/sticker-phrase-saudade.webp) |
+| Macau | Minchi | Reserve | [PNG](stickers/sticker-minchi.png) | [WebP](../../public/art/stickers/sticker-minchi.webp) |
+| Macau | Guia Lighthouse | Reserve | [PNG](stickers/sticker-guia-lighthouse.png) | [WebP](../../public/art/stickers/sticker-guia-lighthouse.webp) |
+| Macau | Macanese Portuguese chicken | Reserve | [PNG](stickers/sticker-portuguese-chicken.png) | [WebP](../../public/art/stickers/sticker-portuguese-chicken.webp) |
+| Singapore | Hainanese chicken rice | Thing | [PNG](stickers/sticker-chicken-rice.png) | [WebP](../../public/art/stickers/sticker-chicken-rice.webp) |
+| Singapore | Kopitiam coffee | Thing | [PNG](stickers/sticker-kopi.png) | [WebP](../../public/art/stickers/sticker-kopi.webp) |
+| Singapore | Kaya toast with an OK hand | Phrase | [PNG](stickers/sticker-phrase-can-lah.png) | [WebP](../../public/art/stickers/sticker-phrase-can-lah.webp) |
+| Singapore | Laksa | Phrase | [PNG](stickers/sticker-phrase-shiok.png) | [WebP](../../public/art/stickers/sticker-phrase-shiok.webp) |
+| Singapore | Bowing orchid bud | Phrase | [PNG](stickers/sticker-phrase-terima-kasih.png) | [WebP](../../public/art/stickers/sticker-phrase-terima-kasih.webp) |
+| Singapore | Tissue packet on a hawker table | Phrase | [PNG](stickers/sticker-phrase-chope.png) | [WebP](../../public/art/stickers/sticker-phrase-chope.webp) |
+| Singapore | Banana-leaf nasi lemak | Reserve | [PNG](stickers/sticker-nasi-lemak.png) | [WebP](../../public/art/stickers/sticker-nasi-lemak.webp) |
+| Singapore | Roti prata | Reserve | [PNG](stickers/sticker-roti-prata.png) | [WebP](../../public/art/stickers/sticker-roti-prata.webp) |
+| Singapore | Satay with peanut sauce | Reserve | [PNG](stickers/sticker-satay.png) | [WebP](../../public/art/stickers/sticker-satay.webp) |
+
+### Photo checks
+
+| Sticker | Reference | Details checked |
+| --- | --- | --- |
+| Green public light bus | [Kowloon route 12B vehicle photo](https://www.16seats.net/eng/gmb/gk_12b.html) | Cream body, green roof and destination pod, single window row and squat road wheels. Signs and plates are blank. |
+| Taiwan blue magpie chick | [Taipei City Parks photo of a juvenile](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=A0CCB5863F2C216B&sms=72544237BBE4C5F6) | Fluffy slate-grey head and chest, blue wing feathers, short pale bill and juvenile tail. Eye highlights are exaggerated at sticker scale. |
+| Morning sun | [Macao Government Tourism Office, Senado Square photograph, PDF p. 7](https://content.macaotourism.gov.mo/uploads/mgto_brochures/60d14957969ee3fde4fb0888fa19db9203ad9e19.pdf#page=7) | The pavement is a small strip of alternating dark and pale mosaic waves. |
+| Saudade and the reserve Guia Lighthouse | [Macao Government Information Bureau, lighthouse photograph](https://www.gcs.gov.mo/news/detail/zh-hans/N18FbBRDnC) | Tapering white tower, pale yellow trim, wraparound gallery and lantern room with red cap. The illustration isolates the tower. |
+| Chope | [The Straits Times, hawker-table photograph](https://www.straitstimes.com/multimedia/graphics/2025/01/chope-culture-singapore/index.html) | Round communal tabletop, one central pedestal and one pocket-sized tissue packet. |
+| Peak Tram | [Barker Road vehicle photograph, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peak_Tram(Green_light)_10-09-2022(2).jpg), [operator's sixth-generation specifications](https://www.thepeak.com.hk/en/heritage/history-of-the-peak-tram) | Dark green single-deck funicular, pale roof, gold stripe and tall panoramic windows. The artwork shortens the carriage and its sloping rail bed. |
+
+### Review sheets
+
+The launch sheets show the six original #278 stickers first, then the six new ones in the same city row. Each treatment shows 56, 90 and 150 px canvases at native sizes. The white rim follows the original approximately 3% edge and soft shadow. Backgrounds are paper `#F6F8FB` and warm wood `#8A5A3B`.
+
+| Artwork | Bare on paper | Bare on wood | White rim on paper | White rim on wood |
+| --- | --- | --- | --- | --- |
+| City series | [Sheet](stickers/review/sticker-content-bare-paper.webp) | [Sheet](stickers/review/sticker-content-bare-wood.webp) | [Sheet](stickers/review/sticker-content-rim-paper.webp) | [Sheet](stickers/review/sticker-content-rim-wood.webp) |
+| Reserve | [Sheet](stickers/review/sticker-content-reserve-bare-paper.webp) | [Sheet](stickers/review/sticker-content-reserve-bare-wood.webp) | [Sheet](stickers/review/sticker-content-reserve-rim-paper.webp) | [Sheet](stickers/review/sticker-content-reserve-rim-wood.webp) |
+
+[56 px comparison on wood](stickers/review/sticker-content-56.webp) · [Lettering at all three sizes](stickers/review/sticker-content-lettering.webp) · [Phrase sources and copy review](../../docs/review/sticker-phrases.md)
+
+The [review script](scripts/review-sticker-content.py) fits LXGW WenKai TC Bold and Kalam Bold inside the measured rectangles. The Macau lettering preview uses 早晨 and Obrigado! as Roy approved. The 56 px canvas is tight for 食飽未？ and the two-line Terima kasih. The phrases are much clearer at 90 px. The wording in the preview remains provisional. The PNG and WebP bubbles are blank.
+
+## Taipei sticker pack
+
+The mint-to-sky-blue pillow pack follows the [tin vessel](../../public/art/vessels/vessel-tin.webp). Pinched crimps, shaded folds, warm plum linework, paper grain and a soft ground shadow give the upright, front-facing pouch volume. The blank cream ribbon, beaded brass window, domed badge and cream tag leave room for the app’s live text and sticker. Taipei is the template for the rose, honey and lilac foil variants. Roy asked for reusable packs so a city sticker can be overlaid later. The foil variants keep their city file names for the app and have blank design fields.
+
+| PNG master | WebP | Artwork |
+|---|---|---|
+| `stickers/pack-taipei.png` | `public/art/stickers/pack-taipei.webp` | Closed front-facing mint-to-sky-blue pillow pack |
+| `stickers/pack-taipei-body.png` | `public/art/stickers/pack-taipei-body.webp` | Puff-shaped pouch and ground shadow |
+| `stickers/pack-taipei-strip.png` | `public/art/stickers/pack-taipei-strip.webp` | Curved upper crimp, lifting from the right |
+| `stickers/pack-hongkong.png` | `public/art/stickers/pack-hongkong.webp` | Reusable rose foil |
+| `stickers/pack-hongkong-body.png` | `public/art/stickers/pack-hongkong-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-hongkong-strip.png` | `public/art/stickers/pack-hongkong-strip.webp` | Upper crimp with the registered tear edge |
+| `stickers/pack-macau.png` | `public/art/stickers/pack-macau.webp` | Reusable honey foil |
+| `stickers/pack-macau-body.png` | `public/art/stickers/pack-macau-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-macau-strip.png` | `public/art/stickers/pack-macau-strip.webp` | Upper crimp with the registered tear edge |
+| `stickers/pack-singapore.png` | `public/art/stickers/pack-singapore.webp` | Reusable lilac foil |
+| `stickers/pack-singapore-body.png` | `public/art/stickers/pack-singapore-body.webp` | Pouch body and ground shadow |
+| `stickers/pack-singapore-strip.png` | `public/art/stickers/pack-singapore-strip.webp` | Upper crimp with the registered tear edge |
+
+[City pack review sheet](stickers/review/city-sticker-packs.webp) shows the three blank foil variants against Taipei at 64 and 120 px, with each new seal lifted 30°. Their overlay boxes and tear paths are in the manifest. The original Taipei pack and every sticker image are byte-identical.
+
+The [art manifest](manifest.json) records safe overlays in the 1024×1024 master. The cream window is centered at (512, 528) with a usable radius of 145 px. The badge is centered at (617, 649) with a usable radius of 51 px. The title rectangle starts at (371, 270) and measures 282×41 px. The city tag rectangle starts at (383, 730) and measures 250×58 px. The body pivot is (512, 657) and the strip’s bottom-left pivot is (251, 208). The manifest records the curved tear path and retains the 3 s sway, shake, strip lift and body drop.
+
+[Pack comparison](stickers/review/pack-taipei.webp) shows the tin, previous pack and redraw at matching 64 and 120 px heights, plus the closed layer stack with alignment guides, 30° lift and a Taipei mock-up. The PNG masters and lossless 512×512 WebP layers both match the assembled pack pixel for pixel.
+
+### Bubble tea reaction poses
+
+[Review at 56, 90 and 150 px](stickers/review/bubble-tea-poses.webp) · [Alpha and size checks](_checks/bubble-tea-poses.json)
+
+| File | Pose |
+| --- | --- |
+| `stickers/sticker-bubble-tea.png` | Original idle, eyes open |
+| `stickers/sticker-bubble-tea-happy.png` | Closed smiling eyes, raised expression and one brass sparkle |
+| `stickers/sticker-bubble-tea-sad.png` | Downcast eyes, frown and one sweat drop |
+
+GPT Image 2 drew the two new poses using the idle sticker and style sheet as references. Their 1024 × 1024 masters share the idle sticker’s solid-alpha bounds and y=920 cup baseline. WebP exports have the matching `sticker-bubble-tea[-happy|-sad].webp` names. The #278 idle PNG and WebP are byte-identical. The paper and wood comparisons show the faces at all three sizes. The demo art review is held for Roy before the rest of Taipei. [Sprite pose reference](https://github.com/Sunghwan0112/spritecast)
+
+## Gold coin (金幣)
+
+| PNG master | WebP | Artwork |
+|---|---|---|
+| `coins/coin-gold.png` | `public/art/coins/coin-gold.webp` | Warm brass-gold coin with a raised rim, reeded edge and embossed laurel around a plain center |
+
+The coin uses the built-in `gpt-image-2` tool and style sheet A. The exact prompt is in the [art manifest](manifest.json). The transparent 1024 px master has a centered silhouette at about 80% of the canvas and a 512 px WebP export.
+
+The [size comparison](coins/review/coin-sizes.webp) shows the coin beside the standard and gold wax balls at 16, 20, 34, 44 and 120 px on paper `#F6F8FB` and navy `#16263F`. The gold disc and rim distinguish it from both wax balls at 16 px. The laurel and individual reeds are clearer at reward sizes. Art approval is pending in [draft PR #278](https://github.com/royai202600-cyber/time-capsule/pull/278).
+
 ## Default Landmark art (MB-A1)
 
 | PNG master | WebP | Design |
