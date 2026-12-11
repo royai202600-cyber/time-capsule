@@ -8,7 +8,8 @@ import { C, sans, serif } from "../../theme";
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { useReducedMotion } from "../../useReducedMotion";
 
-export const LESSON = { goldBg: "#FBF1DC", brassDark: "#9C7A3C", waxBg: "#F8E3E8", waxDark: "#7A2238", blue2: "#5A8FD0", rest: "#E6EBF1" };
+// Right answers use the app's ink blue, as everywhere else in the game (Roy, 2026-12-11); wrong stays wax red.
+export const LESSON = { right: C.blue, rightBg: "#E4EDF8", rightDark: "#1F4468", waxBg: "#F8E3E8", waxDark: "#7A2238", blue2: "#5A8FD0", rest: "#E6EBF1" };
 /** The game's rarity boxes (grey, blue, yellow, orange), the same as loot and elites. */
 export const RARITY = {
   grey: { bg: "#EEF0F3", line: "#A9B2BE" },
@@ -23,14 +24,14 @@ const useStill = (still?: boolean) => { const own = useReducedMotion(); return s
 
 /** An answer button that presses down, as in the demo. */
 export function optStyle(state: "plain" | "picked" | "right" | "wrong", pressed: boolean, off: boolean): ViewStyle {
-  const edge = state === "right" ? C.brass : state === "wrong" ? C.wax : state === "picked" ? LESSON.blue2 : C.line;
-  const bg = state === "right" ? LESSON.goldBg : state === "wrong" ? LESSON.waxBg : state === "picked" ? "#EEF3F9" : C.white;
+  const edge = state === "right" ? LESSON.right : state === "wrong" ? C.wax : state === "picked" ? LESSON.blue2 : C.line;
+  const bg = state === "right" ? LESSON.rightBg : state === "wrong" ? LESSON.waxBg : state === "picked" ? "#EEF3F9" : C.white;
   const down = pressed && !off;
   return { minHeight: 52, justifyContent: "center", borderRadius: 16, borderWidth: 2, borderColor: edge, backgroundColor: bg, paddingVertical: 11, paddingHorizontal: 14,
     borderBottomWidth: down ? 2 : 5, marginTop: down ? 3 : 0 };
 }
 export const optText = (state: "plain" | "picked" | "right" | "wrong") => ({ fontFamily: sans, fontSize: 16, fontWeight: "700" as const, textAlign: "center" as const,
-  color: state === "right" ? LESSON.brassDark : state === "wrong" ? C.wax : state === "picked" ? C.blue : C.ink });
+  color: state === "right" ? LESSON.rightDark : state === "wrong" ? C.wax : state === "picked" ? C.blue : C.ink });
 
 /** The Letter Keeper asks; jumps when you're right and droops when you're wrong. */
 export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNode; mood?: Mood }) {
@@ -57,28 +58,28 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
   </View>;
 }
 
-/** The bar that slides up under the answers: gold when right, wax when wrong, with Continue. */
+/** The bar that slides up under the answers: blue when right, wax when wrong, with Continue. */
 export function ResultBar({ ok, title, sub, action, onPress, still }: { ok: boolean; title: string; sub?: string; action: string; onPress: () => void; still?: boolean }) {
   const reduced = useStill(still);
   const a = useRef(new Animated.Value(reduced ? 1 : 0)).current;
   useEffect(() => { if (!reduced) Animated.spring(a, { toValue: 1, friction: 6, tension: 120, useNativeDriver: true }).start(); }, []);
   // Reduce Motion turned on mid-slide: jump to the end.
   useEffect(() => { if (reduced) { a.stopAnimation(); a.setValue(1); } }, [reduced]);
-  const tone = ok ? C.brass : C.wax;
+  const tone = ok ? LESSON.right : C.wax;
   return <Animated.View accessibilityLiveRegion="polite" style={{ marginHorizontal: -16, marginBottom: -16, marginTop: 4, padding: 16, paddingTop: 14, gap: 12,
-    borderBottomLeftRadius: 22, borderBottomRightRadius: 22, backgroundColor: ok ? LESSON.goldBg : LESSON.waxBg,
+    borderBottomLeftRadius: 22, borderBottomRightRadius: 22, backgroundColor: ok ? LESSON.rightBg : LESSON.waxBg,
     opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>
     <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
       <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: C.white, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 22, fontWeight: "900", color: tone }}>{ok ? "✓" : "✕"}</Text>
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: sans, fontSize: 19, fontWeight: "900", color: ok ? LESSON.brassDark : C.wax }}>{title}</Text>
-        {!!sub && <Text style={{ fontFamily: sans, fontSize: 13.5, color: ok ? LESSON.brassDark : LESSON.waxDark }}>{sub}</Text>}
+        <Text style={{ fontFamily: sans, fontSize: 19, fontWeight: "900", color: ok ? LESSON.rightDark : C.wax }}>{title}</Text>
+        {!!sub && <Text style={{ fontFamily: sans, fontSize: 13.5, color: ok ? LESSON.rightDark : LESSON.waxDark }}>{sub}</Text>}
       </View>
     </View>
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 16,
-      backgroundColor: tone, borderBottomWidth: pressed ? 0 : 4, borderBottomColor: ok ? LESSON.brassDark : LESSON.waxDark, marginTop: pressed ? 4 : 0 })}>
+      backgroundColor: tone, borderBottomWidth: pressed ? 0 : 4, borderBottomColor: ok ? LESSON.rightDark : LESSON.waxDark, marginTop: pressed ? 4 : 0 })}>
       <Text style={{ fontFamily: sans, fontSize: 16, fontWeight: "800", letterSpacing: .4, color: C.white }}>{action}</Text>
     </Pressable>
   </Animated.View>;
