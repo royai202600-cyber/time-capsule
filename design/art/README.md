@@ -1007,3 +1007,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Sticker | Vessel | Photo reference |
 |---|---|---|
 | [Gat hat / 笠子帽](stickers/sticker-gat.png) | [gat](vessels/vessel-gat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
+| [Mother-of-pearl box / 螺鈿漆盒](stickers/sticker-najeon-box.png) | [najeon-box](vessels/vessel-najeon-box.png) | [Reference photograph](https://collections.lacma.org/object/99689) |
