@@ -1716,6 +1716,10 @@ export type Database = {
         Args: { p_accept: boolean; p_ids: string[] }
         Returns: undefined
       }
+      admin_sticker_tier_save: {
+        Args: { p_city_id: string; p_colour: string; p_vessel_id: string }
+        Returns: Json
+      }
       admin_todays_hunt_calendar: {
         Args: { p_city: string; p_days: number; p_from: string }
         Returns: Json
@@ -1825,6 +1829,10 @@ export type Database = {
           p_photo_credit?: string
           p_scene?: string
         }
+        Returns: Json
+      }
+      buy_sticker_pack: {
+        Args: { p_city_id: string; p_request_id: string }
         Returns: Json
       }
       cancel_group_capsule: { Args: { p_id: string }; Returns: Json }
@@ -2153,6 +2161,20 @@ export type Database = {
         }[]
       }
       open_group_capsule: { Args: { p_id: string }; Returns: Json }
+      place_waypost_sticker: {
+        Args: {
+          p_accuracy: number
+          p_city_id: string
+          p_lat: number
+          p_lng: number
+          p_rotation: number
+          p_vessel_id: string
+          p_waypost_id: string
+          p_x: number
+          p_y: number
+        }
+        Returns: Json
+      }
       player_vessel_packs: { Args: Record<PropertyKey, never>; Returns: Json }
       prediction_for_sender: {
         Args: { p_id: string }
@@ -2430,6 +2452,8 @@ export type Database = {
         Args: { p_id: string; p_verdict: boolean }
         Returns: undefined
       }
+      sticker_catalogue: { Args: Record<PropertyKey, never>; Returns: Json }
+      sticker_wallet: { Args: Record<PropertyKey, never>; Returns: Json }
       todays_hunt: { Args: { p_city: string }; Returns: Json }
       todays_hunt_attempt: {
         Args: { p_answer: Json; p_city: string; p_ordinal: number }
@@ -2460,6 +2484,19 @@ export type Database = {
           wax_balls: number
           xp_gained: number
         }[]
+      }
+      waypost_sticker_board: {
+        Args: {
+          p_accuracy: number
+          p_lat: number
+          p_lng: number
+          p_waypost_id: string
+        }
+        Returns: Json
+      }
+      waypost_sticker_counts: {
+        Args: { p_waypost_ids: string[] }
+        Returns: Json
       }
       write_group_capsule_page: {
         Args: {
