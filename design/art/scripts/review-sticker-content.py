@@ -23,7 +23,7 @@ CITIES = {
     "Singapore": ("merlion", "kaya-toast", "chilli-crab", "orchid", "durian", "ice-kacang"),
 }
 
-# Lettering for review only. A slash in the draft marks alternative forms.
+# Lettering for review only.
 PHRASES = {
     "phrase-zan": "讚！",
     "phrase-to-sia": "多謝",
@@ -33,8 +33,8 @@ PHRASES = {
     "phrase-m-goi": "唔該",
     "phrase-do-ze": "多謝",
     "phrase-yum-cha": "飲茶",
-    "phrase-obrigado": "Obrigado\nObrigada",
-    "phrase-bom-dia": "Bom dia",
+    "phrase-obrigado": "Obrigado!",
+    "phrase-zou-san": "早晨",
     "phrase-hou-zeng": "好正！",
     "phrase-saudade": "Saudade",
     "phrase-can-lah": "Can lah!",

@@ -86,7 +86,7 @@ Every new drawing uses Codex’s built-in GPT Image 2, style sheet A and the ori
 | Macau | Serradura | Thing | [PNG](stickers/sticker-serradura.png) | [WebP](../../public/art/stickers/sticker-serradura.webp) |
 | Macau | Azulejo tile | Thing | [PNG](stickers/sticker-azulejo.png) | [WebP](../../public/art/stickers/sticker-azulejo.webp) |
 | Macau | Bowing Portuguese rooster | Phrase | [PNG](stickers/sticker-phrase-obrigado.png) | [WebP](../../public/art/stickers/sticker-phrase-obrigado.webp) |
-| Macau | Morning sun over Senado paving | Phrase | [PNG](stickers/sticker-phrase-bom-dia.png) | [WebP](../../public/art/stickers/sticker-phrase-bom-dia.webp) |
+| Macau | 早晨 · Morning sun over Senado paving | Phrase | [PNG](stickers/sticker-phrase-zou-san.png) | [WebP](../../public/art/stickers/sticker-phrase-zou-san.webp) |
 | Macau | Pork chop bun with starry eyes | Phrase | [PNG](stickers/sticker-phrase-hou-zeng.png) | [WebP](../../public/art/stickers/sticker-phrase-hou-zeng.webp) |
 | Macau | Wax-sealed letter with Guia Lighthouse | Phrase | [PNG](stickers/sticker-phrase-saudade.png) | [WebP](../../public/art/stickers/sticker-phrase-saudade.webp) |
 | Macau | Minchi | Reserve | [PNG](stickers/sticker-minchi.png) | [WebP](../../public/art/stickers/sticker-minchi.webp) |
@@ -124,7 +124,7 @@ The launch sheets show the six original #278 stickers first, then the six new on
 
 [56 px comparison on wood](stickers/review/sticker-content-56.webp) · [Lettering at all three sizes](stickers/review/sticker-content-lettering.webp) · [Phrase sources and copy review](../../docs/review/sticker-phrases.md)
 
-The [review script](scripts/review-sticker-content.py) fits LXGW WenKai TC Bold and Kalam Bold inside the measured rectangles. It draws both alternatives for Obrigado/Obrigada and uses two lines for Terima kasih. The 56 px canvas is tight for 食飽未？ and the two-line words. The phrases are much clearer at 90 px. The wording in the preview remains provisional. The PNG and WebP bubbles are blank.
+The [review script](scripts/review-sticker-content.py) fits LXGW WenKai TC Bold and Kalam Bold inside the measured rectangles. The Macau lettering preview uses 早晨 and Obrigado! as Roy approved. The 56 px canvas is tight for 食飽未？ and the two-line Terima kasih. The phrases are much clearer at 90 px. The wording in the preview remains provisional. The PNG and WebP bubbles are blank.
 
 ## Taipei sticker pack
 

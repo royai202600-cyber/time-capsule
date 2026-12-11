@@ -19826,7 +19826,7 @@
     }
   },
   {
-    "path": "design/art/stickers/sticker-phrase-bom-dia.png",
+    "path": "design/art/stickers/sticker-phrase-zou-san.png",
     "what": "Macau sticker: Morning sun over Senado paving",
     "size_px": [
       1024,
@@ -19841,10 +19841,10 @@
       "design/art/stickers/sticker-phrase-add-oil.png",
       "https://content.macaotourism.gov.mo/uploads/mgto_brochures/60d14957969ee3fde4fb0888fa19db9203ad9e19.pdf#page=7"
     ],
-    "web_export": "public/art/stickers/sticker-phrase-bom-dia.webp",
+    "web_export": "public/art/stickers/sticker-phrase-zou-san.webp",
     "postprocess": "Removed minute isolated alpha residue, then downscaled and centered the silhouette at about 80% of the square with true transparent padding.",
     "sticker_content": {
-      "id": "phrase-bom-dia",
+      "id": "phrase-zou-san",
       "city": "Macau",
       "kind": "phrase",
       "set": "launch",
