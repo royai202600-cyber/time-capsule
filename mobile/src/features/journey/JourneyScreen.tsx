@@ -2,6 +2,8 @@ import { gameArt } from "../../art/manifest";
 import { useGroupDot } from "../together/useGroupDot";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { STICKERS } from "../../services/stickers";
+import { useStickerText } from "../stickers/strings";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -146,6 +148,7 @@ export default function JourneyScreen() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [youLabel, setYouLabel] = useState(false);
   const h = useHuntText();
+  const stickerText = useStickerText();
   // City Explorer: look around any city from anywhere and play its daily puzzle (docs/design/city-explorer.md).
   const x = useExplorerText();
   // The app opens on Today's Hunt (docs/design/hunt-first-home.md); a route or hunt link opens on Explore instead.
@@ -629,7 +632,7 @@ export default function JourneyScreen() {
 
   const homeBar = <HomeBar mode={mode} onMode={pickMode} avatar={profile?.avatar}
     right={GAME_ENABLED && gameState ? <BallsChip balls={gameState.wax_balls} label={g("balls", gameState.wax_balls)} /> : null} />;
-  const homeDock = <HomeDock passportLabel={s("passport")} cabinetLabel={h.cabinet} ready={readyCount} capsuleDot={groupDot} onPassport={() => setPassport(true)}
+  const homeDock = <HomeDock stickerBook={STICKERS} passportLabel={STICKERS ? stickerText.book : s("passport")} cabinetLabel={h.cabinet} ready={readyCount} capsuleDot={groupDot} onPassport={() => STICKERS ? router.push("/stickers") : setPassport(true)}
     questLabel={h.quest} questDot={questDot} onQuest={GAME_ENABLED ? () => setQuestOpen(true) : undefined} />;
 
   return <JourneyViewport>
