@@ -1,10 +1,29 @@
 {
-  "count": 37,
-  "passed": 37,
+  "count": 38,
+  "passed": 38,
   "failed": [],
   "assets": [
     {
       "path": "stickers/sticker-capiz-lamp.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-carabao.png",
       "size": [
         1024,
         1024

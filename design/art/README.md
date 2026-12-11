@@ -1015,3 +1015,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Taho / 豆花甜品](stickers/sticker-taho.png) | [taho](vessels/vessel-taho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Morning_taho.jpg) |
 | [Capiz shell lamp / 貝殼燈](stickers/sticker-capiz-lamp.png) | [capiz-lamp](vessels/vessel-capiz-lamp.png) | [Reference photograph](https://capizphilippines.com/globe-chandelier/) |
 | [Yo-yo / 溜溜球](stickers/sticker-yoyo.png) | [yoyo](vessels/vessel-yoyo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Wooden_yo-yo.jpg) |
+| [Carabao / 水牛](stickers/sticker-carabao.png) | [carabao](vessels/vessel-carabao.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Philippine_Carabao.jpg) |
