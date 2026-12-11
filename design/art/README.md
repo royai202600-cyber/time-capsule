@@ -999,6 +999,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|---|
 | [Kerupuk tin / 餅乾鐵罐](vessels/vessel-kerupuk-tin.png) | Jakarta | The fitted lid lifts to reveal the letter tucked into the cracker tin. A glass highlight glints above the crackers. [Motion](_checks/kerupuk-tin-motion.png) · [Stack](_checks/kerupuk-tin-stack.png) · [40 and 120 px](_checks/kerupuk-tin-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kerupuk_dalam_kaleng.jpg) |
 | [Martabak manis / 甜煎餅](vessels/vessel-martabak.png) | Jakarta | The two pancake halves open around the fold and reveal the letter in the chocolate-peanut filling. A separate steam wisp drifts above the top. [Motion](_checks/martabak-motion.png) · [Stack](_checks/martabak-stack.png) · [40 and 120 px](_checks/martabak-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:MartabakManis.JPG) |
+| [Angklung / 昂格隆竹樂器](vessels/vessel-angklung.png) | Jakarta | The shorter bamboo tube slides up its guide and exposes the letter inside. The tube ticks lightly in the frame while idle. [Motion](_checks/angklung-motion.png) · [Stack](_checks/angklung-stack.png) · [40 and 120 px](_checks/angklung-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Angklung_%28Indonesian_bamboo_percussion%29_-_MIM_PHX_%282022-04-06_02.45.46_by_Terry_Ballard%29.jpg) |
 
 ## N3 paired stickers
 
