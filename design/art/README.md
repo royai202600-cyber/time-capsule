@@ -807,3 +807,38 @@ Roy approved question and price on 2026-11-18, then approved the revised arrive 
 All three frames come from one faceted source with one alpha mask. On the master canvas, the transparent circular window is centered at (506, 399) with radius 237 px. The tip anchor is (506, 955). The same values are in each manifest entry. The frames have a light rim. The app supplies the done tick and order number.
 
 [Pin review at 46 px and 138 px](_checks/quest-types-review.png) · [Asset audit](_checks/quest-types-assets.json) · [Contact sheet](_checks/contact-sheet.png). Roy approved the full set in PR #153 at `e91fb44`, including the final cracked bottle catch picture.
+
+## S1 stickers for existing vessels
+
+[Issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302). [Paired contact sheet](_checks/stickers-s1-contact.webp) · [Full-size and die-cut review](_checks/stickers-s1-review.webp).
+
+| Sticker | Approved vessel | Photo reference |
+|---|---|---|
+| [Tanghulu](stickers/sticker-tanghulu.png) | [tanghulu](vessels/vessel-tanghulu.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG) |
+| [Peking Opera mask](stickers/sticker-opera-mask.png) | [opera-mask](vessels/vessel-opera-mask.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg) |
+| [Jingtailan vase](stickers/sticker-cloisonne-vase.png) | [cloisonne-vase](vessels/vessel-cloisonne-vase.png) | [Reference photograph](https://images.metmuseum.org/CRDImages/as/web-additional/DP228953.jpg) |
+| [Red lacquer gate](stickers/sticker-gate-lacquer.png) | [gate-lacquer](vessels/vessel-gate-lacquer.png) | [Reference photograph](https://r1.visitbeijing.com.cn/vbj-s/2017/0920/20170920043920593.jpg) |
+| [Ramen bowl](stickers/sticker-ramen.png) | [ramen](vessels/vessel-ramen.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyoramen.jpg) |
+| [Maneki-neko figurine](stickers/sticker-lucky-cat.png) | [lucky-cat](vessels/vessel-lucky-cat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Maneki_neko_close-up.jpg) |
+| [Arcade cabinet](stickers/sticker-arcade.png) | [arcade](vessels/vessel-arcade.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg) |
+| [Red paper lantern](stickers/sticker-gate-lantern.png) | [gate-lantern](vessels/vessel-gate-lantern.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Chochin_izakaya_kyoto.jpg) |
+| [Photo strip sleeve](stickers/sticker-photo-strip.png) | [photo-strip](vessels/vessel-photo-strip.png) | [Reference photograph](https://www.ciee.org/sites/default/files/blog/2023-12/IMG_5637.jpg) |
+| [Love padlock](stickers/sticker-love-padlock.png) | [love-padlock](vessels/vessel-love-padlock.png) | [Reference photograph](https://n-seoul-tower.com/images/n-seoul-tower-love-locks-1.webp) |
+| [Palace pavilion keepsake](stickers/sticker-palace-pavilion.png) | [palace-pavilion](vessels/vessel-palace-pavilion.png) | [Reference photograph](https://mediahub.seoul.go.kr/uploads/mediahub/2022/04/sVfAHVEMtxcABEbcgUwNtBcdztRKFQJC.jpg) |
+| [Teapot](stickers/sticker-teapot.png) | [teapot](vessels/vessel-teapot.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:A_tea_pot.jpg) |
+| [Bento](stickers/sticker-bento.png) | [bento](vessels/vessel-bento.png) | [Reference photograph](https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg) |
+| [North Gate keepsake](stickers/sticker-north-gate.png) | [north-gate](vessels/vessel-north-gate.png) | [Reference photograph](https://cdn.walkerland.com.tw/images/upload/poi/p86651/m62014/65036b17e29fce553d0279c5d0a1b291f11381ed.jpg) |
+| [Red-white-blue woven tote](stickers/sticker-rwb-bag.png) | [rwb-bag](vessels/vessel-rwb-bag.png) | [Reference photograph](https://orientaldaily.on.cc/cnt/lifestyle/20170809/photo/0809-00321-001b6.jpg) |
+| [Dim sum steamer](stickers/sticker-dim-sum-steamer.png) | [dim-sum-steamer](vessels/vessel-dim-sum-steamer.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Dim_Sum_Steam_Baskets_by_tracyhunter_in_HK.jpg) |
+| [Red pillar postbox](stickers/sticker-postbox.png) | [postbox](vessels/vessel-postbox.png) | [Reference photograph](https://cdn.hk01.com/di/media/images/dw/20211029/530778940915453952672503.jpeg/mMJALa7wvqfp_jmg9-PeuKILuCqSXeTGZaELB2WhCwc?v=w1920) |
+| [Telephone kiosk](stickers/sticker-phone-booth.png) | [phone-booth](vessels/vessel-phone-booth.png) | [Reference photograph](https://images1.epochhk.com/pictures/326683/HK-telephone-booth-%E7%B4%80%E8%BC%89%E9%A6%99%E6%B8%AF-%E9%9B%BB%E8%A9%B1%E4%BA%AD-20230706-02%401200x1200.JPG) |
+| [Clock Tower keepsake](stickers/sticker-clock-tower.png) | [clock-tower](vessels/vessel-clock-tower.png) | [Reference photograph](https://newsstatic.rthk.hk/images/mfile_1832413_1_20251119192432.jpg) |
+| [Red Bird sundial keepsake](stickers/sticker-red-bird.png) | [red-bird](vessels/vessel-red-bird.png) | [Reference photograph](https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg) |
+| [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
+| [Pocket watch](stickers/sticker-pocket-watch.png) | [pocket-watch](vessels/vessel-pocket-watch.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg) |
+| [Senado fountain keepsake](stickers/sticker-senado-fountain.png) | [senado-fountain](vessels/vessel-senado-fountain.png) | [Reference photograph](https://imagel.sekainavi.com/images/templates/HONGKONG/1001428/a7ce8264bcdf262f_S.jpg) |
+| [Tiffin carrier](stickers/sticker-tiffin.png) | [tiffin](vessels/vessel-tiffin.png) | [Reference photograph](https://media.karousell.com/media/photos/products/2024/8/11/vintage_tiffin_carriers_for_sa_1723348531_dba8fec6_progressive.jpg) |
+| [Kamcheng jar](stickers/sticker-kamcheng.png) | [kamcheng](vessels/vessel-kamcheng.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kamcheng_from_China_late_19th_century_IMG_9848_singapore_paranakan_museum.jpg) |
+| [Lucky stars jar](stickers/sticker-lucky-stars.png) | [lucky-stars](vessels/vessel-lucky-stars.png) | [Reference photograph](https://i5.walmartimages.com/asr/2528008e-4e8f-4167-8061-22329ed46dd8.26c807d43916db72464d4e76c1b58465.jpeg) |
+| [Golden-roof jewel box](stickers/sticker-golden-roof.png) | [golden-roof](vessels/vessel-golden-roof.png) | [Reference photograph](https://mpics.mgronline.com/pics/Images/565000004821802.JPEG) |
+| [Twin tower tins](stickers/sticker-twin-towers.png) | [twin-towers](vessels/vessel-twin-towers.png) | [Reference photograph](https://pub-515ebd65c3f44d799d769a4c112ce095.r2.dev/pexels_pok_rie_33563_4847085_cd290e1d55.jpg) |

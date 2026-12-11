@@ -17563,5 +17563,425 @@
     "style_reference": "design/art/style-sheet.png",
     "postprocess": "Isolated from the scaled closed image at the same fitted cap seam.",
     "web_export": "public/art/vessels/vessel-cloisonne-vase-lid.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-tanghulu.png",
+    "what": "Tanghulu idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one final, standalone idle collectible sticker for the Beijing tanghulu in Time Capsule batch S1. Input 1 is the mandatory Time Capsule style sheet. Input 2 is the approved closed tanghulu vessel, authoritative for the subject, colours, orientation and count. Input 3 is an approved sticker, authoritative for face and line weight. Follow the vessel image itself: exactly four red candied hawthorns threaded on one short warm brass-brown wooden skewer, diagonal from bottom left to top right, rounded distinct fruits touching, slim cream sugar highlights. Preserve the rich muted wax-red and plum of the vessel. Simplify shading and hatching and use a slightly bolder single outer ink contour. Put ONE tiny friendly face on the upper of the two middle fruits, unobstructed: two navy dot eyes with white point highlights, one shallow curved navy smile and two small soft wax-red blush ovals with subtle hatching, matching input 3. The other three fruits have no face. The face should read clearly when the entire canvas is 56 px. A single object covering about 80% of the square transparent canvas along its longest dimension, centered. Make the skewer short and clear without spindly projections. No ground, shadow, halo, white sticker border, glitter, prominent reflection effects, sparkles, gloss effects, hands, packaging, letters, numbers, people or other objects. No extra layer or alternate pose. Wax red and brass wood are the approved vessel colours, with cream hatching accents.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker format overrides only the vessel padding guideline: target roughly 80% occupied, with true alpha at the corners and between contour details.\n\nInput 4 is the test to edit. Copy its art exactly except for the face on the upper middle fruit. Make the two eye dots, white dot highlights, curved mouth and blush geometrically about 1.7× larger, and space the two eyes farther apart so the face looks like the approved pineapple cake at 56 px. Keep the mouth a broad smile with strong deep navy contrast and the eye dots easily seen on wood. The navy details are more important than the blush. Keep the face on exactly one fruit. Preserve the four original fruit shapes, red colour, position, skewer, orientation, white sugar highlight, and every other detail, all on a fully transparent background.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-tanghulu.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG",
+    "web_export": "public/art/stickers/sticker-tanghulu.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-opera-mask.png",
+    "what": "Peking Opera mask idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Beijing Peking Opera mask vessel. Input 1 is the mandatory approved style sheet, input 2 is this exact approved closed vessel and determines the object, shape, colours, orientation and signature details, and input 3 is the approved face and sticker line weight. Draw a hand-inked simplified closed form of input 2. Keep the wax-red oval lacquer shell with the small sculpted nose bridge, broad curling cream motifs, and restrained navy-plum accent strokes, based on the exact original mask. The eye and mouth cutouts are the positions of the new small sticker features. Replace the stern slits with the two cheerful navy dot eyes on pale cream patches and replace the frown with a single small curved smile. There must be only one pair of eyes and one mouth. It depicts a standalone painted theatre prop with no wearer, no head, no hair or body, and an original pattern copied only from our own approved vessel. Use the bold red-and-cream design, with less interior detail to read at 56 px. Draw exactly one friendly #278 face with two small deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the face large and high contrast enough to see distinctly when the whole canvas scales to 56 px. Keep the object bold and centered, about 80% of the square canvas. Use a genuinely transparent background, no outer rim, cast shadow, glow, sparkle, extra poses, writing, numbers, logos, brands, symbols, people or other objects.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, use 80% of the square canvas for the object as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-opera-mask.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg",
+    "web_export": "public/art/stickers/sticker-opera-mask.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-cloisonne-vase.png",
+    "what": "Jingtailan vase idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Beijing Jingtailan enamel vase. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Keep the recognizable deep ink-blue broad round belly, blue neck, flared foot, brass gold rings and shallow fitted lid with its round brass knob. Preserve the light-blue lotus enamel and hand-set brass wire curls as vessel identifiers. Simplify to two floral clusters by the outer edges, leaving a smooth lighter ink-blue panel in the central belly for the face. No new colour. Make the face navy on a sufficiently light blue area to read on both surfaces. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-cloisonne-vase.png",
+    "photo_reference": "https://images.metmuseum.org/CRDImages/as/web-additional/DP228953.jpg",
+    "web_export": "public/art/stickers/sticker-cloisonne-vase.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-gate-lacquer.png",
+    "what": "Red lacquer gate idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Beijing red lacquer gate keepsake. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Keep input 2 as a small secular lacquer keepsake box: square wax-red body, simple short cream plinth, two stacked brass-gold eaves with simple upturned tips, and the miniature closed wax-red brass-studded double cupboard door. No actual building replica, dragon, plaques, courtyards, religious architecture, flags, crowns, or imperial details. Put the navy dots and smile on the center of the closed doors. Reduce surrounding studs to leave space. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-gate-lacquer.png",
+    "photo_reference": "https://r1.visitbeijing.com.cn/vbj-s/2017/0920/20170920043920593.jpg",
+    "web_export": "public/art/stickers/sticker-gate-lacquer.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-ramen.png",
+    "what": "Ramen bowl idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Tokyo closed ramen bowl. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Keep the approved wide cream lidded ramen bowl, small pedestal foot, thin double ink-blue rim, round brass knob and two narrow wooden chopsticks lying together across the lid. Keep the bowl closed. The sticker's face belongs on the broad cream front, with clear room around it. The chopsticks stay snug to the lid. Preserve the cream and blue vessel colours. No steam. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-ramen.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Tokyoramen.jpg",
+    "web_export": "public/art/stickers/sticker-ramen.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-lucky-cat.png",
+    "what": "Maneki-neko figurine idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Tokyo ceramic maneki-neko figurine. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the original ceramic shop figurine: round cream painted porcelain, both triangular ears, the raised paw at viewer right, wax-red collar and brass bell, blank round brass medallion, plum and red blossom marks and short rectangular warm wood and brass stand. Adapt the two existing soft cat eyes to navy dots with white highlights and keep only one smile. Fine whisker strokes optional but make the shape read as a ceramic figurine on its pedestal. No coin inscriptions, official or religious symbols. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-lucky-cat.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Maneki_neko_close-up.jpg",
+    "web_export": "public/art/stickers/sticker-lucky-cat.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-arcade.png",
+    "what": "Arcade cabinet idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Tokyo arcade cabinet. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Colour fidelity is critical. The large monitor stays DEEP NAVY #16263F across the whole screen, with only two or three quiet blue and plum reflections. Do not lighten the screen or put a face on it. Put the full sticker face centered INSIDE THE LOWER CREAM cabinet access door instead, using the broad pale section as its face. Preserve the blue marquee outlined in brass, red-plum frame, cream side panel, closed cream access hatch flush with the bottom facade, and its simple brass controls. Original unbranded cabinet, no game graphics, score, marks, letters, extra face or numbers. Keep a bold light face on the cream lower door that reads at 56 px. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-arcade.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg",
+    "web_export": "public/art/stickers/sticker-arcade.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-gate-lantern.png",
+    "what": "Red paper lantern idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Tokyo red paper lantern souvenir. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Only the standalone red chōchin lantern ornament from input 2: preserve its squat ribbed oval shade, wax-red paper, dark navy flat cuffs top and bottom, small brass hanging ring. Center the face on the red paper with a softly lighter patch for contrast. Simplify the ribs and stop the middle lines short around the face. No writing, lantern glow or added details. It is a small household paper lantern souvenir. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-gate-lantern.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Chochin_izakaya_kyoto.jpg",
+    "web_export": "public/art/stickers/sticker-gate-lantern.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-photo-strip.png",
+    "what": "Photo strip sleeve idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Seoul photo strip souvenir. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the closed long cream sleeve with fine plum edges, wax-red disk seal and slim navy fastening line, with the blank blush photo-strip tab peeking behind it and a tiny top clasp in brass. The clasp and loop are small and compact. Give the sleeve a slightly chunkier width so the navy face reads on the cream lower front. Only simple layered paper, absolutely no people or portraits, text or business marks. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-photo-strip.png",
+    "photo_reference": "https://www.ciee.org/sites/default/files/blog/2023-12/IMG_5637.jpg",
+    "web_export": "public/art/stickers/sticker-photo-strip.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-love-padlock.png",
+    "what": "Love padlock idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Seoul love padlock. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the compact single heart-shaped brass lock with a U-shaped CLOSED brass shackle, a cream heart panel on the front, and a simple shaded right bevel from the approved vessel. The face belongs on the cream panel; use brass for the brass and blush only on the face. Do not add an engraving, symbol, extra hearts or attachments. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-love-padlock.png",
+    "photo_reference": "https://n-seoul-tower.com/images/n-seoul-tower-love-locks-1.webp",
+    "web_export": "public/art/stickers/sticker-love-padlock.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-palace-pavilion.png",
+    "what": "Palace pavilion keepsake idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Seoul Palace Pavilion keepsake box. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the compact CLOSED souvenir box with a wide single swooping ink-blue ridged roof lid, red and cream painted wood body and flat pale stone-shaped foot. The front has two cream square doors with tiny brass dots, with the face centered on the cream doors, one eye to either side of the fine join. Reduce trim detail. Depict the same small invented architectural keepsake form from input 2 only. No palace replica, stairs, shrine, characters or emblems. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-palace-pavilion.png",
+    "photo_reference": "https://mediahub.seoul.go.kr/uploads/mediahub/2022/04/sVfAHVEMtxcABEbcgUwNtBcdztRKFQJC.jpg",
+    "web_export": "public/art/stickers/sticker-palace-pavilion.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-teapot.png",
+    "what": "Teapot idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Taipei teapot vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the round warm terracotta teapot, short upturned spout, loop handle and brass lid knob. Show the associated tiny matching ink-blue cup with a cream oval interior snug to the pot at the front right, as in the approved vessel. The single face goes on the pot. Keep clay fills in the muted warm wax red and earthy tones of input 2. The solid lid stays closed and the background is clear. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-teapot.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:A_tea_pot.jpg",
+    "web_export": "public/art/stickers/sticker-teapot.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-bento.png",
+    "what": "Bento idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Taipei tied bento vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Exact approved vessel: closed compact rectangular ink-blue lunch tin with cream floral lid, warm brass seam trim, and a large navy ribbon knot tied across the top. Preserve the informal flower pattern on the lid, the view from above three quarters, and the clear rectangular shape with rounded corners. Simplify the lid pattern, and put the face on the front right of the box, in a restrained light-blue fill where needed for contrast. No food showing. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-bento.png",
+    "photo_reference": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg",
+    "web_export": "public/art/stickers/sticker-bento.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-north-gate.png",
+    "what": "North Gate keepsake idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Taipei North Gate keepsake. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the very compact tabletop gate with a single wax-red tiled roof capped in brass, wax-red upper square block, two unmarked small windows, and blue stone base with one dark arch recess. Put the face on its red upper block in place of the round center medallion, without copying real inscriptions or ornament. A simple invented souvenir, as in input 2, with no city scene or replica details. Show the base and arch as an opaque illustration. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-north-gate.png",
+    "photo_reference": "https://cdn.walkerland.com.tw/images/upload/poi/p86651/m62014/65036b17e29fce553d0279c5d0a1b291f11381ed.jpg",
+    "web_export": "public/art/stickers/sticker-north-gate.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-rwb-bag.png",
+    "what": "Red-white-blue woven tote idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong red-white-blue woven tote. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve exact signature vertical wax-red, paper-cream and cool ink-blue stripes and fine crosshatched nylon weave, two short sturdy navy carrying loops, broad boxy bag with rounded corners and shallow gusset on the right and closed zipper. Put its face over the central paper and light-blue bands with enough contrast, simplifying the plaid texture immediately behind the eye and mouth. Stripes continue through the face area. No hangtag, marks or extra stripes like a national flag. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-rwb-bag.png",
+    "photo_reference": "https://orientaldaily.on.cc/cnt/lifestyle/20170809/photo/0809-00321-001b6.jpg",
+    "web_export": "public/art/stickers/sticker-rwb-bag.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-dim-sum-steamer.png",
+    "what": "Dim sum steamer idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong closed dim sum steamer. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve the compact shallow golden bamboo steamer with lid closed, distinct wide basket-weave lid, relatively thick bent handle, two simple thin horizontal stacking seams and small crossed fiber tie on right. Single face on pale front bamboo wall. Simple soft matte light and clean tight silhouette, no steam, clouds, food, bits or extra layers. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-dim-sum-steamer.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Dim_Sum_Steam_Baskets_by_tracyhunter_in_HK.jpg",
+    "web_export": "public/art/stickers/sticker-dim-sum-steamer.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-postbox.png",
+    "what": "Red pillar postbox idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong red pillar postbox. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Preserve cylindrical wax-red pillar box, simple brass slot, small rounded shallow dome with round brass knob and cream shallow circular plinth. Put the face in the brass-trimmed front door in place of ornamental marks, avoiding an additional face formed by the slot. Keep red and brass tones exactly as the approved prop. No stamps, crown, insignia, initials, dates or any monarch symbols. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-postbox.png",
+    "photo_reference": "https://cdn.hk01.com/di/media/images/dw/20211029/530778940915453952672503.jpeg/mMJALa7wvqfp_jmg9-PeuKILuCqSXeTGZaELB2WhCwc?v=w1920",
+    "web_export": "public/art/stickers/sticker-postbox.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-phone-booth.png",
+    "what": "Telephone kiosk idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong closed telephone kiosk vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Draw the specific original narrow wax-red kiosk at slight three-quarter angle, with faceted navy blue roof, cream and pale glass-blue panels, strong red bars, the large cream diamond on its closed door, and simple brass detailing. Place its one #278 face on the cream diamond so the door is clear. No lettering, crown, symbols, recognizable proprietary kiosk trade dress, or phone visible. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-phone-booth.png",
+    "photo_reference": "https://images1.epochhk.com/pictures/326683/HK-telephone-booth-%E7%B4%80%E8%BC%89%E9%A6%99%E6%B8%AF-%E9%9B%BB%E8%A9%B1%E4%BA%AD-20230706-02%401200x1200.JPG",
+    "web_export": "public/art/stickers/sticker-phone-booth.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-clock-tower.png",
+    "what": "Clock Tower keepsake idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong clock tower keepsake. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match the approved invented narrow brick-red tower silhouette, cream piers and brass and cream peaked cap. For the sticker, enlarge the pale clock dial panel to roughly one fifth of the tower's height, as wide as the front wall, so there is ample pale space for the entire face. The dots and smile themselves become the playful unmarked dial, with no hands, tick marks, or numerals crowding them. Use crisp navy and white with tiny blush. The tower stays tall and narrow like its specific approved vessel, tiny arch at the bottom, lightly suggested brickwork, no other ornaments, no royal symbols, no replica details. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-clock-tower.png",
+    "photo_reference": "https://newsstatic.rthk.hk/images/mfile_1832413_1_20251119192432.jpg",
+    "web_export": "public/art/stickers/sticker-clock-tower.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-red-bird.png",
+    "what": "Red Bird sundial keepsake idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Hong Kong Red Bird sundial keepsake vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Draw the same loose-inspired miniature desk ornament. The clearly pale cream and brass low round sundial tin with simple radial tick marks is the main closed object. One swooping wax-red curled metal flame accent with two small interlinked curves sits on top, following our own approved small keepsake silhouette without reproducing the campus sculpture's exact geometry. Put the cute face on the wide brass cylinder wall. No lettering, numbers, university emblem or real monument base. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-red-bird.png",
+    "photo_reference": "https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg",
+    "web_export": "public/art/stickers/sticker-red-bird.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-candy-box.png",
+    "what": "Candy box idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Macau candy box vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Show the exact closed squat octagonal wax-red tin box with two brass trim lines, one small raised gold flower-shaped lid knob, and a handful of light cream flowers and restrained light-blue leaves. Keep the floral motif generic with our handmade blank design. Put the face on the visible front red wall without interrupting the lid seam. Shorter and more angular than any round pot. No packaging artwork, typography, trade dress, or candies beside it. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-candy-box.png",
+    "photo_reference": "https://cdn.store-assets.com/s/1215180/i/56140932.jpg",
+    "web_export": "public/art/stickers/sticker-candy-box.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-pocket-watch.png",
+    "what": "Pocket watch idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Macau closed brass pocket watch vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match the bronze brass round covered watch, small winding stem and thick loop above, and short visible chain curling to the right, compact and not spindly. The closed brass cover has a reduced ink-blue rose engraving offset below center, one #278 face clearly readable above it. No clock dial, letters, numerals or opening. The chain remains just to the right and touches the silhouette in two places. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-pocket-watch.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg",
+    "web_export": "public/art/stickers/sticker-pocket-watch.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-senado-fountain.png",
+    "what": "Senado fountain keepsake idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Macau Senado fountain keepsake tin. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match this exact invented closed decorative tin: short circular cream base, two thick wavy dark navy bands across the cylindrical front, cream stone lip with a flat ink-blue pool, low brass and cream finial, and two or three tiny connected pale-blue fountain droplets as part of the finial. Put the face in a light front area with full navy contrast, keeping both strong curved bands. It is a souvenir object, no building, sky, plaza, or historic symbols. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-senado-fountain.png",
+    "photo_reference": "https://imagel.sekainavi.com/images/templates/HONGKONG/1001428/a7ce8264bcdf262f_S.jpg",
+    "web_export": "public/art/stickers/sticker-senado-fountain.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-tiffin.png",
+    "what": "Tiffin carrier idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Singapore blue tiffin carrier vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match the original squat vertical three-tier stack with sturdy compact rounded brass top handle, light-blue and ink-blue floral enamel, cream paint and brass pin clips holding the closed stack together. Keep the lid closed with three visible horizontal layers in total. Reduce the cream blossoms where the face goes on the upper front of one tier, with a light blue face field, and retain the central white floral motif on the other tiers. No food or external parts. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-tiffin.png",
+    "photo_reference": "https://media.karousell.com/media/photos/products/2024/8/11/vintage_tiffin_carriers_for_sa_1723348531_dba8fec6_progressive.jpg",
+    "web_export": "public/art/stickers/sticker-tiffin.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-kamcheng.png",
+    "what": "Kamcheng jar idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Singapore Peranakan kamcheng jar. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match the approved rose-pink glazed round jar with curved fitted lid, little brass round finial, thin gold trim and two small brass loop handles. Keep one simple wax-red peony, muted leaf detailing exactly where input 2 permits it and the plum-burgundy tints within the approved base art. Replace the vessel's busy central floral flourish with the face, and retain flowers toward the lower corners only. No human, figure, bird, writing, symbols or markings. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-kamcheng.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Kamcheng_from_China_late_19th_century_IMG_9848_singapore_paranakan_museum.jpg",
+    "web_export": "public/art/stickers/sticker-kamcheng.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-lucky-stars.png",
+    "what": "Lucky stars jar idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Singapore jar of folded lucky stars. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match input 2: squat clear square-shouldered glass container with round corners, closed low warm-brass lid, filled with full-sized chunky folded five-point paper stars in muted brass cream, pink wax-red and glass/ink blue. The sticker eyes and mouth are on the front glass as one face, with mostly pale cream stars behind them and low visual noise. No floating stars, sparkle effects, visual glow or scattered bits. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-lucky-stars.png",
+    "photo_reference": "https://i5.walmartimages.com/asr/2528008e-4e8f-4167-8061-22329ed46dd8.26c807d43916db72464d4e76c1b58465.jpeg",
+    "web_export": "public/art/stickers/sticker-lucky-stars.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-golden-roof.png",
+    "what": "Golden-roof jewel box idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Bangkok Golden-Roof Jewel Box vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Keep the same little closed wax-red jewellery box, with a low gold-trimmed body on short feet and a fixed carved brass cover of three stacked, gently upturned Thai roof-shaped tiers and a single small finial. Use only the simplified roof geometry of the exact approved vessel. Mouth and eyes on the red front panel. It is a secular small box: no temple, altar, offering, figure, royal emblem, or literal architecture. No structure beyond the compact keepsake. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-golden-roof.png",
+    "photo_reference": "https://mpics.mgronline.com/pics/Images/565000004821802.JPEG",
+    "web_export": "public/art/stickers/sticker-golden-roof.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-twin-towers.png",
+    "what": "Twin tower tins idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create one standalone Time Capsule idle sticker for the Kuala Lumpur twin tower tins vessel. Input 1 is the approved Time Capsule style sheet. Input 2 is this exact approved closed vessel and determines the silhouette, palette, orientation and signature details. Input 3 sets the sticker face and visual simplification. Draw the same closed object as input 2 in hand-inked simplified form. Match the paired small silver-blue stepped keepsake tins, brass bands at the tier breaks, short pointed caps and one low brass connector. Keep it a charming simplified object, with fewer, chunkier tiers and no realistic glazing or architectural insignia. Give it ONE face, on the lower front panel of the right tin, and keep the other tin with simple horizontal stripe cues only. Use pale glass-blue silver and brass to preserve the approved pair's colour identity. No emblem, brand, scenery, actual building replica or extra face. One #278 face with two deep navy dot eyes with clear white point highlights, a simple curved smile and two soft wax-red hatched blush ovals. Make the eyes and smile large and high contrast enough to read instantly when the full sticker canvas is 56 px. Keep the silhouette bold, an isolated original object centered at about 80% of the square canvas. Real alpha background, with no outer rim, cast shadow, steam, glow, sparkles, extra pose, inscriptions, numerals, logos, people or props. Use flat fills, only one shade, and sparse tonal hatching to preserve the handmade look at tiny size.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nFor this sticker only, the object occupies about 80% of the square as described above.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-twin-towers.png",
+    "photo_reference": "https://pub-515ebd65c3f44d799d769a4c112ce095.r2.dev/pexels_pok_rie_33563_4847085_cd290e1d55.jpg",
+    "web_export": "public/art/stickers/sticker-twin-towers.webp"
   }
 ]
