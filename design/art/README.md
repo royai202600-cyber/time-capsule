@@ -826,3 +826,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Love padlock](stickers/sticker-love-padlock.png) | [love-padlock](vessels/vessel-love-padlock.png) | [Reference photograph](https://n-seoul-tower.com/images/n-seoul-tower-love-locks-1.webp) |
 | [Palace pavilion keepsake](stickers/sticker-palace-pavilion.png) | [palace-pavilion](vessels/vessel-palace-pavilion.png) | [Reference photograph](https://mediahub.seoul.go.kr/uploads/mediahub/2022/04/sVfAHVEMtxcABEbcgUwNtBcdztRKFQJC.jpg) |
 | [Teapot](stickers/sticker-teapot.png) | [teapot](vessels/vessel-teapot.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:A_tea_pot.jpg) |
+| [Bento](stickers/sticker-bento.png) | [bento](vessels/vessel-bento.png) | [Reference photograph](https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg) |
