@@ -1,6 +1,6 @@
 {
-  "count": 61,
-  "passed": 61,
+  "count": 62,
+  "passed": 62,
   "failed": [],
   "assets": [
     {
@@ -24,6 +24,25 @@
     },
     {
       "path": "stickers/sticker-cendol.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-clan-jetty-house.png",
       "size": [
         1024,
         1024
