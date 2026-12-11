@@ -998,3 +998,11 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
 | [Onggi kimchi jar / 泡菜甕](vessels/vessel-onggi.png) | Seoul | The shallow clay lid lifts from the mouth to show a letter resting in the crock. A small sparkle marks the glazed shoulder. [Motion](_checks/onggi-motion.png) · [Stack](_checks/onggi-stack.png) · [40 and 120 px](_checks/onggi-at-120px.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
+
+## V2 paired stickers
+
+[Issue #308](https://github.com/royai202600-cyber/time-capsule/issues/308). [Vessel and sticker review](_checks/stickers-v2-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Onggi kimchi jar / 泡菜甕](stickers/sticker-onggi.png) | [onggi](vessels/vessel-onggi.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
