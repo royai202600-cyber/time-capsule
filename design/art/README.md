@@ -998,6 +998,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
 | [Gat hat / 笠子帽](vessels/vessel-gat.png) | Seoul | The fine navy mesh hat lifts from the walnut display stand. Its dark brim catches one soft gleam and the letter rests on the uncovered wood. [Motion](_checks/gat-motion.png) · [Stack](_checks/gat-stack.png) · [40 and 120 px](_checks/gat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Black_gat3.jpg) |
+| [Mother-of-pearl box / 螺鈿漆盒](vessels/vessel-najeon-box.png) | Seoul | The lacquer lid hinges back on its brass pins. The open box shows its cream lining and the sealed letter. A glint catches the shell inlay when it rests closed. [Motion](_checks/najeon-box-motion.png) · [Stack](_checks/najeon-box-stack.png) · [40 and 120 px](_checks/najeon-box-at-120px.png) | [Reference photograph](https://collections.lacma.org/object/99689) |
 
 ## V3 paired stickers
 
