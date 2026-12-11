@@ -1021,3 +1021,4 @@ The Kuala Lumpur pair uses `sticker-nasi-lemak-kl`. The Singapore sticker alread
 | [Malay stilt house / 馬來高腳屋](stickers/sticker-rumah-kampung.png) | [rumah-kampung](vessels/vessel-rumah-kampung.png) | [Reference photograph](https://www.mdpi.com/buildings/buildings-15-00782/article_deploy/html/images/buildings-15-00782-g005.png) |
 | [Congkak board / 播棋盤](stickers/sticker-congkak.png) | [congkak](vessels/vessel-congkak.png) | [Reference photograph](https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg) |
 | [Cendol / 煎蕊](stickers/sticker-cendol.png) | [cendol](vessels/vessel-cendol.png) | [Reference photograph](https://oss.meiyi.ai/upload/image/201801/d313d189-2226-4e2f-a441-709c2e6c0e49.png) |
+| [Assam laksa / 亞參叻沙](stickers/sticker-assam-laksa.png) | [assam-laksa](vessels/vessel-assam-laksa.png) | [Reference photograph](https://www.asiakingtravel.com/cuploads/files/Penang-asam-laksa.jpg) |
