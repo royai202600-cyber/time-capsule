@@ -1,4 +1,4 @@
--- #286: Switch Passport rewards to opened city sticker packs.
+-- #286: Switch Passport rewards to opened packs of the newest sticker series.
 -- The existing STICKERS_BACKEND setting remains off.
 begin;
 
@@ -28,7 +28,16 @@ begin
 end;
 $$;
 
-revoke all on function private.sticker_rewards_enabled(), private.claim_sticker_reward(text, text)
+-- Reward eligibility still follows the source city's visibility. The pack
+-- itself is a series pack and draws from all of its visible cities.
+create function private.open_latest_sticker_pack(p_user uuid, p_source_city text)
+returns jsonb language sql set search_path = '' as $$
+  select case when private.sticker_city_visible(p_source_city)
+    then private.open_sticker_pack(p_user, (select max(series) from private.sticker_packs)) end;
+$$;
+
+revoke all on function private.sticker_rewards_enabled(), private.claim_sticker_reward(text, text),
+  private.open_latest_sticker_pack(uuid, text)
   from public, anon, authenticated, service_role;
 
 -- Both Landmark fight entry points return the additional pack field.
@@ -63,7 +72,7 @@ begin
       and private.claim_sticker_reward('landmark', p_post.id::text)
     then
       select private.city_key(r.id) into city_id from private.game_regions r where r.name_en = p_post.city_en;
-      pack := private.open_sticker_pack(auth.uid(), city_id);
+      pack := private.open_latest_sticker_pack(auth.uid(), city_id);
     end if;
   elsif not exists (select 1 from private.sticker_reward_claims
     where user_id = auth.uid() and source = 'landmark' and reference = p_post.id::text)
@@ -299,7 +308,7 @@ begin
     update public.player_game set gold_balls=gold_balls+gold where user_id=auth.uid();
     if stickers_enabled then
       select private.city_key(r.id) into city_id from private.game_regions r where r.name_en = h.city_en;
-      pack := private.open_sticker_pack(auth.uid(), city_id);
+      pack := private.open_latest_sticker_pack(auth.uid(), city_id);
     end if;
   elsif h.time_limit_min is not null and h.repeat_xp>0 then
     paid:=private.award_xp(auth.uid(),'hunt_repeat',h.id||':'||today::text,h.repeat_xp);
@@ -332,10 +341,9 @@ begin
     area := private.private_hunt_area(h.id);
     select private.city_key(r.id) into city_id from private.game_regions r
     where private.sticker_city_visible(private.city_key(r.id))
-      and exists (select 1 from private.sticker_catalogue c where c.city_id = private.city_key(r.id))
       and private.admin_inside_border(r.id, (area->>'lat')::float8, (area->>'lng')::float8)
     order by extensions.st_area(r.border), r.id limit 1;
-    pack := private.open_sticker_pack(auth.uid(), city_id);
+    pack := private.open_latest_sticker_pack(auth.uid(), city_id);
   end if;
  end if;
  return private.private_hunt_player_object(h,m) || jsonb_build_object('pack',pack);

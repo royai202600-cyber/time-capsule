@@ -59,6 +59,8 @@ begin
   assert (select landmark_copies from public.owned_vessels where user_id=player and vessel=fixture->>'vessel') = 1;
   coins := 73 + (select coins_landmark from private.stickers_config where singleton);
   assert jsonb_array_length(award#>'{pack,stickers}') = 3 and (award#>>'{pack,gold_coins}')::integer = coins;
+  assert not exists (select 1 from jsonb_array_elements(award#>'{pack,stickers}') s
+    where s->>'series' is distinct from '2');
   retry := public.landmark_finish((fixture->>'fight')::uuid,'won',3,0,north,east,8,'{}');
   assert retry - 'pack' = award - 'pack' and retry->'pack' = 'null'::jsonb;
   insert into public.landmark_attempts(user_id,waypost_id,cracks_left,max_health,started_at,expires_at)
@@ -70,6 +72,8 @@ begin
   result := public.city_hunt_finish(fixture->>'city',north,east,8);
   assert result->>'xp_gained' = '71' and result->>'gold_gained' = '4';
   assert jsonb_array_length(result#>'{pack,stickers}') = 3 and (result#>>'{pack,gold_coins}')::integer = coins;
+  assert not exists (select 1 from jsonb_array_elements(result#>'{pack,stickers}') s
+    where s->>'series' is distinct from '2');
   retry := public.city_hunt_finish(fixture->>'city',north,east,8);
   assert retry->'pack' = 'null'::jsonb and retry->>'xp_gained' = '0' and retry->>'gold_gained' = '0';
   assert (select gold_balls=9 and wax_balls=54 from public.player_game where user_id=player);
@@ -77,6 +81,8 @@ begin
   result := public.private_hunt_collect_reward(fixture->>'inside');
   assert result->>'reward_collected_at' is not null;
   assert jsonb_array_length(result#>'{pack,stickers}') = 3 and (result#>>'{pack,gold_coins}')::integer = coins;
+  assert not exists (select 1 from jsonb_array_elements(result#>'{pack,stickers}') s
+    where s->>'series' is distinct from '2');
   assert public.private_hunt_collect_reward(fixture->>'inside')->'pack' = 'null'::jsonb;
   result := public.private_hunt_collect_reward(fixture->>'outside',north,east,8);
   assert result->>'reward_collected_at' is not null and result->'pack' = 'null'::jsonb;
@@ -85,7 +91,9 @@ begin
     (fixture->>'letter_lat')::float8,(fixture->>'letter_lng')::float8,8);
   wallet := public.sticker_wallet();
   assert (wallet->>'gold_coins')::integer = coins;
-  assert (select sum((s->>'copies')::integer) from jsonb_array_elements(wallet->'owned') s where s->>'city_id'='taipei') = 9;
+  assert (select sum((s->>'copies')::integer) from jsonb_array_elements(wallet->'owned') s) = 9;
+  assert not exists (select 1 from jsonb_array_elements(wallet->'owned') s
+    where s->>'series' is distinct from '2');
   assert (select count(*) from private.sticker_reward_claims where user_id=player) = 4;
   assert not exists (select 1 from public.my_passport());
   assert not exists (select 1 from private.landmark_passport_stamps where user_id=player);
@@ -99,6 +107,8 @@ begin
   select * into strict hit from public.landmark_hit((fixture->>'fight')::uuid,
     (fixture->>'lat')::float8,(fixture->>'lng')::float8,8,'wax',1.0);
   assert hit.result='won' and jsonb_array_length(hit.pack->'stickers')=3;
+  assert not exists (select 1 from jsonb_array_elements(hit.pack->'stickers') s
+    where s->>'series' is distinct from '2');
   assert not exists (select 1 from public.my_passport());
   assert not has_function_privilege('authenticated','private.claim_sticker_reward(text,text)','EXECUTE');
   assert not has_table_privilege('authenticated','private.sticker_reward_claims','INSERT');
