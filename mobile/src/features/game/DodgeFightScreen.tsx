@@ -16,6 +16,7 @@ import { eliteBoost, eliteTier, FIGHT_RAID, raidBoost } from "./raid";
 import { FightAttack, FightBoss, FightGate, HeldBall, HitEdge, HurtText, JumpSpikes, PlayerGuard, PlayerThrow, PoisonPool } from "./DodgeEffects";
 import { CardChips, CardDeal } from "./SkillCards";
 import { DodgePlayer } from "./DodgePlayer";
+import { DungeonScenery } from "./DungeonScenery";
 import { fightRigFor } from "./fightRigs";
 import fightStrings from "./dodgeStrings";
 import { noWebSelect, useNoWebDrag } from "./noWebDrag";
@@ -38,6 +39,9 @@ const keyInputs: Record<string, DodgeInput> = {
   arrowleft: "left", a: "left", arrowup: "jump", w: "jump", " ": "jump",
   arrowright: "right", d: "right",
 };
+// The run between dungeon stages: how long it lasts, how far down the road it goes, and how many strides.
+const RUN_MS = 1500, RUN_STILL_MS = 450, RUN_DISTANCE = 4.4, RUN_STRIDES = 9;
+const easeInOut = (p: number) => p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
 const mockLosses = new Map<string, { left: number; expiresAt: number }>();
 // The how-to card shows on a player's first fight on this device; "?" reopens it.
 const INTRO_KEY = "tc.fightIntro";
@@ -77,7 +81,7 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
   const raid = FIGHT_RAID && mode === "landmark";
   const boost = (): Boost | undefined => raid ? raidBoost(Math.random) : eliteBoost(tier, Math.random);
   const pickCard = (card: CardId) => {
-    if (home) { home.onPick?.(card); onClose(true); return; }
+    if (home) { home.onPick?.(card); setOffers(null); moveOn(); return; }
     // A raid pick: the card works at once and play goes on.
     engine.current?.addCard(card);
     dealt.current = false;
@@ -88,6 +92,30 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
   const fight = engine.current;
   const session = useRef<DodgeSession | null>(null);
   const live = useRef(true);
+  // Dungeon: after a stage is won, the figure runs forward down the road for a moment and the next stage's place
+  // comes into view, then the next stage starts. `run` goes 0 → 1; null when not running.
+  const [run, setRun] = useState<number | null>(null);
+  const moveOn = () => {
+    const more = !!home?.stage && (home.index ?? 0) + 1 < (home.total ?? 0);
+    if (!more) { onClose(true); return; }
+    const length = reduced ? RUN_STILL_MS : RUN_MS;
+    const from = motion.value.x;
+    let begin: number | undefined;
+    const step = (now: number) => {
+      if (!live.current) return;
+      begin ??= now;
+      const p = Math.min(1, (now - begin) / length);
+      if (!reduced) {
+        // Legs swing and the figure drifts back to the middle lane while it runs.
+        const glide = Math.min(1, p / .35);
+        motion.value = { ...motion.value, x: from + (.5 - from) * (1 - (1 - glide) ** 3), moving: Math.sin(p * Math.PI * RUN_STRIDES), jump: 0 };
+      }
+      setRun(p);
+      if (p < 1) requestAnimationFrame(step);
+      else onClose(true);
+    };
+    requestAnimationFrame(step);
+  };
   const blocked = useRef(false);
   const away = useRef(false);
   const resolving = useRef(false);
@@ -216,7 +244,7 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
       if (!live.current) return;
       const hand = home?.onPick ? dealCards(home.stage?.cards ?? {}, Math.random) : [];
       if (hand.length) setOffers(hand);
-      else if (home) onClose(true);
+      else if (home) moveOn();
       else setResult(out);
     }, duration);
   };
@@ -421,7 +449,7 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
     {stageWidth > 0 && <View style={[styles.column, { width: stageWidth, paddingTop: insets.top + (desktop ? 16 : 0),
       paddingBottom: insets.bottom + (desktop ? 16 : 0) }]}>
       <View style={[styles.stage, desktop && styles.desktopStage]} onLayout={(e) => setArena(e.nativeEvent.layout)}>
-        <ThrowBackground />
+        {home?.stage ? <StageScenery stage={home.index ?? 0} width={arena.width} height={arena.height} run={run} reduced={reduced} /> : <ThrowBackground />}
         <View pointerEvents="none" style={styles.dim} />
         {arena.width > 0 && <>
           <View style={[StyleSheet.absoluteFill, web ? ({ touchAction: "none" } as object) : null]} {...pan.panHandlers}>
@@ -437,7 +465,10 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
             })}
             {fight.pools.map((pool) => <PoisonPool key={`${pool.lane}-${pool.warnAt}`} {...scene} pool={pool} />)}
             {fight.gate && <FightGate key={fight.gate.start} {...scene} {...fight.gate} />}
-            <DodgePlayer {...scene} figure={portrait} />
+            <View pointerEvents="none" style={[StyleSheet.absoluteFill, run !== null && !reduced
+              ? { transform: [{ translateY: -Math.abs(Math.sin(run * Math.PI * RUN_STRIDES)) * arena.height * .018 }] } : null]}>
+              <DodgePlayer {...scene} figure={portrait} />
+            </View>
             {cardLevel(fight.cards, "shield") > 0 && <PlayerGuard {...scene} guard={fight.guard} />}
             {!offers && <JumpSpikes {...scene} hitAt={fight.attack?.kind === "wave" ? fight.attack.at + fight.attack.warning + fight.attack.travel : null} />}
             {fight.enemies.map((enemy, i) => (enemy.hp > 0 || (enemy.kind === "leader" && fight.hp === 0)) &&
@@ -450,6 +481,7 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
             {fight.shots.map((shot) => <FightAttack key={`${shot.from}-${shot.at}`} {...scene} attack={shot} label={x.shot} warn={x.shotWarn} />)}
             <HurtText {...scene} finishTime={finishTime} text={x.hurt} />
             <Animated.Text pointerEvents="none" style={[styles.ready, { top: arena.height * .5 }, ready]}>{x.ready}</Animated.Text>
+            {run !== null && <Text pointerEvents="none" style={[styles.ready, { top: arena.height * .5, opacity: Math.min(1, run * 4, (1 - run) * 4) }]}>{x.onward}</Text>}
             {playing && fight.ball && <HeldBall {...scene} ball={fight.ball} figure={portrait} />}
             {fight.flights.map((flight) => <PlayerThrow key={flight.id} {...scene} flight={flight} figure={portrait} />)}
             <HitEdge motion={motion} finishTime={finishTime} />
@@ -601,6 +633,19 @@ function Action({ label, onPress, disabled, secondary }: { label: string; onPres
     style={({ pressed }) => [styles.action, secondary && styles.secondary, (pressed || disabled) && { opacity: .65 }]}>
     <Text style={[styles.actionText, secondary && styles.secondaryText]}>{label}</Text>
   </Pressable>;
+}
+
+/** The dungeon stage's place. While running, the road moves toward the player and the next stage's place fades in. */
+function StageScenery({ stage, width, height, run, reduced }: { stage: number; width: number; height: number; run: number | null; reduced: boolean }) {
+  if (width <= 0) return null;
+  const travel = run === null || reduced ? 0 : easeInOut(run) * RUN_DISTANCE;
+  const next = run === null ? 0 : reduced ? run : Math.max(0, Math.min(1, (run - .55) / .4));
+  return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <DungeonScenery stage={stage} width={width} height={height} travel={travel} />
+    {run !== null && next > 0 && <View style={[StyleSheet.absoluteFill, { opacity: next }]}>
+      <DungeonScenery stage={stage + 1} width={width} height={height} travel={travel - RUN_DISTANCE} />
+    </View>}
+  </View>;
 }
 
 const styles = StyleSheet.create({

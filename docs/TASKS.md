@@ -4,6 +4,10 @@ December 11 — [#279, Unlimited sending](https://github.com/royai202600-cyber/t
 
 # Task board
 
+Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy reviews the art, and a local reader from each city checks the final copy.
+
+Sticker art — [Draft #278](https://github.com/royai202600-cyber/time-capsule/pull/278) has the four six-sticker city series, brighter eye highlights on the Taipei test art, and the gold coin. The [illustrated Taipei pack](../design/art/README.md#taipei-sticker-pack) uses an upright pillow pouch in the tin vessel’s hand-inked finish, with bilingual live overlays. The 64 and 120 px comparison awaits Roy’s review before the other cities. [Artwork and size checks](../design/art/README.md#stickers) await Roy’s whole-set approval.
+
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
 Private hunt pickup circle — [#275](https://github.com/royai202600-cyber/time-capsule/pull/275) shipped the screens with the flag off. The organizer’s 20–100 m slider and map preview are in Details. Journey and the private quest sheets follow the hunt’s `pickup_radius_m` while the relevant hunt is being played, and use 100 m by default.
