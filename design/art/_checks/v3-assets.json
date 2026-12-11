@@ -1,6 +1,6 @@
 {
-  "count": 45,
-  "passed": 45,
+  "count": 46,
+  "passed": 46,
   "failed": [],
   "assets": [
     {
@@ -81,6 +81,25 @@
     },
     {
       "path": "stickers/sticker-najeon-box.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-street-lamp.png",
       "size": [
         1024,
         1024

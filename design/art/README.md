@@ -1017,3 +1017,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Street food cart / 屋台](stickers/sticker-yatai.png) | [yatai](vessels/vessel-yatai.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
 | [Formosan blue magpie / 台灣藍鵲](stickers/sticker-blue-magpie.png) | [blue-magpie](vessels/vessel-blue-magpie.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
 | [Red-sail junk / 紅帆船](stickers/sticker-junk-boat.png) | [junk-boat](vessels/vessel-junk-boat.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
+| [Portuguese street lamp / 葡式街燈](stickers/sticker-street-lamp.png) | [street-lamp](vessels/vessel-street-lamp.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |
