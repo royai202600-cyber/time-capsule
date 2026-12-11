@@ -1,6 +1,6 @@
 {
-  "count": 19,
-  "passed": 19,
+  "count": 20,
+  "passed": 20,
   "failed": [],
   "assets": [
     {
@@ -290,6 +290,25 @@
     },
     {
       "path": "stickers/sticker-ramen.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-red-bird.png",
       "size": [
         1024,
         1024
