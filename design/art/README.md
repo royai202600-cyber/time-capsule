@@ -828,3 +828,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Tuk-tuk / 嘟嘟車](stickers/sticker-tuk-tuk.png) | [tuk-tuk](vessels/vessel-tuk-tuk.png) | [Reference photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
 | [Coconut ice cream / 椰子雪糕](stickers/sticker-coconut-ice-cream.png) | [coconut-ice-cream](vessels/vessel-coconut-ice-cream.png) | [Reference photograph](https://1.bp.blogspot.com/-_2hlM5LGF9c/UiIeP1eML6I/AAAAAAAACqE/YPa6BVpJyEI/s640/DSC_0758.JPG) |
 | [Mango sticky rice / 芒果糯米飯](stickers/sticker-mango-sticky-rice.png) | [mango-sticky-rice](vessels/vessel-mango-sticky-rice.png) | [Reference photograph](https://viedasie.com/pic/news/images/Thailande/Bangkok/street-food-tour/1440-6-mango-sticky-rice.jpg) |
+| [Thai milk tea / 泰式奶茶](stickers/sticker-thai-tea.png) | [thai-tea](vessels/vessel-thai-tea.png) | [Reference photograph](https://chaayen.com/images/hero-tea.jpg) |
