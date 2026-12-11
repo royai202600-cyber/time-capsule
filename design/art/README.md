@@ -998,3 +998,11 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | Vessel | City | Opening, idle and checks | Photo reference |
 |---|---|---|---|
 | [Kerupuk tin / 餅乾鐵罐](vessels/vessel-kerupuk-tin.png) | Jakarta | The fitted lid lifts to reveal the letter tucked into the cracker tin. A glass highlight glints above the crackers. [Motion](_checks/kerupuk-tin-motion.png) · [Stack](_checks/kerupuk-tin-stack.png) · [40 and 120 px](_checks/kerupuk-tin-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kerupuk_dalam_kaleng.jpg) |
+
+## N3 paired stickers
+
+[Issue #305](https://github.com/royai202600-cyber/time-capsule/issues/305). [Vessel and sticker review](_checks/stickers-n3-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Kerupuk tin / 餅乾鐵罐](stickers/sticker-kerupuk-tin.png) | [kerupuk-tin](vessels/vessel-kerupuk-tin.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kerupuk_dalam_kaleng.jpg) |

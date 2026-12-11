@@ -1,8 +1,27 @@
 {
-  "count": 5,
-  "passed": 5,
+  "count": 6,
+  "passed": 6,
   "failed": [],
   "assets": [
+    {
+      "path": "stickers/sticker-kerupuk-tin.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
     {
       "path": "vessels/vessel-kerupuk-tin-body.png",
       "size": [
