@@ -1019,3 +1019,4 @@ The Kuala Lumpur pair uses `sticker-nasi-lemak-kl`. The Singapore sticker alread
 | [Wau kite / 月亮風箏](stickers/sticker-wau-kite.png) | [wau-kite](vessels/vessel-wau-kite.png) | [Reference photograph](https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg) |
 | [Malay stilt house / 馬來高腳屋](stickers/sticker-rumah-kampung.png) | [rumah-kampung](vessels/vessel-rumah-kampung.png) | [Reference photograph](https://www.mdpi.com/buildings/buildings-15-00782/article_deploy/html/images/buildings-15-00782-g005.png) |
 | [Congkak board / 播棋盤](stickers/sticker-congkak.png) | [congkak](vessels/vessel-congkak.png) | [Reference photograph](https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg) |
+| [Cendol / 煎蕊](stickers/sticker-cendol.png) | [cendol](vessels/vessel-cendol.png) | [Reference photograph](https://oss.meiyi.ai/upload/image/201801/d313d189-2226-4e2f-a441-709c2e6c0e49.png) |
