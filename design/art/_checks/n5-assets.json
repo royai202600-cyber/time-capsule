@@ -1,8 +1,27 @@
 {
-  "count": 15,
-  "passed": 15,
+  "count": 16,
+  "passed": 16,
   "failed": [],
   "assets": [
+    {
+      "path": "stickers/sticker-halo-halo.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
     {
       "path": "stickers/sticker-jeepney.png",
       "size": [
