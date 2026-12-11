@@ -18553,5 +18553,248 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-beijing-yogurt.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot-ring-and-chimney.png",
+    "what": "Copper hot pot — ring-and-chimney",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2. Remove ONLY the broad domed metal lid with its two ear tabs, retaining the original central tapered brass chimney, open oval top, round lower bowl and stand with an oval vent at exactly the same positions. The now-open shallow round bowl is an annular broth trough around the chimney, with restrained tea-brown broth and two or three small muted food pieces. Show one blank tiny cream rolled letter with a red thread on the front of the broth ring, separate from the chimney. The revealed rim is brass and continuous, fully drawn; the chimney and footprint are unchanged. No lid in this layer, steam, face, shadow or lettering. Transparent.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot-ring-and-chimney.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot-ring-lid.png",
+    "what": "Copper hot pot — ring-lid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, isolating ONLY the broad annular domed brass lid with both ear tabs. Preserve the angle and shape of the broad domed ring and its thin front seam; remove the central tapered chimney entirely and redraw the rim as a true oval hole THROUGH the center where the chimney extended. The center hole is completely transparent. Remove bowl and stand entirely. This is a separate lift-off animation layer. Transparent everywhere outside the brass ring. No shadow, no logo, no writing.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot-ring-lid.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot-closed-pot.png",
+    "what": "Copper hot pot — closed-pot",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one original old-Beijing brass chimney hot pot, closed. Attachments 2 and 3 are real examples to explain construction only; no marks or stylistic embellishments copied. A broad round low brass pot on a compact flared stand with a single dark oval ventilation port low at its front. Above is a shallow domed annular brass lid with two small stubby ears at its left and right edges; a tapered chimney rises through the center hole of the annular lid. Show the chimney's open dark oval on top. Show a visible seam under that lid over the ring-shaped pot, with a little of the bowl's rounded side under it. Three-quarter side-top view. Central chimney should be clearly taller than the dome but not tall enough to dominate, with a wide opening and easy 40-px silhouette. Entire vessel warm brass #C9A15A and related tonal shading, dark plum line art. Subtle hand-scratched brass hatching. No face, steam, ground shadow, food outside, text or emblems. True alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot-closed-pot.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot-steam.png",
+    "what": "Copper hot pot — steam",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Edit attachment 2, keeping ONLY one tiny loose cluster of two soft translucent pale-glass-blue curling steam wisps rising over the rice cakes. Remove the cup, rice cakes and pick entirely. The two wisps are broad faint forms, broken at the top in the air, no hard contour, no solid smoke, no lettering, transparent outside. The isolated steam is a separate movement layer, fades out at its corners and base.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot-steam.webp",
+    "postprocess": "Reused the generated tea-blue steam treatment and registered it over the left side of the annular bowl."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot-ember.png",
+    "what": "Copper hot pot — ember",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Use case: precise-object-edit. Asset type: isolated Time Capsule vessel part PNG. Image 1 is the assembled lantern EDIT TARGET; Image 2 is the approved STYLE REFERENCE. Keep only a soft warm cream-and-brass light halo around the lantern, with NO ink outline, no solid lantern, no cap and no tassel. The halo should fade gently to genuine transparency at its edge; preserve the position and size of the glow in Image 1. Keep exactly the same square canvas and registration as Image 1. Everything outside this part must be genuinely transparent alpha 0, with transparent corners. Do not move or resize. App: people send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D. Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain. Lines in plum #6E2B3F or navy #16263F. Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Front three-quarter view, soft top-left light. No text, no letters, no numbers, no logos, no real brands. Transparent background, object centred, generous padding (object fills about 70% of the canvas), square. Match Image 1 design/art/style-sheet.png exactly, but with slightly lighter hatching so the art reads at about 120 px.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot-ember.webp",
+    "postprocess": "Registered a cropped amber glow from the approved lantern master inside the chimney opening."
+  },
+  {
+    "path": "design/art/vessels/vessel-copper-hotpot.png",
+    "what": "Copper hot pot closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one original old-Beijing brass chimney hot pot, closed. Attachments 2 and 3 are real examples to explain construction only; no marks or stylistic embellishments copied. A broad round low brass pot on a compact flared stand with a single dark oval ventilation port low at its front. Above is a shallow domed annular brass lid with two small stubby ears at its left and right edges; a tapered chimney rises through the center hole of the annular lid. Show the chimney's open dark oval on top. Show a visible seam under that lid over the ring-shaped pot, with a little of the bowl's rounded side under it. Three-quarter side-top view. Central chimney should be clearly taller than the dome but not tall enough to dominate, with a wide opening and easy 40-px silhouette. Entire vessel warm brass #C9A15A and related tonal shading, dark plum line art. Subtle hand-scratched brass hatching. No face, steam, ground shadow, food outside, text or emblems. True alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-copper-hotpot.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "copper-hotpot",
+      "opening": "B",
+      "idleMs": 4000,
+      "idle": [],
+      "layers": [
+        {
+          "name": "ring-and-chimney",
+          "file": "vessel-copper-hotpot-ring-and-chimney.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.19,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "ring-lid",
+          "file": "vessel-copper-hotpot-ring-lid.png",
+          "role": "lift",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.19,
+              "opacity": 1,
+              "y": -0.018
+            },
+            {
+              "at": 0.65,
+              "opacity": 1,
+              "y": -0.242
+            },
+            {
+              "at": 1,
+              "opacity": 0,
+              "y": -0.3
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ],
+          "pivot": {
+            "x": 511,
+            "y": 476
+          }
+        },
+        {
+          "name": "closed-pot",
+          "file": "vessel-copper-hotpot-closed-pot.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 0.2,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "name": "steam",
+          "file": "vessel-copper-hotpot-steam.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.42,
+              "opacity": 0.68
+            },
+            {
+              "at": 1,
+              "opacity": 0.51,
+              "y": -0.074
+            }
+          ],
+          "idle": [
+            {
+              "type": "drift",
+              "amount": 0.049
+            }
+          ]
+        },
+        {
+          "name": "ember",
+          "file": "vessel-copper-hotpot-ember.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 1,
+              "opacity": 0.68
+            }
+          ],
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0.14,
+              "range": 0.58,
+              "flicker": 0.06
+            }
+          ]
+        }
+      ],
+      "mouth": {
+        "x": 509,
+        "y": 550
+      },
+      "baseY": 898,
+      "sparkle": {
+        "x": 374,
+        "y": 504
+      },
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://p8.itc.cn/images01/20201124/50181028209a49c4be7e5a306dc616fe.jpeg"
+  },
+  {
+    "path": "design/art/stickers/sticker-copper-hotpot.png",
+    "what": "Copper hot pot idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw one matching closed idle sticker of the brass Beijing chimney hot pot in attachment 2. Keep the tapered hollow chimney, wide round eared lid, rounded brass bowl and short flared stand with small low dark oval. Avoid making it look like a hat or an ornament: all four cooking-vessel parts are visibly distinct. Attach the friendly two navy dot eyes with white highlights, small curved smile and wax-red cheeks on the front broad bowl wall, as in attachment 3. Slightly thick outline, hand-inked brass fills, no cast shadow, glow, sparkle, rim, steam, letters or branding. True alpha, 80% of square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-copper-hotpot.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
