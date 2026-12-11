@@ -1,6 +1,6 @@
 {
-  "count": 67,
-  "passed": 67,
+  "count": 68,
+  "passed": 68,
   "failed": [],
   "assets": [
     {
@@ -119,6 +119,25 @@
     },
     {
       "path": "stickers/sticker-mango-sticky-rice.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-silver-bowl.png",
       "size": [
         1024,
         1024
