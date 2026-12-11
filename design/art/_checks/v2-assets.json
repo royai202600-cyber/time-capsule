@@ -1,8 +1,27 @@
 {
-  "count": 38,
-  "passed": 38,
+  "count": 39,
+  "passed": 39,
   "failed": [],
   "assets": [
+    {
+      "path": "stickers/sticker-bird-cage.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
     {
       "path": "stickers/sticker-bokjumeoni.png",
       "size": [

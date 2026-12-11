@@ -1015,3 +1015,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Wind chime / 風鈴](stickers/sticker-furin.png) | [furin](vessels/vessel-furin.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Fuurin.jpg) |
 | [Cricket gourd / 蟈蟈葫蘆](stickers/sticker-cricket-gourd.png) | [cricket-gourd](vessels/vessel-cricket-gourd.png) | [Reference photograph](https://www.metmuseum.org/art/collection/search/60728) |
 | [Diabolo / 扯鈴](stickers/sticker-diabolo.png) | [diabolo](vessels/vessel-diabolo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Diabolo_large_and_small.jpg) |
+| [Songbird cage / 雀籠](stickers/sticker-bird-cage.png) | [bird-cage](vessels/vessel-bird-cage.png) | [Reference photograph](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/y/yuen-po-street-bird-garden/yuen-po-street-bird-garden-03.jpg) |
