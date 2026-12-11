@@ -1,6 +1,6 @@
 {
-  "count": 7,
-  "passed": 7,
+  "count": 8,
+  "passed": 8,
   "failed": [],
   "assets": [
     {
@@ -43,6 +43,25 @@
     },
     {
       "path": "stickers/sticker-gate-lacquer.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-gate-lantern.png",
       "size": [
         1024,
         1024
