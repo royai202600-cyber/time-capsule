@@ -17731,5 +17731,143 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-taiyaki.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-onigiri-rice.png",
+    "what": "Onigiri — rice",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Design one Tokyo onigiri, a plump rounded triangle of pearly rice white with visible large soft grain shapes and a single wide navy-black nori band snugly wrapped across the front of its bottom third. Image 2 shows the real food; use the triangle, adapt the nori to a horizontal band. One object, closed, centered, nearly upright in shallow front three-quarter view and slightly showing its right thickness. Make the bottom band a clearly bounded separate flap with a straight upper edge and rounded lower contour following the rice. The rice should be distinct from the outline with restrained broad overlapping white grains; no plate, no glossy photo lighting, no extra ingredients, no character face or ground shadow. Nori uses ink navy, muted rice white is approved.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-onigiri-rice.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-onigiri-letter-in-rice.png",
+    "what": "Onigiri — letter-in-rice",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "EDIT the assembled onigiri in attachment 2. Keep its exact front three-quarter orientation, rice-ball shape, scale and edge silhouettes, and leave the visible upper rice completely unchanged. Replace ONLY its navy nori patch with matching rice so there is white rice across the whole triangle. Embedded into the newly exposed lower rice, inside its width and close to the original band center, is a small horizontal rolled blank cream letter cinched with one slim wax-red ribbon. Do not show any nori flap, additional food, outline changes or cast shadow. Transparent around the rice ball. Approved muted rice white.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-onigiri-letter-in-rice.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-onigiri-nori.png",
+    "what": "Onigiri — nori",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Design one Tokyo onigiri, a plump rounded triangle of pearly rice white with visible large soft grain shapes and a single wide navy-black nori band snugly wrapped across the front of its bottom third. Image 2 shows the real food; use the triangle, adapt the nori to a horizontal band. One object, closed, centered, nearly upright in shallow front three-quarter view and slightly showing its right thickness. Make the bottom band a clearly bounded separate flap with a straight upper edge and rounded lower contour following the rice. The rice should be distinct from the outline with restrained broad overlapping white grains; no plate, no glossy photo lighting, no extra ingredients, no character face or ground shadow. Nori uses ink navy, muted rice white is approved.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-onigiri-nori.webp",
+    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+  },
+  {
+    "path": "design/art/vessels/vessel-onigiri.png",
+    "what": "Onigiri closed vessel",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Design one Tokyo onigiri, a plump rounded triangle of pearly rice white with visible large soft grain shapes and a single wide navy-black nori band snugly wrapped across the front of its bottom third. Image 2 shows the real food; use the triangle, adapt the nori to a horizontal band. One object, closed, centered, nearly upright in shallow front three-quarter view and slightly showing its right thickness. Make the bottom band a clearly bounded separate flap with a straight upper edge and rounded lower contour following the rice. The rice should be distinct from the outline with restrained broad overlapping white grains; no plate, no glossy photo lighting, no extra ingredients, no character face or ground shadow. Nori uses ink navy, muted rice white is approved.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/vessels/vessel-onigiri.webp",
+    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas.",
+    "vessel": {
+      "id": "onigiri",
+      "opening": "E",
+      "idleMs": 4000,
+      "idle": [
+        {
+          "type": "breathe",
+          "amount": 0.028
+        }
+      ],
+      "layers": [
+        {
+          "name": "rice",
+          "file": "vessel-onigiri-rice.png",
+          "role": "static"
+        },
+        {
+          "name": "letter-in-rice",
+          "file": "vessel-onigiri-letter-in-rice.png",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.04,
+              "opacity": 0
+            },
+            {
+              "at": 0.3,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "name": "nori",
+          "file": "vessel-onigiri-nori.png",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.52,
+              "scaleY": 0.23
+            },
+            {
+              "at": 1,
+              "scaleY": -0.34
+            }
+          ],
+          "pivot": {
+            "x": 491,
+            "y": 898
+          }
+        }
+      ],
+      "mouth": {
+        "x": 491,
+        "y": 734
+      },
+      "baseY": 897,
+      "sparkle": null,
+      "glint": null,
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg"
+  },
+  {
+    "path": "design/art/stickers/sticker-onigiri.png",
+    "what": "Onigiri idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw exactly one idle sticker of the assembled onigiri in attachment 2. Keep its wide rounded outline, pearly rice-white, and broad navy seaweed band along the bottom. Simplify the rice marks to a few visible grains near the outside, with a bold navy contour. On a calmer part of the white rice above the seaweed add two navy dot eyes with distinct white dots, a small curved navy smile and wax-red blush matching the approved sticker in attachment 3. One true-alpha sticker with no rim, shadow, glints or lettering. About 80% of square. Approved muted rice white.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "web_export": "public/art/stickers/sticker-onigiri.webp",
+    "postprocess": "Normalized to 80% of a transparent 1024 px square."
   }
 ]
