@@ -191,6 +191,7 @@ const strings = {
       "spot.status.draft": (who: string, what: string) => `${who} 把破損膠囊點 ${what} 改回草稿`,
       "spot.add_batch": (who: string, what: string) => `${who} 填滿一個區域，存了破損膠囊點草稿 ${what}`,
       "map_builder.cell_cleanup": (who: string) => `${who} 清掉同一格裡重複的 Waypost（R1.5）`,
+      "todays_hunt.rebook": (who: string, what: string) => `${who} 調整了「${what}」的今日尋寶排程`,
       // R3 City Hunts; a status change reads by the status it moved to.
       "city_hunt.save": (who: string, what: string) => `${who} 儲存了城市定向「${what}」`,
       "city_hunt.status.draft": (who: string, what: string) => `${who} 把城市定向「${what}」改回草稿`,
@@ -470,6 +471,7 @@ const strings = {
       "spot.status.draft": (who: string, what: string) => `${who} set the spawn spot ${what} back to draft`,
       "spot.add_batch": (who: string, what: string) => `${who} filled an area with draft spawn spots ${what}`,
       "map_builder.cell_cleanup": (who: string) => `${who} removed duplicate Wayposts sharing a cell (R1.5)`,
+      "todays_hunt.rebook": (who: string, what: string) => `${who} updated the Today’s Hunt booking for ${what}`,
       "city_hunt.save": (who: string, what: string) => `${who} saved the City Hunt “${what}”`,
       "city_hunt.status.draft": (who: string, what: string) => `${who} moved the City Hunt “${what}” back to draft`,
       "city_hunt.status.staff": (who: string, what: string) => `${who} made the City Hunt “${what}” staff only`,

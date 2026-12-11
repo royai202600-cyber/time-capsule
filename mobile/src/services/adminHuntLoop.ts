@@ -75,7 +75,7 @@ export type AdminQuest = {
   catch_count?: number; pool_id: string | null;
   correct_answer: { choice: number } | { text: string } | { usd: number; local_amount: number } | null;
 };
-export type DayReason = "not_scheduled" | "missing_landmark" | "missing_question" | "missing_price" | "missing_catch_pin" | "recent_question" | "recent_price";
+export type DayReason = "not_scheduled" | "pin_spacing" | "missing_landmark" | "missing_question" | "missing_price" | "missing_catch_pin" | "recent_question" | "recent_price";
 export type CalendarDay = { date: string; started: boolean; quests: AdminQuest[]; unavailable_reason: DayReason | null };
 export type CatchSlot = { lat: number; lng: number; count: number; name_zh?: string; name_en?: string };
 
