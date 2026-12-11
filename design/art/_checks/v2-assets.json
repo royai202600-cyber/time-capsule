@@ -1,10 +1,29 @@
 {
-  "count": 17,
-  "passed": 17,
+  "count": 18,
+  "passed": 18,
   "failed": [],
   "assets": [
     {
       "path": "stickers/sticker-bokjumeoni.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-furin.png",
       "size": [
         1024,
         1024
