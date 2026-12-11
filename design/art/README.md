@@ -999,6 +999,7 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|---|
 | [Onggi kimchi jar / 泡菜甕](vessels/vessel-onggi.png) | Seoul | The shallow clay lid lifts from the mouth to show a letter resting in the crock. A small sparkle marks the glazed shoulder. [Motion](_checks/onggi-motion.png) · [Stack](_checks/onggi-stack.png) · [40 and 120 px](_checks/onggi-at-120px.png) | [Reference photograph](https://umma.umich.edu/objects/onggi-lidded-jar-2021-1-157/) |
 | [Lucky pouch / 福袋](vessels/vessel-bokjumeoni.png) | Seoul | The blue drawstring and brass knot fade. The silk mouth relaxes and the sealed letter rises above it. The tied pouch sways gently. [Motion](_checks/bokjumeoni-motion.png) · [Stack](_checks/bokjumeoni-stack.png) · [40 and 120 px](_checks/bokjumeoni-at-120px.png) | [Reference photograph](https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279) |
+| [Wind chime / 風鈴](vessels/vessel-furin.png) | Tokyo | The blank paper strip slips down from the hook and turns into a sealed letter. The glass bell sways from the short hanging cord and catches the light. [Motion](_checks/furin-motion.png) · [Stack](_checks/furin-stack.png) · [40 and 120 px](_checks/furin-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Fuurin.jpg) |
 
 ## V2 paired stickers
 

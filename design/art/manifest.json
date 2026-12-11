@@ -25559,5 +25559,196 @@
     "vessel_reference": "design/art/vessels/vessel-bokjumeoni.png",
     "photo_reference": "https://folkency.nfm.go.kr/api/file/download/dictionary/281#page=279",
     "web_export": "public/art/stickers/sticker-bokjumeoni.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-furin.png",
+    "what": "Wind chime / 風鈴 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wind chime / 風鈴 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A traditional Edo glass furin for a summer house, built from one small egg-shaped glass bell with its round bottom open, a thin ink-blue outline, pale glass-blue tint, reflective glass white ribbons, a short ink-blue string and a simple brass drop clapper visible inside. One long tapered thin blank cream tanzaku paper strip hangs softly curved straight down from the clapper, with a single distinct tab at the top. Just the one secular hanging glass bell and blank paper. No print, symbol, painting, script, seasonal icon, red shrine rope, religious setting, reflective background, extra thread, metal bells or clapper outside the body. Aim for bold glass dome and clear paper silhouette at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Fuurin.jpg",
+    "web_export": "public/art/vessels/vessel-furin.webp",
+    "vessel": {
+      "opening": "F",
+      "idle": [
+        {
+          "type": "sway",
+          "deg": 4.5,
+          "pivot": {
+            "x": 523,
+            "y": 129
+          }
+        }
+      ],
+      "idleMs": 4350,
+      "mouth": {
+        "x": 521,
+        "y": 489
+      },
+      "sparkle": {
+        "x": 595,
+        "y": 325
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-furin-body.png"
+        },
+        {
+          "name": "paper",
+          "role": "slide",
+          "pivot": {
+            "x": 521,
+            "y": 488
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.1
+            },
+            {
+              "at": 0.47,
+              "x": 0.018,
+              "y": 0.068,
+              "rotate": 3,
+              "scaleX": 0.92,
+              "scaleY": 0.79,
+              "opacity": 0.91
+            },
+            {
+              "at": 0.72,
+              "x": 0.027,
+              "y": 0.124,
+              "rotate": 6,
+              "scaleX": 0.78,
+              "scaleY": 0.34,
+              "opacity": 0.25
+            },
+            {
+              "at": 1,
+              "x": 0.031,
+              "y": 0.14,
+              "rotate": 7,
+              "scaleX": 0.7,
+              "scaleY": 0.22,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-furin-paper.png"
+        },
+        {
+          "name": "letter",
+          "role": "slide",
+          "pivot": {
+            "x": 475,
+            "y": 805
+          },
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.4,
+              "opacity": 0
+            },
+            {
+              "at": 0.61,
+              "y": -0.012,
+              "rotate": 5,
+              "opacity": 0.85
+            },
+            {
+              "at": 1,
+              "y": 0.045,
+              "rotate": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-furin-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        }
+      ],
+      "id": "furin",
+      "baseY": 900,
+      "glint": "vessel-furin-glint.png",
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "postprocess": "Reduced selected glass-blue fill to 37.5% alpha, preserving outlines, highlights, food and ice."
+  },
+  {
+    "path": "design/art/vessels/vessel-furin-paper.png",
+    "what": "Wind chime / 風鈴 — paper",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wind chime / 風鈴 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A traditional Edo glass furin for a summer house, built from one small egg-shaped glass bell with its round bottom open, a thin ink-blue outline, pale glass-blue tint, reflective glass white ribbons, a short ink-blue string and a simple brass drop clapper visible inside. One long tapered thin blank cream tanzaku paper strip hangs softly curved straight down from the clapper, with a single distinct tab at the top. Just the one secular hanging glass bell and blank paper. No print, symbol, painting, script, seasonal icon, red shrine rope, religious setting, reflective background, extra thread, metal bells or clapper outside the body. Aim for bold glass dome and clear paper silhouette at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Fuurin.jpg",
+    "web_export": "public/art/vessels/vessel-furin-paper.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-furin-body.png",
+    "what": "Wind chime / 風鈴 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wind chime / 風鈴 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A traditional Edo glass furin for a summer house, built from one small egg-shaped glass bell with its round bottom open, a thin ink-blue outline, pale glass-blue tint, reflective glass white ribbons, a short ink-blue string and a simple brass drop clapper visible inside. One long tapered thin blank cream tanzaku paper strip hangs softly curved straight down from the clapper, with a single distinct tab at the top. Just the one secular hanging glass bell and blank paper. No print, symbol, painting, script, seasonal icon, red shrine rope, religious setting, reflective background, extra thread, metal bells or clapper outside the body. Aim for bold glass dome and clear paper silhouette at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Fuurin.jpg",
+    "web_export": "public/art/vessels/vessel-furin-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-furin-letter.png",
+    "what": "Wind chime / 風鈴 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Fuurin.jpg",
+    "web_export": "public/art/vessels/vessel-furin-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-furin-glint.png",
+    "what": "Wind chime / 風鈴 — glint",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wind chime / 風鈴 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A traditional Edo glass furin for a summer house, built from one small egg-shaped glass bell with its round bottom open, a thin ink-blue outline, pale glass-blue tint, reflective glass white ribbons, a short ink-blue string and a simple brass drop clapper visible inside. One long tapered thin blank cream tanzaku paper strip hangs softly curved straight down from the clapper, with a single distinct tab at the top. Just the one secular hanging glass bell and blank paper. No print, symbol, painting, script, seasonal icon, red shrine rope, religious setting, reflective background, extra thread, metal bells or clapper outside the body. Aim for bold glass dome and clear paper silhouette at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Fuurin.jpg",
+    "web_export": "public/art/vessels/vessel-furin-glint.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
   }
 ]
