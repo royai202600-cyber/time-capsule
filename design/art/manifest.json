@@ -17624,7 +17624,14 @@
               "y": 0
             }
           ],
-          "file": "vessel-tuk-tuk-letter.png"
+          "file": "vessel-tuk-tuk-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "canopy",
@@ -17773,7 +17780,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-coconut-ice-cream-reveal.png"
+          "file": "vessel-coconut-ice-cream-reveal.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "letter",
@@ -17796,7 +17810,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-coconut-ice-cream-letter.png"
+          "file": "vessel-coconut-ice-cream-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "cap",
@@ -17958,7 +17979,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-mango-sticky-rice-reveal.png"
+          "file": "vessel-mango-sticky-rice-reveal.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "letter",
@@ -17981,7 +18009,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-mango-sticky-rice-letter.png"
+          "file": "vessel-mango-sticky-rice-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "mango",
@@ -18161,7 +18196,14 @@
               "scale": 1
             }
           ],
-          "file": "vessel-thai-tea-letter.png"
+          "file": "vessel-thai-tea-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         }
       ],
       "mouth": {
@@ -18265,7 +18307,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-benjarong-mouth.png"
+          "file": "vessel-benjarong-mouth.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "letter",
@@ -18288,7 +18337,14 @@
               "opacity": 1
             }
           ],
-          "file": "vessel-benjarong-letter.png"
+          "file": "vessel-benjarong-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
         },
         {
           "name": "lid",
