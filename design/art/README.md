@@ -990,3 +990,11 @@ All three frames come from one faceted source with one alpha mask. On the master
 The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
 The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
+
+## N5 Manila vessels
+
+[Issue #307](https://github.com/royai202600-cyber/time-capsule/issues/307).
+
+| Vessel | City | Motion review | Photo reference |
+|---|---|---|---|
+| [Jeepney / 吉普尼](vessels/vessel-jeepney.png) | Manila | The blue roof and side-window frame lift together. The cabin bench is exposed with the letter on it. The closed jeepney bobs gently. [Motion](_checks/jeepney-motion.png) · [Stack](_checks/jeepney-stack.png) · [40 and 120 px](_checks/jeepney-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
