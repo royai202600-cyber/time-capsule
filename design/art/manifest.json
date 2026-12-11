@@ -19606,5 +19606,20 @@
     "photo_reference": "https://image.bangkokbiznews.com/uploads/images/contents/w1024/2024/02/AnJ2d9MbanI4AxPL0Zjv.webp?x-image-process=style%2Flg-webp",
     "web_export": "public/art/vessels/vessel-songthaew-letter.webp",
     "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/stickers/sticker-songthaew.png",
+    "what": "Songthaew / 雙條車 idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved Time Capsule style sheet. Input 2 is the exact sticker to edit. Input 3 is the matching approved closed-position vessel guide. Keep the same red Thai songthaew, navy tires, gold rear rails, same visible blue bench seats and unmarked pick-up truck panels. Change ONLY the sticker face placement and scale: remove the one small face on the left driver's door; center one LARGER face on the broad red pickup side panel directly beneath the side passenger window, across the middle of the whole truck. Ink navy eyes with visible white highlight, soft wax-red blush, curved navy smile, about 1.6 times the width and height of the current face, high contrast at 56 px. The face belongs on painted metal and should fit comfortably above the rear wheel arch and stay out of the rear entrance and seats. Exactly one face. No new words, plate, symbols, shadows, shine or rim, no geometry change. True transparent background.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nSticker framing covers about 80% of the square.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "vessel_reference": "design/art/vessels/vessel-songthaew.png",
+    "photo_reference": "https://image.bangkokbiznews.com/uploads/images/contents/w1024/2024/02/AnJ2d9MbanI4AxPL0Zjv.webp?x-image-process=style%2Flg-webp",
+    "web_export": "public/art/stickers/sticker-songthaew.webp"
   }
 ]
