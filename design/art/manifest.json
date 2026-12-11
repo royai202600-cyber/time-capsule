@@ -25621,5 +25621,217 @@
     "vessel_reference": "design/art/vessels/vessel-najeon-box.png",
     "photo_reference": "https://collections.lacma.org/object/99689",
     "web_export": "public/art/stickers/sticker-najeon-box.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko.png",
+    "what": "Edo cut glass / 江戶切子 — assembled",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko.webp",
+    "vessel": {
+      "opening": "B",
+      "idle": [],
+      "idleMs": 4280,
+      "mouth": {
+        "x": 511,
+        "y": 386
+      },
+      "sparkle": {
+        "x": 511,
+        "y": 316
+      },
+      "layers": [
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-kiriko-body.png"
+        },
+        {
+          "name": "rim",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.1,
+              "opacity": 0
+            },
+            {
+              "at": 0.35,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-kiriko-rim.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.25,
+              "opacity": 0
+            },
+            {
+              "at": 0.54,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-kiriko-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "role": "lift",
+          "pivot": {
+            "x": 512,
+            "y": 356
+          },
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.12
+            },
+            {
+              "at": 0.46,
+              "x": 0.022000000000000002,
+              "y": -0.108,
+              "rotate": 3.8500000000000005
+            },
+            {
+              "at": 0.76,
+              "x": 0.04,
+              "y": -0.18,
+              "rotate": 7,
+              "opacity": 0.55
+            },
+            {
+              "at": 1,
+              "x": 0.0496,
+              "y": -0.21239999999999998,
+              "rotate": 7,
+              "opacity": 0
+            }
+          ],
+          "file": "vessel-kiriko-lid.png"
+        }
+      ],
+      "id": "kiriko",
+      "baseY": 900,
+      "glint": "vessel-kiriko-glint.png",
+      "openGlow": null,
+      "readyPulse": null
+    },
+    "postprocess": "Reduced selected glass-blue fill to 37.5% alpha, preserving outlines, highlights and solid details."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-lid.png",
+    "what": "Edo cut glass / 江戶切子 — lid",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-lid.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-body.png",
+    "what": "Edo cut glass / 江戶切子 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Edo cut glass / 江戶切子 from Tokyo. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. A small wide lidded translucent ink-blue Edo kiriko cut-glass jar of everyday Tokyo craft, one original pattern with two rows of overlapping geometric diamonds and vertical narrow prism cuts, arranged clearly across broad clear side surfaces. A simple separable rounded lid with a low faceted glass knob sits flush above a clear rim. Strong dark ink-blue thin body lines, flat blue glazes with glass-blue clear marked facets and one subtle warm highlight. Design has the cleaner look of cut translucent glass with boldly patterned geometric crystalline edges, no ceramic painting, no opaque bits or flowers, no deep purple, no characters, monogram, real branded design, star or royal emblems, floor or shadows. The round closed silhouette is easily recognizable at 40 px. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-body.webp",
+    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-letter.png",
+    "what": "Edo cut glass / 江戶切子 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-letter.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-rim.png",
+    "what": "Edo cut glass / 江戶切子 — rim",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Create a matching foreshortened open mouth of the original blue Edo cut-glass jar. A broad transparent blue rim and simple recessed blue well without a lid or letter.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-rim.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+  },
+  {
+    "path": "design/art/vessels/vessel-kiriko-glint.png",
+    "what": "Edo cut glass / 江戶切子 — glint",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Separated reflective highlights from the generated facets and knob for a soft glass gleam.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Edo-Kiriko.JPG",
+    "web_export": "public/art/vessels/vessel-kiriko-glint.webp",
+    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
   }
 ]
