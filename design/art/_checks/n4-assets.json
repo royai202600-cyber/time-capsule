@@ -1,6 +1,6 @@
 {
-  "count": 34,
-  "passed": 34,
+  "count": 35,
+  "passed": 35,
   "failed": [],
   "assets": [
     {
@@ -81,6 +81,25 @@
     },
     {
       "path": "stickers/sticker-phin-coffee.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-pho.png",
       "size": [
         1024,
         1024

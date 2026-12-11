@@ -1015,3 +1015,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Chè ba màu / 三色冰](stickers/sticker-che-glass.png) | [che-glass](vessels/vessel-che-glass.png) | [Reference photograph](https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg) |
 | [Basket boat / 籃船](stickers/sticker-basket-boat.png) | [basket-boat](vessels/vessel-basket-boat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Basket_boat.JPG) |
 | [Egg coffee / 蛋咖啡](stickers/sticker-egg-coffee.png) | [egg-coffee](vessels/vessel-egg-coffee.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg) |
+| [Phở / 越南河粉](stickers/sticker-pho.png) | [pho](vessels/vessel-pho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg) |
