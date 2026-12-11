@@ -115,7 +115,7 @@ begin
   for i in select value from jsonb_array_elements(receipt->'stickers') loop
     if i->>'city_id' <> 'taipei' or i->>'colour' not in ('grey','blue','yellow','orange')
       or i->>'art_key' is distinct from i->>'vessel_id'
-      or i->>'kind' is distinct from case when i->>'vessel_id' like 'phrase-%' then 'phrase' else 'thing' end
+      or i->>'kind' is distinct from (case when i->>'vessel_id' like 'phrase-%' then 'phrase' else 'thing' end)
       or (i->>'is_new')::boolean is distinct from (not (i->>'vessel_id' = any(seen)))
     then raise exception 'Pack roll shape incorrect: %', i; end if;
     seen := array_append(seen, i->>'vessel_id');
