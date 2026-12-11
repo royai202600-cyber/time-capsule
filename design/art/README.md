@@ -1009,3 +1009,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 |---|---|---|
 | [Kerupuk tin / 餅乾鐵罐](stickers/sticker-kerupuk-tin.png) | [kerupuk-tin](vessels/vessel-kerupuk-tin.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kerupuk_dalam_kaleng.jpg) |
 | [Martabak manis / 甜煎餅](stickers/sticker-martabak.png) | [martabak](vessels/vessel-martabak.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:MartabakManis.JPG) |
+| [Angklung / 昂格隆竹樂器](stickers/sticker-angklung.png) | [angklung](vessels/vessel-angklung.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Angklung_%28Indonesian_bamboo_percussion%29_-_MIM_PHX_%282022-04-06_02.45.46_by_Terry_Ballard%29.jpg) |
