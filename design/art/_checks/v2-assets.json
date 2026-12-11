@@ -1,8 +1,27 @@
 {
-  "count": 43,
-  "passed": 43,
+  "count": 44,
+  "passed": 44,
   "failed": [],
   "assets": [
+    {
+      "path": "stickers/sticker-beaded-slipper.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
     {
       "path": "stickers/sticker-bird-cage.png",
       "size": [

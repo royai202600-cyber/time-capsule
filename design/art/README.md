@@ -1017,3 +1017,4 @@ The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. 
 | [Cricket gourd / 蟈蟈葫蘆](stickers/sticker-cricket-gourd.png) | [cricket-gourd](vessels/vessel-cricket-gourd.png) | [Reference photograph](https://www.metmuseum.org/art/collection/search/60728) |
 | [Diabolo / 扯鈴](stickers/sticker-diabolo.png) | [diabolo](vessels/vessel-diabolo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Diabolo_large_and_small.jpg) |
 | [Songbird cage / 雀籠](stickers/sticker-bird-cage.png) | [bird-cage](vessels/vessel-bird-cage.png) | [Reference photograph](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/y/yuen-po-street-bird-garden/yuen-po-street-bird-garden-03.jpg) |
+| [Beaded slipper / 娘惹珠鞋](stickers/sticker-beaded-slipper.png) | [beaded-slipper](vessels/vessel-beaded-slipper.png) | [Reference photograph](https://www.peranakan.org.sg/magazine/2016/PA_1_2016.pdf#page=20) |
