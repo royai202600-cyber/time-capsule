@@ -1,6 +1,6 @@
 {
-  "count": 13,
-  "passed": 13,
+  "count": 14,
+  "passed": 14,
   "failed": [],
   "assets": [
     {
@@ -119,6 +119,25 @@
     },
     {
       "path": "stickers/sticker-lucky-cat.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": {
+        "size": true,
+        "alpha": true
+      },
+      "pass": true
+    },
+    {
+      "path": "stickers/sticker-north-gate.png",
       "size": [
         1024,
         1024

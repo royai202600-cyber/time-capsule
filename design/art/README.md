@@ -827,3 +827,4 @@ All three frames come from one faceted source with one alpha mask. On the master
 | [Palace pavilion keepsake](stickers/sticker-palace-pavilion.png) | [palace-pavilion](vessels/vessel-palace-pavilion.png) | [Reference photograph](https://mediahub.seoul.go.kr/uploads/mediahub/2022/04/sVfAHVEMtxcABEbcgUwNtBcdztRKFQJC.jpg) |
 | [Teapot](stickers/sticker-teapot.png) | [teapot](vessels/vessel-teapot.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:A_tea_pot.jpg) |
 | [Bento](stickers/sticker-bento.png) | [bento](vessels/vessel-bento.png) | [Reference photograph](https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg) |
+| [North Gate keepsake](stickers/sticker-north-gate.png) | [north-gate](vessels/vessel-north-gate.png) | [Reference photograph](https://cdn.walkerland.com.tw/images/upload/poi/p86651/m62014/65036b17e29fce553d0279c5d0a1b291f11381ed.jpg) |
