@@ -10,6 +10,7 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 Sticker content — [#292](https://github.com/royai202600-cyber/time-capsule/issues/292) has 24 city additions and 12 untiered reserve drawings in the [art inventory](../design/art/README.md#sticker-content-additions). The [phrase review](review/sticker-phrases.md) records all 16 source pairs and wording flags. Roy approved the 24 additions in #293. The 12 reserves stay outside the catalogue. A local reader from each city checks the final copy.
 
 Sticker art — [#278](https://github.com/royai202600-cyber/time-capsule/pull/278) released the approved #278 and #293 artwork, with all 169 PNG and WebP files byte-identical. The [pack pouches](../design/art/README.md#taipei-sticker-pack) use mint for Series 1 and rose for Series 2. The app draws the bilingual pack text and phrase lettering.
+S1 stickers for existing vessels — [issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302), [draft PR #314](https://github.com/royai202600-cyber/time-capsule/pull/314). All 28 idle stickers are drawn and visually checked at 56, 90 and 150 px beside their approved vessels. PNG and WebP validation passed for all 28 entries. The draft is ready for Roy to inspect when he returns.
 
 Private-hunt pickup radius — migration `20261206032838` is applied, hosted public types are regenerated, and the owner release enables `PICKUP_RADIUS_BACKEND`. The circle locks with the route at the first start and unlocks after Reset all. The editor reads the existing `locked` field.
 
