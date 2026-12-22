@@ -32409,16 +32409,16 @@
   },
   {
     "path": "design/art/vessels/vessel-wau-kite.png",
-    "what": "Wau kite / 月亮風箏 — assembled",
+    "what": "Wau kite / 月亮風箏",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wau kite / 月亮風箏 from Kuala Lumpur. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One upright symmetrical traditional Malay wau bulan paper kite, wide almond-shaped upper wings, a visible slender brass-brown spine and a clear lower crescent paper wing with points that curl up from underneath. Preserve real craft geometry with negative space on both sides between the almond wing and crescent. Original broad cream-and-brass botanical paint on wax-red and ink-blue paper. Maintain a sturdy slightly simplified shape at 40 px, no tail ribbon longer than the crescent, no hands, no people, no seal or airline emblem, and no skyline. The spine is the point the letter will slide along. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: illustration-story. Asset type: Original Malaysian Wau Bulan moon kite vessel for Time Capsule. Image 1 is the mandatory approved style sheet. Image 2 is the existing closed vessel. Images 3 and 4 show real Malaysian wau bulan. Redraw its striped candy hook into the short straight pointed bamboo bow top from the Pasir Gudang photograph: exposed plain fine warm-brown bamboo stem and one small plain cream tassel. Keep the traditional broad almond-shaped upper wing, waist, wide crescent lower tail with open space above the crescent, spine, and restrained original floral panels in brass, wax red, cream and a few ink-blue lines. Simplify the old floral detail a little to read at 40 px. No repeating stripes, no hooks, no plaque, no marking, no people, no badge, no national emblem. No face on the vessel. Transparent square with clear generous padding; isolated single object, no floor.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
-    "photo_reference": "https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Wau_bulan_Pasir_Gudang.JPG",
     "web_export": "public/art/vessels/vessel-wau-kite.webp",
     "vessel": {
       "opening": "F",
@@ -32427,19 +32427,19 @@
           "type": "sway",
           "deg": 3.5,
           "pivot": {
-            "x": 508,
-            "y": 304
+            "x": 516,
+            "y": 233
           }
         }
       ],
       "idleMs": 4280,
       "mouth": {
-        "x": 510,
-        "y": 446
+        "x": 517,
+        "y": 500
       },
       "sparkle": {
-        "x": 505,
-        "y": 683
+        "x": 517,
+        "y": 674
       },
       "layers": [
         {
@@ -32450,36 +32450,30 @@
         {
           "name": "letter",
           "role": "slide",
-          "pivot": {
-            "x": 508,
-            "y": 470
-          },
           "open": [
             {
               "at": 0,
               "opacity": 0
             },
             {
-              "at": 0.19,
-              "y": 0,
+              "at": 0.16,
               "opacity": 0
             },
             {
-              "at": 0.38,
-              "y": -0.066,
-              "opacity": 0.81
-            },
-            {
-              "at": 0.72,
-              "y": -0.175,
-              "opacity": 1
+              "at": 0.46,
+              "y": -0.104,
+              "opacity": 0.91
             },
             {
               "at": 1,
-              "y": -0.195,
+              "y": -0.224,
               "opacity": 1
             }
           ],
+          "pivot": {
+            "x": 517,
+            "y": 520
+          },
           "file": "vessel-wau-kite-letter.png",
           "idle": [
             {
@@ -32492,9 +32486,9 @@
       ],
       "id": "wau-kite",
       "baseY": 900,
-      "glint": null,
       "openGlow": null,
-      "readyPulse": null
+      "readyPulse": null,
+      "glint": null
     }
   },
   {
@@ -32505,12 +32499,11 @@
       1024
     ],
     "transparent": true,
-    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Wau kite / 月亮風箏 from Kuala Lumpur. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. One upright symmetrical traditional Malay wau bulan paper kite, wide almond-shaped upper wings, a visible slender brass-brown spine and a clear lower crescent paper wing with points that curl up from underneath. Preserve real craft geometry with negative space on both sides between the almond wing and crescent. Original broad cream-and-brass botanical paint on wax-red and ink-blue paper. Maintain a sturdy slightly simplified shape at 40 px, no tail ribbon longer than the crescent, no hands, no people, no seal or airline emblem, and no skyline. The spine is the point the letter will slide along. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the body from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
-    "photo_reference": "https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg",
-    "web_export": "public/art/vessels/vessel-wau-kite-body.webp",
-    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Wau_bulan_Pasir_Gudang.JPG",
+    "web_export": "public/art/vessels/vessel-wau-kite-body.webp"
   },
   {
     "path": "design/art/vessels/vessel-wau-kite-letter.png",
@@ -32520,27 +32513,26 @@
       1024
     ],
     "transparent": true,
-    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the letter from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
-    "photo_reference": "https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg",
-    "web_export": "public/art/vessels/vessel-wau-kite-letter.webp",
-    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Wau_bulan_Pasir_Gudang.JPG",
+    "web_export": "public/art/vessels/vessel-wau-kite-letter.webp"
   },
   {
     "path": "design/art/stickers/sticker-wau-kite.png",
-    "what": "Wau kite / 月亮風箏 idle sticker",
+    "what": "Wau kite / 月亮風箏 — idle sticker",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Draw ONE standalone idle sticker for Kuala Lumpur wau bulan moon kite, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the broad wax-red almond wing, crescent lower wing with open space on both sides, slender brass spine, and short curved cloth tassel in the source. Keep the three palette colors and simplify the botanical details to a few broad leaves at 56 px. One face centered in the main cream panel across the spine, replacing the large center rosette only. There is no pedestal, stand, floor, string leading outward, logo, emblems, or extra object. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "prompt": "Use case: precise-object-edit for Time Capsule. Image 1 is the mandatory approved style sheet. Image 2 is the exact new closed vessel shape and palette to turn into its matching sticker. Image 3 shows the earlier sticker whose #278-style face and format should be retained. Keep the new straight peaked bamboo spine with its one plain cream tassel, broad almond-shaped upper wing and separate low crescent on the same brass spine. Keep streamlined wax-red, brass, ink-blue and cream floral planes. Place the face on a quiet plain cream area close to the wing's center, leave the crescent gap open, no red/cream stripes or hook. Draw two navy dot eyes with visible white highlights, one tiny curved smile and soft wax-red cheek blush. Simplify slightly while preserving closed proportions, pose, colors and details. Face clearly readable at 56 px. One idle sticker only, true alpha, no white border, no cast shadow, no glow, no props or lettering. Square with generous padding.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
-    "vessel_reference": "design/art/vessels/vessel-wau-kite.png",
-    "photo_reference": "https://live.staticflickr.com/4494/37766929246_d75c065756_b.jpg",
-    "web_export": "public/art/stickers/sticker-wau-kite.webp"
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Wau_bulan_Pasir_Gudang.JPG",
+    "web_export": "public/art/stickers/sticker-wau-kite.webp",
+    "pose": "idle"
   },
   {
     "path": "design/art/vessels/vessel-rumah-kampung.png",
@@ -32755,13 +32747,13 @@
   },
   {
     "path": "design/art/vessels/vessel-congkak.png",
-    "what": "Congkak board / 播棋盤 — assembled",
+    "what": "Congkak board / 播棋盤",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Congkak board / 播棋盤 from Kuala Lumpur. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. Original long warm wood Malay congkak game board with a gently raised boat-shaped rim and two rows of miniature carved bowl wells, little cream cowrie shells in a few wells, and a larger rounded end store to each side. Viewed slightly from above at front three-quarter, low profile but crisp. Make a subtle believable crosswise hinge seam across its middle long board, with a small warm brass pin at the middle seam. The front floor and ends form one connected solid object. A half will tilt up on the center hinge, so this seam must be easy to identify and neither half is open in this drawing. Should read as a compact board game, with no sail, water, letters, numbers, official marks, people, extra seeds or props outside the board. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: precise-object-edit. Asset type: Malaysian Congkak wooden board vessel for Time Capsule. Image 1 is the mandatory approved style-sheet. Edit image 2, the traditional Congkak board. Turn the long axis nearly horizontal to the viewer (just 7–10 degrees), render as one closed solid warm-wood board with a much thicker broad front edge, larger overall shape, five large round wells per row and two visibly larger oval end stores. A few pale cowries, keep the carved end scrolls small. On closed view the empty hollows are shallow dark wood, no hidden letter. Reduce decoration, one slim brass edge or seam at midpoint only, front three-quarter view with same ink style. No face, no text, no table or shadow. Output one 1024+ square with generous padding and real transparent background. No secondary object or extra pose.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
     "photo_reference": "https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg",
@@ -32769,14 +32761,14 @@
     "vessel": {
       "opening": "A",
       "idle": [],
-      "idleMs": 4100,
+      "idleMs": 4120,
       "mouth": {
-        "x": 265,
-        "y": 757
+        "x": 248,
+        "y": 777
       },
       "sparkle": {
-        "x": 372,
-        "y": 790
+        "x": 439,
+        "y": 732
       },
       "layers": [
         {
@@ -32793,11 +32785,11 @@
               "opacity": 0
             },
             {
-              "at": 0.23,
+              "at": 0.18,
               "opacity": 0
             },
             {
-              "at": 0.69,
+              "at": 0.63,
               "opacity": 1
             },
             {
@@ -32817,10 +32809,6 @@
         {
           "name": "half",
           "role": "hinge",
-          "pivot": {
-            "x": 537,
-            "y": 703
-          },
           "open": [
             {
               "at": 0
@@ -32831,24 +32819,28 @@
             {
               "at": 0.5,
               "rotate": -12,
-              "scaleX": 0.698,
-              "scaleY": 1.12
+              "scaleX": 0.77,
+              "scaleY": 1.07
             },
             {
               "at": 1,
               "rotate": -22,
-              "scaleX": 0.43,
-              "scaleY": 1.19
+              "scaleX": 0.52,
+              "scaleY": 1.14
             }
           ],
+          "pivot": {
+            "x": 555,
+            "y": 880
+          },
           "file": "vessel-congkak-half.png"
         }
       ],
       "id": "congkak",
       "baseY": 900,
-      "glint": null,
       "openGlow": null,
-      "readyPulse": null
+      "readyPulse": null,
+      "glint": null
     }
   },
   {
@@ -32859,12 +32851,11 @@
       1024
     ],
     "transparent": true,
-    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Congkak board / 播棋盤 from Kuala Lumpur. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. Original long warm wood Malay congkak game board with a gently raised boat-shaped rim and two rows of miniature carved bowl wells, little cream cowrie shells in a few wells, and a larger rounded end store to each side. Viewed slightly from above at front three-quarter, low profile but crisp. Make a subtle believable crosswise hinge seam across its middle long board, with a small warm brass pin at the middle seam. The front floor and ends form one connected solid object. A half will tilt up on the center hinge, so this seam must be easy to identify and neither half is open in this drawing. Should read as a compact board game, with no sail, water, letters, numbers, official marks, people, extra seeds or props outside the board. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the half from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
     "photo_reference": "https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg",
-    "web_export": "public/art/vessels/vessel-congkak-half.webp",
-    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+    "web_export": "public/art/vessels/vessel-congkak-half.webp"
   },
   {
     "path": "design/art/vessels/vessel-congkak-body.png",
@@ -32874,12 +32865,11 @@
       1024
     ],
     "transparent": true,
-    "prompt": "Draw an original assembled RESTING vessel for Time Capsule, Congkak board / 播棋盤 from Kuala Lumpur. Input 1 is the mandatory style sheet. Input 2 is an approved vessel for style and 40 px readability only. Input 3 is the specific real photograph studied for geometry, objects and cultural cues only; keep the design invented. Original long warm wood Malay congkak game board with a gently raised boat-shaped rim and two rows of miniature carved bowl wells, little cream cowrie shells in a few wells, and a larger rounded end store to each side. Viewed slightly from above at front three-quarter, low profile but crisp. Make a subtle believable crosswise hinge seam across its middle long board, with a small warm brass pin at the middle seam. The front floor and ends form one connected solid object. A half will tilt up on the center hinge, so this seam must be easy to identify and neither half is open in this drawing. Should read as a compact board game, with no sail, water, letters, numbers, official marks, people, extra seeds or props outside the board. No text, signs, letters, numerals, plates, brands, emblems, flags, characters, people, sacred motifs or surroundings. Do not add a face, letter roll or any open capsule contents. True alpha and wide blank margins on all sides. Use a clean single silhouette, simple colour planes and a single soft shade with limited hatching. Make the finished object recognizeable at 40 px.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the body from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
     "photo_reference": "https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg",
-    "web_export": "public/art/vessels/vessel-congkak-body.webp",
-    "postprocess": "Isolated from the shared closed-art canvas with a fitted seam mask."
+    "web_export": "public/art/vessels/vessel-congkak-body.webp"
   },
   {
     "path": "design/art/vessels/vessel-congkak-letter.png",
@@ -32889,27 +32879,26 @@
       1024
     ],
     "transparent": true,
-    "prompt": "Input 1 is the approved art style sheet. Input 2 is the exact Bangkok tuk-tuk vessel being edited. Generate an isolated blank wax-sealed CREAM PAPER LETTER ROLL to rest flat on the rear (left) passenger bench when the roof is opened. Show only one short rolled-paper capsule letter at the exact bench viewing angle, a small dark red wax dot and single short plum cord, ink lines and a round paper spiral visible on the right of the roll. Soft top-left light. Same square but use the full resolution for the isolated roll so it can be reduced and composited into the original bench. No visible words, other props, vehicle pieces, platform or cast shadow. Fully transparent standalone add-on layer for input 2.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the letter from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
     "photo_reference": "https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg",
-    "web_export": "public/art/vessels/vessel-congkak-letter.webp",
-    "postprocess": "Placed on the same canvas with the recorded opening keyframes."
+    "web_export": "public/art/vessels/vessel-congkak-letter.webp"
   },
   {
     "path": "design/art/stickers/sticker-congkak.png",
-    "what": "Congkak board / 播棋盤 idle sticker",
+    "what": "Congkak board / 播棋盤 — idle sticker",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Draw ONE standalone idle sticker for Kuala Lumpur congkak board, readability revision, using the exact closed supplied vessel as the subject, shape, orientation, and palette authority. Input 1 is the approved Time Capsule style sheet. Input 2 is the exact vessel and sets the closed state and colours. Input 3 shows the approved #278 face and sticker simplification. Keep the original body precisely: elongated warm wood game board, fourteen round holes in total including two much larger end stores, a few ivory cowries, two cream-and-blue leaf motifs and the brass middle hinge. IMPORTANT: the single face is large enough to read on the front near the left corner, where the wood can be slightly taller, almost against the underside of the rim. Give it genuinely large open navy highlighted round eyes, a bold curved smile inclined at the same slight angle as the rim, and wax-red cheeks. Eyes and smile should be discernible when downscaled to 56 pixels. Simplify or remove tiny triangles and keep broad color patches. Transparent without cast shadow. The sticker is clearly the same object with simpler shapes, somewhat stronger outlines and the one original #278 face: two deep navy dots with white highlights, a small curved smile and two muted wax-red hatched blush ovals. Make smile and eyes readable at 56px. No text, lettering, logos, sparkle, white rim, glow, shadows, parts, letters, alternate poses or changes to object. No people. Use genuine alpha and fill about 80% of the transparent square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nThe sticker uses the 80% framing described above.",
+    "prompt": "Use case: precise-object-edit for Time Capsule. Image 1 is the mandatory approved style sheet. Image 2 is the exact new closed vessel shape and palette to turn into its matching sticker. Image 3 shows the earlier sticker whose #278-style face and format should be retained. Match the nearly level long wooden board, five large wells in each row, big end wells and tiny wood scrollwork. Keep the front edge significantly thick. Put its two eyes, white highlights, curved smile and cheek blush on the central warm pale front edge, enlarged to read easily at 56 px. Do not hide the wells or place the face inside a hole. Keep at most a few pale shells and the same warm wood silhouette. Draw two navy dot eyes with visible white highlights, one tiny curved smile and soft wax-red cheek blush. Simplify slightly while preserving closed proportions, pose, colors and details. Face clearly readable at 56 px. One idle sticker only, true alpha, no white border, no cast shadow, no glow, no props or lettering. Square with generous padding.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
     "style_reference": "design/art/style-sheet.png",
-    "vessel_reference": "design/art/vessels/vessel-congkak.png",
     "photo_reference": "https://i.etsystatic.com/29482004/r/il/c644bb/3074140494/il_500x500.3074140494_dukb.jpg",
-    "web_export": "public/art/stickers/sticker-congkak.webp"
+    "web_export": "public/art/stickers/sticker-congkak.webp",
+    "pose": "idle"
   },
   {
     "path": "design/art/vessels/vessel-cendol.png",
