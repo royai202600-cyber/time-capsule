@@ -1,0 +1,16 @@
+{
+  "frames": [
+    "figure-05-walk-1.png",
+    "figure-05-walk-2.png",
+    "figure-05-walk-3.png",
+    "figure-05-walk-4.png"
+  ],
+  "fps": 10,
+  "loop": true,
+  "canvas": 1024,
+  "feet": [
+    512,
+    900
+  ],
+  "facing": "right"
+}

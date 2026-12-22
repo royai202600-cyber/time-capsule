@@ -26,6 +26,8 @@ import { Chip } from "../journey/JourneyControls";
 import type { Item } from "../journey/journeyModel";
 import { SelectedCard } from "../journey/SelectedCard";
 import { RackCabinet, RackDoors } from "./RackCabinet";
+import { STICKERS } from "../../services/stickers";
+import { StickerBoard } from "../stickers/StickerBoard";
 import { useRackText } from "./strings";
 
 const NATIVE = Platform.OS !== "web";
@@ -236,7 +238,7 @@ export function WaypostScreen({ waypost, meters, at, language, onState, onSpun, 
         })}
       </SpinDisc>
       {!reward && <Text style={{ fontSize: 14, color: C.ink, backgroundColor: "rgba(246,248,251,.9)", paddingHorizontal: 14, paddingVertical: 8, borderRadius: radii.pill, overflow: "hidden" }}>{note || g("spinHint")}</Text>}
-    </View> : <View style={{ flex: 1 }}>
+    </View> : STICKERS ? <StickerBoard waypost={waypost.id} at={at} language={language} onShop={() => router.push({ pathname: "/stickers", params: { tab: "packs" } })} /> : <View style={{ flex: 1 }}>
       <View style={{ gap: 6, paddingTop: spacing.sm, paddingBottom: 6 }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: spacing.md }} style={{ flexGrow: 0 }}>
           {RACK_FILTERS.map((f) => { const on = filter === f; return <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => pickFilter(f)}
