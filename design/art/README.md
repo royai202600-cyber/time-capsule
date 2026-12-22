@@ -1135,7 +1135,9 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 | [Carabao / 水牛](stickers/sticker-carabao.png) | [carabao](vessels/vessel-carabao.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Philippine_Carabao.jpg) |
 ## V1 street food
 
-Draft vessel and sticker art for [#301](https://github.com/royai202600-cyber/time-capsule/issues/301). The manifest records all 58 new PNG masters and their 512 px WebP copies, the exact built-in `gpt-image-2` prompts, and the animation registration. See the [paired contact sheet](_checks/street-food-contact.png), [sticker sizes and die-cut rims](_checks/street-food-sticker-review.png) and [taiyaki comparison with the approved pairs](_checks/street-food-test-pairs.png).
+Roy’s December 22 revisions are in the paired sheets. The tteokbokki sticker uses the vessel’s glossy wax-red sauce. The revised Ramune bottle has stronger blue glass, a clearer pinched neck and a larger moving marble.
+
+Draft vessel and sticker art for [#301](https://github.com/royai202600-cyber/time-capsule/issues/301). The manifest records the PNG masters and their 512 px WebP copies, the exact built-in `gpt-image-2` prompts, and the animation registration. See the [paired contact sheet](_checks/street-food-contact.png), [sticker sizes and die-cut rims](_checks/street-food-sticker-review.png) and [taiyaki comparison with the approved pairs](_checks/street-food-test-pairs.png).
 
 The review sheets pair the new vessels with eight new idle stickers and three existing stickers from `codex/sticker-art-test` at `9fb4442`. The existing mango ice, egg waffle and almond cookie sticker files remain on that branch. The vessel repeats the dessert bowl, the golden waffle cells or the scalloped cookie shape in each of those three pairs.
 

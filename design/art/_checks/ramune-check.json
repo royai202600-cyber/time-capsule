@@ -1,6 +1,7 @@
 {
   "style_reference": "design/art/style-sheet.png",
   "layer_order": [
+    "neck-window",
     "marble",
     "bubbles",
     "glass",
@@ -9,6 +10,8 @@
   ],
   "assembled_vs_stack_mae_rgb_on_paper_0_to_255": 0.0,
   "exact_pixel_match": true,
+  "idle_start_pixel_match": true,
+  "opening_frames_in_bounds": 41,
   "all_corners_alpha_zero": true,
   "layer_checks": {
     "assembled": {
@@ -23,72 +26,12 @@
         0,
         0
       ],
-      "center_alpha": 96,
+      "center_alpha": 109,
       "visible_bbox_alpha_gt_20": [
-        327,
-        153,
-        698,
-        899
-      ]
-    },
-    "marble": {
-      "size": [
-        1024,
-        1024
-      ],
-      "mode": "RGBA",
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "center_alpha": 0,
-      "visible_bbox_alpha_gt_20": [
-        464,
-        279,
-        582,
-        356
-      ]
-    },
-    "bubbles": {
-      "size": [
-        1024,
-        1024
-      ],
-      "mode": "RGBA",
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "center_alpha": 0,
-      "visible_bbox_alpha_gt_20": [
-        415,
-        625,
-        602,
-        731
-      ]
-    },
-    "glass": {
-      "size": [
-        1024,
-        1024
-      ],
-      "mode": "RGBA",
-      "corners_alpha": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "center_alpha": 96,
-      "visible_bbox_alpha_gt_20": [
-        327,
-        199,
-        698,
-        899
+        339,
+        146,
+        684,
+        901
       ]
     },
     "cap": {
@@ -105,10 +48,50 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        419,
-        153,
-        624,
-        223
+        411,
+        146,
+        625,
+        225
+      ]
+    },
+    "marble": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        452,
+        260,
+        579,
+        377
+      ]
+    },
+    "glass": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 109,
+      "visible_bbox_alpha_gt_20": [
+        339,
+        209,
+        684,
+        901
       ]
     },
     "letter": {
@@ -125,10 +108,50 @@
       ],
       "center_alpha": 0,
       "visible_bbox_alpha_gt_20": [
-        491,
-        200,
-        550,
-        311
+        482,
+        208,
+        541,
+        319
+      ]
+    },
+    "bubbles": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        422,
+        564,
+        604,
+        667
+      ]
+    },
+    "neck-window": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 0,
+      "visible_bbox_alpha_gt_20": [
+        450,
+        257,
+        580,
+        379
       ]
     }
   }

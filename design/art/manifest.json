@@ -32400,16 +32400,18 @@
   },
   {
     "path": "design/art/stickers/sticker-tteokbokki.png",
-    "what": "Tteokbokki idle sticker",
+    "what": "Tteokbokki / 辣炒年糕 — idle sticker",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Draw ONE idle sticker of the Seoul tteokbokki cup in attachment 2. One plain short cream paper cup filled with plump pale rice-cake cylinders coated in muted wax-red #A3364F sauce, one golden folded fish cake and one short broad wooden pick at right. Simplify the food close to attachment 2, dark navy outlines. On the front of the cup draw the two navy dot eyes with clear white highlights, small curved smile and soft wax-red blush from attachment 3. At 56 px the food must dominate and the face must read. Use true alpha outside the shape. No rim, glow, steam, shadow, letters, branding or sparkles. About 80% of square.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: precise-object-edit. Asset type: Tteokbokki idle sticker for Time Capsule. Image 1 is the mandatory approved style-sheet. Edit only the sauce on image 2, the current sticker. Use image 3, the vessel, as the exact colour reference for the glossy deep wax-red #A3364F tteokbokki sauce with narrow soft warm highlights. Retain the pale cream cup, existing two navy eyes with white highlights, tiny curved mouth and soft wax-red cheeks, rice cakes, folded cream fish cake and short wooden pick in their positions. The sauce is deep warm red, never purple or plum. Preserve the old silhouette, texture, clean alpha and no die-cut rim. Output one 1024+ square with generous padding and real transparent background. No secondary object or extra pose.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Korean_snack-Tteokbokki-02.jpg",
     "web_export": "public/art/stickers/sticker-tteokbokki.webp",
-    "postprocess": "Normalized to 80% of a transparent 1024 px square. Shifted the red sauce toward wax red; the cup, rice cake highlights and fish cake keep their colours."
+    "pose": "idle"
   },
   {
     "path": "design/art/vessels/vessel-beijing-yogurt-jar.png",
@@ -33237,115 +33239,160 @@
   },
   {
     "path": "design/art/vessels/vessel-ramune-marble.png",
-    "what": "Marble soda (ramune) — marble",
+    "what": "Marble soda / 彈珠汽水 — marble",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Create one closed original generic historical Codd-neck marble soda bottle, for the Tokyo ramune vessel. Reference 2 is only to understand the historic functional Codd pinch/depression, not to copy the label, proportions, brand, shape or cap. Fairly plump stout cylindrical transparent glass-blue bottle narrowing around one plainly visible spherical pale-blue marble at the top of a pinched neck; shallow embossed glass collar, smooth unlabeled and blank belly, a plain short shallow solid brass cap sitting above the clear neck. The marble is roughly the cap diameter, unobscured and wholly inside the neck. Fill the lower half with pale clear-blue fizzy liquid, a few bright tiny sparse bubbles. Exaggerate the pinch and bottle lip just enough for recognition at 40 px. No label, sticker, text, decorative tack, sparkle, shadow or character face. True transparent surrounding alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the marble from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
-    "web_export": "public/art/vessels/vessel-ramune-marble.webp",
-    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-marble.webp"
   },
   {
     "path": "design/art/vessels/vessel-ramune-bubbles.png",
-    "what": "Marble soda (ramune) — bubbles",
+    "what": "Marble soda / 彈珠汽水 — bubbles",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Create one closed original generic historical Codd-neck marble soda bottle, for the Tokyo ramune vessel. Reference 2 is only to understand the historic functional Codd pinch/depression, not to copy the label, proportions, brand, shape or cap. Fairly plump stout cylindrical transparent glass-blue bottle narrowing around one plainly visible spherical pale-blue marble at the top of a pinched neck; shallow embossed glass collar, smooth unlabeled and blank belly, a plain short shallow solid brass cap sitting above the clear neck. The marble is roughly the cap diameter, unobscured and wholly inside the neck. Fill the lower half with pale clear-blue fizzy liquid, a few bright tiny sparse bubbles. Exaggerate the pinch and bottle lip just enough for recognition at 40 px. No label, sticker, text, decorative tack, sparkle, shadow or character face. True transparent surrounding alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the bubbles from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
-    "web_export": "public/art/vessels/vessel-ramune-bubbles.webp",
-    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-bubbles.webp"
   },
   {
     "path": "design/art/vessels/vessel-ramune-glass.png",
-    "what": "Marble soda (ramune) — glass",
+    "what": "Marble soda / 彈珠汽水 — glass",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Edit only attachment 2. Remove the brass cap and reveal the simple oval glass lip exactly under it. Remove the large marble and all little free bubbles. Keep exactly the original glass-blue bottle's position, scale, narrow Codd neck dents, highlights, base, outline and partly filled liquid; redraw only very small areas where the removed items had been. Show only the bottle with unobstructed neck, without a face, letter, coaster or cast shadow. True alpha outside the bottle. Do not move the bottle or adjust framing; this is a precisely registered animation layer.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the glass from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
-    "web_export": "public/art/vessels/vessel-ramune-glass.webp",
-    "postprocess": "Registered to the closed silhouette. Dropped pale glass interior alpha to 38%, preserving dark ink and highlights. Widened at self-review to keep the pinched neck and clear glass readable at 40 px."
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-glass.webp"
   },
   {
     "path": "design/art/vessels/vessel-ramune-cap.png",
-    "what": "Marble soda (ramune) — cap",
+    "what": "Marble soda / 彈珠汽水 — cap",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Create one closed original generic historical Codd-neck marble soda bottle, for the Tokyo ramune vessel. Reference 2 is only to understand the historic functional Codd pinch/depression, not to copy the label, proportions, brand, shape or cap. Fairly plump stout cylindrical transparent glass-blue bottle narrowing around one plainly visible spherical pale-blue marble at the top of a pinched neck; shallow embossed glass collar, smooth unlabeled and blank belly, a plain short shallow solid brass cap sitting above the clear neck. The marble is roughly the cap diameter, unobscured and wholly inside the neck. Fill the lower half with pale clear-blue fizzy liquid, a few bright tiny sparse bubbles. Exaggerate the pinch and bottle lip just enough for recognition at 40 px. No label, sticker, text, decorative tack, sparkle, shadow or character face. True transparent surrounding alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the cap from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
-    "web_export": "public/art/vessels/vessel-ramune-cap.webp",
-    "postprocess": "Cleaned alpha and registered on the shared 1024 px canvas."
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-cap.webp"
   },
   {
     "path": "design/art/vessels/vessel-ramune-letter.png",
-    "what": "Marble soda (ramune) — letter",
+    "what": "Marble soda / 彈珠汽水 — letter",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "EDIT attachment 2 of the taiyaki vessel. Remove the pastry entirely and keep ONLY the one small diagonally rolled cream paper letter with a slim wax-red tie which would be revealed inside that taiyaki, sitting horizontally across the wider middle of the fish where the filling would be. Use the restrained textured plum linework of the bottle scroll in attachment 1. Blank paper and no writing. One isolated letter on truly transparent square canvas, no shadow or other elements.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Isolate the letter from the approved assembled illustration for the opening and idle animation.",
     "model": "gpt-image-2",
-    "web_export": "public/art/vessels/vessel-ramune-letter.webp",
-    "postprocess": "Same blank stationery as Taiyaki, rotated and scaled to pass through the bottle neck."
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-letter.webp"
   },
   {
     "path": "design/art/vessels/vessel-ramune.png",
-    "what": "Marble soda (ramune) closed vessel",
+    "what": "Marble soda / 彈珠汽水",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Create one closed original generic historical Codd-neck marble soda bottle, for the Tokyo ramune vessel. Reference 2 is only to understand the historic functional Codd pinch/depression, not to copy the label, proportions, brand, shape or cap. Fairly plump stout cylindrical transparent glass-blue bottle narrowing around one plainly visible spherical pale-blue marble at the top of a pinched neck; shallow embossed glass collar, smooth unlabeled and blank belly, a plain short shallow solid brass cap sitting above the clear neck. The marble is roughly the cap diameter, unobscured and wholly inside the neck. Fill the lower half with pale clear-blue fizzy liquid, a few bright tiny sparse bubbles. Exaggerate the pinch and bottle lip just enough for recognition at 40 px. No label, sticker, text, decorative tack, sparkle, shadow or character face. True transparent surrounding alpha.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: precise-object-edit. Asset type: Japanese Ramune marble soda vessel for Time Capsule. Image 1 is the mandatory approved style-sheet. Edit image 2, the current closed Japanese Codd-neck bottle. Keep the simple brass cap, label-free narrow bottle, soda level and dark hand-inked outline. Strengthen blue glass especially along the rim, shoulders, lower edge and both side planes. Make the pinched waist of the upper neck visibly indented on both sides, and make the blue glass marble just under the cap larger and strongly outlined with a small bright crescent. The marble must stay inside the glass, with its own clean circular outline, no bright checkerboard. Broad transparent blue glass planes, no logo, no label, no face, no letter. Simple at 40 px. Output one 1024+ square with generous padding and real transparent background. No secondary object or extra pose.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
     "web_export": "public/art/vessels/vessel-ramune.webp",
-    "postprocess": "Cleaned alpha; centered the silhouette and aligned it to the shared 1024 px animation canvas. Widened at self-review to keep the pinched neck and clear glass readable at 40 px.",
     "vessel": {
-      "id": "ramune",
       "opening": "D",
-      "idleMs": 4000,
       "idle": [],
+      "idleMs": 4000,
+      "mouth": {
+        "x": 514,
+        "y": 222
+      },
+      "sparkle": {
+        "x": 439,
+        "y": 484
+      },
       "layers": [
         {
+          "name": "neck-window",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.015,
+              "opacity": 0
+            },
+            {
+              "at": 0.14,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-ramune-neck-window.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        },
+        {
           "name": "marble",
-          "file": "vessel-ramune-marble.png",
           "role": "pop",
           "open": [
             {
               "at": 0
             },
             {
-              "at": 0.24,
-              "x": 0.0128,
-              "y": 0.205
+              "at": 0.06
             },
             {
-              "at": 0.6,
-              "x": 0.0154,
-              "y": 0.202
+              "at": 0.26,
+              "x": 0.007,
+              "y": 0.248
+            },
+            {
+              "at": 0.51,
+              "x": 0.011,
+              "y": 0.31
             },
             {
               "at": 1,
-              "x": 0.0154,
-              "y": 0.202
+              "x": 0.011,
+              "y": 0.31
             }
-          ]
+          ],
+          "file": "vessel-ramune-marble.png"
         },
         {
           "name": "bubbles",
-          "file": "vessel-ramune-bubbles.png",
           "role": "fade",
           "open": [
             {
@@ -33358,57 +33405,61 @@
             },
             {
               "at": 1,
-              "opacity": 0.85
+              "opacity": 0.65
             }
           ],
           "idle": [
             {
               "type": "drift",
-              "amount": 0.045
+              "amount": 0.04
             }
-          ]
+          ],
+          "file": "vessel-ramune-bubbles.png"
         },
         {
           "name": "glass",
-          "file": "vessel-ramune-glass.png",
-          "role": "static"
+          "role": "static",
+          "file": "vessel-ramune-glass.png"
         },
         {
           "name": "cap",
-          "file": "vessel-ramune-cap.png",
-          "role": "hinge",
+          "role": "lift",
           "open": [
             {
               "at": 0
             },
             {
-              "at": 0.3,
-              "y": -0.03,
-              "rotate": 10
+              "at": 0.1
             },
             {
-              "at": 0.65,
-              "y": -0.084,
-              "rotate": 18,
-              "x": 0.096,
-              "opacity": 0.75
+              "at": 0.48,
+              "x": 0.048,
+              "y": -0.05159999999999999,
+              "rotate": 9
+            },
+            {
+              "at": 0.82,
+              "x": 0.08,
+              "y": -0.086,
+              "rotate": 15,
+              "opacity": 0.5
             },
             {
               "at": 1,
-              "y": -0.081,
-              "rotate": 23,
-              "x": 0.1152,
+              "x": 0.08560000000000001,
+              "y": -0.0946,
+              "rotate": 15,
               "opacity": 0
             }
           ],
           "pivot": {
-            "x": 593,
-            "y": 204
-          }
+            "x": 585,
+            "y": 214
+          },
+          "file": "vessel-ramune-cap.png"
         },
         {
           "name": "letter",
-          "file": "vessel-ramune-letter.png",
           "role": "slide",
           "open": [
             {
@@ -33416,20 +33467,25 @@
               "opacity": 0
             },
             {
-              "at": 0.43,
+              "at": 0.36,
               "opacity": 0
             },
             {
-              "at": 0.72,
-              "opacity": 1,
-              "y": -0.057
+              "at": 0.64,
+              "y": -0.067,
+              "opacity": 1
             },
             {
               "at": 1,
-              "opacity": 1,
-              "y": -0.135
+              "y": -0.112,
+              "opacity": 1
             }
           ],
+          "pivot": {
+            "x": 512,
+            "y": 237
+          },
+          "file": "vessel-ramune-letter.png",
           "idle": [
             {
               "type": "glow",
@@ -33439,33 +33495,27 @@
           ]
         }
       ],
-      "mouth": {
-        "x": 520,
-        "y": 222
-      },
-      "baseY": 898,
-      "sparkle": {
-        "x": 444,
-        "y": 514
-      },
-      "glint": null,
+      "id": "ramune",
+      "baseY": 900,
       "openGlow": null,
-      "readyPulse": null
-    },
-    "reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG"
+      "readyPulse": null,
+      "glint": null
+    }
   },
   {
     "path": "design/art/stickers/sticker-ramune.png",
-    "what": "Marble soda (ramune) idle sticker",
+    "what": "Marble soda / 彈珠汽水 — idle sticker",
     "size_px": [
       1024,
       1024
     ],
     "transparent": true,
-    "prompt": "Make one idle sticker of the same generic Codd-neck soda bottle in attachment 2. Preserve its clear glass-blue belly, conspicuous pinched neck, one pale-blue marble trapped at the neck, brass cap, and lower line of clear soda. Not a branded modern Ramune package. Add two navy dot eyes with distinct white catchlights, a small navy curved smile and two soft wax-red blush marks on the center of the bottle belly, as in attachment 3. Quiet simplified hatching, bold navy silhouette, about 80% tall on fully transparent square. No cast shadow, sticker rim, writing, label or sparkle.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "prompt": "Use case: precise-object-edit for Time Capsule. Image 1 is the mandatory approved style sheet. Image 2 is the exact newly approved-for-review closed vessel shape and palette to turn into its matching sticker. Image 3 shows the earlier sticker whose #278-style face and format should be retained. Make the blue Codd-neck bottle and brass cap exactly like the revised vessel. Use a strong glass-blue band on both edges, the pinched waist, and an oversized blue marble with a highlight. The face belongs on a pale glass plane below the neck and above the soda line. No labels or rim. Draw two dark navy dot eyes with visible white highlights, one tiny curved smile and soft wax-red cheek blush. Simplify slightly while preserving closed proportions, pose, colors and details. Face clearly readable at 56 px. One idle sticker only, true alpha, no white border, no cast shadow, no glow, no props, no lettering. Square with generous padding.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
     "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
     "web_export": "public/art/stickers/sticker-ramune.webp",
-    "postprocess": "Normalized to 80% of a transparent 1024 px square. Widened at self-review to keep the pinched neck and clear glass readable at 40 px."
+    "pose": "idle"
   },
   {
     "path": "design/art/vessels/vessel-copper-hotpot-ring-and-chimney.png",
@@ -33709,5 +33759,19 @@
     "model": "gpt-image-2",
     "web_export": "public/art/stickers/sticker-copper-hotpot.webp",
     "postprocess": "Normalized to 80% of a transparent 1024 px square."
+  },
+  {
+    "path": "design/art/vessels/vessel-ramune-neck-window.png",
+    "what": "Marble soda / 彈珠汽水 — neck-window",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "The marble’s original recess is filled with the adjacent glass-blue surface when the marble drops.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://commons.wikimedia.org/wiki/File:Ramune-lemonade,japan.JPG",
+    "web_export": "public/art/vessels/vessel-ramune-neck-window.webp"
   }
 ]
