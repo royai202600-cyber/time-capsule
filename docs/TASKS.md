@@ -7,6 +7,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 # Task board
 
+December 22 — The sprite releases are live. The dungeon run (#318 via #333, `2c21191a`), flinch (#320 via #334, `298c5385`), initial Keeper reactions (#321 via #335, `8fc4e5c2`), map walk (#331 via #338, `c56ebe48`), and Keeper cold-load fix (#337 via #340, `af00e855`) use the approved #310 art. [Map acceptance](https://github.com/royai202600-cyber/time-capsule/pull/331) · [Keeper acceptance](https://github.com/royai202600-cyber/time-capsule/pull/337).
+
 ## Vessel and sticker art
 
 2026-12-22 — Roy approved all nine art batches. All nine PRs squash-merged after green CI. The manifest and WebP export audit on `main` at `4ac3356c` verified 81 new vessel ids and 106 new sticker ids, with zero duplicate ids within either asset type. The seven revisions and both new boats are in the [before-and-after sheet](https://github.com/royai202600-cyber/time-capsule/blob/23103fbfad3071b9573e75c176aaaddcca4ef7b6/design/art/_checks/dec22-art-before-after.webp).
