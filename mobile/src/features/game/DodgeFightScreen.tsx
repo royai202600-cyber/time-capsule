@@ -17,7 +17,7 @@ import { FightAttack, FightBoss, FightGate, HeldBall, HitEdge, HurtText, JumpSpi
 import { CardChips, CardDeal } from "./SkillCards";
 import { DodgePlayer } from "./DodgePlayer";
 import { DungeonScenery } from "./DungeonScenery";
-import { fightRigFor } from "./fightRigs";
+import { fightRigFor, RUN_FPS } from "./fightRigs";
 import fightStrings from "./dodgeStrings";
 import { noWebSelect, useNoWebDrag } from "./noWebDrag";
 import { RestoreResultCard, type Restored } from "./RestoreResult";
@@ -41,6 +41,9 @@ const keyInputs: Record<string, DodgeInput> = {
 };
 // The run between dungeon stages: how long it lasts, how far down the road it goes, and how many strides.
 const RUN_MS = 1500, RUN_STILL_MS = 450, RUN_DISTANCE = 4.4, RUN_STRIDES = 9;
+/** The drawn run frame at run progress `p` (the bob is drawn in); it ends on the standing pose, and Reduce Motion stands. */
+const runFrame = (p: number | null, reduced: boolean, frames: number) =>
+  p === null || reduced || !frames || p >= 1 ? null : Math.floor(p * RUN_MS / 1000 * RUN_FPS) % frames;
 const easeInOut = (p: number) => p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
 const mockLosses = new Map<string, { left: number; expiresAt: number }>();
 // The how-to card shows on a player's first fight on this device; "?" reopens it.
@@ -106,9 +109,9 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
       begin ??= now;
       const p = Math.min(1, (now - begin) / length);
       if (!reduced) {
-        // Legs swing and the figure drifts back to the middle lane while it runs.
+        // The figure drifts back to the middle lane while it runs. A rig without drawn run frames swings its legs.
         const glide = Math.min(1, p / .35);
-        motion.value = { ...motion.value, x: from + (.5 - from) * (1 - (1 - glide) ** 3), moving: Math.sin(p * Math.PI * RUN_STRIDES), jump: 0 };
+        motion.value = { ...motion.value, x: from + (.5 - from) * (1 - (1 - glide) ** 3), moving: portrait.run ? 0 : Math.sin(p * Math.PI * RUN_STRIDES), jump: 0 };
       }
       setRun(p);
       if (p < 1) requestAnimationFrame(step);
@@ -465,9 +468,9 @@ export function DodgeFightScreen({ capsule, landmark, home, avatar, state, onSta
             })}
             {fight.pools.map((pool) => <PoisonPool key={`${pool.lane}-${pool.warnAt}`} {...scene} pool={pool} />)}
             {fight.gate && <FightGate key={fight.gate.start} {...scene} {...fight.gate} />}
-            <View pointerEvents="none" style={[StyleSheet.absoluteFill, run !== null && !reduced
+            <View pointerEvents="none" style={[StyleSheet.absoluteFill, run !== null && !reduced && !portrait.run
               ? { transform: [{ translateY: -Math.abs(Math.sin(run * Math.PI * RUN_STRIDES)) * arena.height * .018 }] } : null]}>
-              <DodgePlayer {...scene} figure={portrait} />
+              <DodgePlayer {...scene} figure={portrait} runFrame={runFrame(run, reduced, portrait.run?.length ?? 0)} />
             </View>
             {cardLevel(fight.cards, "shield") > 0 && <PlayerGuard {...scene} guard={fight.guard} />}
             {!offers && <JumpSpikes {...scene} hitAt={fight.attack?.kind === "wave" ? fight.attack.at + fight.attack.warning + fight.attack.travel : null} />}
