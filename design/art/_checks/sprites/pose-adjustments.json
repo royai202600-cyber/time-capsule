@@ -1,0 +1,292 @@
+{
+  "sleeve_templates": {
+    "fight-01-sleeves": {
+      "left_pose": "fight-01-hit-1",
+      "right_pose": "fight-01-hit-2",
+      "left_offset": [
+        12,
+        13
+      ],
+      "right_offset": [
+        0,
+        0
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          1024,
+          345
+        ],
+        [
+          568,
+          345
+        ],
+        [
+          577,
+          358
+        ],
+        [
+          585,
+          375
+        ],
+        [
+          580,
+          407
+        ],
+        [
+          575,
+          428
+        ],
+        [
+          572,
+          448
+        ],
+        [
+          584,
+          488
+        ],
+        [
+          600,
+          522
+        ],
+        [
+          620,
+          532
+        ],
+        [
+          1024,
+          534
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          0,
+          1024
+        ],
+        [
+          0,
+          542
+        ],
+        [
+          427,
+          537
+        ],
+        [
+          424,
+          505
+        ],
+        [
+          437,
+          472
+        ],
+        [
+          442,
+          445
+        ],
+        [
+          440,
+          425
+        ],
+        [
+          456,
+          414
+        ],
+        [
+          468,
+          408
+        ],
+        [
+          476,
+          392
+        ],
+        [
+          475,
+          374
+        ],
+        [
+          469,
+          359
+        ],
+        [
+          454,
+          345
+        ],
+        [
+          0,
+          346
+        ]
+      ],
+      "left_arm": [
+        [
+          350,
+          334
+        ],
+        [
+          473,
+          334
+        ],
+        [
+          481,
+          342
+        ],
+        [
+          480,
+          367
+        ],
+        [
+          473,
+          398
+        ],
+        [
+          464,
+          433
+        ],
+        [
+          463,
+          467
+        ],
+        [
+          438,
+          488
+        ],
+        [
+          349,
+          493
+        ]
+      ],
+      "right_arm": [
+        [
+          564,
+          341
+        ],
+        [
+          660,
+          346
+        ],
+        [
+          673,
+          571
+        ],
+        [
+          574,
+          571
+        ],
+        [
+          577,
+          511
+        ],
+        [
+          570,
+          477
+        ],
+        [
+          569,
+          440
+        ],
+        [
+          557,
+          400
+        ],
+        [
+          557,
+          367
+        ]
+      ]
+    }
+  },
+  "counter_swings": {
+    "fight-01-run-4": {
+      "donor": "fight-01-run-4",
+      "cut_y": 558,
+      "dx": 0,
+      "sleeves": "fight-01-sleeves"
+    },
+    "fight-01-run-5": {
+      "donor": "fight-01-run-4",
+      "cut_y": 572,
+      "dx": 0,
+      "sleeves": "fight-01-sleeves"
+    },
+    "fight-01-run-6": {
+      "donor": "fight-01-run-4",
+      "cut_y": 533,
+      "dx": 0,
+      "sleeves": "fight-01-sleeves"
+    },
+    "fight-02-run-5": {
+      "donor": "fight-02-run-4",
+      "cut_y": 597,
+      "dx": 0
+    },
+    "fight-03-run-4": {
+      "donor": "fight-03-run-5",
+      "cut_y": 573,
+      "dx": 0
+    },
+    "fight-03-run-6": {
+      "donor": "fight-03-run-5",
+      "cut_y": 538,
+      "dx": 0
+    },
+    "fight-06-run-4": {
+      "donor": "fight-06-run-6",
+      "cut_y": 547,
+      "dx": 4
+    },
+    "fight-06-run-5": {
+      "donor": "fight-06-run-6",
+      "cut_y": 555,
+      "dx": 6
+    },
+    "fight-07-run-6": {
+      "donor": "fight-07-run-4",
+      "cut_y": 552,
+      "dx": 0
+    },
+    "fight-04-run-4": {
+      "donor": "fight-04-run-5",
+      "cut_y": 560,
+      "dx": 0
+    },
+    "fight-08-run-4": {
+      "donor": "fight-08-run-6",
+      "cut_y": 555,
+      "dx": 0
+    },
+    "fight-08-run-5": {
+      "donor": "fight-08-run-6",
+      "cut_y": 570,
+      "dx": 0
+    },
+    "fight-05-run-4": {
+      "donor": "fight-05-run-5",
+      "cut_y": 574,
+      "dx": 0
+    }
+  },
+  "support_legs": {
+    "fight-03-run-5": {
+      "donor": "fight-03-run-4",
+      "cut_y": 589,
+      "dx": 0,
+      "compression_px": 12,
+      "left": false
+    },
+    "fight-04-run-2": {
+      "donor": "fight-04-run-1",
+      "cut_y": 576,
+      "dx": 0,
+      "compression_px": 12,
+      "left": true
+    }
+  }
+}

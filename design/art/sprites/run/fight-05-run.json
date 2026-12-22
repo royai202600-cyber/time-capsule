@@ -1,0 +1,18 @@
+{
+  "frames": [
+    "fight-05-run-1.png",
+    "fight-05-run-2.png",
+    "fight-05-run-3.png",
+    "fight-05-run-4.png",
+    "fight-05-run-5.png",
+    "fight-05-run-6.png"
+  ],
+  "fps": 18,
+  "loop": true,
+  "canvas": 1024,
+  "feet": [
+    512,
+    900
+  ],
+  "facing": "back"
+}
