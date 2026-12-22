@@ -7,7 +7,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-entries = json.loads((ROOT / "manifest.json").read_text())
+entries = [
+    entry for entry in json.loads((ROOT / "manifest.json").read_text())
+    if entry["path"].startswith("design/art/") and entry["path"].endswith(".png")
+    and not {"_checks", "_raw", "_references"}.intersection(Path(entry["path"]).parts)
+]
 COLS, CARD_W, CARD_H = 6, 220, 220
 ROWS = math.ceil(len(entries) / COLS)
 PAPER = (246, 248, 251, 255)

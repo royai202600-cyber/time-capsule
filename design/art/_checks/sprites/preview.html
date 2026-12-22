@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Capsule sprite review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f8fb; color: #16263f; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1160px; margin: auto; padding: 24px 16px 48px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 1.65rem; }
+  h2 { margin-top: 28px; font-size: 1.2rem; }
+  h3 { font-size: .92rem; margin: 0 0 6px; }
+  p { color: #475972; }
+  button { margin-top: 10px; padding: 5px 12px; font: inherit; color: #16263f; background: white; border: 1px solid #b9c6d6; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min, 242px)), 1fr)); gap: 12px; margin-top: 10px; }
+  .card { min-width: 0; }
+  .stage { position: relative; overflow: hidden; height: calc(var(--display-height) + 34px); border: 1px solid #cdd8e5; border-radius: 8px; }
+  .map {
+    background:
+      repeating-linear-gradient(104deg, transparent 0 84px, #e9edf1 85px 91px, #fdfefe 92px 97px, #e9edf1 98px 104px, transparent 105px 141px),
+      repeating-linear-gradient(10deg, transparent 0 34px, #e3e8ee 35px 40px, #fbfcfd 41px 50px, #e3e8ee 51px 55px, transparent 56px 93px),
+      #f6f8fb;
+  }
+  .road { background: linear-gradient(#16263f, #283952); }
+  .road::before {
+    content: ""; position: absolute; inset: 6% 0 0;
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 18px, #72859c 19px 20px, transparent 21px 25px),
+      linear-gradient(90deg, #21334e, #40536f, #21334e);
+    background-position-y: var(--road-offset, 0px);
+  }
+  .sprite { position: absolute; left: 50%; bottom: 12px; width: 0; height: 0; }
+  .sprite img { position: absolute; max-width: none; width: var(--image-edge); left: calc(var(--image-edge) * -.5); bottom: calc(var(--image-edge) * -.12109375); }
+  .sprite[data-direction="left"] img { transform: scaleX(-1); }
+  .walk .sprite { left: 0; }
+  .hit .sprite:first-child { left: 28%; }
+  .hit .sprite:last-child { left: 72%; }
+  .hit-labels { display: flex; justify-content: space-around; font-size: .8rem; color: #475972; }
+  .keeper { padding: 8px; border: 1px solid #cdd8e5; border-radius: 8px; }
+  .keeper-scene { display: flex; align-items: flex-start; gap: 9px; min-height: var(--display-height); }
+  .keeper-area { width: var(--keeper-width); height: var(--display-height); flex: none; position: relative; }
+  .keeper-area .sprite { bottom: 0; }
+  .bubble { position: relative; width: max-content; max-width: 100%; margin-top: 8px; padding: 4px 8px; background: white; border: 1px solid #cdd8e5; border-radius: 8px; font-size: .85rem; }
+  .bubble::before { content: ""; position: absolute; left: -4px; top: 9px; width: 6px; height: 6px; background: white; border-left: 1px solid #cdd8e5; border-bottom: 1px solid #cdd8e5; transform: rotate(45deg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Time Capsule sprite review</h1>
+  <button type="button" id="playback">Pause animations</button>
+  <h2>Map walks · 86 px</h2>
+  <p>10 fps at 30 px per second with a mirrored return.</p>
+  <div class="grid" id="walks"></div>
+  <h2>Letter Keeper · 58 × 80 px</h2>
+  <div class="grid" id="keeper-small"></div>
+  <h2>Letter Keeper · 174 × 240 px</h2>
+  <div class="grid" id="keeper-large"></div>
+  <h2>Fight runs · 180 px</h2>
+  <p>18 fps for 1.5 seconds, followed by the standing pose.</p>
+  <div class="grid" id="runs"></div>
+  <h2>Fight hit reactions</h2>
+  <p>Standing reference and two-frame flinch. The recovery is held before the preview repeats.</p>
+  <div class="grid" id="hits"></div>
+</main>
+<script>
+  const art = "../..";
+  const publicArt = "../../../../public/art";
+  const figures = Array.from({ length: 8 }, (_, i) => String(i + 1).padStart(2, "0"));
+  const mapHeight = [730, 701, 717, 743, 689, 737, 692, 717];
+  const fightHeight = [729, 701, 718, 745, 690, 739, 692, 720];
+  const keeperHeight = 740;
+  const animations = [];
+
+  function element(name, className, contents) {
+    const node = document.createElement(name);
+    if (className) node.className = className;
+    if (contents) node.textContent = contents;
+    return node;
+  }
+
+  function framePaths(clip, prefix, count) {
+    return Array.from({ length: count }, (_, i) => publicArt + "/sprites/" + clip + "/" + prefix + "-" + (i + 1) + ".webp");
+  }
+
+  function sprite(paths, displayHeight, nativeHeight) {
+    const anchor = element("div", "sprite");
+    anchor.style.setProperty("--image-edge", (1024 * displayHeight / nativeHeight) + "px");
+    const frames = paths.map((path, index) => {
+      const img = new Image();
+      img.src = path;
+      img.alt = path.split("/").pop().replace(/[-.]/g, " ");
+      img.hidden = index > 0;
+      anchor.append(img);
+      return img;
+    });
+    let active = 0;
+    return { anchor, show(index) {
+      if (index === active) return;
+      frames[active].hidden = true;
+      frames[index].hidden = false;
+      active = index;
+    }};
+  }
+
+  function card(container, title, stageClass, height) {
+    const article = element("article", "card");
+    const stage = element("div", "stage " + stageClass);
+    stage.style.setProperty("--display-height", height + "px");
+    article.append(element("h3", "", title), stage);
+    container.append(article);
+    return { article, stage };
+  }
+
+  function addWalks() {
+    const container = document.querySelector("#walks");
+    for (const [index, id] of figures.entries()) {
+      const { stage } = card(container, "Figure " + id, "map walk", 86);
+      const character = sprite(framePaths("walk", "figure-" + id + "-walk", 4), 86, mapHeight[index]);
+      stage.append(character.anchor);
+      animations.push(time => {
+        const margin = 27;
+        const span = Math.max(1, stage.clientWidth - 2 * margin);
+        const distance = (time * 30) % (2 * span);
+        const returnTrip = distance >= span;
+        character.anchor.style.transform = "translateX(" + (margin + (returnTrip ? 2 * span - distance : distance)) + "px)";
+        character.anchor.dataset.direction = returnTrip ? "left" : "right";
+        character.show(Math.floor(time * 10) % 4);
+      });
+    }
+  }
+
+  function addKeepers(selector, displayHeight) {
+    const container = document.querySelector(selector);
+    const width = displayHeight * 58 / 80;
+    container.style.setProperty("--display-height", displayHeight + "px");
+    container.style.setProperty("--keeper-width", width + "px");
+    container.style.setProperty("--card-min", (width + 124) + "px");
+    const clips = [
+      ["talk", "Talk", "Ready to try?", 2, 6, true],
+      ["yay", "Yay", "You did it!", 3, 5, false],
+      ["oops", "Oops", "Let's try again.", 2, 3, false],
+    ];
+    for (const [clip, title, line, count, fps, loop] of clips) {
+      const card = element("article", "keeper");
+      const scene = element("div", "keeper-scene");
+      const area = element("div", "keeper-area");
+      const character = sprite(framePaths("keeper", "keeper-" + clip, count), displayHeight, keeperHeight);
+      area.append(character.anchor);
+      scene.append(area, element("div", "bubble", line));
+      card.append(element("h3", "", title), scene);
+      container.append(card);
+      animations.push(time => {
+        const local = loop ? time : time % 2.4;
+        const index = Math.floor(local * fps);
+        character.show(loop ? index % count : Math.min(count - 1, index));
+      });
+    }
+  }
+
+  function addFight() {
+    const runs = document.querySelector("#runs");
+    const hits = document.querySelector("#hits");
+    for (const [index, id] of figures.entries()) {
+      const prefix = "fight-" + id;
+      const standing = art + "/sprites/_references/" + prefix + "-standing.png";
+      const nativeHeight = fightHeight[index];
+      const run = card(runs, "Figure " + id, "road", 180);
+      const runner = sprite([standing, ...framePaths("run", prefix + "-run", 6)], 180, nativeHeight);
+      run.stage.append(runner.anchor);
+      animations.push(time => {
+        const local = time % 2.8;
+        const running = local < 1.5;
+        runner.show(running ? 1 + Math.floor(local * 18) % 6 : 0);
+        run.stage.style.setProperty("--road-offset", ((running ? local : 1.5) * 150 % 25) + "px");
+      });
+      const hit = card(hits, "Figure " + id, "hit", 130);
+      const master = sprite([standing], 130, nativeHeight);
+      const flinch = sprite([standing, ...framePaths("hit", prefix + "-hit", 2)], 130, nativeHeight);
+      hit.stage.append(master.anchor, flinch.anchor);
+      const labels = element("div", "hit-labels");
+      labels.append(element("span", "", "Standing"), element("span", "", "Flinch"));
+      hit.article.append(labels);
+      animations.push(time => {
+        const local = time % 2.2;
+        flinch.show(local < .45 || local >= 1.45 ? 0 : 1 + Math.min(1, Math.floor((local - .45) * 8)));
+      });
+    }
+  }
+
+  addWalks();
+  addKeepers("#keeper-small", 80);
+  addKeepers("#keeper-large", 240);
+  addFight();
+  const button = document.querySelector("#playback");
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let started = performance.now();
+  let elapsed = 0;
+  let request = 0;
+
+  function draw() {
+    for (const animate of animations) animate(elapsed);
+  }
+
+  function tick(now) {
+    elapsed = (now - started) / 1000;
+    draw();
+    request = requestAnimationFrame(tick);
+  }
+
+  function setPlayback(next) {
+    playing = next;
+    button.textContent = playing ? "Pause animations" : "Play animations";
+    if (playing) {
+      started = performance.now() - elapsed * 1000;
+      request = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(request);
+    }
+  }
+
+  button.addEventListener("click", () => setPlayback(!playing));
+  window.addEventListener("resize", draw);
+  draw();
+  setPlayback(playing);
+</script>
+</body>
+</html>
