@@ -87,6 +87,7 @@ A mobile-first web app for sending someone a sealed **capsule** that can only be
 - To run the production web app locally: `cd mobile && npm install && npm run web` → http://localhost:8088. Legal pages are also copied by `npx expo export --platform web`.
 
 ## Decisions log
+- 2026-12-22 — Roy approved the seven art revisions and both new boats. All nine vessel and sticker art PRs are merged on `main` through #330 (`4ac3356c`). The audit verified 81 new vessels and 106 new stickers, each with a manifest entry and WebP export, and zero duplicate ids within either asset type. App registration, catalogue rows and pack assignments await their separate brief. [Batch record](docs/TASKS.md#vessel-and-sticker-art).
 - 2026-12-22 — Roy approved aligning the six mobile dependencies reported by Expo SDK 58 before the art release. Merge the package update after clean install, tests, both exports, signed-in navigation and CI pass.
 - 2026-12-22 — Roy approved #314, #316, #327 and #328 as drawn. He requested seven revisions and approved plain versions of the Bali jukung and Singapore river bumboat. The five art PRs with changes stay open for Roy’s review. [Art decision](https://github.com/royai202600-cyber/time-capsule/issues/302#issuecomment-7946333635).
 - 2026-12-11 — Roy approved the three sticker plan documents. The plan and demo from #277 landed through #322 at `76cc89cd` after fresh CI on the original branch and the owner release. The content plan from #290 landed through #323 at `d83b7aa4`. The vessel sticker batch plan is from #298. Each release is docs only.
