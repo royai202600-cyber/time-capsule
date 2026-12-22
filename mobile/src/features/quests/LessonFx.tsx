@@ -1,7 +1,7 @@
 // The lively bits of a hunt quest, ported from the colour-your-city demo (docs/design/demos/city-colour.html):
 // the Letter Keeper asking in a speech bubble, press-down answer buttons, the result bar, confetti, the arrival
 // stamp and reward boxes in the game's rarity colours. Every piece is still under Reduce Motion.
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Image, type ImageSourcePropType, Pressable, Text, useWindowDimensions, View, type ViewStyle } from "react-native";
 import { characters, lightBurst } from "../../art/manifest";
 import { C, sans, serif } from "../../theme";
@@ -34,9 +34,39 @@ export const optText = (state: "plain" | "picked" | "right" | "wrong") => ({ fon
   color: state === "right" ? LESSON.rightDark : state === "wrong" ? C.wax : state === "picked" ? C.blue : C.ink });
 
 /** The Letter Keeper asks; jumps when you're right and droops when you're wrong. */
+// The Keeper's drawn reactions (PR #310, design/art/sprites/keeper/keeper.json): talk while a line appears,
+// yay when right, oops when wrong. Same 512 px square canvas as his standing picture.
+const KEEPER = {
+  rest: characters.keeper,
+  talk: [require("../../../../public/art/sprites/keeper/keeper-talk-1.webp"), require("../../../../public/art/sprites/keeper/keeper-talk-2.webp")],
+  yay: [require("../../../../public/art/sprites/keeper/keeper-yay-1.webp"), require("../../../../public/art/sprites/keeper/keeper-yay-2.webp"), require("../../../../public/art/sprites/keeper/keeper-yay-3.webp")],
+  oops: [require("../../../../public/art/sprites/keeper/keeper-oops-1.webp"), require("../../../../public/art/sprites/keeper/keeper-oops-2.webp")],
+};
+const KEEPER_FRAMES = [KEEPER.rest, ...KEEPER.talk, ...KEEPER.yay, ...KEEPER.oops];
+/** Talk: 6 fps for 1.5 s, then rest. Yay: 5 fps once, then rest. Oops: 3 fps, holding the last frame. */
+const CLIPS: Record<Mood, { frames: number[]; fps: number; loops: number; hold: boolean; still: number }> = {
+  idle: { frames: [1, 2], fps: 6, loops: 4, hold: false, still: 0 },
+  yay: { frames: [3, 4, 5], fps: 5, loops: 1, hold: false, still: 4 },
+  sad: { frames: [6, 7], fps: 3, loops: 1, hold: true, still: 7 },
+};
+
 export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNode; mood?: Mood }) {
   const reduced = useReducedMotion();
   const a = useRef(new Animated.Value(0)).current;
+  const clip = CLIPS[mood];
+  const [shown, setShown] = useState(reduced ? clip.still : clip.frames[0]!);
+  useEffect(() => {
+    if (reduced) { setShown(clip.still); return; }
+    const sequence = Array.from({ length: clip.loops }, () => clip.frames).flat();
+    let i = 0;
+    setShown(sequence[0]!);
+    const timer = setInterval(() => {
+      i += 1;
+      if (i < sequence.length) setShown(sequence[i]!);
+      else { clearInterval(timer); setShown(clip.hold ? sequence[sequence.length - 1]! : 0); }
+    }, 1000 / clip.fps);
+    return () => clearInterval(timer);
+  }, [mood, reduced]);
   useEffect(() => {
     if (reduced || mood === "idle") return;
     a.setValue(0);
@@ -45,11 +75,12 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
   const yay = mood === "yay";
   const move = { transform: [
     { translateY: a.interpolate({ inputRange: [0, .3, .6, 1], outputRange: yay ? [0, -14, 0, 0] : [0, 4, 0, 0] }) },
-    { rotate: a.interpolate({ inputRange: [0, .3, .6, 1], outputRange: yay ? ["0deg", "-6deg", "4deg", "0deg"] : ["0deg", "-8deg", "4deg", "0deg"] }) },
   ] };
   return <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
     <Animated.View style={[{ width: 58, height: 80 }, move]}>
-      <Image source={characters.keeper} resizeMode="contain" style={{ width: 58, height: 80 }} accessibilityIgnoresInvertColors />
+      {/* Every frame stays mounted and decoded; only the current one shows. */}
+      {KEEPER_FRAMES.map((frame, i) => <Image key={i} source={frame} resizeMode="contain" accessibilityIgnoresInvertColors
+        style={{ position: "absolute", width: 58, height: 80, opacity: shown === i ? 1 : 0 }} />)}
     </Animated.View>
     <View style={{ flex: 1, marginBottom: 14, backgroundColor: C.white, borderWidth: 2, borderColor: C.line, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 13 }}>
       <View style={{ position: "absolute", left: -8, bottom: 12, width: 12, height: 12, backgroundColor: C.white, borderLeftWidth: 2, borderBottomWidth: 2, borderColor: C.line, transform: [{ rotate: "45deg" }] }} />

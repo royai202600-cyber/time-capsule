@@ -9,7 +9,7 @@ import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { ArtIcon } from "../../components/ArtIcon";
 import { Avatar } from "../../components/Avatar";
-import { figureFor } from "../../components/Figure";
+import { figureFor, walkFor } from "../../components/Figure";
 import { haptics } from "../../components/haptics";
 import { Vessel, type VesselKind } from "../../components/Vessel";
 import { useLanguage } from "../../i18n";
@@ -370,11 +370,11 @@ export default function JourneyScreen() {
   }, [allPins, filter, landmarkSeals]);
   const mapState = useMemo(() => huntMap ? {
     // Today's Hunt: only its three pins, and your figure at the hunt instead of where you are; no pickup circle.
-    you: huntMap.you, heading: null, reach: 0, portrait: portraitUri(profile?.avatar), figure: assetUri(figureFor(profile?.avatar)), youLabel: null, pins: [...huntMap.pins, ...landmarkSeals], monuments,
+    you: huntMap.you, heading: null, reach: 0, portrait: portraitUri(profile?.avatar), figure: assetUri(figureFor(profile?.avatar)), walk: assetUri(walkFor(profile?.avatar)), youLabel: null, pins: [...huntMap.pins, ...landmarkSeals], monuments,
   } : {
     you, heading, reach,
     portrait: portraitUri(profile?.avatar),
-    figure: assetUri(figureFor(profile?.avatar)),
+    figure: assetUri(figureFor(profile?.avatar)), walk: assetUri(walkFor(profile?.avatar)),
     youLabel: youLabel && !throwing ? h.thisIsYou : null,
     // While throwing, the capsule is alone on the plain map.
     pins: throwing ? [] : mapPins,
