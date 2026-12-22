@@ -102,9 +102,15 @@ html,body,#map{margin:0;height:100%;width:100%;background:${C.paper};overflow:hi
 .pin .who .lock svg{width:10px;height:10px}
 .pin .tag.timer{bottom:-16px;display:flex;align-items:center;gap:3px;font-size:10px;padding:1px 6px}
 .pin.opened .pin-body{opacity:.6}
-/* The player never blocks a tap on what is behind them (only their "this is you" label is tappable). */
-.you.walking .me{animation:stride .36s ease-in-out infinite}
+.you .me i{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat}
+/* The drawn walk (four frames in a row) replaces the standing picture while the figure moves. It stays loaded, only hidden. */
+.you .me i.gait{background-size:400% 100%;background-position:0 0;opacity:0}
+.you.walking .me.drawn i.gait,.you.hopping .me.drawn i.gait{opacity:1;animation:gait calc(400ms/var(--k,1)) steps(4) infinite}
+.you.walking .me.drawn i.stand,.you.hopping .me.drawn i.stand{opacity:0}
+@keyframes gait{to{background-position:133.333% 0}}
+.you.walking .me:not(.drawn){animation:stride .36s ease-in-out infinite}
 @keyframes stride{0%,100%{translate:0 0}50%{translate:0 -3px}}
+/* The player never blocks a tap on what is behind them (only their "this is you" label is tappable). */
 .you,.you *{pointer-events:none}.you .label{pointer-events:auto}
 .pin.far{opacity:.75}
 .pin.far .pin-body{transform:scale(.72)}
@@ -177,7 +183,7 @@ html,body,#map{margin:0;height:100%;width:100%;background:${C.paper};overflow:hi
 .pin.keeper .fig.full+.seal{top:4px}
 @keyframes labelIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
-.you .me{position:absolute;left:-17px;top:-49px;width:86px;height:86px;background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 2px 3px rgba(22,38,63,.25));transition:transform .25s}
+.you .me{position:absolute;left:-17px;top:-49px;width:86px;height:86px;filter:drop-shadow(0 2px 3px rgba(22,38,63,.25));transition:transform .25s}
 .you .me.left{transform:scaleX(-1)}
 .you.fig .label{bottom:96px}
 .you .label{animation:labelIn .3s ease-out;position:absolute;left:50%;bottom:66px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:12px;background:${C.ink};color:${C.brass};box-shadow:0 2px 8px rgba(22,38,63,.3);cursor:pointer}
@@ -227,11 +233,11 @@ html,body,#map{margin:0;height:100%;width:100%;background:${C.paper};overflow:hi
 @keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(.3);opacity:0}}
 .pin.quest.shake .photo{animation:qshake calc(420ms/var(--k,1)) ease-in-out}
 @keyframes qshake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.you.hopping .me{animation:hop calc(340ms/var(--k,1)) ease-in-out infinite}
+.you.hopping .me:not(.drawn){animation:hop calc(340ms/var(--k,1)) ease-in-out infinite}
 @keyframes hop{0%,100%{translate:0 0}50%{translate:0 -12px}}
 .step{width:7px;height:4px;border-radius:50%;background:${C.blue};opacity:.55;animation:stepfade calc(1600ms/var(--k,1)) ease-out forwards;pointer-events:none}
 @keyframes stepfade{to{opacity:0}}
-@media (prefers-reduced-motion: reduce){.pin.dropin .pin-body,.pin.quest .photo,.pin.quest .ring,.pin.quest .spark,.you.hopping .me,.step{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.pin.dropin .pin-body,.pin.quest .photo,.pin.quest .ring,.pin.quest .spark,.you.hopping .me,.you .me i.gait,.step{animation:none!important}}
 @media (prefers-reduced-motion: reduce){.pin .v,.pin .post,.pin .badge,.pin.quest .photo,.you .pulse,.pin.keeper .seal{animation:none}}
 </style></head><body><div id="map"></div>
 <script>
@@ -449,13 +455,14 @@ function visiblePins(){
   return pins;
 }
 if(${cityWave}){map.on('moveend',render);map.on('resize',render)}
+const figureHtml=()=>'<div class="me'+(state.walk?' drawn':'')+'"><i class="stand" style="background-image:url('+state.figure+')"></i>'+(state.walk?'<i class="gait" style="background-image:url('+state.walk+')"></i>':'')+'</div>';
 function render(){
   if(you){
-    if(!youMark){const el=document.createElement('div');el.className='you'+(state.figure?' fig':'');el.innerHTML='<div class="pulse"></div><div class="cone"></div>'+(state.figure?'<div class="me" style="background-image:url('+state.figure+')"></div>':face(state.portrait));youMark=new maplibregl.Marker({element:el,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat(shown()).addTo(map)}
+    if(!youMark){const el=document.createElement('div');el.className='you'+(state.figure?' fig':'');el.innerHTML='<div class="pulse"></div><div class="cone"></div>'+(state.figure?figureHtml():face(state.portrait));youMark=new maplibregl.Marker({element:el,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat(shown()).addTo(map)}
     else if(!strolling)youMark.setLngLat(shown());
     const yel=youMark.getElement();
     // Swap face ↔ figure if the profile arrived after the map.
-    const want=state.figure||'';if((yel.dataset.fig||'')!==want){yel.dataset.fig=want;yel.classList.toggle('fig',!!want);const old=yel.querySelector('.me,.face');const n=document.createElement('div');n.innerHTML=want?'<div class="me" style="background-image:url('+want+')"></div>':face(state.portrait);old?old.replaceWith(n.firstChild):yel.appendChild(n.firstChild)}
+    const want=state.figure||'';if((yel.dataset.fig||'')!==want){yel.dataset.fig=want;yel.classList.toggle('fig',!!want);const old=yel.querySelector('.me,.face');const n=document.createElement('div');n.innerHTML=want?figureHtml():face(state.portrait);old?old.replaceWith(n.firstChild):yel.appendChild(n.firstChild)}
     let lab=yel.querySelector('.label');
     if(state.youLabel){if(!lab){lab=document.createElement('div');lab.className='label';lab.addEventListener('click',ev=>{ev.stopPropagation();send({type:'select',id:'you'})});yel.appendChild(lab)}lab.textContent=state.youLabel}else if(lab&&!lab.dataset.out){lab.dataset.out='1';lab.style.transition='opacity .4s';lab.style.opacity='0';setTimeout(()=>lab.remove(),420)}
     youMark.getElement().querySelector('.cone').style.transform='rotate('+((heading||0)-map.getBearing())+'deg)';

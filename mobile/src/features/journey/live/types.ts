@@ -14,7 +14,7 @@ export type LivePin = { id: string; lat: number; lng: number; vessel: string; la
   /** Admin map builder: the monument this pin's seal sits on, so dragging the seal carries the model with it. */ mon?: string;
   /** Admin map builder: this pin can be dragged; the map reports the drop with a "drag" message. */ drag?: boolean;
   /** Admin map builder: a place the admin can edit (green ring on hover and when selected). */ edit?: boolean };
-export type LiveState = { you: { lat: number; lng: number } | null; heading?: number | null; portrait?: string | null; figure?: string | null; youLabel?: string | null; reach: number; pins: LivePin[];
+export type LiveState = { you: { lat: number; lng: number } | null; heading?: number | null; portrait?: string | null; figure?: string | null; /** The figure's walk cycle: four frames side by side, shown while it moves. */ walk?: string | null; youLabel?: string | null; reach: number; pins: LivePin[];
   /** A dotted line through these points, in order (an ordered hunt's route in the quest editor). */
   route?: { lat: number; lng: number }[];
   /** Map builder R3: a City Hunt's area, drawn as a circle. */
