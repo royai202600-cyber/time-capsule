@@ -7,6 +7,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 # Task board
 
+December 22 art revision — Added the plain working jukung and its sticker. [Draft #326](https://github.com/royai202600-cyber/time-capsule/pull/326) awaits Roy’s review.
+
 Vietnam vessel and sticker art — [#306](https://github.com/royai202600-cyber/time-capsule/issues/306). All 12 Ho Chi Minh City and Hanoi pairs passed the art checks and await Roy’s approval in [draft #327](https://github.com/royai202600-cyber/time-capsule/pull/327). [Artwork and reference photos](../design/art/README.md#n4-vietnam-vessels).
 Manila vessel and sticker art — [#307](https://github.com/royai202600-cyber/time-capsule/issues/307). All six pairs passed the art checks and await Roy’s approval in [draft #328](https://github.com/royai202600-cyber/time-capsule/pull/328). [Artwork and reference photos](../design/art/README.md#n5-manila-vessels).
 Indonesia vessel and sticker art — [#305](https://github.com/royai202600-cyber/time-capsule/issues/305) has 11 Jakarta and Bali pairs in [draft #326](https://github.com/royai202600-cyber/time-capsule/pull/326). The [contact sheet](../design/art/_checks/stickers-n3-contact.webp) pairs the art. The jukung is skipped pending Roy’s choice about a plain outrigger.

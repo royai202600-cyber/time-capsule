@@ -1136,6 +1136,8 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 
 ## N3 Indonesia vessels
 
+Roy approved the plain working Bali jukung with one lateen sail and twin bamboo floats. The stern and prow remain plain timber. [Richard D. Herron’s sailing photograph](https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20) · [Bali hull and outrigger photograph](https://commons.wikimedia.org/wiki/File:Jukung_Bali_(Bali_Traditional_Boat).jpg).
+
 [Issue #305](https://github.com/royai202600-cyber/time-capsule/issues/305). [Pair contact sheet](_checks/stickers-n3-contact.webp) · [40 px silhouette comparisons](_checks/n3-silhouette-comparison.png).
 
 | Vessel | City | Opening, idle and checks | Photo reference |
@@ -1150,11 +1152,11 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 | [Woven round bag / 藤編圓包](vessels/vessel-ata-bag.png) | Bali | The top seam beside the clasp parts and the letter pops out into the handle opening. The woven bag sways gently while idle. [Motion](_checks/ata-bag-motion.png) · [Stack](_checks/ata-bag-stack.png) · [40 and 120 px](_checks/ata-bag-at-120px.png) | [Reference photograph](https://img-asset-01.visitbali.id/budzG4GNBPxL41A2Yj5q-MJLL_oMnS3nxV1nLucaPtg/fill/1200/630/no/0/aHR0cHM6Ly92aXNpdGJhbGkuaWQvaW1hZ2VzL2RhdGEvMjAxOS9TZXAvMjYvNWQ4YzhhYTI1MzQ2YWE4YzguanBn.jpg) |
 | [Surfboard / 衝浪板](vessels/vessel-surfboard.png) | Bali | The letter slides out horizontally from behind the longboard while the board gently rocks toward its single fin. [Motion](_checks/surfboard-motion.png) · [Stack](_checks/surfboard-stack.png) · [40 and 120 px](_checks/surfboard-at-120px.png) | [Reference photograph](https://lisurfingmuseum.com/images/harbor_60s_longboard.jpg) |
 | [Rice terraces / 梯田](vessels/vessel-rice-terrace.png) | Bali | The palm-topped terrace lifts away, revealing the letter within the upper paddy. The miniature breathes gently with the palm while idle. [Motion](_checks/rice-terrace-motion.png) · [Stack](_checks/rice-terrace-stack.png) · [40 and 120 px](_checks/rice-terrace-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tegallalang_Rice_Terraces_Bali.jpg) |
+| [Jukung outrigger / 獨木舟](vessels/vessel-jukung.png) | Bali | The single sail lowers along its spar and leaves the letter on the cross bench. The twin bamboo floats bob above fixed ripples. [Motion](_checks/jukung-motion.png) · [Stack](_checks/jukung-stack.png) · [40 and 120 px](_checks/jukung-at-120px.png) | [Reference photograph](https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20) |
 | [Bali starling / 峇里八哥](vessels/vessel-bali-starling.png) | Bali | The ceramic back lifts to reveal the letter in its glazed cavity. The tail tip sways gently while idle. [Motion](_checks/bali-starling-motion.png) · [Stack](_checks/bali-starling-stack.png) · [40 and 120 px](_checks/bali-starling-at-120px.png) | [Reference photograph](https://animals.sandiegozoo.org/sites/default/files/2016-09/animals_hero_balimyna.jpg) |
 
 Pinisi rigging references include the [airport model photograph](https://commons.wikimedia.org/wiki/File:A_Pinisi_Boat_miniature_in_Sultan_Hasanuddin_Airport.jpg). The [Singapore River bumboat](https://a.cdn-hotels.com/gdcs/production16/d498/ba3348b9-492f-4559-8d0e-99134c495b30.jpg) and [Hong Kong junk](https://www.magiclub.com/magiclub/visuals/header-chine.jpg) are silhouette comparisons. The branch base has no masters for those two boats.
 
-The jukung is skipped pending Roy’s decision on a plain outrigger. The requested painted eyes are part of the gajah mina motif from Balinese Hindu tradition. [Maritime study](https://www.researchgate.net/publication/398246374_Navigating_Tradition_Recontextualising_a_Decontextualised_Balinese_Jukung) · [ABC Asia](https://www.abc.net.au/asia/bali-traditional-boats-centuries-maritime-tradition-disappear/106982838).
 
 ## N3 paired stickers
 
@@ -1172,4 +1174,5 @@ The jukung is skipped pending Roy’s decision on a plain outrigger. The request
 | [Woven round bag / 藤編圓包](stickers/sticker-ata-bag.png) | [ata-bag](vessels/vessel-ata-bag.png) | [Reference photograph](https://img-asset-01.visitbali.id/budzG4GNBPxL41A2Yj5q-MJLL_oMnS3nxV1nLucaPtg/fill/1200/630/no/0/aHR0cHM6Ly92aXNpdGJhbGkuaWQvaW1hZ2VzL2RhdGEvMjAxOS9TZXAvMjYvNWQ4YzhhYTI1MzQ2YWE4YzguanBn.jpg) |
 | [Surfboard / 衝浪板](stickers/sticker-surfboard.png) | [surfboard](vessels/vessel-surfboard.png) | [Reference photograph](https://lisurfingmuseum.com/images/harbor_60s_longboard.jpg) |
 | [Rice terraces / 梯田](stickers/sticker-rice-terrace.png) | [rice-terrace](vessels/vessel-rice-terrace.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tegallalang_Rice_Terraces_Bali.jpg) |
+| [Jukung outrigger / 獨木舟](stickers/sticker-jukung.png) | [jukung](vessels/vessel-jukung.png) | [Reference photograph](https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20) |
 | [Bali starling / 峇里八哥](stickers/sticker-bali-starling.png) | [bali-starling](vessels/vessel-bali-starling.png) | [Reference photograph](https://animals.sandiegozoo.org/sites/default/files/2016-09/animals_hero_balimyna.jpg) |

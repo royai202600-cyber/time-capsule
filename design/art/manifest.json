@@ -34122,5 +34122,189 @@
     "vessel_reference": "design/art/vessels/vessel-bali-starling.png",
     "photo_reference": "https://animals.sandiegozoo.org/sites/default/files/2016-09/animals_hero_balimyna.jpg",
     "web_export": "public/art/stickers/sticker-bali-starling.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-jukung.png",
+    "what": "Jukung outrigger / 獨木舟",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Use case: illustration-story. Asset type: original Bali working jukung vessel for Time Capsule. Image 1 is the mandatory style sheet. Image 2 is a nautical archaeology photograph; look only at the short mast, ONE tall lateen sail and two curved outrigger arms. Image 3 is a Bali photograph; look only at the construction of the narrow hull and its twin bamboo floats. Draw a plain unpainted working Balinese outrigger canoe, original hull viewed above the front side in three-quarter, low narrow gently lifted plain pointed brown prow, visible empty wood floor with one cross bench, authentic pair of curved bamboo arms on each side holding two long pale brown bamboo floats that run parallel with the hull. Emphasize the two widely separated slender side floats joined to the narrow center; their clear silhouette dominates at 40 px. Use ONE clear ink-blue triangular lateen sail on a short angled wood mast and tall straight spar, with a pale seam near the leech and no lettering or marks. Two small flat ink-blue ripples under the floats are separate from the boat. No canopy, flags, painted eyes, carved prow, animals, decorative offerings, objects on the deck, people, text, logos, face or letter. Full closed/rest pose so the unobstructed sail can fold onto the boat in the animation. Single square transparent background and clear padding.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/vessels/vessel-jukung.webp",
+    "vessel": {
+      "opening": "A",
+      "idle": [
+        {
+          "type": "bob",
+          "amount": 0.012,
+          "turns": 1
+        }
+      ],
+      "idleMs": 4300,
+      "mouth": {
+        "x": 541,
+        "y": 754
+      },
+      "sparkle": {
+        "x": 639,
+        "y": 666
+      },
+      "layers": [
+        {
+          "name": "water",
+          "role": "static",
+          "ground": true,
+          "file": "vessel-jukung-water.png"
+        },
+        {
+          "name": "sail",
+          "role": "hinge",
+          "open": [
+            {
+              "at": 0
+            },
+            {
+              "at": 0.1
+            },
+            {
+              "at": 0.47,
+              "scaleY": 0.55,
+              "rotate": -2
+            },
+            {
+              "at": 0.75,
+              "scaleY": 0.19,
+              "rotate": -3
+            },
+            {
+              "at": 1,
+              "scaleY": 0.075,
+              "rotate": -3
+            }
+          ],
+          "pivot": {
+            "x": 645,
+            "y": 669
+          },
+          "file": "vessel-jukung-sail.png"
+        },
+        {
+          "name": "body",
+          "role": "static",
+          "file": "vessel-jukung-body.png"
+        },
+        {
+          "name": "letter",
+          "role": "fade",
+          "open": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 0.29,
+              "opacity": 0
+            },
+            {
+              "at": 0.63,
+              "opacity": 1
+            },
+            {
+              "at": 1,
+              "opacity": 1
+            }
+          ],
+          "file": "vessel-jukung-letter.png",
+          "idle": [
+            {
+              "type": "glow",
+              "base": 0,
+              "range": 0
+            }
+          ]
+        }
+      ],
+      "id": "jukung",
+      "baseY": 900,
+      "openGlow": null,
+      "readyPulse": null,
+      "glint": null
+    }
+  },
+  {
+    "path": "design/art/vessels/vessel-jukung-water.png",
+    "what": "Jukung outrigger / 獨木舟 — water",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Isolate the water from the approved assembled illustration for the opening and idle animation.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/vessels/vessel-jukung-water.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-jukung-sail.png",
+    "what": "Jukung outrigger / 獨木舟 — sail",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Isolate the sail from the approved assembled illustration for the opening and idle animation.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/vessels/vessel-jukung-sail.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-jukung-body.png",
+    "what": "Jukung outrigger / 獨木舟 — body",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Isolate the body from the approved assembled illustration for the opening and idle animation.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/vessels/vessel-jukung-body.webp"
+  },
+  {
+    "path": "design/art/vessels/vessel-jukung-letter.png",
+    "what": "Jukung outrigger / 獨木舟 — letter",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Isolate the letter from the approved assembled illustration for the opening and idle animation.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/vessels/vessel-jukung-letter.webp"
+  },
+  {
+    "path": "design/art/stickers/sticker-jukung.png",
+    "what": "Jukung outrigger / 獨木舟 — idle sticker",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "prompt": "Use case: precise-object-edit for Time Capsule. Image 1 is the mandatory approved style sheet. Image 2 is the exact new closed vessel shape and palette to turn into its matching sticker. Image 3 shows the approved #278 sticker face for style only. Match the exact plain working Bali canoe with twin curved bamboo arms and two long stabilizer floats floating clear from the narrow warm-wood center hull. One stamped ink-blue broad triangular lateen sail, no sail markings. Put the #278 friendly sticker face on a wide pale sail area near the middle so it reads at 56 px. All wood surfaces, especially both ends of the hull, are plain and unpainted. No painted eyes on the bow, carved prow, text or ornaments. Draw two navy dot eyes with visible white highlights, one tiny curved smile and soft wax-red cheek blush. Simplify slightly while preserving closed proportions, pose, colors and details. Face clearly readable at 56 px. One idle sticker only, true alpha, no white border, no cast shadow, no glow, no props or lettering. Square with generous padding.\n\nApp: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.",
+    "model": "gpt-image-2",
+    "style_reference": "design/art/style-sheet.png",
+    "photo_reference": "https://nauticalarch.org/wp-content/uploads/2015/09/INAQ-1994-21.1-2.pdf#page=20",
+    "web_export": "public/art/stickers/sticker-jukung.webp",
+    "pose": "idle"
   }
 ]
