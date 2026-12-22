@@ -8,6 +8,12 @@ export function figureFor(avatar: unknown): ImageSourcePropType {
   return (a?.set === "illus" && a.id && characters.figures[a.id]) || characters.figures["01"];
 }
 
+/** The walk cycle strip for the same figure (map only). */
+export function walkFor(avatar: unknown): ImageSourcePropType {
+  const a = avatar as { set?: string; id?: string } | null;
+  return (a?.set === "illus" && a.id && characters.walks[a.id]) || characters.walks["01"];
+}
+
 /** A standing figure `height` px tall, its feet on the bottom edge of the box. */
 export function Figure({ source, height }: { source: ImageSourcePropType; height: number }) {
   const side = height / characters.standing;

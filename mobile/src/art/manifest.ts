@@ -2277,6 +2277,13 @@ export const characters = {
     '05': require('../../../public/art/characters/figure-05.webp'), '06': require('../../../public/art/characters/figure-06.webp'),
     '07': require('../../../public/art/characters/figure-07.webp'), '08': require('../../../public/art/characters/figure-08.webp'),
   } as Record<string, ImageSourcePropType>,
+  /** Map walk cycles (PR #310): four 256 px frames side by side, 10 fps, same canvas and feet as the standing figure. */
+  walks: {
+    '01': require('../../../public/art/sprites/walk/figure-01-walk.webp'), '02': require('../../../public/art/sprites/walk/figure-02-walk.webp'),
+    '03': require('../../../public/art/sprites/walk/figure-03-walk.webp'), '04': require('../../../public/art/sprites/walk/figure-04-walk.webp'),
+    '05': require('../../../public/art/sprites/walk/figure-05-walk.webp'), '06': require('../../../public/art/sprites/walk/figure-06-walk.webp'),
+    '07': require('../../../public/art/sprites/walk/figure-07-walk.webp'), '08': require('../../../public/art/sprites/walk/figure-08-walk.webp'),
+  } as Record<string, ImageSourcePropType>,
   keeper: require('../../../public/art/characters/keeper.webp'),
   /** The Letter Keeper's round dialog portrait (standard portrait disc; not a profile choice). */
   keeperPortrait: require('../../../public/art/portraits/portrait-keeper.webp'),
