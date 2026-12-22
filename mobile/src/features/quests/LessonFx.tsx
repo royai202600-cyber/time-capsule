@@ -54,9 +54,15 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
   const reduced = useReducedMotion();
   const a = useRef(new Animated.Value(0)).current;
   const clip = CLIPS[mood];
-  const [shown, setShown] = useState(reduced ? clip.still : clip.frames[0]!);
+  // A clip only starts once his pictures are in (or after 1.5 s), so a first visit never loses the start of the talk.
+  const waiting = useRef(new Set(KEEPER_FRAMES.keys())).current;
+  const [ready, setReady] = useState(false);
+  const loaded = (i: number) => { waiting.delete(i); if (!waiting.size) setReady(true); };
+  useEffect(() => { const id = setTimeout(() => setReady(true), 1500); return () => clearTimeout(id); }, []);
+  const [shown, setShown] = useState(reduced ? clip.still : 0);
   useEffect(() => {
     if (reduced) { setShown(clip.still); return; }
+    if (!ready) return;
     const sequence = Array.from({ length: clip.loops }, () => clip.frames).flat();
     let i = 0;
     setShown(sequence[0]!);
@@ -66,7 +72,7 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
       else { clearInterval(timer); setShown(clip.hold ? sequence[sequence.length - 1]! : 0); }
     }, 1000 / clip.fps);
     return () => clearInterval(timer);
-  }, [mood, reduced]);
+  }, [mood, reduced, ready]);
   useEffect(() => {
     if (reduced || mood === "idle") return;
     a.setValue(0);
@@ -79,7 +85,7 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
   return <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
     <Animated.View style={[{ width: 58, height: 80 }, move]}>
       {/* Every frame stays mounted and decoded; only the current one shows. */}
-      {KEEPER_FRAMES.map((frame, i) => <Image key={i} source={frame} resizeMode="contain" accessibilityIgnoresInvertColors
+      {KEEPER_FRAMES.map((frame, i) => <Image key={i} source={frame} onLoad={() => loaded(i)} onError={() => loaded(i)} resizeMode="contain" accessibilityIgnoresInvertColors
         style={{ position: "absolute", width: 58, height: 80, opacity: shown === i ? 1 : 0 }} />)}
     </Animated.View>
     <View style={{ flex: 1, marginBottom: 14, backgroundColor: C.white, borderWidth: 2, borderColor: C.line, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 13 }}>
