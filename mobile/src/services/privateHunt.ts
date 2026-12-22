@@ -19,6 +19,7 @@ export type Quest = {
   quest_type: PrivateHuntQuestType | QuestKind; points: number;
   /** The shared quest object's fields, which the server adds to every quest of the five types. */
   name_zh?: string; name_en?: string; question?: SharedQuest["question"]; price?: SharedQuest["price"]; landmark_id?: string;
+  sticker?: SharedQuest["sticker"]; sticker_colour?: SharedQuest["sticker_colour"];
   /** Catch quests only: how many to catch, and how many I have. */
   catch_count?: number | null; caught_count?: number;
   description?: string | null; image?: string | null;
@@ -81,6 +82,7 @@ export const sharedQuest = (h: PrivateHunt, w: Quest): SharedQuest => ({
   name_zh: w.name_zh || w.name, name_en: w.name_en || w.name, image: w.image ?? null, points: w.points,
   done: !!w.done_at, locked: locked(h, w), color: "brass",
   question: w.question, price: w.price, catch_count: w.catch_count ?? undefined, landmark_id: w.landmark_id,
+  sticker: w.sticker, sticker_colour: w.sticker_colour,
 });
 /** Points on offer across every quest. */
 export const totalPoints = (h: PrivateHunt) => h.quests.reduce((sum, w) => sum + w.points, 0);

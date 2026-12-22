@@ -1,20 +1,37 @@
 // The card that flips up out of a quest pin, shared by Today's Hunt (played from home), City Hunt quests and
 // route stops (played at the pin). It shows what the quest asks; whoever holds it keeps the answers and results.
 import { QUEST_DUNGEON } from "../../services/questDungeonFlag";
-import React from "react";
-import { Image, Platform, Pressable, Text, TextInput, View } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { Image, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { localText, parseGuess, type GuessMark } from "../../services/cityPuzzle";
 import type { Quest, QuestResult } from "../../services/quests";
 import { C, radii, sans, serif, shadows, spacing } from "../../theme";
 import { GuessRow, Venue } from "../explorer/PriceGuessScreen";
 import { useExplorerText } from "../explorer/strings";
 import { questImageSource } from "../hunt/questImage";
+import { Sticker } from "../stickers/Sticker";
+import { stickerSource } from "../stickers/stickerArt";
 import { useTodaysHuntText } from "../todaysHunt/strings";
 import { questPicture } from "./questArt";
 import { KeeperSay, optStyle, optText, type Mood } from "./LessonFx";
 import { useQuestText } from "./strings";
 
 export const questCardStyle = { width: "100%" as const, maxWidth: 560, alignSelf: "center" as const, gap: spacing.sm, backgroundColor: "rgba(255,255,255,.97)", borderRadius: 22, padding: spacing.md, borderWidth: 1, borderColor: C.line, ...shadows.card };
+
+/** The tallest a card may be: everything under the 52 px top bar and above its own bottom gap. */
+export function useQuestCardRoom() {
+  const { height } = useWindowDimensions(), { top, bottom } = useSafeAreaInsets();
+  return Math.max(260, height - top - bottom - 76);
+}
+/** The question scrolls when it is taller than the phone, so the result and its button always stay on screen. */
+export function QuestScroll({ answered, children }: { answered: boolean; children: React.ReactNode }) {
+  const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  // Once answered, the answers matter more than the top of the question.
+  const toEnd = () => { if (answered) ref.current?.scrollToEnd({ animated: false }); };
+  useEffect(toEnd, [answered]);
+  return <ScrollView ref={ref} onLayout={toEnd} keyboardShouldPersistTaps="handled" style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: spacing.sm }}>{children}</ScrollView>;
+}
 
 /** At the pin: how far away the player is (null when close enough), and the actions only a pin has. */
 export type PinPlay = { away: string | null; onArrive: () => void; onStart: () => void; started: boolean };
@@ -32,6 +49,7 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
   const t = useTodaysHuntText();
   const x = useExplorerText();
   const q = useQuestText();
+  const { height } = useWindowDimensions();
   const typed = parseGuess(text);
   const correct = result?.correct_answer && "choice" in result.correct_answer ? result.correct_answer.choice : null;
   const tint = quest.color === "brass" ? C.brass : C.blue;
@@ -50,8 +68,12 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
     <Image source={face} style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: quest.done ? C.plum : tint }} />
     <Text numberOfLines={1} style={{ flex: 1, fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: tint }}>{quest.ordinal} · {t.kind[quest.type]} · {zh ? quest.name_zh : quest.name_en}</Text>
   </View>;
-  const ask = (line: string) => pin ? <>{head}<Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 27, color: C.ink }}>{line}</Text></>
-    : <>{tag}<KeeperSay mood={mood}><Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 26, fontWeight: "700", color: C.ink }}>{line}</Text></KeeperSay></>;
+  // A question about a sticker shows it, so the picture is part of the question (Roy, 2026-12-11).
+  const sticker = !!quest.sticker && !!stickerSource(quest.sticker) && <View style={{ alignItems: "center", paddingTop: 4, paddingBottom: 8 }}>
+    <Sticker art={quest.sticker} colour={quest.sticker_colour} size={height < 720 ? 76 : 96} />
+  </View>;
+  const ask = (line: string) => pin ? <>{head}{sticker}<Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 27, color: C.ink }}>{line}</Text></>
+    : <>{tag}<KeeperSay mood={mood}>{sticker}<Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 26, fontWeight: "700", color: C.ink }}>{line}</Text></KeeperSay></>;
   const awayLine = far && !result && <Text style={{ fontFamily: sans, fontSize: 13, color: C.wax }}>{pin!.away}</Text>;
   const action = (title: string, onPress: () => void, color: string = C.blue) => <Pressable accessibilityRole="button" disabled={busy || far} onPress={onPress}
     style={({ pressed }) => ({ alignItems: "center", backgroundColor: far ? "#E6EBF1" : color, borderRadius: radii.pill, paddingVertical: 12, opacity: busy ? .6 : pressed ? .88 : 1 })}>

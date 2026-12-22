@@ -62,7 +62,7 @@ export const at = (city: string, dLat: number, dLng: number) => { const c = CITI
 /** Shared with the route sample, so a development route asks the same made-up questions. */
 export const SAMPLES: Record<string, SampleCity> = {
   taipei: {
-    question: { quest_id: "s-taipei-q", ...at("taipei", .0042, -.0016), name_zh: "台北101 觀景台入口", name_en: "Taipei 101 observatory entrance", image: "tpl:square",
+    question: { quest_id: "s-taipei-q", ...at("taipei", .0042, -.0016), name_zh: "台北101 觀景台入口", name_en: "Taipei 101 observatory entrance", image: "tpl:square", sticker: "taipei-101", sticker_colour: "orange",
       question: { kind: "choice", prompt_zh: "台北101 地面上有幾層樓？", prompt_en: "How many floors does Taipei 101 have above ground?", choices: [{ zh: "88 層", en: "88" }, { zh: "101 層", en: "101" }, { zh: "108 層", en: "108" }] } },
     answer: 1,
     price: { quest_id: "s-taipei-p", ...at("taipei", -.0031, .0058), name_zh: "春水堂 信義店", name_en: "Chun Shui Tang, Xinyi", image: "tpl:oldStreet",
@@ -86,7 +86,7 @@ export const SAMPLES: Record<string, SampleCity> = {
     usd: 1.37, local: 11,
   },
   singapore: {
-    question: { quest_id: "s-sg-q", ...at("singapore", .0018, -.0034), name_zh: "魚尾獅公園", name_en: "Merlion Park", image: "tpl:waterfront",
+    question: { quest_id: "s-sg-q", ...at("singapore", .0018, -.0034), name_zh: "魚尾獅公園", name_en: "Merlion Park", image: "tpl:waterfront", sticker: "merlion", sticker_colour: "orange",
       question: { kind: "choice", prompt_zh: "魚尾獅的身體是什麼？", prompt_en: "What is the Merlion's body?", choices: [{ zh: "龍", en: "A dragon" }, { zh: "魚", en: "A fish" }, { zh: "鳥", en: "A bird" }] } },
     answer: 1,
     price: { quest_id: "s-sg-p", ...at("singapore", -.0039, .0031), name_zh: "老巴剎", name_en: "Lau Pa Sat", image: "tpl:oldStreet",

@@ -15,7 +15,7 @@ import { C, radii, sans, serif, spacing } from "../../theme";
 import { useExplorerText } from "../explorer/strings";
 import { formatDistance } from "../journey/CapsuleMapPage";
 import { Btn } from "../journey/JourneyControls";
-import { QuestCard, questCardStyle } from "./QuestCard";
+import { QuestCard, QuestScroll, questCardStyle, useQuestCardRoom } from "./QuestCard";
 import { useQuestText } from "./strings";
 
 /** A catch quest played as the dungeon at its pin (Part D2): the context's start and finish, and what the fight needs. */
@@ -41,6 +41,7 @@ export function QuestPlay({ quest, zh, meters, reach = GAME_ACTION_RADIUS_M, onA
 }) {
   const q = useQuestText();
   const x = useExplorerText();
+  const room = useQuestCardRoom();
   const [picked, setPicked] = useState<number | null>(null);
   const [wrong, setWrong] = useState<number[]>([]);
   const [marks, setMarks] = useState<GuessMark[]>([]);
@@ -137,10 +138,10 @@ export function QuestPlay({ quest, zh, meters, reach = GAME_ACTION_RADIUS_M, onA
         style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: "rgba(22,38,63,.25)" }} />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} pointerEvents="box-none">
         <SafeAreaView edges={["bottom"]} style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
-          <View style={questCardStyle}>
-            <QuestCard quest={shown} zh={zh} result={result} picked={picked} wrong={wrong} marks={marks} text={text} busy={busy}
+          <View style={[questCardStyle, { maxHeight: room }]}>
+            <QuestScroll answered={!!result}><QuestCard quest={shown} zh={zh} result={result} picked={picked} wrong={wrong} marks={marks} text={text} busy={busy}
               catchCount={quest.catch_count ?? 3} caught={0} onText={setText} onChoose={(i) => void choose(i)} onGuess={() => void guess()} onCatch={() => void start()}
-              pin={{ away: quest.done ? null : away, onArrive: () => void arrive(), onStart: () => void start(), started }} />
+              pin={{ away: quest.done ? null : away, onArrive: () => void arrive(), onStart: () => void start(), started }} /></QuestScroll>
             {result && <View style={{ gap: 6 }}>
               <Text style={{ fontFamily: serif, fontSize: 17, color: result.ok ? C.plum : C.ink }}>{result.ok ? (quest.type === "question" ? q.right : q.done) : q.done}{result.points ? ` · +${result.points}` : ""}</Text>
               {!result.ok && !!answerText(result) && <Text style={{ fontFamily: sans, fontSize: 14, color: C.ink }}>{q.answerWas(answerText(result))}</Text>}

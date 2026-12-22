@@ -1,6 +1,8 @@
 // The shared quest object (docs/design/hunt-loop.md, "Contracts"): the same shape for City Hunt quests,
 // private hunt quests, route stops and Today's Hunt. Codex's HL-C3 backend returns it; HL-C4 and HL-C5 reuse it.
 
+import type { Colour } from "./stickers";
+
 export const QUEST_KINDS = ["arrive", "question", "price", "catch", "landmark"] as const;
 export type QuestKind = (typeof QUEST_KINDS)[number];
 
@@ -13,6 +15,8 @@ export type Quest = {
   /** Who made it: blue for us (Today's Hunt, City Hunt), brass for a person. Done always shows purple. */
   color?: "blue" | "brass";
   question?: QuestQuestion; price?: QuestPrice; catch_count?: number; landmark_id?: string;
+  /** The sticker a question is about and its rarity; only sent while the sticker switch is on. */
+  sticker?: string; sticker_colour?: Colour;
 };
 
 /** Choice indexes start at 0. Today's Hunt sends caught for a catch from home. */

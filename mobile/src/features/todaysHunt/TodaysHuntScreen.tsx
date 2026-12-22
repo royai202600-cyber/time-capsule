@@ -21,7 +21,7 @@ import { Btn, Chip } from "../journey/JourneyControls";
 import type { LiveMapHandle, LivePin } from "../journey/live/types";
 import { useTodaysHuntText } from "./strings";
 import { questPinFace } from "../quests/questArt";
-import { QuestCard, questCardStyle as card } from "../quests/QuestCard";
+import { QuestCard, QuestScroll, questCardStyle as card, useQuestCardRoom } from "../quests/QuestCard";
 import { ArrivalStamp, ChestReward, Combo, Confetti, ResultBar, type Mood } from "../quests/LessonFx";
 
 type Spot = { lat: number; lng: number };
@@ -51,6 +51,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
   const { profile, session } = useAuth();
   const isMe = (f: HuntFriend) => f.user.id === session?.user.id || (TODAYS_HUNT_SAMPLE && f.user.id === "me");
   const { height, width } = useWindowDimensions();
+  const room = useQuestCardRoom();
   const [day, setDay] = useState<TodaysHunt | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [active, setActive] = useState<number | null>(null);
@@ -328,8 +329,8 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
 
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} pointerEvents="box-none">
       <SafeAreaView edges={["bottom"]} pointerEvents="box-none" style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
-        {phase === "card" && quest && <Animated.View style={[card, cardStyle]}>
-          <QuestCard quest={quest} zh={zh} result={result} picked={picked} marks={marks} text={text} busy={busy} catchCount={catchCount}
+        {phase === "card" && quest && <Animated.View style={[card, cardStyle, { maxHeight: room }]}>
+          <QuestScroll key={`ask-${quest.quest_id}`} answered={!!result}><QuestCard quest={quest} zh={zh} result={result} picked={picked} marks={marks} text={text} busy={busy} catchCount={catchCount}
             caught={catching.caught} mood={mood} onText={setText} onChoose={choose} onGuess={guess} onCatch={() => {
               const vessels = HOME_CATCH_VESSELS[city.id] ?? HOME_CATCH_VESSELS.taipei;
               stageCards.current = {};
@@ -337,7 +338,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, onState, onMa
                 ? { n: 0, caught: 0, results: [], lives: DUNGEON_LIVES, run: Array.from({ length: DUNGEON_STAGES }, (_, i) => dungeonStage(i, vessels, Math.random)) }
                 : { n: 0, caught: 0, results: [] });
               setPhase("catch");
-            }} />
+            }} /></QuestScroll>
           {result && <ResultBar key={quest.quest_id} ok={result.ok} title={result.ok ? t.cheers[(quest.ordinal - 1) % t.cheers.length] : t.wrong}
             sub={[t.points(result.points), !(result.ok && quest.type === "question") && answerText(quest, result) ? t.answerWas(answerText(quest, result)) : ""].filter(Boolean).join(" · ")}
             action={last ? t.result : t.next} still={reduced} onPress={() => { if (day) void next(day); }} />}
