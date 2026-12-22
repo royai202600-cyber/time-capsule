@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";
 import { FightShadow } from "./DodgeEffects";
 import { GROUND, INVULNERABLE, type FightFrame } from "./dodgeFightRules";
-import { RELEASE_ANGLE, RIG_CANVAS, RIG_FEET, RIG_WIDTH, throwPose, type FightRig, type ThrowPose } from "./fightRigs";
+import { HIT_FPS, RELEASE_ANGLE, RIG_CANVAS, RIG_FEET, RIG_WIDTH, throwPose, type FightRig, type ThrowPose } from "./fightRigs";
 
 type Pose = { size: number; motion: SharedValue<FightFrame>; reduced: boolean };
 
@@ -21,6 +21,20 @@ function StandingLeg({ leg, direction, size, motion, reduced, whole }: Pose & { 
   }, pose]}>
     <Image source={leg.source} resizeMode="contain" style={styles.layer} />
   </Animated.View>;
+}
+
+/** Which hit flinch frame shows now (0 or 1), or -1. Standing only: a hit in the air keeps the jump pose. */
+function hitFrame(frame: FightFrame, reduced: boolean) {
+  "worklet";
+  const since = frame.now - frame.hurtAt;
+  if (reduced || frame.jump > 0 || since < 0) return -1;
+  const i = Math.floor(since * HIT_FPS);
+  return i < 2 ? i : -1;
+}
+
+function HitLayer({ source, index, motion, reduced }: { source: FightRig["body"]; index: number; motion: SharedValue<FightFrame>; reduced: boolean }) {
+  const style = useAnimatedStyle(() => ({ opacity: hitFrame(motion.value, reduced) === index ? 1 : 0 }));
+  return <Animated.Image source={source} resizeMode="contain" style={[styles.layer, style]} />;
 }
 
 /**
@@ -55,6 +69,8 @@ export function DodgePlayer({ figure, width, height, motion, reduced, runFrame =
   const shadow = useAnimatedStyle(() => ({
     transform: [{ translateX: (motion.value.x - .085) * width }, { scale: 1 - motion.value.jump * .45 }],
   }));
+  // The usual pose hides while a drawn hit flinch plays.
+  const posed = useAnimatedStyle(() => ({ opacity: figure.hit && hitFrame(motion.value, reduced) >= 0 ? 0 : 1 }));
   const jumpLegs = useAnimatedStyle(() => ({ opacity: motion.value.jump > 0 ? 1 : 0 }));
   // The standing upper body (arm down + body) hides while a whole-body pose shows.
   const resting = useAnimatedStyle(() => {
@@ -85,7 +101,8 @@ export function DodgePlayer({ figure, width, height, motion, reduced, runFrame =
       {/* All run frames stay mounted and decoded; only the current one shows (see ThrowLayer). */}
       {figure.run?.map((frame, i) => <Image key={`r${i}`} source={frame} resizeMode="contain"
         style={[styles.layer, { opacity: runFrame === i ? 1 : 0 }]} />)}
-      <View style={[StyleSheet.absoluteFill, { opacity: runFrame === null ? 1 : 0 }]}>
+      {runFrame === null && figure.hit?.map((frame, i) => <HitLayer key={`h${i}`} source={frame} index={i} motion={motion} reduced={reduced} />)}
+      <View style={[StyleSheet.absoluteFill, { opacity: runFrame === null ? 1 : 0 }]}><Animated.View style={[StyleSheet.absoluteFill, posed]}>
       <StandingLeg leg={figure.legLeft} direction={-1} size={size} motion={motion} reduced={reduced} whole={whole} />
       <StandingLeg leg={figure.legRight} direction={1} size={size} motion={motion} reduced={reduced} whole={whole} />
       <Animated.Image source={figure.legsJump} resizeMode="contain" style={[styles.layer, jumpLegs]} />
@@ -100,7 +117,7 @@ export function DodgePlayer({ figure, width, height, motion, reduced, runFrame =
         <Image source={figure.body} resizeMode="contain" style={styles.layer} />
       </Animated.View>
       {figure.throw?.map((pose, index) => <ThrowLayer key={`u${index}`} pose={pose} index={index} part="upper" motion={motion} />)}
-      </View>
+      </Animated.View></View>
     </Animated.View>
   </View>;
 }
