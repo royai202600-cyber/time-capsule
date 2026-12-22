@@ -1136,7 +1136,9 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 
 ## V3 Treasures and journeys vessels
 
-[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Seven vessel and sticker pairs](_checks/stickers-v3-contact.webp) · [Sticker review at 56, 90 and 150 px](_checks/stickers-v3-review.webp) · [40 px silhouette comparison](_checks/v3-silhouette-comparison.png) · [Gat test beside the approved pairs](_checks/v3-test-comparison.jpg).
+The gat uses dark navy horsehair with slight transparency in the weave. The Taipa street lamp has a larger lantern and a shorter, thicker post. Roy approved the Singapore bumboat with a plain timber bow and low canopy. [Boat Quay bumboat](https://commons.wikimedia.org/wiki/File:Bumboat_on_the_Singapore_River_near_Boat_Quay_-_20060304.jpg) · [Historic bumboats](https://commons.wikimedia.org/wiki/File:SingaporeRiver-bumboats-196009.jpg).
+
+[Issue #309](https://github.com/royai202600-cyber/time-capsule/issues/309). [Eight vessel and sticker pairs](_checks/stickers-v3-contact.webp) · [Sticker review at 56, 90 and 150 px](_checks/stickers-v3-review.webp) · [40 px silhouette comparison](_checks/v3-silhouette-comparison.png) · [Gat test beside the approved pairs](_checks/v3-test-comparison.jpg).
 
 | Vessel | City | Motion review | Photo reference |
 |---|---|---|---|
@@ -1146,11 +1148,11 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 | [Street food cart / 屋台](vessels/vessel-yatai.png) | Tokyo | The navy roof and its blank red noren lift together, leaving the sealed letter on the wooden counter. The closed cart bobs lightly. [Motion](_checks/yatai-motion.png) · [Stack](_checks/yatai-stack.png) · [40 and 120 px](_checks/yatai-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
 | [Formosan blue magpie / 台灣藍鵲](vessels/vessel-blue-magpie.png) | Taipei | The ceramic magpie’s folded wing and back lift along the glazed seam, revealing a shallow carved recess and wax-sealed letter. Its long, pale-tipped tail sways at rest. [Motion](_checks/blue-magpie-motion.png) · [Stack](_checks/blue-magpie-stack.png) · [40 and 120 px](_checks/blue-magpie-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
 | [Red-sail junk / 紅帆船](vessels/vessel-junk-boat.png) | Hong Kong | The two red fan sails fold down along their mast lines, revealing the wax-sealed letter on the deck. The timber hull bobs above fixed blue ripples. [Motion](_checks/junk-boat-motion.png) · [Stack](_checks/junk-boat-stack.png) · [40 and 120 px](_checks/junk-boat-at-120px.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
+| [River bumboat / 駁船](vessels/vessel-bumboat.png) | Singapore | The low canvas canopy lifts. The letter rests on a cream bench while the wide timber hull bobs above fixed ripples. [Motion](_checks/bumboat-motion.png) · [Stack](_checks/bumboat-stack.png) · [40 and 120 px](_checks/bumboat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bumboat_on_the_Singapore_River_near_Boat_Quay_-_20060304.jpg) |
 | [Portuguese street lamp / 葡式街燈](vessels/vessel-street-lamp.png) | Macau | The iron cap rises, warm light spills from the open lantern, and the wax-sealed letter rests in the front pane. [Motion](_checks/street-lamp-motion.png) · [Stack](_checks/street-lamp-stack.png) · [40 and 120 px](_checks/street-lamp-at-120px.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |
 
 Additional reference photographs show the [Edo cut-glass lid](https://commons.wikimedia.org/wiki/File:Edokiriko.jpg), [two-masted Hong Kong junks](https://commons.wikimedia.org/wiki/File:Two_Chinese_Junk_outside_Hong_Kong_Museum_of_Art.jpg), and the [iron posts on the Taipa Village stairway](https://www.taipavillagemacau.com/wp-content/uploads/2016/04/hdp-photographyservices-com_taipa_high-res-5061-683x1024.jpg).
 
-The Singapore river bumboat pair is held for Roy's decision about the protective bow-eye motif. [Singapore River Walk, page 11](https://www.roots.gov.sg/~/media/Roots/Files/singapore-river-walk/nhb_sgrw-booklet-%282017%29.pdf#page=11).
 
 ## V3 paired stickers
 
@@ -1164,4 +1166,5 @@ The Singapore river bumboat pair is held for Roy's decision about the protective
 | [Street food cart / 屋台](stickers/sticker-yatai.png) | [yatai](vessels/vessel-yatai.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Notoperating-yatai-near-kudanshita-tokyo-nov15-2015.jpg) |
 | [Formosan blue magpie / 台灣藍鵲](stickers/sticker-blue-magpie.png) | [blue-magpie](vessels/vessel-blue-magpie.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Urocissa_caerulea.jpg) |
 | [Red-sail junk / 紅帆船](stickers/sticker-junk-boat.png) | [junk-boat](vessels/vessel-junk-boat.png) | [Reference photograph](https://fpf.ccidahk.gov.hk/common/images/location/00141/00141a.jpg) |
+| [River bumboat / 駁船](stickers/sticker-bumboat.png) | [bumboat](vessels/vessel-bumboat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bumboat_on_the_Singapore_River_near_Boat_Quay_-_20060304.jpg) |
 | [Portuguese street lamp / 葡式街燈](stickers/sticker-street-lamp.png) | [street-lamp](vessels/vessel-street-lamp.png) | [Reference photograph](https://www.leue-photo.com/macau/image/mo-0029.jpg) |

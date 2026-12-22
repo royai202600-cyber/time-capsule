@@ -7,6 +7,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 # Task board
 
+December 22 art revision — Revised the gat and the Portuguese street lamp and added the plain Singapore river bumboat pair. [Draft #330](https://github.com/royai202600-cyber/time-capsule/pull/330) awaits Roy’s review.
+
 Vietnam vessel and sticker art — [#306](https://github.com/royai202600-cyber/time-capsule/issues/306). All 12 Ho Chi Minh City and Hanoi pairs passed the art checks and await Roy’s approval in [draft #327](https://github.com/royai202600-cyber/time-capsule/pull/327). [Artwork and reference photos](../design/art/README.md#n4-vietnam-vessels).
 Manila vessel and sticker art — [#307](https://github.com/royai202600-cyber/time-capsule/issues/307). All six pairs passed the art checks and await Roy’s approval in [draft #328](https://github.com/royai202600-cyber/time-capsule/pull/328). [Artwork and reference photos](../design/art/README.md#n5-manila-vessels).
 V3 Treasures and journeys art — [#309](https://github.com/royai202600-cyber/time-capsule/issues/309) has seven vessel and sticker pairs drawn and checked in [draft #330](https://github.com/royai202600-cyber/time-capsule/pull/330). The Singapore river bumboat is held for Roy's decision on the painted bow eyes. [Vessels, sticker review and photo references](../design/art/README.md#v3-treasures-and-journeys-vessels).
