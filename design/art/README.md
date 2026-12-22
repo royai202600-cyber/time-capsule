@@ -990,6 +990,149 @@ All three frames come from one faceted source with one alpha mask. On the master
 The sprites share a 1024×1024 canvas with body center x=512 and ground y=900. The Keeper's cheer apex has soles at y=880. Run flight frames have soles at y=875. The contact sheets show the approved standing reference first in each row. The [manifest](manifest.json) records the exact prompts and source images for every generated frame.
 
 The [guide script](scripts/draw-sprite-pose-guides.py) prepares the references. The [finish script](scripts/finish-sprite-batch.py) aligns the full set without enlarging it and matches the four materials to the sampled standing colors. It keeps the original Figure 01 guided poses and the three Keeper trial keys. The Figure 01 strip experiment is archived in the trial commit `b01bd093`. The draft awaits Roy's final art approval.
+## S1 stickers for existing vessels
+
+[Issue #302](https://github.com/royai202600-cyber/time-capsule/issues/302). [Paired contact sheet](_checks/stickers-s1-contact.webp) · [Full-size and die-cut review](_checks/stickers-s1-review.webp).
+
+| Sticker | Approved vessel | Photo reference |
+|---|---|---|
+| [Tanghulu](stickers/sticker-tanghulu.png) | [tanghulu](vessels/vessel-tanghulu.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Bingtanghulu.JPG) |
+| [Peking Opera mask](stickers/sticker-opera-mask.png) | [opera-mask](vessels/vessel-opera-mask.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Pekingoper1.jpg) |
+| [Jingtailan vase](stickers/sticker-cloisonne-vase.png) | [cloisonne-vase](vessels/vessel-cloisonne-vase.png) | [Reference photograph](https://images.metmuseum.org/CRDImages/as/web-additional/DP228953.jpg) |
+| [Red lacquer gate](stickers/sticker-gate-lacquer.png) | [gate-lacquer](vessels/vessel-gate-lacquer.png) | [Reference photograph](https://r1.visitbeijing.com.cn/vbj-s/2017/0920/20170920043920593.jpg) |
+| [Ramen bowl](stickers/sticker-ramen.png) | [ramen](vessels/vessel-ramen.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyoramen.jpg) |
+| [Maneki-neko figurine](stickers/sticker-lucky-cat.png) | [lucky-cat](vessels/vessel-lucky-cat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Maneki_neko_close-up.jpg) |
+| [Arcade cabinet](stickers/sticker-arcade.png) | [arcade](vessels/vessel-arcade.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg) |
+| [Red paper lantern](stickers/sticker-gate-lantern.png) | [gate-lantern](vessels/vessel-gate-lantern.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Chochin_izakaya_kyoto.jpg) |
+| [Photo strip sleeve](stickers/sticker-photo-strip.png) | [photo-strip](vessels/vessel-photo-strip.png) | [Reference photograph](https://www.ciee.org/sites/default/files/blog/2023-12/IMG_5637.jpg) |
+| [Love padlock](stickers/sticker-love-padlock.png) | [love-padlock](vessels/vessel-love-padlock.png) | [Reference photograph](https://n-seoul-tower.com/images/n-seoul-tower-love-locks-1.webp) |
+| [Palace pavilion keepsake](stickers/sticker-palace-pavilion.png) | [palace-pavilion](vessels/vessel-palace-pavilion.png) | [Reference photograph](https://mediahub.seoul.go.kr/uploads/mediahub/2022/04/sVfAHVEMtxcABEbcgUwNtBcdztRKFQJC.jpg) |
+| [Teapot](stickers/sticker-teapot.png) | [teapot](vessels/vessel-teapot.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:A_tea_pot.jpg) |
+| [Bento](stickers/sticker-bento.png) | [bento](vessels/vessel-bento.png) | [Reference photograph](https://imgcdn.cna.com.tw/www/WebPhotos/1024/20200822/1024x768_20200822000046.jpg) |
+| [North Gate keepsake](stickers/sticker-north-gate.png) | [north-gate](vessels/vessel-north-gate.png) | [Reference photograph](https://cdn.walkerland.com.tw/images/upload/poi/p86651/m62014/65036b17e29fce553d0279c5d0a1b291f11381ed.jpg) |
+| [Red-white-blue woven tote](stickers/sticker-rwb-bag.png) | [rwb-bag](vessels/vessel-rwb-bag.png) | [Reference photograph](https://orientaldaily.on.cc/cnt/lifestyle/20170809/photo/0809-00321-001b6.jpg) |
+| [Dim sum steamer](stickers/sticker-dim-sum-steamer.png) | [dim-sum-steamer](vessels/vessel-dim-sum-steamer.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Dim_Sum_Steam_Baskets_by_tracyhunter_in_HK.jpg) |
+| [Red pillar postbox](stickers/sticker-postbox.png) | [postbox](vessels/vessel-postbox.png) | [Reference photograph](https://cdn.hk01.com/di/media/images/dw/20211029/530778940915453952672503.jpeg/mMJALa7wvqfp_jmg9-PeuKILuCqSXeTGZaELB2WhCwc?v=w1920) |
+| [Telephone kiosk](stickers/sticker-phone-booth.png) | [phone-booth](vessels/vessel-phone-booth.png) | [Reference photograph](https://images1.epochhk.com/pictures/326683/HK-telephone-booth-%E7%B4%80%E8%BC%89%E9%A6%99%E6%B8%AF-%E9%9B%BB%E8%A9%B1%E4%BA%AD-20230706-02%401200x1200.JPG) |
+| [Clock Tower keepsake](stickers/sticker-clock-tower.png) | [clock-tower](vessels/vessel-clock-tower.png) | [Reference photograph](https://newsstatic.rthk.hk/images/mfile_1832413_1_20251119192432.jpg) |
+| [Red Bird sundial keepsake](stickers/sticker-red-bird.png) | [red-bird](vessels/vessel-red-bird.png) | [Reference photograph](https://cmo.hkust.edu.hk/files/sundial_M0089_01_m001R2.jpg) |
+| [Candy box](stickers/sticker-candy-box.png) | [candy-box](vessels/vessel-candy-box.png) | [Reference photograph](https://cdn.store-assets.com/s/1215180/i/56140932.jpg) |
+| [Pocket watch](stickers/sticker-pocket-watch.png) | [pocket-watch](vessels/vessel-pocket-watch.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_1942.92-3).jpg) |
+| [Senado fountain keepsake](stickers/sticker-senado-fountain.png) | [senado-fountain](vessels/vessel-senado-fountain.png) | [Reference photograph](https://imagel.sekainavi.com/images/templates/HONGKONG/1001428/a7ce8264bcdf262f_S.jpg) |
+| [Tiffin carrier](stickers/sticker-tiffin.png) | [tiffin](vessels/vessel-tiffin.png) | [Reference photograph](https://media.karousell.com/media/photos/products/2024/8/11/vintage_tiffin_carriers_for_sa_1723348531_dba8fec6_progressive.jpg) |
+| [Kamcheng jar](stickers/sticker-kamcheng.png) | [kamcheng](vessels/vessel-kamcheng.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Kamcheng_from_China_late_19th_century_IMG_9848_singapore_paranakan_museum.jpg) |
+| [Lucky stars jar](stickers/sticker-lucky-stars.png) | [lucky-stars](vessels/vessel-lucky-stars.png) | [Reference photograph](https://i5.walmartimages.com/asr/2528008e-4e8f-4167-8061-22329ed46dd8.26c807d43916db72464d4e76c1b58465.jpeg) |
+| [Golden-roof jewel box](stickers/sticker-golden-roof.png) | [golden-roof](vessels/vessel-golden-roof.png) | [Reference photograph](https://mpics.mgronline.com/pics/Images/565000004821802.JPEG) |
+| [Twin tower tins](stickers/sticker-twin-towers.png) | [twin-towers](vessels/vessel-twin-towers.png) | [Reference photograph](https://pub-515ebd65c3f44d799d769a4c112ce095.r2.dev/pexels_pok_rie_33563_4847085_cd290e1d55.jpg) |
+## N1 Thailand vessels
+
+[Issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303). This batch adds art for Bangkok and Chiang Mai. [Paired contact sheet](_checks/stickers-n1-contact.webp) · [40 and 120 px vessel comparisons](_checks/n1-silhouettes.webp).
+
+| Vessel | City | Opening and idle | Reference photo |
+|---|---|---|---|
+| [Tuk-tuk / 嘟嘟車](vessels/vessel-tuk-tuk.png) | Bangkok | The navy canopy lifts to reveal the letter on the cream bench. The body bobs and gives a small tick in idle. [Motion](_checks/tuk-tuk-motion.png) · [Stack](_checks/tuk-tuk-stack.png) · [40 and 120 px](_checks/tuk-tuk-at-120px.png) | [Bangkok tuk-tuk photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
+| [Coconut ice cream / 椰子雪糕](vessels/vessel-coconut-ice-cream.png) | Bangkok | The seated husk cap lifts away, revealing the rolled letter on the scoops. The vessel bobs in idle. [Motion](_checks/coconut-ice-cream-motion.png) · [Stack](_checks/coconut-ice-cream-stack.png) · [40 and 120 px](_checks/coconut-ice-cream-at-120px.png) | [Reference photograph](https://1.bp.blogspot.com/-_2hlM5LGF9c/UiIeP1eML6I/AAAAAAAACqE/YPa6BVpJyEI/s640/DSC_0758.JPG) |
+| [Mango sticky rice / 芒果糯米飯](vessels/vessel-mango-sticky-rice.png) | Bangkok | The three mango slices lift together. The letter appears beside the rice as the golden mango catches the idle sparkle. [Motion](_checks/mango-sticky-rice-motion.png) · [Stack](_checks/mango-sticky-rice-stack.png) · [40 and 120 px](_checks/mango-sticky-rice-at-120px.png) | [Reference photograph](https://viedasie.com/pic/news/images/Thailande/Bangkok/street-food-tour/1440-6-mango-sticky-rice.jpg) |
+| [Thai milk tea / 泰式奶茶](vessels/vessel-thai-tea.png) | Bangkok | The letter pops over the ice. The shared sparkle catches the top ice as the glass rests. [Motion](_checks/thai-tea-motion.png) · [Stack](_checks/thai-tea-stack.png) · [40 and 120 px](_checks/thai-tea-at-120px.png) | [Reference photograph](https://chaayen.com/images/hero-tea.jpg) |
+| [Benjarong jar / 五彩瓷罐](vessels/vessel-benjarong.png) | Bangkok | The pointed floral lid lifts off the jar. The letter rests within the completed glazed mouth and the gold knob catches the idle sparkle. [Motion](_checks/benjarong-motion.png) · [Stack](_checks/benjarong-stack.png) · [40 and 120 px](_checks/benjarong-at-120px.png) | [Reference photograph](https://a.1stdibscdn.com/an-asian-siam-pottery-gilt-and-enamelled-lidded-jar-circa-1920-for-sale/f_64342/f_380022321705594834957/f_38002232_1705594836356_bg_processed.jpg?auto=webp&disable=upscale&quality=60&width=960) |
+| [Floating market boat / 水上市場船](vessels/vessel-floating-market-boat.png) | Bangkok | The letter pops out of the fruit. The boat bobs above a fixed water layer. [Motion](_checks/floating-market-boat-motion.png) · [Stack](_checks/floating-market-boat-stack.png) · [40 and 120 px](_checks/floating-market-boat-at-120px.png) | [Reference photograph](https://autourasia.com/uploads/Travel-Guide-Thailand/bangkok/review-bangkok-floating-market-tour-damnoen-saduak-floating-market-/700-floating-market-bangkok.jpg) |
+| [Khao soi / 泰北咖喱麵](vessels/vessel-khao-soi.png) | Chiang Mai | The crispy noodle nest lifts off golden curry to reveal the letter. A separate steam layer drifts upward in idle. [Motion](_checks/khao-soi-motion.png) · [Stack](_checks/khao-soi-stack.png) · [40 and 120 px](_checks/khao-soi-at-120px.png) | [Reference photograph](https://image.jimcdn.com/app/cms/image/transf/none/path/saf8b9882a31d7ace/image/i327079aae44c53c6/version/1554700852/khao-soi-classico-piatto-di-chiang-mai-thailandia.jpg) |
+| [Sticky rice basket / 糯米飯籃](vessels/vessel-sticky-rice-basket.png) | Chiang Mai | The tall woven cap lifts to uncover the rice and letter. The basket sways from its base in idle. [Motion](_checks/sticky-rice-basket-motion.png) · [Stack](_checks/sticky-rice-basket-stack.png) · [40 and 120 px](_checks/sticky-rice-basket-at-120px.png) | [Reference photograph](https://traditional-objects.sac.or.th/obj_files/05_002_04.jpg) |
+| [Elephant / 大象](vessels/vessel-elephant.png) | Chiang Mai | The blanket and ceramic back panel lift together. The letter rests in the blue recess. The ceramic trunk sways slightly. [Motion](_checks/elephant-motion.png) · [Stack](_checks/elephant-stack.png) · [40 and 120 px](_checks/elephant-at-120px.png) | [Reference photograph](https://essentials.banyantree.com/cdn/shop/files/6copy_3984x5000px.jpg?v=1756881677&width=700) |
+| [Painted paper parasol / 手繪紙傘](vessels/vessel-bo-sang-umbrella.png) | Chiang Mai | The scroll slides out to the left from under the open paper canopy. The canopy spins around its hub in idle. [Motion](_checks/bo-sang-umbrella-motion.png) · [Stack](_checks/bo-sang-umbrella-stack.png) · [40 and 120 px](_checks/bo-sang-umbrella-at-120px.png) | [Reference photograph](https://images.ufostravel.com/thailand/chiangmai/guideline/chiang%20mai/record_262666/image_3.jpg) |
+| [Songthaew / 雙條車](vessels/vessel-songthaew.png) | Chiang Mai | The red passenger canopy lifts to reveal the letter on the blue bench. The pickup bobs in idle. [Motion](_checks/songthaew-motion.png) · [Stack](_checks/songthaew-stack.png) · [40 and 120 px](_checks/songthaew-at-120px.png) | [Reference photograph](https://image.bangkokbiznews.com/uploads/images/contents/w1024/2024/02/AnJ2d9MbanI4AxPL0Zjv.webp?x-image-process=style%2Flg-webp) |
+| [Silver bowl / 銀器缽](vessels/vessel-silver-bowl.png) | Chiang Mai | The flower-topped silver lid lifts, exposing the letter in the vessel. The idle sparkle catches the embossed metal. [Motion](_checks/silver-bowl-motion.png) · [Stack](_checks/silver-bowl-stack.png) · [40 and 120 px](_checks/silver-bowl-at-120px.png) | [Reference photograph](https://static.wixstatic.com/media/2afda8_a99bcdce35844ec98f8efe7190e79c7b~mv2.jpg) |
+
+The market boat silhouette was also compared with a [Singapore River bumboat photograph](https://a.cdn-hotels.com/gdcs/production16/d498/ba3348b9-492f-4559-8d0e-99134c495b30.jpg) and a [Hong Kong junk photograph](https://www.magiclub.com/magiclub/visuals/header-chine.jpg). The comparison uses photos because those two vessel masters are absent from the branch base. The market boat has an uncovered fruit cargo and an empty woven hat.
+
+## N1 paired stickers
+
+[Issue #303](https://github.com/royai202600-cyber/time-capsule/issues/303). [Vessel and sticker review](_checks/stickers-n1-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Tuk-tuk / 嘟嘟車](stickers/sticker-tuk-tuk.png) | [tuk-tuk](vessels/vessel-tuk-tuk.png) | [Reference photograph](https://nashaplaneta.net/asia/thai/bkk_img/bangkok-tuk-tuk1.jpg) |
+| [Coconut ice cream / 椰子雪糕](stickers/sticker-coconut-ice-cream.png) | [coconut-ice-cream](vessels/vessel-coconut-ice-cream.png) | [Reference photograph](https://1.bp.blogspot.com/-_2hlM5LGF9c/UiIeP1eML6I/AAAAAAAACqE/YPa6BVpJyEI/s640/DSC_0758.JPG) |
+| [Mango sticky rice / 芒果糯米飯](stickers/sticker-mango-sticky-rice.png) | [mango-sticky-rice](vessels/vessel-mango-sticky-rice.png) | [Reference photograph](https://viedasie.com/pic/news/images/Thailande/Bangkok/street-food-tour/1440-6-mango-sticky-rice.jpg) |
+| [Thai milk tea / 泰式奶茶](stickers/sticker-thai-tea.png) | [thai-tea](vessels/vessel-thai-tea.png) | [Reference photograph](https://chaayen.com/images/hero-tea.jpg) |
+| [Benjarong jar / 五彩瓷罐](stickers/sticker-benjarong.png) | [benjarong](vessels/vessel-benjarong.png) | [Reference photograph](https://a.1stdibscdn.com/an-asian-siam-pottery-gilt-and-enamelled-lidded-jar-circa-1920-for-sale/f_64342/f_380022321705594834957/f_38002232_1705594836356_bg_processed.jpg?auto=webp&disable=upscale&quality=60&width=960) |
+| [Floating market boat / 水上市場船](stickers/sticker-floating-market-boat.png) | [floating-market-boat](vessels/vessel-floating-market-boat.png) | [Reference photograph](https://autourasia.com/uploads/Travel-Guide-Thailand/bangkok/review-bangkok-floating-market-tour-damnoen-saduak-floating-market-/700-floating-market-bangkok.jpg) |
+| [Khao soi / 泰北咖喱麵](stickers/sticker-khao-soi.png) | [khao-soi](vessels/vessel-khao-soi.png) | [Reference photograph](https://image.jimcdn.com/app/cms/image/transf/none/path/saf8b9882a31d7ace/image/i327079aae44c53c6/version/1554700852/khao-soi-classico-piatto-di-chiang-mai-thailandia.jpg) |
+| [Sticky rice basket / 糯米飯籃](stickers/sticker-sticky-rice-basket.png) | [sticky-rice-basket](vessels/vessel-sticky-rice-basket.png) | [Reference photograph](https://traditional-objects.sac.or.th/obj_files/05_002_04.jpg) |
+| [Elephant / 大象](stickers/sticker-elephant.png) | [elephant](vessels/vessel-elephant.png) | [Reference photograph](https://essentials.banyantree.com/cdn/shop/files/6copy_3984x5000px.jpg?v=1756881677&width=700) |
+| [Painted paper parasol / 手繪紙傘](stickers/sticker-bo-sang-umbrella.png) | [bo-sang-umbrella](vessels/vessel-bo-sang-umbrella.png) | [Reference photograph](https://images.ufostravel.com/thailand/chiangmai/guideline/chiang%20mai/record_262666/image_3.jpg) |
+| [Songthaew / 雙條車](stickers/sticker-songthaew.png) | [songthaew](vessels/vessel-songthaew.png) | [Reference photograph](https://image.bangkokbiznews.com/uploads/images/contents/w1024/2024/02/AnJ2d9MbanI4AxPL0Zjv.webp?x-image-process=style%2Flg-webp) |
+| [Silver bowl / 銀器缽](stickers/sticker-silver-bowl.png) | [silver-bowl](vessels/vessel-silver-bowl.png) | [Reference photograph](https://static.wixstatic.com/media/2afda8_a99bcdce35844ec98f8efe7190e79c7b~mv2.jpg) |
+
+## N4 Vietnam vessels
+
+[Issue #306](https://github.com/royai202600-cyber/time-capsule/issues/306).
+
+| Vessel | City | Opening, idle and checks | Photo reference |
+|---|---|---|---|
+| [Phin coffee / 越南滴漏咖啡](vessels/vessel-phin-coffee.png) | Ho Chi Minh City | The phin's lid lifts to reveal the letter in the filter. A single coffee drop drifts down through the clear glass above the iced coffee. [Motion](_checks/phin-coffee-motion.png) · [Stack](_checks/phin-coffee-stack.png) · [40 and 120 px](_checks/phin-coffee-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
+| [Bánh mì / 越南法包](vessels/vessel-banh-mi.png) | Ho Chi Minh City | The scored baguette half opens to reveal the letter among cilantro and pickles. A soft separate wisp drifts above the crust. [Motion](_checks/banh-mi-motion.png) · [Stack](_checks/banh-mi-stack.png) · [40 and 120 px](_checks/banh-mi-at-120px.png) | [Reference photograph](https://upload.wikimedia.org/wikipedia/commons/b/b9/02_Baoguette_Pork_Banh_Mi.jpg) |
+| [Chè ba màu / 三色冰](vessels/vessel-che-glass.png) | Ho Chi Minh City | The letter pops through the ice and green jelly, with a few crumbs of shaved ice drifting above the clear glass. [Motion](_checks/che-glass-motion.png) · [Stack](_checks/che-glass-stack.png) · [40 and 120 px](_checks/che-glass-at-120px.png) | [Reference photograph](https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg) |
+| [Basket boat / 籃船](vessels/vessel-basket-boat.png) | Ho Chi Minh City | The letter pops from the woven coracle behind the paddle. The boat and paddle bob together above the fixed water ripples. [Motion](_checks/basket-boat-motion.png) · [Stack](_checks/basket-boat-stack.png) · [40 and 120 px](_checks/basket-boat-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Basket_boat.JPG) |
+| [Egg coffee / 蛋咖啡](vessels/vessel-egg-coffee.png) | Hanoi | The letter pops up through the golden foam. A separate wisp drifts over the warm cup in its water bowl. [Motion](_checks/egg-coffee-motion.png) · [Stack](_checks/egg-coffee-stack.png) · [40 and 120 px](_checks/egg-coffee-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg) |
+| [Phở / 越南河粉](vessels/vessel-pho.png) | Hanoi | The letter pops up from the flat rice noodles. A soft separate steam wisp drifts near the lime while idle. [Motion](_checks/pho-motion.png) · [Stack](_checks/pho-stack.png) · [40 and 120 px](_checks/pho-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg) |
+| [Flower bicycle / 賣花單車](vessels/vessel-flower-bicycle.png) | Hanoi | The rear flower basket lifts from the rack, revealing the letter resting underneath. The bicycle sways gently while idle. [Motion](_checks/flower-bicycle-motion.png) · [Stack](_checks/flower-bicycle-stack.png) · [40 and 120 px](_checks/flower-bicycle-at-120px.png) | [Reference photograph](https://images.pexels.com/photos/29827313/pexels-photo-29827313.jpeg?w=650) |
+| [Dragon fruit / 火龍果](vessels/vessel-dragon-fruit.png) | Ho Chi Minh City | The skin halves part to show the pale flesh and dark seeds. The letter settles inside one half, and the closed fruit sways gently. [Motion](_checks/dragon-fruit-motion.png) · [Stack](_checks/dragon-fruit-stack.png) · [40 and 120 px](_checks/dragon-fruit-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hylocereus_undatus_red_pitahaya.jpg) |
+| [Scooter / 機車](vessels/vessel-scooter.png) | Ho Chi Minh City | The unmarked plum seat lifts to reveal the letter in the blue storage compartment. The whole scooter bobs gently while idle. [Motion](_checks/scooter-motion.png) · [Stack](_checks/scooter-stack.png) · [40 and 120 px](_checks/scooter-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Saigon_street_Scooters.jpg) |
+| [Bánh chưng / 粽子方糕](vessels/vessel-banh-chung.png) | Hanoi | The ties fade, the front leaf flap unfolds, and a square rice cake and sealed letter show on the opened leaves. [Motion](_checks/banh-chung-motion.png) · [Stack](_checks/banh-chung-stack.png) · [40 and 120 px](_checks/banh-chung-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Banh_chung_1.JPG) |
+| [Nón lá / 斗笠](vessels/vessel-non-la.png) | Hanoi | The conical leaf hat lifts off its three-peg rest, leaving the letter on the plain wood. The closed hat rocks gently. [Motion](_checks/non-la-motion.png) · [Stack](_checks/non-la-stack.png) · [40 and 120 px](_checks/non-la-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_conical_hat_nonla.jpg) |
+| [Tube house / 筒屋](vessels/vessel-tube-house.png) | Hanoi | The red tile roof lifts from the narrow house, showing a letter in its attic. A soft glint passes over the closed roof. [Motion](_checks/tube-house-motion.png) · [Stack](_checks/tube-house-stack.png) · [40 and 120 px](_checks/tube-house-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hanoi_old_quarter_shophouse.jpg) |
+
+[Vietnam pair contact sheet](_checks/stickers-n4-contact.webp) · [40 px silhouette comparisons](_checks/n4-silhouette-comparison.png) · [Phin test beside approved pairs](_checks/n4-test-comparison.jpg).
+
+## N4 paired stickers
+
+[Issue #306](https://github.com/royai202600-cyber/time-capsule/issues/306). [Vessel and sticker review](_checks/stickers-n4-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Phin coffee / 越南滴漏咖啡](stickers/sticker-phin-coffee.png) | [phin-coffee](vessels/vessel-phin-coffee.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_in_Da_Lat.jpg) |
+| [Bánh mì / 越南法包](stickers/sticker-banh-mi.png) | [banh-mi](vessels/vessel-banh-mi.png) | [Reference photograph](https://upload.wikimedia.org/wikipedia/commons/b/b9/02_Baoguette_Pork_Banh_Mi.jpg) |
+| [Chè ba màu / 三色冰](stickers/sticker-che-glass.png) | [che-glass](vessels/vessel-che-glass.png) | [Reference photograph](https://helenrecipes.com/wp-content/uploads/2015/03/IMG_9091.jpg) |
+| [Basket boat / 籃船](stickers/sticker-basket-boat.png) | [basket-boat](vessels/vessel-basket-boat.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Basket_boat.JPG) |
+| [Egg coffee / 蛋咖啡](stickers/sticker-egg-coffee.png) | [egg-coffee](vessels/vessel-egg-coffee.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg) |
+| [Phở / 越南河粉](stickers/sticker-pho.png) | [pho](vessels/vessel-pho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg) |
+| [Flower bicycle / 賣花單車](stickers/sticker-flower-bicycle.png) | [flower-bicycle](vessels/vessel-flower-bicycle.png) | [Reference photograph](https://images.pexels.com/photos/29827313/pexels-photo-29827313.jpeg?w=650) |
+| [Dragon fruit / 火龍果](stickers/sticker-dragon-fruit.png) | [dragon-fruit](vessels/vessel-dragon-fruit.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hylocereus_undatus_red_pitahaya.jpg) |
+| [Scooter / 機車](stickers/sticker-scooter.png) | [scooter](vessels/vessel-scooter.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Saigon_street_Scooters.jpg) |
+| [Bánh chưng / 粽子方糕](stickers/sticker-banh-chung.png) | [banh-chung](vessels/vessel-banh-chung.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Banh_chung_1.JPG) |
+| [Nón lá / 斗笠](stickers/sticker-non-la.png) | [non-la](vessels/vessel-non-la.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Vietnamese_conical_hat_nonla.jpg) |
+| [Tube house / 筒屋](stickers/sticker-tube-house.png) | [tube-house](vessels/vessel-tube-house.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Hanoi_old_quarter_shophouse.jpg) |
+
+## N5 Manila vessels
+
+[Issue #307](https://github.com/royai202600-cyber/time-capsule/issues/307).
+
+| Vessel | City | Motion review | Photo reference |
+|---|---|---|---|
+| [Jeepney / 吉普尼](vessels/vessel-jeepney.png) | Manila | The blue roof and side-window frame lift together. The cabin bench is exposed with the letter on it. The closed jeepney bobs gently. [Motion](_checks/jeepney-motion.png) · [Stack](_checks/jeepney-stack.png) · [40 and 120 px](_checks/jeepney-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
+| [Halo-halo / 哈囉哈囉](vessels/vessel-halo-halo.png) | Manila | The letter pops from between the plum-ube scoop and golden flan. A few floating ice flecks drift beside the cold rim. [Motion](_checks/halo-halo-motion.png) · [Stack](_checks/halo-halo-stack.png) · [40 and 120 px](_checks/halo-halo-at-120px.png) | [Reference photograph](https://www.bonappetit.com/recipe/halo-halo) |
+| [Taho / 豆花甜品](vessels/vessel-taho.png) | Manila | The clear dome lifts, leaving the spoon with the silken tofu and sago. A small wisp drifts from the warm syrup. [Motion](_checks/taho-motion.png) · [Stack](_checks/taho-stack.png) · [40 and 120 px](_checks/taho-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Morning_taho.jpg) |
+| [Capiz shell lamp / 貝殼燈](vessels/vessel-capiz-lamp.png) | Manila | The brass hoop cap lifts to expose the light well and letter. The capiz panels breathe with warm light in the closed lamp. [Motion](_checks/capiz-lamp-motion.png) · [Stack](_checks/capiz-lamp-stack.png) · [40 and 120 px](_checks/capiz-lamp-at-120px.png) | [Reference photograph](https://capizphilippines.com/globe-chandelier/) |
+| [Yo-yo / 溜溜球](vessels/vessel-yoyo.png) | Manila | The two wood discs part along the axle to expose the sealed letter. The front disc's grain spins slowly while the hanging string stays still. [Motion](_checks/yoyo-motion.png) · [Stack](_checks/yoyo-stack.png) · [40 and 120 px](_checks/yoyo-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Wooden_yo-yo.jpg) |
+| [Carabao / 水牛](vessels/vessel-carabao.png) | Manila | The ceramic back cap lifts, with the horn and shoulders fixed. A sealed letter is visible in the shallow blue cavity. [Motion](_checks/carabao-motion.png) · [Stack](_checks/carabao-stack.png) · [40 and 120 px](_checks/carabao-at-120px.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Philippine_Carabao.jpg) |
+
+[Manila pair contact sheet](_checks/stickers-n5-contact.webp) · [40 px silhouette comparisons](_checks/n5-silhouette-comparison.png) · [Jeepney test beside approved pairs](_checks/n5-test-comparison.jpg).
+
+The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo-ups-and-downs) documents the Filipino toy and Pedro Flores. The [National Museum of the Philippines carabao exhibit](https://www.nationalmuseum.gov.ph/exhibitions/natural-history/carabao-family/) documents the adult animal’s broad, backward-curving horns. The carabao here is an ordinary ceramic animal figure.
+
+## N5 paired stickers
+
+[Issue #307](https://github.com/royai202600-cyber/time-capsule/issues/307). [Vessel and sticker review](_checks/stickers-n5-review.webp).
+
+| Sticker | Vessel | Photo reference |
+|---|---|---|
+| [Jeepney / 吉普尼](stickers/sticker-jeepney.png) | [jeepney](vessels/vessel-jeepney.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Jeepney,_Padre_Burgos_Avenue,_2018_(04).jpg) |
+| [Halo-halo / 哈囉哈囉](stickers/sticker-halo-halo.png) | [halo-halo](vessels/vessel-halo-halo.png) | [Reference photograph](https://www.bonappetit.com/recipe/halo-halo) |
+| [Taho / 豆花甜品](stickers/sticker-taho.png) | [taho](vessels/vessel-taho.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Morning_taho.jpg) |
+| [Capiz shell lamp / 貝殼燈](stickers/sticker-capiz-lamp.png) | [capiz-lamp](vessels/vessel-capiz-lamp.png) | [Reference photograph](https://capizphilippines.com/globe-chandelier/) |
+| [Yo-yo / 溜溜球](stickers/sticker-yoyo.png) | [yoyo](vessels/vessel-yoyo.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Wooden_yo-yo.jpg) |
+| [Carabao / 水牛](stickers/sticker-carabao.png) | [carabao](vessels/vessel-carabao.png) | [Reference photograph](https://commons.wikimedia.org/wiki/File:Philippine_Carabao.jpg) |
 
 ## N3 Indonesia vessels
 
