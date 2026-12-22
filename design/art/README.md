@@ -1136,6 +1136,8 @@ The [Smithsonian yo-yo history](https://invention.si.edu/invention-stories/yo-yo
 
 ## V2 Crafts and keepsakes vessels
 
+The revised furin has a wider clear glass bell, one wax-red flower with blue leaves, a thicker cord and a shorter, wider blank strip. The strip slides down to reveal the letter.
+
 [Issue #308](https://github.com/royai202600-cyber/time-capsule/issues/308).
 
 | Vessel | City | Motion review | Photo reference |

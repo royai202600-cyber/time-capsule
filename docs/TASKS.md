@@ -7,6 +7,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 # Task board
 
+December 22 art revision — Revised the furin vessel and sticker. [Draft #329](https://github.com/royai202600-cyber/time-capsule/pull/329) awaits Roy’s review.
+
 Vietnam vessel and sticker art — [#306](https://github.com/royai202600-cyber/time-capsule/issues/306). All 12 Ho Chi Minh City and Hanoi pairs passed the art checks and await Roy’s approval in [draft #327](https://github.com/royai202600-cyber/time-capsule/pull/327). [Artwork and reference photos](../design/art/README.md#n4-vietnam-vessels).
 Manila vessel and sticker art — [#307](https://github.com/royai202600-cyber/time-capsule/issues/307). All six pairs passed the art checks and await Roy’s approval in [draft #328](https://github.com/royai202600-cyber/time-capsule/pull/328). [Artwork and reference photos](../design/art/README.md#n5-manila-vessels).
 Crafts and keepsakes vessel and sticker art — [#308](https://github.com/royai202600-cyber/time-capsule/issues/308). All eight pairs passed the art checks and await Roy’s approval in [draft #329](https://github.com/royai202600-cyber/time-capsule/pull/329). [Artwork and reference photos](../design/art/README.md#v2-crafts-and-keepsakes-vessels).
