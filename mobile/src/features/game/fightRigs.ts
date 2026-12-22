@@ -12,6 +12,8 @@ export type FightRig = {
   throw?: readonly [ThrowPose, ThrowPose, ThrowPose, ThrowPose];
   /** The drawn back-view run (PR #310): six frames on the same canvas and feet line, played at RUN_FPS. */
   run?: readonly ImageSourcePropType[];
+  /** The drawn hit flinch (PR #310): two frames played once at HIT_FPS when the player is hit. */
+  hit?: readonly [ImageSourcePropType, ImageSourcePropType];
 };
 
 /**
@@ -36,6 +38,8 @@ export const RIG_WIDTH = .46;
 export const RELEASE_ANGLE = -15;
 /** The run cycle's playback rate (design/art/sprites/run/fight-NN-run.json). */
 export const RUN_FPS = 18;
+/** The hit flinch's playback rate (design/art/sprites/hit/fight-NN-hit.json): 2 frames, 0.25 s in all. */
+export const HIT_FPS = 8;
 
 const rigs: Record<string, FightRig> = {
   "01": {
@@ -226,7 +230,17 @@ const runs: Record<string, readonly ImageSourcePropType[]> = {
     require("../../../../public/art/sprites/run/fight-08-run-6.webp"),
   ],
 };
-for (const id of Object.keys(rigs)) rigs[id] = { ...rigs[id]!, run: runs[id] };
+const hits: Record<string, readonly [ImageSourcePropType, ImageSourcePropType]> = {
+  "01": [require("../../../../public/art/sprites/hit/fight-01-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-01-hit-2.webp")],
+  "02": [require("../../../../public/art/sprites/hit/fight-02-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-02-hit-2.webp")],
+  "03": [require("../../../../public/art/sprites/hit/fight-03-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-03-hit-2.webp")],
+  "04": [require("../../../../public/art/sprites/hit/fight-04-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-04-hit-2.webp")],
+  "05": [require("../../../../public/art/sprites/hit/fight-05-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-05-hit-2.webp")],
+  "06": [require("../../../../public/art/sprites/hit/fight-06-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-06-hit-2.webp")],
+  "07": [require("../../../../public/art/sprites/hit/fight-07-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-07-hit-2.webp")],
+  "08": [require("../../../../public/art/sprites/hit/fight-08-hit-1.webp"), require("../../../../public/art/sprites/hit/fight-08-hit-2.webp")],
+};
+for (const id of Object.keys(rigs)) rigs[id] = { ...rigs[id]!, run: runs[id], hit: hits[id] };
 
 export function fightRigFor(avatar: unknown): FightRig {
   const choice = avatar as { set?: string; id?: string } | null;
