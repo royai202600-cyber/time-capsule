@@ -673,7 +673,14 @@ begin
   return public.admin_city_hunt(h.id);
 end $$;
 
-create or replace function private.admin_undo_before_walk_organizers(p_action_id bigint,p_note text default null)
+-- Hosted and fresh databases can have different ordering of the older
+-- City Hunt and Organizer handlers. Preserve the installed chain.
+alter function public.admin_undo(bigint,text) rename to admin_undo_before_on_foot_hunts;
+alter function public.admin_undo_before_on_foot_hunts(bigint,text) set schema private;
+revoke all on function private.admin_undo_before_on_foot_hunts(bigint,text)
+  from public,anon,authenticated,service_role;
+
+create function public.admin_undo(p_action_id bigint,p_note text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   event private.admin_actions;
@@ -685,7 +692,7 @@ declare
 begin
   select * into event from private.admin_actions where id = p_action_id;
   if event.target_type is distinct from 'city_hunt' then
-    return private.admin_undo_before_city_hunts(p_action_id,p_note);
+    return private.admin_undo_before_on_foot_hunts(p_action_id,p_note);
   end if;
   h := private.city_hunt_lock_edit(event.target_id);
   if event.action not in ('city_hunt.save','city_hunt.status','city_hunt.delete')
@@ -724,6 +731,9 @@ begin
   else result := jsonb_build_object('id',h.id,'deleted',true); end if;
   return result;
 end $$;
+
+revoke all on function public.admin_undo(bigint,text) from public,anon,authenticated,service_role;
+grant execute on function public.admin_undo(bigint,text) to authenticated;
 
 create or replace function private.private_hunt_draft(h hunts)
  RETURNS jsonb
