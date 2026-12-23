@@ -1,0 +1,135 @@
+// Run against local Auth and REST on the isolated Taipei backend stack.
+import assert from 'node:assert/strict'
+import { execFile, execFileSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+
+const db = 'supabase_db_time-capsule'
+const auth = 'http://supabase_auth_time-capsule:9999'
+const rest = 'http://supabase_rest_time-capsule:3000'
+const sql = (input, database = 'postgres') => execFileSync('docker', ['exec', '-i', db,
+  'psql', '-U', 'postgres', '-d', database, '-XqAt', '-v', 'ON_ERROR_STOP=1'],
+{ input, encoding: 'utf8' }).trim()
+
+assert.equal(sql("select exists(select from pg_database where datname='tc_taipei_preserved_postgres')", 'template1'), 't',
+  'Run only with the original local database preserved')
+
+function request(url, body, jwt) {
+  const config = [
+    'silent', 'show-error', 'max-time = 15', 'write-out = "\\n%{http_code}"',
+    'header = "Content-Type: application/json"',
+    jwt && `header = "Authorization: Bearer ${jwt}"`,
+    `url = "${url}"`, `data = ${JSON.stringify(JSON.stringify(body))}`,
+  ].filter(Boolean).join('\n')
+  return new Promise((resolve, reject) => {
+    const child = execFile('docker', ['exec', '-i', db, 'curl', '--config', '-'], (error, raw) => {
+      if (error) return reject(error)
+      try {
+        const separator = raw.lastIndexOf('\n')
+        resolve({ status: Number(raw.slice(separator + 1)), data: JSON.parse(raw.slice(0, separator) || 'null') })
+      } catch (parseError) {
+        reject(parseError)
+      }
+    })
+    child.stdin.end(config)
+  })
+}
+
+const rpc = (name, player, args = {}) => request(rest + '/rpc/' + name, args, player?.jwt)
+async function ok(result) {
+  const { status, data } = await result
+  assert(status >= 200 && status < 300, JSON.stringify(data))
+  return data
+}
+
+async function refuses(result, message) {
+  const { status, data } = await result
+  assert(status >= 400, JSON.stringify(data))
+  if (message) assert.equal(data.message, message)
+}
+
+async function signIn(canCreate = false) {
+  const id = randomUUID()
+  const email = `taipei-held-jwt-${id}@example.invalid`
+  const password = randomUUID()
+  sql(`insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,
+      confirmation_token,recovery_token,email_change,email_change_token_new,created_at,updated_at)
+    values ('${id}','00000000-0000-0000-0000-000000000000','authenticated','authenticated',
+      '${email}',extensions.crypt('${password}',extensions.gen_salt('bf')),now(),'','','','',now(),now());
+    insert into public.profiles(id,name,can_create_hunts) values ('${id}','Taipei held JWT fixture',${canCreate})
+      on conflict(id) do update set can_create_hunts=excluded.can_create_hunts;
+    insert into public.player_game(user_id,wax_balls,gold_balls) values ('${id}',0,0);`)
+  const session = await ok(request(auth + '/token?grant_type=password', { email, password }))
+  assert.equal(session.user.id, id)
+  return { id, jwt: session.access_token }
+}
+
+try {
+  const [host, walker, stranger] = await Promise.all([signIn(true), signIn(), signIn()])
+  const city = { p_city: 'taipei' }
+  const { id: post, lat, lng } = JSON.parse(sql("select jsonb_build_object('id',id,'lat',lat,'lng',lng) from public.public_capsule_spots where place='taipei101' and kind='landmark'"))
+  const position = { p_lat: lat, p_lng: lng, p_accuracy: 10 }
+  const start = Date.now()
+  const { id: huntId } = await ok(rpc('private_hunt_create', host, { p_draft: {
+    name: 'Taipei held JWT fixture', style: 'orienteering', route_mode: 'ordered',
+    leaderboard_visible: true, starts_at: new Date(start - 60_000).toISOString(),
+    ends_at: new Date(start + 3_600_000).toISOString(), time_limit_min: 20,
+    guide_mode: 'fixed', guide_lat: lat, guide_lng: lng,
+  } }))
+  const hunt = { p_hunt: huntId }
+  await ok(rpc('private_hunt_quest_save', host, { ...hunt, p_quest: {
+    name: 'Flag', type: 'arrive', ordinal: 1, points: 5, location_lat: lat, location_lng: lng,
+  } }))
+  const { join_code } = await ok(rpc('private_hunt_publish', host, hunt))
+  const joined = await ok(rpc('private_hunt_join_code', walker, { p_code: join_code }))
+  assert.equal(joined.style, 'orienteering')
+  const route = { p_kind: 'private', ...hunt }
+  await refuses(rpc('hunt_route_save', stranger, { ...route, p_points: [] }), 'not_joined')
+  const begun = await ok(rpc('private_hunt_start', walker, { ...hunt, ...position }))
+  const completed = await ok(rpc('private_hunt_quest_complete', walker, {
+    ...position, p_quest: joined.quests[0].id, p_answer: null, p_qr: null,
+  }))
+  assert(completed.hunt.punches[0].at)
+  const points = [{ t: 0, lat, lng }, { t: 0.000001, lat, lng }]
+  const firstReplay = await ok(rpc('hunt_route_save', walker, { ...route, p_points: points }))
+  assert.equal((await ok(rpc('hunt_routes', walker, route)))[0].started_at, begun.started_at)
+  assert.deepEqual(await ok(rpc('hunt_routes', stranger, route)), [])
+  await refuses(rpc('hunt_route_delete', stranger, { p_id: firstReplay.id }), 'not_found')
+  await ok(rpc('hunt_route_delete', walker, { p_id: firstReplay.id }))
+  await ok(rpc('private_hunt_reset', host, hunt))
+  await ok(rpc('private_hunt_start', walker, { ...hunt, ...position }))
+  assert.deepEqual(await ok(rpc('hunt_route_save', walker,
+    { ...route, p_started_at: begun.started_at, p_points: points })), firstReplay)
+
+  await refuses(rpc('todays_hunt_board', null, city))
+  await Promise.all([1, 2, 3, 4].map(() => ok(rpc('todays_hunt_start', walker, city))))
+  assert.equal(sql(`select count(*) from private.todays_hunt_clocks where user_id='${walker.id}'`), '1')
+  assert.equal(sql(`select count(*) from private.todays_hunt_plays where user_id='${walker.id}'`), '0')
+  const before = await ok(rpc('todays_hunt_board', walker, city))
+  assert.equal(before.find(row => row.you).score, 0)
+  const slots = JSON.parse(sql(`select jsonb_agg(jsonb_build_object('ordinal',s.ordinal,'answer',
+      case when r.type='catch' then jsonb_build_object('caught',r.catch_count) else r.correct_answer end) order by s.ordinal)
+    from private.todays_hunt_schedule s join private.quest_rules r on r.id=s.quest_id
+    where s.city='taipei' and s.hunt_date=private.todays_hunt_date('taipei',now())`))
+  for (const { ordinal, answer } of slots) {
+    assert.equal((await ok(rpc('todays_hunt_attempt', walker, { ...city, p_ordinal: ordinal, p_answer: answer }))).ok, true)
+  }
+  const entry = (await ok(rpc('todays_hunt_board', walker, city))).find(row => row.you)
+  assert(entry.finished && Number.isInteger(entry.time_s) && Object.keys(entry).length === 7)
+  assert.equal(entry.score, 30)
+  assert.equal((await ok(rpc('my_city', walker, city))).coins, 40)
+  await refuses(rpc('friend_city', stranger, { ...city, p_user: walker.id }), 'not_friends')
+  const upgrade = { ...city, p_vessel: 'bubble-tea', p_request_id: randomUUID() }
+  const responses = await Promise.all([1, 2, 3, 4].map(() => ok(rpc('upgrade_city_capsule', walker, upgrade))))
+  assert(responses.every(result => result.coins === 20 && result.capsules[0].level === 2 && result.capsules[0].copies === 0))
+  assert.equal((await ok(rpc('my_city', walker, { p_city: 'singapore' }))).coins, 20)
+
+  assert.equal(sql(`select wax_balls from public.player_game where user_id='${walker.id}'`), '0')
+  assert.equal((await ok(rpc('game_state', walker)))[0].wax_balls, 9999)
+  const [attempt] = await ok(rpc('landmark_start', walker, { ...position, p_waypost: post }))
+  assert(attempt.attempt_id)
+  console.log('Real JWT checks passed for replay access and history, concurrent city upgrades, start timing and zero-stock fights.')
+} finally {
+  sql("delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';")
+  assert.equal(sql("select count(*) from public.profiles where name='Taipei held JWT fixture'"), '0')
+  assert.equal(sql("select count(*) from public.hunts where name_en='Taipei held JWT fixture'"), '0')
+}
