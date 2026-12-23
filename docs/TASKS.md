@@ -23,6 +23,8 @@ December 23 — Unlimited wax balls remove stock checks and ball rewards while p
 
 December 23 — Ordinary Corrupted Capsules have 10 health. Future waves and random Waypost vessel drops give eligible vessels equal odds. A city needs three different spawn vessels to go live. Blue and yellow elites keep 14 and 21 health. Migration `20261223132600` is held.
 
+December 23 — Profile name creation and changes use the shared blocked-word list. Existing names are retained, and a player can edit other profile fields with their current name. Migration `20261223133400` is held and precedes activation of `HUNT_BOARD_BACKEND`. The curated list adapts [Shutterstock’s LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/tree/5faf2ba42d7b1c0977169ec3611df25a3c08eb13) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with Traditional Chinese, Simplified Chinese, and Cantonese additions.
+
 December 22 — The sprite releases are live. The dungeon run (#318 via #333, `2c21191a`), flinch (#320 via #334, `298c5385`), initial Keeper reactions (#321 via #335, `8fc4e5c2`), map walk (#331 via #338, `c56ebe48`), and Keeper cold-load fix (#337 via #340, `af00e855`) use the approved #310 art. [Map acceptance](https://github.com/royai202600-cyber/time-capsule/pull/331) · [Keeper acceptance](https://github.com/royai202600-cyber/time-capsule/pull/337).
 
 ## Vessel and sticker art

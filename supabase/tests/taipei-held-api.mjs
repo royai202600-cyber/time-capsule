@@ -13,12 +13,14 @@ const sql = (input, database = 'postgres') => execFileSync('docker', ['exec', '-
 assert.equal(sql("select exists(select from pg_database where datname='tc_taipei_preserved_postgres')", 'template1'), 't',
   'Run only with the original local database preserved')
 
-function request(url, body, jwt) {
+function request(url, body, jwt, { method = 'POST', headers = [] } = {}) {
   const config = [
     'silent', 'show-error', 'max-time = 15', 'write-out = "\\n%{http_code}"',
     'header = "Content-Type: application/json"',
+    `request = "${method}"`,
+    ...headers.map(header => `header = "${header}"`),
     jwt && `header = "Authorization: Bearer ${jwt}"`,
-    `url = "${url}"`, `data = ${JSON.stringify(JSON.stringify(body))}`,
+    `url = "${url}"`, body === undefined ? null : `data = ${JSON.stringify(JSON.stringify(body))}`,
   ].filter(Boolean).join('\n')
   return new Promise((resolve, reject) => {
     const child = execFile('docker', ['exec', '-i', db, 'curl', '--config', '-'], (error, raw) => {
@@ -61,6 +63,48 @@ async function signIn(canCreate = false) {
   const session = await ok(request(auth + '/token?grant_type=password', { email, password }))
   assert.equal(session.user.id, id)
   return { id, jwt: session.access_token }
+}
+
+async function checkProfileNames() {
+  const email = `profile-name-jwt-${randomUUID()}@example.com`
+  const password = randomUUID()
+  const signup = await ok(request(auth + '/signup', { email, password }))
+  const userId = (signup.user ?? signup).id
+  assert(userId)
+  assert.equal(sql(`select count(*) from public.profiles where id='${userId}'`), '0')
+  // The local signup sends to the test mailbox. Confirm the fixture before login.
+  sql(`update auth.users set email_confirmed_at=now() where id='${userId}'`)
+  const session = await ok(request(auth + '/token?grant_type=password', { email, password }))
+  assert.equal(session.user.id, userId)
+  const profile = rest + '/profiles'
+  const own = `${profile}?id=eq.${userId}`
+  const update = (fields) => request(own, fields, session.access_token, { method: 'PATCH' })
+  await refuses(request(profile, { id: userId, name: 'Ｆ.Ｕ.Ｃ.Ｋ' }, session.access_token), 'blocked_words')
+  await ok(request(profile, { id: userId, name: 'Cassandra' }, session.access_token))
+  for (const name of ['Dickson', 'Scunthorpe', 'Hancock', '陳志明', '张小明']) {
+    await ok(update({ name }))
+  }
+  for (const name of ['M0th3rfuck3r', 'Ｂ１ＴＣＨ', '@ssh0le', '$h1t', '幹-你娘', '干你妈', '冚 家 鏟']) {
+    await refuses(update({ name }), 'blocked_words')
+  }
+  assert.equal(sql(`select name from public.profiles where id='${userId}'`), '张小明')
+
+  // Reproduce an existing name that a later shared-list edit starts refusing.
+  const legacy = `legacy fixture ${randomUUID().slice(0, 8)}`
+  await ok(update({ name: legacy }))
+  try {
+    sql(`insert into private.blocked_words(word) values('${legacy}')`)
+    await ok(update({ name: legacy, city: 'Taipei' }))
+    await ok(update({ avatar: { set: 'illus', id: '03' } }))
+    await ok(request(profile, { id: userId, name: legacy, city: 'Macau' }, session.access_token,
+      { headers: ['Prefer: resolution=merge-duplicates'] }))
+    assert.equal(sql(`select city || ':' || (avatar->>'id') from public.profiles where id='${userId}'`), 'Macau:03')
+    await ok(update({ name: '何嘉欣' }))
+    await refuses(update({ name: legacy }), 'blocked_words')
+  } finally {
+    sql(`delete from private.blocked_words where word='${legacy}'`)
+  }
+  console.log('Real JWT profile checks passed for signup, bilingual and disguised names, and legacy-name edits and upserts.')
 }
 
 try {
@@ -182,13 +226,16 @@ try {
   assert.equal(sql(`select copies from public.owned_vessels where user_id='${walker.id}' and vessel='${drop.vessel_awarded}'`), '2')
   await refuses(rpc('waypost_spin', walker, spin), 'cooldown')
   console.log('Real JWT checks passed for replay access, city upgrades, hunt timing, zero-stock fights, capsule health 10/14/21, Waypost drops and city readiness.')
+  await checkProfileNames()
 } finally {
   sql(`delete from private.admin_members where user_id in (
       select id from auth.users where email like 'taipei-held-jwt-%@example.invalid');
     delete from private.game_speed_allowlist where user_id in (
       select id from auth.users where email like 'taipei-held-jwt-%@example.invalid');
-    delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';
+    delete from auth.users where email like 'taipei-held-jwt-%@example.invalid'
+      or email like 'profile-name-jwt-%@example.com';
     delete from public.corrupted_spots where source_ref like 'qa:capsule-rarity-jwt:%';`)
+  assert.equal(sql("select count(*) from auth.users where email like 'profile-name-jwt-%@example.com'"), '0')
   assert.equal(sql("select count(*) from public.profiles where name='Taipei held JWT fixture'"), '0')
   assert.equal(sql("select count(*) from public.hunts where name_en='Taipei held JWT fixture'"), '0')
 }
