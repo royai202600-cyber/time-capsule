@@ -7,6 +7,9 @@ alter table public.hunts
     check (capsule_open_at is null or (kind = 'private' and isfinite(capsule_open_at))),
   add column group_capsule_id uuid unique references private.group_capsules(id) on delete set null;
 
+-- A completed event can be reset without reopening its capsule to general invites.
+alter table private.group_capsules add column event_room boolean not null default false;
+
 create function private.check_from_home_quest(p_type text, p_arrive_check text)
 returns void language plpgsql immutable set search_path = '' as $$
 begin
@@ -533,7 +536,7 @@ returns private.group_capsules language plpgsql set search_path = '' as $$
 declare capsule private.group_capsules;
 begin
   select * into capsule from private.group_capsules where invite_code = lower(btrim(p_code)) for update;
-  if not found or exists (select from public.hunts where group_capsule_id = capsule.id)
+  if not found or capsule.event_room
   then raise exception 'group_not_found'; end if;
   if capsule.recipient_id = p_user then
     if p_joining then raise exception 'recipient_cannot_write'; end if;
@@ -555,7 +558,7 @@ declare
   problem jsonb := private.group_capsule_writing_error(capsule);
 begin
   if problem is not null then return problem; end if;
-  if exists (select from public.hunts where group_capsule_id = p_id)
+  if capsule.event_room
   then raise exception 'event_members_only'; end if;
   perform private.group_capsule_add_invites(p_id, me, capsule.recipient_id, p_invited);
   return jsonb_build_object('id', p_id);
@@ -568,17 +571,50 @@ declare
   me uuid := private.group_capsule_user();
   capsule private.group_capsules;
   card jsonb;
-  event_room boolean;
 begin
   capsule := private.group_capsule_writer_lock(p_id, me);
   card := private.group_capsule_card(capsule, me);
-  select exists (select from public.hunts where group_capsule_id = p_id) into event_room;
   return card || jsonb_build_object(
-    'invite_code', case when not event_room then capsule.invite_code end,
+    'invite_code', case when not capsule.event_room then capsule.invite_code end,
     'may_seal', capsule.organizer_id = me and private.group_capsule_writing_error(capsule) is null
   );
 end;
 $$;
+
+CREATE OR REPLACE FUNCTION public.private_hunt_reset(p_hunt text, p_user uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  h public.hunts := private.private_hunt_lock_managed(p_hunt);
+  affected integer;
+begin
+  -- Player actions take a share lock on the hunt before they change run progress.
+  delete from public.private_hunt_quest_progress p
+  where p.hunt_id = h.id and (p_user is null or p.user_id = p_user);
+
+  -- Removing each spawn also invalidates its fight. Previously settled rewards
+  -- and receipts stay historical. New runs get fresh spawn identifiers.
+  delete from private.quest_spawns s using public.private_hunt_quests q
+  where q.hunt_id = h.id and s.quest_id = q.id and s.context = 'private_hunt'
+    and (p_user is null or s.user_id = p_user);
+
+  delete from private.quest_dungeon_attempts a
+  where a.hunt_id = h.id and a.context = 'private_hunt' and (p_user is null or a.user_id = p_user);
+
+  update public.private_hunt_members m
+  set started_at = null, finished_at = null, points = 0
+  where m.hunt_id = h.id and (p_user is null or m.user_id = p_user);
+  get diagnostics affected = row_count;
+  if p_user is null and h.group_capsule_id is not null then
+    update public.hunts set group_capsule_id = null where id = h.id;
+  end if;
+
+  return jsonb_build_object('reset', affected, 'locked', private.private_hunt_locked(h.id));
+end
+$function$;
 
 create function public.private_hunt_lobby(p_hunt text)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -622,6 +658,7 @@ begin
     if deadline <= clock_timestamp() then raise exception 'writing_deadline_passed'; end if;
     capsule := private.create_group_capsule_room(
       hunt.owner, left(hunt.name_en, 40), 'envelope', hunt.capsule_open_at, deadline, null);
+    update private.group_capsules set event_room = true where id = capsule.id returning * into capsule;
     update public.hunts set group_capsule_id = capsule.id where id = hunt.id;
   else
     capsule := private.group_capsule_refresh(private.group_capsule_lock(hunt.group_capsule_id));

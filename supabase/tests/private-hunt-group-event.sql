@@ -32,6 +32,7 @@ declare
   price_id uuid;
   selection uuid;
   group_id uuid;
+  next_group uuid;
   room private.group_capsules;
   roster jsonb;
   response jsonb;
@@ -146,12 +147,31 @@ begin
   perform pg_temp.expect_event_error(format('select public.invite_group_capsule_friends(%L,%L)',
     group_id,array[outsider_id]),'event_members_only');
 
-  -- Resetting a run releases its route lock and preserves the existing capsule.
-  perform public.private_hunt_reset(event_id);
+  -- Individual resets keep the room. Reset all detaches it without reopening invitations.
+  perform public.private_hunt_reset(event_id,second_id);
   assert (select group_capsule_id from public.hunts where id = event_id) = group_id;
+  perform public.private_hunt_reset(event_id);
+  assert (select group_capsule_id from public.hunts where id = event_id) is null;
   assert public.private_hunt_edit_state(event_id)->>'locked' = 'false';
-  perform pg_temp.expect_event_error(format('select public.private_hunt_update(%L,%L)',
-    event_id,draft || '{"capsule_open_at":null}'::jsonb),'memory_locked');
+  assert public.group_capsule_room(group_id)->'invite_code' = 'null'::jsonb;
+  perform pg_temp.expect_event_error(format('select public.invite_group_capsule_friends(%L,%L)',
+    group_id,array[outsider_id]),'event_members_only');
+  perform public.private_hunt_update(event_id,draft || jsonb_build_object(
+    'starts_at',starts + interval '1 minute','ends_at',opens + interval '1 hour',
+    'capsule_open_at',opens + interval '1 day'));
+  assert public.private_hunt_publish(event_id)->>'join_code' = code;
+
+  perform set_config('request.jwt.claim.sub',outsider_id::text,true);
+  perform pg_temp.expect_event_error(format('select public.join_group_capsule(%L)',room.invite_code),'group_not_found');
+  perform public.private_hunt_join_code(code);
+  perform public.private_hunt_start(event_id);
+  next_group := (public.private_hunt_memory(event_id)->>'id')::uuid;
+  assert next_group <> group_id;
+  perform public.write_group_capsule_page(next_group,'The second event');
+  assert not private.group_capsule_is_writer(next_group,player_id);
+  assert not private.group_capsule_is_writer(group_id,outsider_id);
+  assert (select group_capsule_id from public.hunts where id = event_id) = next_group;
+  perform set_config('request.jwt.claim.sub',owner_id::text,true);
   assert public.seal_group_capsule(group_id)->>'status' = 'sealed';
 
   foot_id := public.private_hunt_create(draft)->>'id';
