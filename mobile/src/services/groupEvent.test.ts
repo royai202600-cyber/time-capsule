@@ -4,6 +4,12 @@ vi.mock("@react-native-async-storage/async-storage", () => ({ default: { getItem
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock("./supabase", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: { user: { id: "me" } } } }) }, rpc } }));
 vi.mock("../i18n", () => ({ useLanguage: () => ({ language: "zh" }) }));
+// Exercise the sample regardless of the deployed Group Events switch.
+vi.mock("./groupEventFlag", () => ({
+  GROUP_EVENT_BACKEND: false,
+  GROUP_EVENT_SAMPLE: true,
+  GROUP_EVENT: true,
+}));
 import { eventStrings } from "../features/hunt/eventStrings";
 import { canRemember, eventHunts, eventQuest, groupEvent, resetSampleEvent, SAMPLE_CODE } from "./groupEvent";
 import { inOrder, privateHunt } from "./privateHunt";
