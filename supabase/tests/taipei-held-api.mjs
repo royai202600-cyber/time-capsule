@@ -170,8 +170,10 @@ try {
       values ('taipei','photo-strip'),('taipei','bubble-tea'),('taipei','bento');
     select private.stage_game_spawn((select starts_at from private.game_wave_at(now())));
     update private.waypost_levels set items='[{"kind":"vessel","chance":100,"min":2,"max":2}]';`)
-  const cities = await ok(rpc('admin_builder_cities', host))
-  assert.equal(cities.find(row => row.settings?.id === 'taipei').checks.spawns, true)
+  const region = sql("select coverage_id from private.game_regions where id='taipei'")
+  const readiness = await ok(rpc('admin_builder_cities', host, { p_region: region }))
+  assert.equal(readiness.city.settings.id, 'taipei')
+  assert.equal(readiness.city.checks.spawns, true)
   const waypost = JSON.parse(sql(`select to_jsonb(w) from public.public_capsule_spots w
     where city_en='Taipei' and kind='common' and game_enabled order by id limit 1`))
   const spin = { p_id: waypost.id, p_lat: waypost.lat, p_lng: waypost.lng, p_accuracy: 10 }
