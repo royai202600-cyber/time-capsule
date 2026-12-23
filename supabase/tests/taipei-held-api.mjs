@@ -127,9 +127,42 @@ try {
   assert.equal((await ok(rpc('game_state', walker)))[0].wax_balls, 9999)
   const [attempt] = await ok(rpc('landmark_start', walker, { ...position, p_waypost: post }))
   assert(attempt.attempt_id)
-  console.log('Real JWT checks passed for replay access and history, concurrent city upgrades, start timing and zero-stock fights.')
+  // Use the post-cutover policy in the disposable clone without waiting out a wave.
+  sql(`create or replace function private.game_flat_spawn_first_wave()
+    returns bigint language sql immutable set search_path='' as 'select 0::bigint';
+    do $BODY$
+    declare
+      wave record;
+      revision private.game_spawn_revisions;
+    begin
+      select * into strict wave from private.game_wave_at(now());
+      revision:=private.game_spawn_at(wave.starts_at);
+      revision.config.spawn_chance:=1;
+      insert into private.game_spawn_revisions values(wave.starts_at,revision.config,revision.rules,revision.places)
+      on conflict(starts_at) do update set config=excluded.config;
+      insert into public.corrupted_spots(city,timezone,lat,lng,habitat,source_ref)
+      select 'Taipei','Asia/Taipei',${lat},${lng},'square','qa:capsule-rarity-jwt:'||gen_random_uuid()
+      from generate_series(1,420);
+    end $BODY$;`)
+  const nearby = await ok(rpc('game_nearby', walker, position))
+  assert(nearby.spawns.length > 0 && nearby.spawns.every(spawn => spawn.rarity === 'common'))
+  const targets = JSON.parse(sql(`select jsonb_object_agg(tier,spawn_id) from (
+    select distinct on (tier) s.spawn_id, private.corrupted_spawn_tier(s.spawn_id) as tier
+    from public.corrupted_spots p cross join private.game_wave_at(now()) w
+    cross join lateral private.resolve_spawn(p.id,w.wave) s
+    where p.source_ref like 'qa:capsule-rarity-jwt:%'
+    order by tier,s.spawn_id
+  ) spawns`))
+  for (const [tier, health] of [[0, 10], [1, 14], [2, 21]]) {
+    assert(targets[tier])
+    const [fight] = await ok(rpc('corrupted_fight_start', walker, { p_spawn: targets[tier], ...position }))
+    assert.equal(fight.health, health)
+    assert.equal(fight.max_health, health)
+  }
+  console.log('Real JWT checks passed for replay access, city upgrades, the hunt clock, zero-stock fights and capsule health 10/14/21.')
 } finally {
-  sql("delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';")
+  sql("delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';" +
+    "delete from public.corrupted_spots where source_ref like 'qa:capsule-rarity-jwt:%';")
   assert.equal(sql("select count(*) from public.profiles where name='Taipei held JWT fixture'"), '0')
   assert.equal(sql("select count(*) from public.hunts where name_en='Taipei held JWT fixture'"), '0')
 }
