@@ -11,6 +11,8 @@ December 11 — [#286, Sticker pack rewards](https://github.com/royai202600-cybe
 
 December 23 — Taipei game [#345](https://github.com/royai202600-cyber/time-capsule/issues/345). Release 1 adds optional Mandarin lessons to the first two Taipei Today’s Hunt pins and learning progress. Migration `20261223073535` is held and `MANDARIN_BACKEND` is off. [Content review](review/taipei-mandarin.md) lists 30 draft words, 43 draft lessons and the proposed tags for 79 published Taipei pool entries.
 
+December 23 — Taipei game Release 2 adds From home private hunts and an optional group capsule for players who start. Migration `20261223074642` is held and `GROUP_EVENT_BACKEND` is off.
+
 December 22 — The sprite releases are live. The dungeon run (#318 via #333, `2c21191a`), flinch (#320 via #334, `298c5385`), initial Keeper reactions (#321 via #335, `8fc4e5c2`), map walk (#331 via #338, `c56ebe48`), and Keeper cold-load fix (#337 via #340, `af00e855`) use the approved #310 art. [Map acceptance](https://github.com/royai202600-cyber/time-capsule/pull/331) · [Keeper acceptance](https://github.com/royai202600-cyber/time-capsule/pull/337).
 
 ## Vessel and sticker art
