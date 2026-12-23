@@ -22,7 +22,7 @@ declare
   post uuid := (fixture->>'waypost')::uuid;
   lat double precision := (fixture->>'lat')::double precision;
   lng double precision := (fixture->>'lng')::double precision;
-  spawn text := fixture->'spawns'->'common'->>0;
+  spawn text;
   fight record;
   attempt record;
   spin record;
@@ -44,6 +44,8 @@ begin
   update private.stickers_config set enabled=true,coins_todays_hunt=40,coins_spin=5 where singleton;
   perform set_config('request.jwt.claim.sub',player::text,true);
   assert (select wax_balls from public.game_state())=9999;
+  select id into strict spawn from jsonb_array_elements_text(fixture->'spawns'->'common') s(id)
+  where private.corrupted_spawn_tier(id)=0 order by id limit 1;
   select * into strict fight from public.corrupted_fight_start(spawn,lat,lng,10);
   assert fight.health=10;
   perform pg_temp.wax_error(format('select public.corrupted_fight_finish(%L,%L,10,0,%L,%L,10)',
