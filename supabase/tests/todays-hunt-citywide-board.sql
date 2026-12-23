@@ -54,7 +54,7 @@ begin
     insert into auth.users(id,email) values(actor,'hunt-board-fixture-'||actor||'@example.invalid');
     insert into public.profiles(id,name) values(actor,'Board rollback '||i) on conflict do nothing;
     insert into private.todays_hunt_plays(user_id,city,hunt_date,score,finished)
-      values(actor,'taipei',day,case when i<=2 then 30 else 29 end,true);
+      values(actor,'taipei',day,case when i<=4 then 30 else 29 end,true);
     if i<=2 then
       insert into private.todays_hunt_clocks(user_id,city,hunt_date,started_at,finished_at)
         values(actor,'taipei',day,now()-interval '1 minute',now()-interval '50 seconds');
