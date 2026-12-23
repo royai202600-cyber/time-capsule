@@ -1,7 +1,14 @@
 -- Run after dodge-fight-fixtures.sql, before the rarity migration, in one transaction.
 create temp table capsule_rarity_before on commit drop as
 select pg_temp.dodge_fixture() fixture, w.wave, w.ends_at, gen_random_uuid() player
-from private.game_wave_at(clock_timestamp()) w;
+from private.game_wave_at(now()) w;
+
+do $$
+begin
+  if (select ends_at from capsule_rarity_before) <= clock_timestamp() + interval '5 seconds' then
+    raise exception 'capsule rarity test needs five seconds in the current wave';
+  end if;
+end $$;
 
 -- Ensure all three combat tiers are represented independently of the fixture rolls.
 insert into public.corrupted_spots(city,timezone,lat,lng,habitat,source_ref)

@@ -181,8 +181,12 @@ try {
   await refuses(rpc('waypost_spin', walker, spin), 'cooldown')
   console.log('Real JWT checks passed for replay access, city upgrades, hunt timing, zero-stock fights, capsule health 10/14/21, Waypost drops and city readiness.')
 } finally {
-  sql("delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';" +
-    "delete from public.corrupted_spots where source_ref like 'qa:capsule-rarity-jwt:%';")
+  sql(`delete from private.admin_members where user_id in (
+      select id from auth.users where email like 'taipei-held-jwt-%@example.invalid');
+    delete from private.game_speed_allowlist where user_id in (
+      select id from auth.users where email like 'taipei-held-jwt-%@example.invalid');
+    delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';
+    delete from public.corrupted_spots where source_ref like 'qa:capsule-rarity-jwt:%';`)
   assert.equal(sql("select count(*) from public.profiles where name='Taipei held JWT fixture'"), '0')
   assert.equal(sql("select count(*) from public.hunts where name_en='Taipei held JWT fixture'"), '0')
 }
