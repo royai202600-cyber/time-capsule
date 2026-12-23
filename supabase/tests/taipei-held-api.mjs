@@ -159,7 +159,27 @@ try {
     assert.equal(fight.health, health)
     assert.equal(fight.max_health, health)
   }
-  console.log('Real JWT checks passed for replay access, city upgrades, the hunt clock, zero-stock fights and capsule health 10/14/21.')
+  const dropVessels = ['photo-strip', 'bubble-tea', 'bento']
+  sql(`insert into private.admin_members(user_id,role) values('${host.id}','owner');
+    insert into private.game_speed_allowlist(user_id) values('${walker.id}') on conflict do nothing;
+    delete from private.vessel_spawn_places where region_id in
+      (select id from private.game_regions where id='taipei'
+        union select parent_id from private.game_regions where id='taipei');
+    update private.vessel_spawn_rules set rarity='common' where vessel in ('photo-strip','bubble-tea','bento');
+    insert into private.vessel_spawn_places(region_id,vessel)
+      values ('taipei','photo-strip'),('taipei','bubble-tea'),('taipei','bento');
+    select private.stage_game_spawn((select starts_at from private.game_wave_at(now())));
+    update private.waypost_levels set items='[{"kind":"vessel","chance":100,"min":2,"max":2}]';`)
+  const cities = await ok(rpc('admin_builder_cities', host))
+  assert.equal(cities.find(row => row.settings?.id === 'taipei').checks.spawns, true)
+  const waypost = JSON.parse(sql(`select to_jsonb(w) from public.public_capsule_spots w
+    where city_en='Taipei' and kind='common' and game_enabled order by id limit 1`))
+  const spin = { p_id: waypost.id, p_lat: waypost.lat, p_lng: waypost.lng, p_accuracy: 10 }
+  const [drop] = await ok(rpc('waypost_spin', walker, spin))
+  assert(dropVessels.includes(drop.vessel_awarded) && drop.xp_gained > 0)
+  assert.equal(sql(`select copies from public.owned_vessels where user_id='${walker.id}' and vessel='${drop.vessel_awarded}'`), '2')
+  await refuses(rpc('waypost_spin', walker, spin), 'cooldown')
+  console.log('Real JWT checks passed for replay access, city upgrades, hunt timing, zero-stock fights, capsule health 10/14/21, Waypost drops and city readiness.')
 } finally {
   sql("delete from auth.users where email like 'taipei-held-jwt-%@example.invalid';" +
     "delete from public.corrupted_spots where source_ref like 'qa:capsule-rarity-jwt:%';")

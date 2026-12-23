@@ -119,3 +119,48 @@ begin
 end $$;
 
 select 'Rarity cutover, uniform eligible vessels, health, in-flight finish, old quest markers and Activity Undo passed' as result;
+
+do $$
+declare
+  b capsule_rarity_before;
+  city private.game_regions;
+  vessels text[] := array['photo-strip','bubble-tea','bento'];
+  post public.public_capsule_spots;
+  spin record;
+  drops record;
+  prior_copies jsonb;
+begin
+  select * into strict b from capsule_rarity_before;
+  perform set_config('request.jwt.claim.sub',b.player::text,true);
+  select * into strict city from private.game_regions r where id='taipei';
+  delete from private.vessel_spawn_places where region_id in (city.id,city.parent_id);
+  update private.vessel_spawn_rules set rarity='common' where vessel=any(vessels);
+  insert into private.vessel_spawn_places(region_id,vessel)
+    select city.id,v from unnest(vessels[1:2]) v;
+  assert private.city_checks(city)->>'spawns'='false';
+  insert into private.vessel_spawn_places(region_id,vessel) values(city.id,vessels[3]);
+  assert private.city_checks(city)->>'spawns'='true';
+  assert (select count(distinct r.rarity) from private.vessel_spawn_places p
+    join private.vessel_spawn_rules r using(vessel) where p.region_id in (city.id,city.parent_id))=1;
+
+  -- Pin this fixture to the wave currently used by Spin.
+  perform private.stage_game_spawn((select w.starts_at from private.game_wave_at(now()) w));
+  select count(*) as vessels, min(n) as min_hits,max(n) as max_hits into drops
+  from (select vessel,count(*) n from (
+    select private.waypost_rare_vessel(city.city) as vessel from generate_series(1,900)
+  ) draws group by vessel) counts;
+  assert drops.vessels=3 and drops.min_hits>200 and drops.max_hits<400;
+
+  select * into strict post from public.public_capsule_spots
+    where city_en=city.city and kind='common' and game_enabled order by id limit 1;
+  update private.waypost_levels set items='[{"kind":"vessel","chance":100,"min":2,"max":2}]';
+  insert into private.game_speed_allowlist(user_id) values(b.player) on conflict do nothing;
+  select jsonb_object_agg(o.vessel,o.copies) into prior_copies from public.owned_vessels o where o.user_id=b.player;
+  select * into strict spin from public.waypost_spin(post.id,post.lat,post.lng,10);
+  assert spin.vessel_awarded=any(vessels) and spin.xp_gained>0;
+  assert (select copies from public.owned_vessels where user_id=b.player and vessel=spin.vessel_awarded)
+    = coalesce((prior_copies->>spin.vessel_awarded)::integer,0) + 2;
+  assert spin.cooldown_end>now();
+end $$;
+
+select 'City checks and random Waypost vessel rewards passed with one old rarity' as result;

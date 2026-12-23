@@ -103,3 +103,61 @@ begin
   attempts_left := target.attempts_left;
   return next;
 end $function$;
+
+-- Keep configured Spin odds, copy quantities and level items. Random vessel
+-- items draw once from the distinct vessels assigned to the city.
+create or replace function private.waypost_rare_vessel(p_city text)
+returns text language sql volatile set search_path = '' as $$
+  select r.vessel
+  from private.game_wave_at(now()) w
+  cross join lateral unnest(private.game_spawn_city_rules(private.game_spawn_at(w.starts_at), p_city)) r
+  order by random() limit 1;
+$$;
+
+create or replace function private.city_checks (r private.game_regions)
+  returns jsonb
+  language sql
+  stable
+  set search_path = ''
+  as $$
+  select
+    jsonb_build_object('border', coalesce(extensions.st_coveredby (r.border, extensions.st_buffer (c.outline, 0.000000001)), false), 'wayposts', (
+        select
+          count(*) >= 20 from public.public_capsule_spots w
+        where
+          w.city_en = r.city
+          and w.kind = 'common'
+          and w.status = 'live'), 'landmark', exists (
+          select
+          from public.public_capsule_spots w
+          where
+            w.city_en = r.city
+            and w.kind = 'landmark'
+            and w.status = 'live'
+            and w.monument is not null
+            and w.landmark_vessel is not null
+            and w.landmark_stamp is not null), 'spawns', exists (
+          select
+          from public.corrupted_spots s
+        where
+          s.city = r.city
+          and s.status = 'live')
+      and (
+        select
+          count(distinct v.vessel) >= 3 from private.vessel_spawn_places p
+        join private.vessel_spawn_rules v using (vessel)
+      where
+        p.region_id in (r.id, r.parent_id)), 'pool', (
+        select
+          count(*) filter (where type = 'question') >= 14
+          and count(*) filter (where type = 'price') >= 14 from private.todays_hunt_pool (private.city_key (r.id))), 'calendar', (
+          select
+            count(*) = 42 from private.todays_hunt_schedule s
+        where
+          s.city = private.city_key (r.id)
+          and s.hunt_date between (now() at time zone r.timezone)::date and (now() at time zone r.timezone)::date + 13))
+  from
+    private.game_map_coverage c
+  where
+    c.id = r.coverage_id
+$$;
