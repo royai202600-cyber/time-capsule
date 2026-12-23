@@ -3,8 +3,9 @@
 -- https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/tree/5faf2ba42d7b1c0977169ec3611df25a3c08eb13
 -- https://creativecommons.org/licenses/by/4.0/
 insert into private.blocked_words(word) values
-  ('fuck'), ('fucked'), ('fucker'), ('fucking'), ('motherfucker'), ('cunt'),
-  ('asshole'), ('dickhead'), ('cocksucker'), ('shit'), ('bullshit'), ('shithead'),
+  ('fuck'), ('fucked'), ('fucker'), ('fuckers'), ('fucking'), ('fucks'),
+  ('motherfucker'), ('bitches'), ('cunt'),
+  ('asshole'), ('dickhead'), ('cocksucker'), ('shit'), ('bullshit'), ('shithead'), ('shitty'),
   ('piece of shit'), ('slut'), ('whore'), ('faggot'), ('chink'), ('kike'),
   ('spic'), ('wetback'), ('gook'),
   ('幹你娘'), ('干你娘'), ('幹你媽'), ('干你妈'), ('操你媽'), ('操你妈'), ('操你娘'),
@@ -14,12 +15,14 @@ insert into private.blocked_words(word) values
   ('屌你老母'), ('屌你'), ('仆街'), ('臭閪'), ('冚家鏟'), ('冚家铲'), ('咸家鏟'), ('咸家铲')
 on conflict(word) do nothing;
 
-create or replace function private.text_allowed(input text) returns boolean
+create function private.text_allowed(input text, profile_name boolean) returns boolean
 language sql stable set search_path = '' as $$
   with folded as (
-    select translate(lower(normalize(coalesce(input, ''), NFKC)), '013@$', 'oieas') as value
+    select lower(normalize(coalesce(input, ''), NFKC)) as value
   ), message as (
-    select value, regexp_replace(value, '[^[:alnum:]]', '', 'g') as compact from folded
+    select value, translate(value, '013@$', 'oieas') as substitutions,
+      regexp_replace(translate(value, '013@$', 'oieas'), '[^[:alnum:]]', '', 'g') as compact
+    from folded
   ), words as (
     select regexp_replace(translate(lower(normalize(word, NFKC)), '013@$', 'oieas'),
       '[^[:alnum:]]', '', 'g') as compact
@@ -29,22 +32,37 @@ language sql stable set search_path = '' as $$
     select from words w cross join message m
     where case
       when w.compact = '' or strpos(m.compact, w.compact) = 0 then false
-      -- Match complete Latin words even if punctuation was inserted between
-      -- letters. Keep boundaries in the folded original to protect names.
+      -- Match substituted letters inside the word, but look for its boundaries
+      -- before substitution so a digit or Han character can border it.
       when w.compact ~ '^[a-z]+$' then m.value ~ (
-        '(^|[^[:alnum:]])' ||
-        array_to_string(regexp_split_to_array(w.compact, ''), '[^[:alnum:]]*') ||
-        '($|[^[:alnum:]])'
+        '(^|[^a-zà-öø-ɏḀ-ỿ])' ||
+        (select string_agg(case letter
+          when 'o' then '[o0]' when 'i' then '[i1]' when 'e' then '[e3]'
+          when 'a' then '[a@]' when 's' then '[s$]' else letter end, '[^[:alnum:]]*' order by n)
+          from regexp_split_to_table(w.compact, '') with ordinality letters(letter,n)) ||
+        '($|[^a-zà-öø-ɏḀ-ỿ])'
       )
-      else true
+      when profile_name then true
+      -- In sentences a separator keeps neighbouring Chinese phrases apart.
+      -- Individual spaces and symbols can still appear within a blocked word.
+      else regexp_replace(m.substitutions, '[.]{2,}|[.][[:blank:]]+', '。', 'g')
+        ~ array_to_string(regexp_split_to_array(w.compact, ''),
+          E'[^[:alnum:],;:!?。！？、…\r\n\u2028\u2029]*')
     end
   );
+$$;
+
+revoke all on function private.text_allowed(text,boolean) from public, anon, authenticated, service_role;
+
+create or replace function private.text_allowed(input text) returns boolean
+language sql stable set search_path = '' as $$
+  select private.text_allowed(input, false);
 $$;
 
 create function private.check_profile_name() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  if (tg_op = 'INSERT' or new.name is distinct from old.name) and not private.text_allowed(new.name) then
+  if (tg_op = 'INSERT' or new.name is distinct from old.name) and not private.text_allowed(new.name, true) then
     raise exception 'blocked_words';
   end if;
   return null;

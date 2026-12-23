@@ -20,18 +20,33 @@ begin
     'FUCK','ＦｕＣｋ',' f - u . c k ','F U C K','f-ｕ-c.ｋ',
     'M0th3rfuck3r','B1tch','@ssh0le','$h1t','c.u.n.t','K I L L Y O U R S E L F',
     '王傻　逼','陽光幹-你娘','幹你媽','干你妈','騷.貨','骚货',
-    '冚 家 鏟','屌、你老母','我先問候你冚家剷呀'
+    '冚 家 鏟','屌.你老母','我先問候你冚家剷呀',
+    '王fuck','fuck你','fuck123','你個bitch','bitch88','bitches','fucks','fuckers','shitty'
   ] loop
     assert not private.text_allowed(candidate), candidate;
+    assert not private.text_allowed(candidate,true), candidate;
   end loop;
   foreach candidate in array array[
     'Cassandra','Dickson','Scunthorpe','Hancock','Shiitake','Emma O’Connor',
     '陳志明','张小明','何嘉欣','冚家開心',
     'Cassandra and Dickson walked through Scunthorpe to find Hancock.',
     'This photo is from an afternoon at the park with my family.',
-    '今天我們一起到公園散步。','請問這座橋叫什麼名字？'
+    '今天我們一起到公園散步。','請問這座橋叫什麼名字？','Éfuck','fucké'
   ] loop
     assert private.text_allowed(candidate), candidate;
+  end loop;
+  foreach candidate in array array[
+    '我剛做完體操，你呢？',
+    '早上做早操。你也來嗎？',
+    '水滾，開火煮麵',
+    '水滾. 開火煮麵',
+    '水滾…開火煮麵',
+    '他回去。死線是明天',
+    E'早上做早操\n你也來嗎？',
+    '屌、你老母'
+  ] loop
+    assert private.text_allowed(candidate), candidate;
+    assert not private.text_allowed(candidate,true), candidate;
   end loop;
   assert private.text_allowed(null);
 
@@ -57,6 +72,7 @@ begin
   assert not exists(select from public.profiles where id=new_id);
   insert into public.profiles(id,name) values(new_id,'张小明');
   assert not has_function_privilege('authenticated','private.text_allowed(text)','execute');
+  assert not has_function_privilege('authenticated','private.text_allowed(text,boolean)','execute');
   assert not has_function_privilege('authenticated','private.check_profile_name()','execute');
 end $$;
 

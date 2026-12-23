@@ -84,7 +84,10 @@ async function checkProfileNames() {
   for (const name of ['Dickson', 'Scunthorpe', 'Hancock', '陳志明', '张小明']) {
     await ok(update({ name }))
   }
-  for (const name of ['M0th3rfuck3r', 'Ｂ１ＴＣＨ', '@ssh0le', '$h1t', '幹-你娘', '干你妈', '冚 家 鏟']) {
+  for (const name of [
+    'M0th3rfuck3r', 'Ｂ１ＴＣＨ', '@ssh0le', '$h1t', '幹-你娘', '干你妈', '冚 家 鏟',
+    '王fuck', 'fuck你', 'fuck123', '你個bitch', 'bitch88', 'bitches', 'fucks', 'fuckers', 'shitty',
+  ]) {
     await refuses(update({ name }), 'blocked_words')
   }
   assert.equal(sql(`select name from public.profiles where id='${userId}'`), '张小明')
