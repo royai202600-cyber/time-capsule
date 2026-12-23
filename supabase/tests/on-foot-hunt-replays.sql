@@ -34,6 +34,8 @@ declare
   earlier uuid;
   first_start timestamptz;
   change bigint;
+  spawn_change private.admin_actions;
+  spawn_rule private.vessel_spawn_rules;
 begin
   assert not has_function_privilege('anon','public.hunt_routes(text,text)','execute');
   assert not has_table_privilege('authenticated','private.hunt_finished_runs','select');
@@ -118,6 +120,15 @@ begin
 
   perform set_config('request.jwt.claim.sub',editor::text,true);
   assert public.admin_undo(change)->>'pickup_radius_m'='30';
+  -- Legacy Activity must reach the installed dispatcher after Release 3.
+  select * into strict spawn_rule from private.vessel_spawn_rules where vessel='bubble-tea';
+  perform public.admin_spawn_rule_set(spawn_rule.vessel,
+    case when spawn_rule.rarity='common' then 'rare' else 'common' end,spawn_rule.habitat,
+    spawn_rule.local_start_hour,spawn_rule.local_end_hour,spawn_rule.month_day_start,spawn_rule.month_day_end,
+    'On foot rollback');
+  select * into strict spawn_change from private.admin_actions a where a.actor=editor and a.action='spawn.rule';
+  assert public.admin_undo(spawn_change.id)=to_jsonb(spawn_rule);
+  assert (select to_jsonb(r) from private.vessel_spawn_rules r where r.vessel=spawn_rule.vessel)=spawn_change.before;
   private_draft := jsonb_build_object('name','On foot rollback','route_mode','ordered','style','orienteering',
     'leaderboard_visible',true,'starts_at',now()-interval '1 minute','ends_at',now()+interval '1 hour',
     'time_limit_min',20,'guide_mode','fixed','guide_lat',l.lat,'guide_lng',l.lng);
