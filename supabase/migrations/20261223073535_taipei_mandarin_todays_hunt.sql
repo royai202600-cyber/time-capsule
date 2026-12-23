@@ -101,7 +101,9 @@ begin
       where l.status = 'published'
         and not exists (
           select from private.todays_hunt_mandarin_lessons b
-          where b.lesson_id = l.id and b.hunt_date = p_date
+          where b.hunt_date = p_date and (
+            b.lesson_id = l.id or (b.payload->'answer') ?| l.answer
+          )
         )
     )
     select p_date, pin, id, payload into booked
@@ -234,37 +236,93 @@ revoke all on function public.todays_hunt(text),
 grant execute on function public.todays_hunt(text),
   public.todays_hunt_lesson_done(text, integer, text), public.my_learning(text) to authenticated;
 
-insert into private.mandarin_words(id, zh, pinyin, en) values
-  ('soy-milk', '豆漿', 'dòujiāng', 'soy milk'),
-  ('egg-crepe', '蛋餅', 'dànbǐng', 'egg crepe'),
-  ('rice-roll', '飯糰', 'fàntuán', 'rice roll'),
-  ('beef-noodles', '牛肉麵', 'niúròumiàn', 'beef noodles'),
-  ('braised-pork-rice', '魯肉飯', 'lǔròufàn', 'braised pork rice'),
-  ('tea', '茶', 'chá', 'tea'),
-  ('milk-tea', '奶茶', 'nǎichá', 'milk tea'),
-  ('bubble-tea', '珍珠奶茶', 'zhēnzhū nǎichá', 'bubble tea'),
-  ('id-like', '我要', 'wǒ yào', 'I''d like'),
-  ('hot', '熱的', 'rè de', 'hot'),
-  ('iced', '冰的', 'bīng de', 'iced'),
-  ('for-here', '內用', 'nèiyòng', 'for here'),
-  ('to-go', '外帶', 'wàidài', 'to go'),
-  ('how-much', '多少錢', 'duōshǎo qián', 'how much?'),
-  ('one-hundred', '一百', 'yìbǎi', 'one hundred'),
-  ('two-hundred', '兩百', 'liǎngbǎi', 'two hundred'),
-  ('three-hundred', '三百', 'sānbǎi', 'three hundred'),
-  ('too-expensive', '太貴了', 'tài guì le', 'too expensive'),
-  ('cheap', '便宜', 'piányí', 'cheap'),
-  ('metro-station', '捷運站', 'jiéyùnzhàn', 'metro station'),
-  ('exit', '出口', 'chūkǒu', 'exit'),
-  ('toilet', '廁所', 'cèsuǒ', 'toilet'),
-  ('where-is-it', '在哪裡', 'zài nǎlǐ', 'where is it?'),
-  ('turn-left', '左轉', 'zuǒzhuǎn', 'turn left'),
-  ('turn-right', '右轉', 'yòuzhuǎn', 'turn right'),
-  ('go-straight', '直走', 'zhízǒu', 'go straight'),
-  ('hello', '你好', 'nǐ hǎo', 'hello'),
-  ('thank-you', '謝謝', 'xièxie', 'thank you'),
-  ('delicious', '好吃', 'hǎochī', 'delicious'),
-  ('goodbye', '再見', 'zàijiàn', 'goodbye');
+create or replace function private.admin_undo_before_todays_hunt(p_action_id bigint, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare event private.admin_actions;
+declare prior private.question_pool;
+declare restored private.question_pool;
+declare secret private.question_pool_secrets;
+begin
+  select * into event from private.admin_actions where id = p_action_id;
+  if event.target_type is distinct from 'question_pool' then
+    return private.admin_undo_before_question_pool(p_action_id,p_note);
+  end if;
+  perform private.require_game_editor();
+  if event.action not in ('question_pool.add','question_pool.edit','question_pool.status')
+  then raise exception 'not_undoable'; end if;
+
+  select * into prior from private.question_pool where id = event.target_id::uuid for update;
+  -- Keep older Activity snapshots comparable after a metadata migration.
+  if not found or (to_jsonb(prior) - array['sticker_id', 'topic', 'word_id'])
+      is distinct from (event.after - array['sticker_id', 'topic', 'word_id'])
+    or (event.after ? 'topic' and prior.topic is distinct from event.after->>'topic')
+    or (event.after ? 'word_id' and prior.word_id is distinct from event.after->>'word_id')
+    or (event.after ? 'sticker_id' and (to_jsonb(prior)->'sticker_id') is distinct from (event.after->'sticker_id'))
+    or exists (
+    select 1 from private.admin_actions a where a.target_type = event.target_type
+      and a.target_id = event.target_id and a.id > event.id
+  ) then raise exception 'stale'; end if;
+
+  if event.before is null then
+    update private.question_pool set status = 'hidden' where id = prior.id returning * into restored;
+  else
+    restored := jsonb_populate_record(null::private.question_pool,event.before);
+    -- Older Activity snapshots omit the link. Keep it when compatible with
+    -- the city and type being restored.
+    if not (event.before ? 'sticker_id') and exists (
+      select 1 from private.sticker_catalogue s
+      where (s.city_id, s.vessel_id) = (restored.city, prior.sticker_id)
+        and (restored.type <> 'price' or s.kind = 'thing')
+    ) then restored.sticker_id := prior.sticker_id; end if;
+    select (jsonb_populate_record(null::private.question_pool_secrets,before)).*
+    into secret from private.question_pool_audit_secrets where action_id = event.id;
+    update private.question_pool set
+      (city,type,place_zh,place_en,location_lat,location_lng,prompt_zh,prompt_en,kind,choices,currency,rate,
+       source_url,checked_on,photo,photo_credit,photo_license,photo_link,vessel,status,sticker_id) =
+      (restored.city,restored.type,restored.place_zh,restored.place_en,restored.location_lat,restored.location_lng,
+       restored.prompt_zh,restored.prompt_en,restored.kind,restored.choices,restored.currency,restored.rate,
+       restored.source_url,restored.checked_on,restored.photo,restored.photo_credit,restored.photo_license,
+       restored.photo_link,restored.vessel,restored.status,restored.sticker_id)
+    where id = prior.id returning * into restored;
+    update private.question_pool_secrets set (answer,typed_aliases,usd,local_amount) =
+      (secret.answer,secret.typed_aliases,secret.usd,secret.local_amount) where id = prior.id;
+  end if;
+  perform private.log_question_pool('undo',prior.id,prior.prompt_en,to_jsonb(prior),
+    to_jsonb(restored) || jsonb_build_object('undo_of',event.id),null,p_note);
+  return to_jsonb(restored);
+end $$;
+
+insert into private.mandarin_words(id, zh, pinyin, en, picture) values
+  ('soy-milk', '豆漿', 'dòujiāng', 'soy milk', null),
+  ('egg-crepe', '蛋餅', 'dànbǐng', 'egg crepe', null),
+  ('rice-roll', '飯糰', 'fàntuán', 'rice roll', null),
+  ('beef-noodles', '牛肉麵', 'niúròumiàn', 'beef noodles', 'beef-noodles'),
+  ('braised-pork-rice', '魯肉飯', 'lǔròufàn', 'braised pork rice', 'lu-rou-fan'),
+  ('tea', '茶', 'chá', 'tea', null),
+  ('milk-tea', '奶茶', 'nǎichá', 'milk tea', null),
+  ('bubble-tea', '珍珠奶茶', 'zhēnzhū nǎichá', 'bubble tea', 'bubble-tea'),
+  ('id-like', '我要', 'wǒ yào', 'I''d like', null),
+  ('hot', '熱的', 'rè de', 'hot', null),
+  ('iced', '冰的', 'bīng de', 'iced', null),
+  ('for-here', '內用', 'nèiyòng', 'for here', null),
+  ('to-go', '外帶', 'wàidài', 'to go', null),
+  ('how-much', '多少錢', 'duōshǎo qián', 'how much?', null),
+  ('one-hundred', '一百', 'yìbǎi', 'one hundred', null),
+  ('two-hundred', '兩百', 'liǎngbǎi', 'two hundred', null),
+  ('three-hundred', '三百', 'sānbǎi', 'three hundred', null),
+  ('too-expensive', '太貴了', 'tài guì le', 'too expensive', null),
+  ('cheap', '便宜', 'piányí', 'cheap', null),
+  ('metro-station', '捷運站', 'jiéyùnzhàn', 'metro station', null),
+  ('exit', '出口', 'chūkǒu', 'exit', null),
+  ('toilet', '廁所', 'cèsuǒ', 'toilet', null),
+  ('where-is-it', '在哪裡', 'zài nǎlǐ', 'where is it?', null),
+  ('turn-left', '左轉', 'zuǒzhuǎn', 'turn left', null),
+  ('turn-right', '右轉', 'yòuzhuǎn', 'turn right', null),
+  ('go-straight', '直走', 'zhízǒu', 'go straight', null),
+  ('hello', '你好', 'nǐ hǎo', 'hello', null),
+  ('thank-you', '謝謝', 'xièxie', 'thank you', null),
+  ('delicious', '好吃', 'hǎochī', 'delicious', null),
+  ('goodbye', '再見', 'zàijiàn', 'goodbye', null);
 
 insert into private.mandarin_lessons(id, kind, prompt_zh, prompt_en, text_zh, text_pinyin, answer, options) values
   ('listen-soy-milk', 'listen', '聽一聽，選出你聽到的詞。', 'Listen and choose the word you hear.', '豆漿', 'dòujiāng', array['soy-milk'], array['soy-milk', 'tea', 'milk-tea']),

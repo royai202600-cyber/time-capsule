@@ -13,7 +13,7 @@ const sql = (input, database = 'postgres') => execFileSync('docker', ['exec', '-
   'psql', '-U', 'postgres', '-d', database, '-XqAt', '-v', 'ON_ERROR_STOP=1'],
 { input, encoding: 'utf8' }).trim()
 
-assert.equal(sql("select exists(select from pg_database where datname='tc_mandarin_preserved_postgres')", 'template1'), 't',
+assert.equal(sql("select exists(select from pg_database where datname='tc_taipei_preserved_postgres')", 'template1'), 't',
   'Run only with the original database preserved')
 
 function request(url, body, jwt) {

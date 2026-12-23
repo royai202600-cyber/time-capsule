@@ -15,6 +15,8 @@ declare
 begin
   assert (select count(*) from private.mandarin_words where status = 'draft') = 30;
   assert (select count(*) from private.mandarin_lessons where status = 'draft') = 43;
+  assert (select jsonb_object_agg(id, picture) from private.mandarin_words where picture is not null) =
+    '{"beef-noodles":"beef-noodles","braised-pork-rice":"lu-rou-fan","bubble-tea":"bubble-tea"}'::jsonb;
   assert (select count(*) from private.question_pool where city = 'taipei' and status = 'published' and topic is not null) >= 79;
   assert not exists (select from private.question_pool where city <> 'taipei' and topic is not null);
   assert not has_function_privilege('anon', 'public.my_learning(text)', 'execute');
@@ -140,6 +142,12 @@ begin
   end loop;
   assert (select count(*) from private.todays_hunt_mandarin_lessons) = 82;
   assert not exists (
+    select from private.todays_hunt_mandarin_lessons b
+    join private.todays_hunt_mandarin_lessons other using (hunt_date)
+    join private.mandarin_lessons l on l.id = b.lesson_id
+    where b.ordinal = 2 and other.ordinal = 1 and (other.payload->'answer') ?| l.answer
+  ), 'same-day lessons taught an overlapping answer word';
+  assert not exists (
     select from private.todays_hunt_mandarin_lessons booked
     cross join lateral (
       select max(prior.hunt_date) as last_used from private.todays_hunt_mandarin_lessons prior
@@ -155,7 +163,7 @@ begin
       and not exists (
         select from private.todays_hunt_mandarin_lessons other
         where other.hunt_date = booked.hunt_date and other.ordinal < booked.ordinal
-          and other.lesson_id = candidate.id
+          and (other.lesson_id = candidate.id or (other.payload->'answer') ?| candidate.answer)
       )
   ), 'reused a lesson while an older one was still available';
 
@@ -163,4 +171,23 @@ begin
   assert not exists (select from private.todays_hunt_mandarin_completions where user_id = player);
 end $$;
 
-select 'Mandarin draft, grants, compatibility, rewards, account cascade and 41 days of rotation passed' as result;
+-- The pre-migration fixture is optional for a standalone test after installation.
+do $$
+declare
+  activity record;
+  restored jsonb;
+begin
+  if to_regclass('pg_temp.mandarin_pre_migration_edits') is null then return; end if;
+  for activity in select * from mandarin_pre_migration_edits loop
+    perform set_config('request.jwt.claim.sub',activity.editor::text,true);
+    restored := public.admin_undo(activity.action);
+    assert restored->>'prompt_en' = activity.original_prompt;
+    if restored->>'city' = 'taipei' then
+      assert restored->>'topic' = 'food' and restored->>'word_id' = 'beef-noodles';
+    else
+      assert restored->'topic' = 'null'::jsonb and restored->'word_id' = 'null'::jsonb;
+    end if;
+  end loop;
+end $$;
+
+select 'Mandarin compatibility, rewards, Undo, account cascade and 41 days of rotation passed' as result;

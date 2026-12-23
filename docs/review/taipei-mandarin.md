@@ -1,6 +1,6 @@
 # Taipei Mandarin content review
 
-The migration seeds 30 draft words and 43 draft lessons. Please check the Taiwanese Mandarin, Traditional Chinese, pinyin, English, and whether the distractors are distinct. The app supplies the audio for listen lessons. A local reader checks the content before Roy approves publication.
+The migration seeds 30 draft words and 43 draft lessons. Please check the Taiwanese Mandarin, Traditional Chinese, pinyin, English, and whether the distractors are distinct. The app supplies the audio for listen lessons. The beef noodles, braised pork rice and bubble tea words point to existing Taipei sticker pictures. A local reader checks the content before Roy approves publication.
 
 ## Words and listen lessons
 
