@@ -13,6 +13,8 @@ December 23 — Taipei game [#345](https://github.com/royai202600-cyber/time-cap
 
 December 23 — Taipei game Release 2 adds From home private hunts and an optional group capsule for players who start. Roy’s account squash-merged [#347](https://github.com/royai202600-cyber/time-capsule/pull/347) as `d3db3d0b` after green CI. Hosted rollback passed and migration `20261223074642` is applied. Hosted types are at `4a112193`. A legacy private hunt completed with the switch off. Owner commit `6514ddb0` enabled `GROUP_EVENT_BACKEND`. Signed-in checks passed at 375 px in both languages and the organizer form passed at 1440 px. Two players finished both hunt modes and each saved a page in each capsule. Taipei streets loaded in the 375 px Traditional Chinese From home lobby recheck. Cleanup removed two accounts, three hunts, two group capsules and four pages. All 183 reference checks returned zero. [Production acceptance](https://github.com/royai202600-cyber/time-capsule/pull/347#issuecomment-7998153711).
 
+December 23 — Taipei game Release 3 adds orienteering, City Hunt route settings and opt-in replays. Migration `20261223124545` is held. Existing City Hunts keep ordered play at 100 m.
+
 December 22 — The sprite releases are live. The dungeon run (#318 via #333, `2c21191a`), flinch (#320 via #334, `298c5385`), initial Keeper reactions (#321 via #335, `8fc4e5c2`), map walk (#331 via #338, `c56ebe48`), and Keeper cold-load fix (#337 via #340, `af00e855`) use the approved #310 art. [Map acceptance](https://github.com/royai202600-cyber/time-capsule/pull/331) · [Keeper acceptance](https://github.com/royai202600-cyber/time-capsule/pull/337).
 
 ## Vessel and sticker art
