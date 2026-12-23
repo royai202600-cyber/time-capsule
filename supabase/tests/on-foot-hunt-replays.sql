@@ -32,6 +32,7 @@ declare
   actor uuid;
   replay uuid;
   earlier uuid;
+  first_start timestamptz;
   change bigint;
 begin
   assert not has_function_privilege('anon','public.hunt_routes(text,text)','execute');
@@ -91,7 +92,7 @@ begin
     'city',hunt,jsonb_build_array(points->0,jsonb_build_object('t',0.000001,'lat',0,'lng',0))),'bad_route');
   replay := (public.hunt_route_save('city',hunt,points)->>'id')::uuid;
   assert replay is not null and public.hunt_route_save('city',hunt,points)->>'id'=replay::text;
-  assert jsonb_array_length(public.hunt_finished_runs('city',hunt))=1;
+  assert (select count(*) from private.hunt_finished_runs where hunt_id=hunt and user_id=walker)=1;
 
   foreach actor in array array[friend,stranger] loop
     perform set_config('request.jwt.claim.sub',actor::text,true);
@@ -135,6 +136,7 @@ begin
     result := public.private_hunt_quest_complete(flags[1],l.lat,l.lng,10,null,null);
     assert result#>>'{hunt,punches,0,at}' is not null;
     if actor=walker then
+      first_start := (result#>>'{hunt,started_at}')::timestamptz;
       earlier := (public.hunt_route_save('private',private_id,points)->>'id')::uuid;
     else
       assert public.hunt_routes('private',private_id)->0->>'id'=earlier::text;
@@ -143,7 +145,12 @@ begin
   perform set_config('request.jwt.claim.sub',editor::text,true);
   perform public.private_hunt_reset(private_id);
   perform set_config('request.jwt.claim.sub',walker::text,true);
-  assert public.hunt_finished_runs('private',private_id)->0->>'route_id'=earlier::text;
+  assert public.hunt_routes('private',private_id)->0->>'id'=earlier::text;
+  perform public.hunt_route_delete(earlier);
+  perform public.private_hunt_start(private_id,l.lat,l.lng,10);
+  perform pg_temp.on_foot_error(format('select public.hunt_route_save(%L,%L,%L)','private',private_id,points),'not_finished');
+  assert public.hunt_route_save('private',private_id,points,first_start)->>'id'=earlier::text;
+  assert public.hunt_routes('private',private_id)->0->>'started_at'=to_jsonb(first_start)#>>'{}';
   delete from private.admin_members where user_id=walker;
   delete from auth.users where id=walker;
   assert not exists(select from private.hunt_finished_runs where id=earlier);

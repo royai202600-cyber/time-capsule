@@ -1316,28 +1316,12 @@ begin
   if not found then raise exception 'not_found'; end if;
 end $$;
 
-create function public.hunt_finished_runs(p_kind text,p_hunt text)
-returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare
-  player uuid := auth.uid();
-begin
-  if player is null then raise exception 'not_allowed'; end if;
-  if p_kind is null or p_kind not in ('private','city') then raise exception 'bad_hunt_kind'; end if;
-  if not exists (select from private.hunt_replay_member(p_kind,p_hunt,player)) then return '[]'::jsonb; end if;
-  return coalesce((
-    select jsonb_agg(jsonb_build_object('started_at',r.started_at,'finished_at',r.finished_at,
-      'duration_s',floor(extract(epoch from r.finished_at-r.started_at))::integer,
-      'punches',r.punches,'route_id',case when r.points is not null then r.id end) order by r.started_at desc)
-    from private.hunt_finished_runs r where (r.kind,r.hunt_id,r.user_id)=(p_kind,p_hunt,player)
-  ),'[]'::jsonb);
-end $$;
-
 revoke all on function private.city_hunt_punches(uuid,timestamptz,uuid[]),
   private.private_hunt_punches(text,uuid), private.check_orienteering_route(text),
   private.city_run_pickup_radius(text,uuid,timestamptz),
   private.record_hunt_finish(text,text,uuid,timestamptz,timestamptz), private.hunt_finish_history(),
   private.hunt_replay_member(text,text,uuid) from public,anon,authenticated,service_role;
 revoke all on function public.hunt_routes(text,text),public.hunt_route_save(text,text,jsonb,timestamptz),
-  public.hunt_route_delete(uuid),public.hunt_finished_runs(text,text) from public,anon,authenticated,service_role;
+  public.hunt_route_delete(uuid) from public,anon,authenticated,service_role;
 grant execute on function public.hunt_routes(text,text),public.hunt_route_save(text,text,jsonb,timestamptz),
-  public.hunt_route_delete(uuid),public.hunt_finished_runs(text,text) to authenticated;
+  public.hunt_route_delete(uuid) to authenticated;
