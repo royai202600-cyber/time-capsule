@@ -17,6 +17,8 @@ December 23 — Taipei game Release 3 adds orienteering, City Hunt route setting
 
 December 23 — Taipei game Release 4 adds levels 1–6 for four cities, paid in city capsule copies and shared gold coins. Migration `20261223125205` is held.
 
+December 23 — The Today’s Hunt citywide leaderboard ranks score, then server-recorded finish time. Migration `20261223125624` is held and `HUNT_BOARD_BACKEND` is off.
+
 December 22 — The sprite releases are live. The dungeon run (#318 via #333, `2c21191a`), flinch (#320 via #334, `298c5385`), initial Keeper reactions (#321 via #335, `8fc4e5c2`), map walk (#331 via #338, `c56ebe48`), and Keeper cold-load fix (#337 via #340, `af00e855`) use the approved #310 art. [Map acceptance](https://github.com/royai202600-cyber/time-capsule/pull/331) · [Keeper acceptance](https://github.com/royai202600-cyber/time-capsule/pull/337).
 
 ## Vessel and sticker art
