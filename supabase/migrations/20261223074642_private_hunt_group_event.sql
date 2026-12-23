@@ -7,6 +7,15 @@ alter table public.hunts
     check (capsule_open_at is null or (kind = 'private' and isfinite(capsule_open_at))),
   add column group_capsule_id uuid unique references private.group_capsules(id) on delete set null;
 
+-- City Hunt Activity snapshots predate the private event fields.
+create or replace function private.city_hunt_snapshot(p_id text)
+returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object('hunt',to_jsonb(h) - array['play_mode','capsule_open_at','group_capsule_id'],
+    'quests',private.city_hunt_active_quests(h.id),
+    'located_only',s.located_only,'was_live',s.first_live_at is not null)
+  from public.hunts h join private.city_hunt_settings s on s.hunt_id = h.id where h.id = p_id
+$$;
+
 -- A completed event can be reset without reopening its capsule to general invites.
 alter table private.group_capsules add column event_room boolean not null default false;
 
