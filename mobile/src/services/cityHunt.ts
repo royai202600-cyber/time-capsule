@@ -6,6 +6,7 @@ import { supabase } from "./supabase";
 import { distanceMeters } from "./data";
 import { GAME_ACTION_RADIUS_M, cityHuntNameZh, onGameEvent, type Coords, type Waypost } from "./game";
 import { runClock } from "./huntClock";
+import { sampleCityHunts } from "./onFoot";
 
 
 import type { CityHuntQuestType } from "./questTypes";
@@ -34,7 +35,7 @@ export type Hunt = {
   /** Release 3: the style, the order rule (the server locks the pins) and how close you must be. Older servers send none. */
   style?: "challenge" | "orienteering"; route_mode?: "any" | "ordered"; pickup_radius_m?: number | null;
   /** This run's places and when I punched each, also after the run is finished. */
-  punches?: { quest_id: string; ordinal: number; name_zh: string; name_en: string; lat: number; lng: number; at: string | null }[];
+  punches?: { quest_id: string; ordinal: number; name_zh: string; name_en: string; lat: number; lng: number; at: string | null; type?: Quest["type"] }[];
 };
 /** How close a player must be to the Keeper and the quests: the hunt's own circle, else the normal map's. */
 export const cityReach = (h: Pick<Hunt, "pickup_radius_m">) =>
@@ -168,14 +169,16 @@ let liveMissing = false;
 export const hunt = {
   /** Open and upcoming hunts. `known` is what the map already loaded, `previewAllowed` is dev or the test account. */
   async list(args: { userId: string; at: Coords; known: Waypost[]; previewAllowed: boolean }): Promise<Hunt[]> {
+    const samples = sampleCityHunts();
     const live = await signedIn();
     if (live && !liveMissing) {
       const { data, error } = await rpc("city_hunt_list", { p_lat: args.at.lat, p_lng: args.at.lng });
-      if (!error) { previewHunt = null; return ((data as Hunt[] | null) ?? []).map(fromServer); }
+      if (!error) { previewHunt = null; return [...((data as Hunt[] | null) ?? []).map(fromServer), ...samples]; }
       if (!missing(error)) fail(error);
       liveMissing = true;
     }
-    return __DEV__ && !live && args.previewAllowed ? loadPreview(args.userId, args.at, args.known) : [];
+    const preview = __DEV__ && !live && args.previewAllowed ? await loadPreview(args.userId, args.at, args.known) : [];
+    return [...preview, ...samples];
   },
   async join(h: Hunt): Promise<Hunt> {
     if (!h.preview) { const { data, error } = await rpc("city_hunt_join", { p_hunt: h.id }); fail(error); return fromServer(data as Hunt); }

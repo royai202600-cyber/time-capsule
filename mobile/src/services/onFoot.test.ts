@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.stubGlobal("__DEV__", true);
+vi.mock("./onFootFlag", () => ({ ON_FOOT_HUNT_BACKEND: false, ON_FOOT_SAMPLE: true, ON_FOOT_HUNT: true }));
 const setItem = vi.fn(async () => {});
+const getSession = vi.fn<() => Promise<{ data: { session: object | null } }>>(async () => ({ data: { session: null } }));
+const rpc = vi.fn<() => Promise<{ data: unknown; error: null }>>(async () => { throw new Error("offline"); });
 vi.mock("@react-native-async-storage/async-storage", () => ({ default: { getItem: async () => null, setItem, removeItem: async () => {} } }));
-vi.mock("./supabase", () => ({ supabase: { rpc: vi.fn(async () => { throw new Error("offline"); }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+vi.mock("./supabase", () => ({ supabase: { rpc, auth: { getSession } } }));
 
 const foot = await import("./onFoot");
 const { huntProblems, blankDraft } = await import("./privateHuntOrganizer") as unknown as { huntProblems: (d: object, q: object[]) => string[]; blankDraft: () => object };
@@ -138,4 +141,128 @@ describe("the styles", () => {
 it("has every line in both languages", () => {
   const keys = (o: object): string[] => Object.entries(o).flatMap(([k, v]) => v && typeof v === "object" ? keys(v).map((x) => `${k}.${x}`) : [k]);
   expect(keys(onFootStrings.en)).toEqual(keys(onFootStrings.zh));
+});
+
+
+describe("the seven city samples", () => {
+  const cityArgs = { userId: "", at: HERE, known: [], previewAllowed: true };
+  const privateArgs = { userId: "", at: null, previewAllowed: true } as never;
+  const cases = [
+    ["taipei", "city", "challenge", true, 3],
+    ["hong-kong", "private", "orienteering", false, 4],
+    ["macau", "private", "challenge", false, 3],
+    ["singapore", "city", "orienteering", true, 2],
+    ["tokyo", "private", "orienteering", true, 5],
+    ["seoul", "private", "challenge", true, 3],
+    ["beijing", "private", "orienteering", false, 1],
+  ] as const;
+
+  it("keeps the earlier samples and adds exactly two finished City Hunts and five finished private hunts", async () => {
+    const { hunt } = await import("./cityHunt");
+    const city = await hunt.list(cityArgs);
+    const privateHunts = await foot.playedHunts.mine(privateArgs);
+    expect(city.filter((h) => h.id.startsWith("sample-replay-")).map((h) => h.id)).toEqual(["sample-replay-taipei", "sample-replay-singapore"]);
+    expect(privateHunts.filter((h) => h.id.startsWith("sample-replay-"))).toHaveLength(5);
+    expect(privateHunts.filter((h) => h.id.startsWith(foot.PAST_SAMPLE_ID))).toHaveLength(3);
+    expect(await foot.playedHunts.preview(foot.FOOT_SAMPLE_CODE, null)).toMatchObject({ id: foot.FOOT_SAMPLE_ID });
+  });
+
+  it.each(cases)("%s has the requested course and complete runs", async (city, kind, style, ordered, count) => {
+    const id = `sample-replay-${city}`;
+    const { hunt } = await import("./cityHunt");
+    const { distanceMeters } = await import("./data");
+    const run = kind === "city"
+      ? foot.cityRunOf((await hunt.list(cityArgs)).find((h) => h.id === id)!)
+      : foot.privateRunOf((await foot.playedHunts.mine(privateArgs)).find((h) => h.id === id)!);
+    const routes = await foot.savedRoutes.list(run);
+    const flags = run.stops.map((stop) => stop.id);
+
+    expect(run).toMatchObject({ id, kind, style, ordered });
+    expect(run.name_zh).not.toBe(run.name_en);
+    expect(run.stops.length).toBeGreaterThanOrEqual(5);
+    expect(run.stops.length).toBeLessThanOrEqual(8);
+    expect(run.stops.every((stop) => stop.at && stop.name_zh !== stop.name_en)).toBe(true);
+    if (city === "taipei") expect(new Set(run.stops.map((stop) => stop.type)).size).toBeGreaterThan(2);
+    expect(routes).toHaveLength(count);
+    expect(routes.filter((route) => route.you).map((route) => route.user)).toEqual(["me"]);
+    expect(new Set(routes.map((route) => route.user)).size).toBe(count);
+    expect(routes.every((route) => ["me", "mei", "kai", "lin", "tom"].includes(route.user))).toBe(true);
+    expect(foot.totalTime(run)).toBe(routes[0]!.duration_s);
+
+    for (const route of routes) {
+      const punches = route.punches.map((punch) => punch.quest_id);
+      expect(ordered ? punches : [...punches].sort()).toEqual(ordered ? flags : [...flags].sort());
+      const end = foot.runEnd(route);
+      expect(end).toBe(route.punches.at(-1)!.t);
+      expect(route.duration_s).toBe(end);
+      expect(end).toBeGreaterThanOrEqual(8 * 60);
+      expect(end).toBeLessThanOrEqual(20 * 60);
+      expect(route.points[0]!.t).toBe(0);
+      expect(route.points.at(-1)!.t).toBeLessThanOrEqual(end);
+      let lastPunch = -1;
+      for (const punch of route.punches) {
+        expect(punch.t).toBeGreaterThan(lastPunch);
+        const stop = run.stops.find((s) => s.id === punch.quest_id)!;
+        const at = foot.routeAt(route.points, punch.t);
+        expect(distanceMeters(at.lat, at.lng, stop.lat, stop.lng)).toBeLessThanOrEqual(40);
+        lastPunch = punch.t;
+      }
+      let moving = 0;
+      for (const [i, point] of route.points.entries()) {
+        expect(distanceMeters(point.lat, point.lng, run.area.lat, run.area.lng)).toBeLessThan(run.area.radius_m);
+        if (!i) continue;
+        const previous = route.points[i - 1]!;
+        const elapsed = point.t - previous.t;
+        const distance = distanceMeters(point.lat, point.lng, previous.lat, previous.lng);
+        expect(elapsed).toBeGreaterThan(0);
+        expect(distance).toBeLessThan(37);
+        expect(distance / elapsed).toBeLessThanOrEqual(3.5);
+        // Short samples can round by a tenth of a second; at a flag a runner can stand still.
+        if (distance >= 2.3) {
+          moving += 1;
+          expect(distance / elapsed).toBeGreaterThanOrEqual(1.15);
+        }
+      }
+      expect(moving).toBeGreaterThan(20);
+    }
+    if (city === "hong-kong") {
+      expect(new Set(routes.map((route) => route.punches.map((punch) => punch.quest_id).join())).size).toBe(4);
+    }
+    if (city === "singapore") {
+      const gap = Math.abs(routes[0]!.duration_s - routes[1]!.duration_s);
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThanOrEqual(5);
+    }
+    if (city === "seoul") {
+      expect(routes.filter((route) => route.duration_s - route.points.at(-1)!.t >= 20).map((route) => route.user)).toEqual(["tom"]);
+    }
+  });
+
+  it.each([[false, false], [true, true], [false, true]])(
+    "hides samples when development=%s and the backend=%s",
+    async (development, backend) => {
+      vi.resetModules();
+      vi.stubGlobal("__DEV__", development);
+      vi.doUnmock("./onFootFlag");
+      vi.doMock("./onFootFlag", () => ({
+        ON_FOOT_HUNT_BACKEND: backend, ON_FOOT_SAMPLE: false, ON_FOOT_HUNT: backend,
+      }));
+      getSession.mockResolvedValue({ data: { session: {} } });
+      rpc.mockResolvedValue({ data: [], error: null });
+      try {
+        const disabled = await import("./onFoot");
+        const { hunt } = await import("./cityHunt");
+        expect(disabled.sampleCityHunts()).toEqual([]);
+        expect((await hunt.list(cityArgs)).some((h) => h.id.startsWith("sample-replay-"))).toBe(false);
+        expect((await disabled.playedHunts.mine(privateArgs)).some((h) => h.id.startsWith("sample-replay-"))).toBe(false);
+        if (!backend) expect(await disabled.savedRoutes.list(run({ id: "sample-replay-taipei" }))).toEqual([]);
+      } finally {
+        getSession.mockReset();
+        rpc.mockReset();
+        vi.stubGlobal("__DEV__", true);
+        vi.doUnmock("./onFootFlag");
+        vi.resetModules();
+      }
+    },
+  );
 });
