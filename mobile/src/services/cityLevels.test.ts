@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.hoisted(() => { (globalThis as unknown as { __DEV__: boolean }).__DEV__ = true; });
 vi.mock("./supabase", () => ({ supabase: { rpc: vi.fn() } }));
 vi.mock("../i18n", () => ({ useLanguage: () => ({ language: "zh" }) }));
+vi.mock("./cityLevelsFlag", () => ({ CITY_LEVELS_BACKEND: false, CITY_LEVELS_SAMPLE: true, CITY_LEVELS: true }));
 import { cityStrings } from "../features/city/cityStrings";
 import { mapHtml } from "../features/journey/live/mapHtml";
 import { CITIES } from "./cityPuzzle";
