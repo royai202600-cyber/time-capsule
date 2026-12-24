@@ -5,7 +5,7 @@ import { Animated, Easing, Platform, Pressable, Text, View } from "react-native"
 import Svg, { Circle, Ellipse, G, Path } from "react-native-svg";
 import { Vessel } from "../../components/Vessel";
 import { useLanguage } from "../../i18n";
-import { hasCopies, stepCopies, TOP_LEVEL, waitsForOthers, type CityCapsule, type CityState } from "../../services/cityLevels";
+import { canRaise, stepCopies, TOP_LEVEL, waitsForOthers, type CityCapsule, type CityState } from "../../services/cityLevels";
 import { C, sans, serif } from "../../theme";
 import { useReducedMotion } from "../../useReducedMotion";
 import type { VesselKind } from "../../vesselArt";
@@ -113,7 +113,7 @@ export function CapsuleRow({ city, game }: { city: CityState; game?: { open: (ve
   const x = useCityText(), nameOf = useNameOf();
   return <View style={{ flexDirection: "row", justifyContent: "space-between", height: game ? ROW_HEIGHT : ROW_HEIGHT - 16 }}>
     {city.capsules.map((c, i) => {
-      const need = stepCopies(city, c), have = c.copies ?? 0, calm = waitsForOthers(city, c), ready = !!game && hasCopies(city, c) && !calm;
+      const need = stepCopies(city, c), have = c.copies ?? 0, calm = waitsForOthers(city, c), ready = !!game && canRaise(city, c);
       return <Pressable key={c.vessel_id} accessibilityRole={game ? "button" : "image"} disabled={!game} onPress={() => game?.open(c.vessel_id)}
         accessibilityLabel={[x.capsule(nameOf(c.vessel_id), x.level(c.level)), !!game && (need === null ? x.max : `${have} / ${need}`), ready && x.ready].filter(Boolean).join(", ")}
         style={({ pressed }) => ({ width: "14.6%", maxWidth: 62, alignItems: "center", gap: 4, transform: [{ scale: pressed ? .93 : 1 }] })}>

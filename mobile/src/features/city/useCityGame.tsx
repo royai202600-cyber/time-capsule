@@ -7,7 +7,7 @@ import Svg, { Path } from "react-native-svg";
 import { characters } from "../../art/manifest";
 import { figureFor, walkFor } from "../../components/Figure";
 import { haptics } from "../../components/haptics";
-import { CITY_LEVELS, CITY_LEVELS_SAMPLE, CityError, cityLevel, cityLevels, cityPeople, earnSample, FIRST_LEVEL, hasCopies, LEVEL_CITIES, stepCopies, stepCost, waitsForOthers, type CityCapsule, type CityState } from "../../services/cityLevels";
+import { canRaise, CITY_LEVELS, CITY_LEVELS_SAMPLE, CityError, cityLevel, cityLevels, cityPeople, earnSample, FIRST_LEVEL, LEVEL_CITIES, stepCopies, stepCost, waitsForOthers, type CityCapsule, type CityState } from "../../services/cityLevels";
 import { CITIES } from "../../services/cityPuzzle";
 import { COINS } from "../../services/waxBalls";
 import { C, sans, serif, shadows, spacing } from "../../theme";
@@ -144,12 +144,12 @@ function CityOverlay({ city, popup, open, onClose, risen, onReveal, shot, reduce
 function CapsuleCard({ city, popup, capsule }: { city: CityState; popup: Popup; capsule: CityCapsule }) {
   const x = useCityText(), nameOf = useNameOf();
   const { busy, note, raise } = popup, { level } = capsule;
-  const cost = stepCost(city, capsule), coins = city.coins ?? 0;
+  const missing = (stepCost(city, capsule) ?? 0) - (city.coins ?? 0);
   const need = stepCopies(city, capsule);
   const top = need === null, line = waitsForOthers(city, capsule) ? x.others(level) : null;
   return <View style={{ gap: spacing.md }}>
     <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
-      <StandingCapsule capsule={capsule} width={104} ready={hasCopies(city, capsule) && !line} />
+      <StandingCapsule capsule={capsule} width={104} ready={canRaise(city, capsule)} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text accessibilityRole="header" style={{ fontFamily: serif, fontSize: 24, color: C.ink }}>{nameOf(capsule.vessel_id)}</Text>
         <Text style={{ fontFamily: sans, fontSize: 15, color: C.blue }}>{x.level(level)}</Text>
@@ -157,7 +157,8 @@ function CapsuleCard({ city, popup, capsule }: { city: CityState; popup: Popup; 
       </View>
     </View>
     <CopyBar big have={capsule.copies ?? 0} need={need} calm={!!line} />
-    {line ? <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink, textAlign: "center", paddingVertical: 8 }}>{line}</Text> : !top && <Pill coin title={`${cost} · ${x.raise(level + 1)}`} disabled={busy || !hasCopies(city, capsule) || coins < cost!} onPress={() => raise(capsule.vessel_id)} />}
+    {line ? <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink, textAlign: "center", paddingVertical: 8 }}>{line}</Text> : !top && <Pill coin title={`${stepCost(city, capsule)} · ${x.raise(level + 1)}`} disabled={busy || !canRaise(city, capsule)} onPress={() => raise(capsule.vessel_id)} />}
+    {!line && !note && missing > 0 && <Text style={{ fontFamily: sans, fontSize: 14, color: C.wax, textAlign: "center" }}>{x.short(missing)}</Text>}
     {!!note && <Text accessibilityRole="alert" style={{ fontFamily: sans, fontSize: 14, color: C.wax, textAlign: "center" }}>{note}</Text>}
   </View>;
 }
