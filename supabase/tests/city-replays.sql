@@ -15,6 +15,9 @@ begin
   assert not has_function_privilege('anon','public.city_replays()','execute');
   assert not has_function_privilege('service_role','public.city_replays()','execute');
   assert not has_function_privilege('authenticated','private.mark_city_replay_shared()','execute');
+  assert has_function_privilege('authenticated','public.my_replays()','execute');
+  assert not has_function_privilege('anon','public.my_replays()','execute');
+  assert not has_function_privilege('service_role','public.my_replays()','execute');
   assert not has_table_privilege('authenticated','private.hunt_finished_runs','select');
 
   insert into auth.users(id,email) values (walker,prefix || '@example.invalid');
@@ -83,6 +86,9 @@ begin
       assert not (route ?| array['user','user_id','started_at','finished_at','date']);
     end loop;
   end loop;
-  raise notice 'Public City Hunt replay daily draw, course snapshots, limits, permissions and payload passed.';
+  assert jsonb_array_length(public.my_replays())=150, 'owners see all their saved runs';
+  perform set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
+  assert public.my_replays()='[]'::jsonb, 'owner history must not include anyone else';
+  raise notice 'Replay daily draw, course snapshots, limits, owner history, permissions and payload passed.';
 end
 $$;

@@ -99,7 +99,11 @@ for (let attempt = 0; attempt < 20; attempt++) {
   await sleep(150)
 }
 
-assert((await rpc(null, 'city_replays')).status >= 400)
+for (const feed of ['city_replays', 'my_replays']) {
+  assert((await rpc(null, feed)).status >= 400)
+  assert.deepEqual(await call(stranger, feed), [])
+}
+assert.equal((await call(organizer, 'my_replays'))[0].routes[0].id, old.id)
 assert.deepEqual(await call(stranger, 'city_replays'), [])
 assert((await call(organizer, 'hunt_routes', cityRoute)).some(route => route.id === old.id))
 
@@ -152,11 +156,40 @@ const savedPrivate = await call(walker, 'hunt_route_save', { ...privateRoute, p_
 assert.equal((await call(walker, 'hunt_routes', privateRoute))[0].id, savedPrivate.id)
 assert.deepEqual(await call(stranger, 'hunt_routes', privateRoute), [])
 assert.deepEqual(await call(stranger, 'city_replays'), feed)
+assert.deepEqual(await call(stranger, 'my_replays'), [])
+const owned = await call(walker, 'my_replays')
+assert.deepEqual(owned.map(entry => [entry.kind, entry.routes[0].id]), [
+  ['private', savedPrivate.id], ['city', shared.id],
+])
+assert(owned.every(entry => entry.routes.length === 1 && entry.routes[0].you))
+assert.equal(owned[0].name_zh, owned[0].name_en)
+assert.equal(owned[0].stops[0].type, 'arrive')
 
 const denied = await rpc(stranger, 'hunt_route_delete', { p_id: shared.id })
 assert(denied.status >= 400)
 assert.equal(denied.data.message, 'not_found')
 await call(walker, 'hunt_route_delete', { p_id: shared.id })
 assert.deepEqual(await call(stranger, 'city_replays'), [])
+assert.deepEqual(await call(walker, 'my_replays'), [owned[0]])
+assert.deepEqual(await call(walker, 'hunt_route_save', { ...cityRoute, p_points: points }), shared)
+assert.deepEqual(await call(stranger, 'city_replays'), feed)
+
+sql(`update public.hunts set ends_at=now() where id=${lit(city)};
+  update public.hunts set status='closed', hidden_at=now() where id=${lit(privateHunt)};`)
+assert.deepEqual(await call(walker, 'my_replays'), owned)
+assert.deepEqual(await call(stranger, 'city_replays'), feed)
+sql(`update public.hunts set hidden_at=now() where id=${lit(city)};`)
+assert.deepEqual(await call(stranger, 'city_replays'), [])
+assert.deepEqual(await call(walker, 'my_replays'), owned)
+
+await call(walker, 'hunt_route_delete', { p_id: shared.id })
+assert.deepEqual(await call(stranger, 'city_replays'), [])
+assert.deepEqual(await call(walker, 'my_replays'), [owned[0]])
+sql(`update public.hunts set hidden_at=null where id=${lit(city)};`)
+assert.deepEqual(await call(stranger, 'city_replays'), [], 'deleted replay stays gone when hunt is visible again')
+await call(walker, 'hunt_route_delete', { p_id: savedPrivate.id })
+assert.deepEqual(await call(walker, 'my_replays'), [])
 assert((await call(organizer, 'hunt_routes', cityRoute)).some(replay => replay.id === old.id))
-console.log('Real Auth JWT checks passed for a stranger, the owner, anonymous access, old saves, unshared runs, private runs and immediate removal.')
+await call(organizer, 'hunt_route_delete', { p_id: old.id })
+assert.deepEqual(await call(organizer, 'my_replays'), [])
+console.log('Real Auth JWT checks passed for a stranger, the owner, anonymous access, old saves, unshared runs, private runs, owner history across closed and hidden hunts, and immediate removal.')
