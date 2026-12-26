@@ -1,8 +1,8 @@
 # Fight system: troop fights, dungeons and raids
 
-Status: **plan; Roy answered the questions on 2026-12-04.** Nothing here is built yet. Once every release here is live, delete the local brainstorm demo (`docs/design/demos/brainstorm/`, never committed).
+Status: **live.** F1–F5 shipped on 2026-12-04: troop fights, the Today's Hunt dungeon with gates and cards, the Landmark raid and elite Corrupted Capsules on Journey.
 
-This builds on the live dodge fight (`docs/design/dodge-fight.md`, DF3). The rules there still hold unless this page says otherwise. The source is Roy's brainstorm demo (round 2 with Claude's rounds 3–3e: `docs/design/demos/brainstorm/round2/dungeon.html` and `fight-sandbox.html`, numbers in its `notes.md`; local copies, not committed).
+This builds on the live dodge fight (`docs/design/dodge-fight.md`, DF3). The rules there still hold unless this page says otherwise. The source was Roy's brainstorm demo (round 2 with Claude's rounds 3–3e), removed once every release was live.
 
 **Who does what:** Claude plans, designs and builds every fight screen. Codex does the backend, the art, merging and release.
 
