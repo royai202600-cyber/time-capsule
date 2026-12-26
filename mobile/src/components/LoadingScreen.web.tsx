@@ -28,7 +28,7 @@ export function LoadingScreen({ over = false }: { over?: boolean }) {
     if (!first) return;
     holds++;
     // The app is running. Once its page is up only the map is left, the longest part: glide towards the end until it is drawn.
-    if (over) barAt(.92, 7); else barAt(.42);
+    if (over) barAt(.92, 6); else barAt(.42);
     return () => { holds--; letGo(); };
   }, [first, over]);
   if (first || over) return null;

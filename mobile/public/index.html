@@ -41,7 +41,8 @@
       #splash.art picture { opacity: 1; }
       #splash.art .road { visibility: hidden; }
       #splash.art .bar { display: block; }
-      #splash.art button { bottom: max(20%, 84px); }
+      #splash.art button { bottom: max(7%, 34px); }
+      #splash .bar:has(~ button) { visibility: hidden; }
       #splash button { position: absolute; bottom: 12%; padding: 12px 24px; border: 0; border-radius: 999px; background: #2F5D8A; color: #fff; font: 15px NotoSansTC, sans-serif; }
       @keyframes splash-legs { to { background-position: -448px 0; } }
       @keyframes splash-go { to { transform: translateX(288px); } }
@@ -83,14 +84,16 @@
           if (e.target.tagName !== "SCRIPT") return;
           window.splashAt(.05 + .3 * ++came / Math.max(came, document.querySelectorAll("script[src]").length));
         }, true);
-        // Some of the app's code never arrived: offer to try again.
-        setTimeout(function () {
-          if (!splash.isConnected) return;
+        // Offer to try again: at once if a file of the app's code fails, or after 12 seconds if one never arrives.
+        function offer() {
+          if (!splash.isConnected || splash.querySelector("button")) return;
           var again = document.createElement("button");
           again.textContent = en ? "Try again" : "重試";
           again.onclick = function () { location.reload(); };
           splash.appendChild(again);
-        }, 20000);
+        }
+        document.addEventListener("error", function (e) { if (e.target.tagName === "SCRIPT") offer(); }, true);
+        setTimeout(offer, 12000);
       })();
     </script>
   </body>

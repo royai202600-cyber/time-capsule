@@ -126,9 +126,9 @@ export default function JourneyScreen() {
   latestFix.current = fix;
   const you = fix ? { lat: fix.lat, lng: fix.lng } : null;
   const map = useRef<LiveMapHandle>(null);
-  // The loading screen stays until the map is drawn, or 10 seconds on a very slow connection.
+  // The loading screen stays until the map is drawn. A slow map never keeps the buttons waiting longer than 6 seconds.
   const [mapDrawn, setMapDrawn] = useState(false);
-  useEffect(() => { const late = setTimeout(() => setMapDrawn(true), 10000); return () => clearTimeout(late); }, []);
+  useEffect(() => { const late = setTimeout(() => setMapDrawn(true), 6000); return () => clearTimeout(late); }, []);
   const [publicCapsules, setPublicCapsules] = useState<PublicCapsule[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [walkTo, setWalkTo] = useState<{ lat: number; lng: number } | null>(null);

@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import appName from "../appName.json";
 import { strings } from "./strings";
 type Language = "zh" | "en";
 type Value = {
@@ -25,6 +26,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (v === "en") set("en");
     });
   }, []);
+  // The browser tab's name follows the language.
+  useEffect(() => { if (typeof document !== "undefined") document.title = appName[language]; }, [language]);
   const setLanguage = (l: Language) => {
     set(l);
     void AsyncStorage.setItem("tc-lang", l);
