@@ -85,7 +85,7 @@ export default function MeScreen() {
       {(["remind_open", "remind_nearby"] as const).map(k => <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}><Text style={{ flex: 1, color: C.ink, fontFamily: sans }}>{t("me." + k)}</Text><Switch accessibilityLabel={t("me." + k)} value={prefs[k]} onValueChange={v => void savePref(k, v)} trackColor={{ true: C.blue }} /></View>)}
       <Text style={{ color: C.muted, fontFamily: sans, fontSize: 13 }}>{t("me.remindersSoon")}</Text>
     </View>
-    {!!error && <Text style={{ color: C.wax }}>{error}</Text>}
+    {!!error && <Text accessibilityRole="alert" style={{ fontFamily: sans, color: C.wax }}>{error}</Text>}
     <Button title={t("me.signOut")} onPress={() => void signOut()} />
     <View style={{ paddingTop: 8, paddingBottom: 12 }}><LegalLinks /></View>
   </Screen>;

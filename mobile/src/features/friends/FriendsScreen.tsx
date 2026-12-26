@@ -38,6 +38,6 @@ export default function FriendsScreen() {
       {CITY_LEVELS && <Pressable accessibilityRole="button" accessibilityLabel={`${city.visit}, ${f.profiles?.name ?? ""}`} onPress={() => { haptics.tap(); router.push({ pathname: "/city", params: { friend: f.friend_id, name: f.profiles?.name ?? "" } }); }} style={{ borderWidth: 1.5, borderColor: C.blue, padding: 9, borderRadius: 10 }}><Text style={{ color: C.blue }}>{city.visit}</Text></Pressable>}
       <Pressable accessibilityRole="button" onPress={() => { haptics.tap(); router.push({ pathname: "/create", params: { recipient: f.friend_id } }); }} style={{ backgroundColor: C.blue, padding: 10, borderRadius: 10 }}><Text style={{ color: C.white }}>{t("friends.send")}</Text></Pressable>
     </View>)}
-    {!!error && <Text style={{ color: C.wax }}>{error}</Text>}
+    {!!error && <Text accessibilityRole="alert" style={{ fontFamily: sans, color: C.wax }}>{error}</Text>}
   </Screen>;
 }

@@ -39,8 +39,10 @@ export type CityGame = {
 };
 type Popup = { busy: boolean; note: string; raise: (vessel: string) => void };
 
+/** The cities and where their levels live. The demo (features/demo) brings its own. */
+const LIVE = { ids: LEVEL_CITIES, mine: cityLevels.mine, raise: cityLevels.raise };
 /** Every city you can hunt in; `shown` is the one on the map. A city that hasn't loaded falls back to a plain Today's Hunt. */
-export function useCityGame(map: React.RefObject<LiveMapHandle | null>, userId: string, shown: string | null) {
+export function useCityGame(map: React.RefObject<LiveMapHandle | null>, userId: string, shown: string | null, levels: typeof LIVE = LIVE) {
   const x = useCityText();
   const reduced = useReducedMotion();
   const [cities, setCities] = useState<Record<string, CityState>>({});
@@ -54,9 +56,12 @@ export function useCityGame(map: React.RefObject<LiveMapHandle | null>, userId: 
   /** The try under way: a retry after a lost answer sends the same id, so it is never paid twice. */
   const request = useRef<{ key: string; id: string } | null>(null);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  // An answer asked for before a level-up must not put the old level back.
+  const asked = useRef(0);
   const load = useCallback(() => {
+    const ask = ++asked.current;
     if (!CITY_LEVELS || !userId) { setCities({}); return; }
-    for (const id of LEVEL_CITIES) void cityLevels.mine(id).then((c) => { if (alive.current) setCities((all) => ({ ...all, [id]: c })); }, () => {});
+    for (const id of levels.ids) void levels.mine(id).then((c) => { if (alive.current && ask === asked.current) setCities((all) => ({ ...all, [id]: c })); }, () => {});
   }, [userId]);
   useFocusEffect(load);
   const city = (shown && cities[shown]) || null;
@@ -70,9 +75,10 @@ export function useCityGame(map: React.RefObject<LiveMapHandle | null>, userId: 
     if (request.current?.key !== key) request.current = { key, id: cityLevels.newRequest() };
     setBusy(true); setNote("");
     try {
-      const next = await cityLevels.raise(city.city_id, vessel, request.current.id);
+      const next = await levels.raise(city.city_id, vessel, request.current.id);
       if (!alive.current) return;
       request.current = null;
+      asked.current++;
       setOpen(null);
       const later = (ms: number, what: () => void) => setTimeout(() => { if (alive.current) what(); }, reduced ? 0 : ms);
       // The popup goes first, so the colour is seen spreading through the streets.

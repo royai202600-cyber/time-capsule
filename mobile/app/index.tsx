@@ -2,13 +2,13 @@ import React, { useEffect } from "react";
 import { router } from "expo-router";
 import { GROUP_CAPSULES } from "../src/services/groupCapsules";
 import { pendingJoin } from "../src/services/pendingJoin";
-import { Text } from "react-native";
 import { useAuth } from "../src/services/auth";
 import { useLanguage } from "../src/i18n";
 import AuthScreen from "../src/features/auth/AuthScreen";
 import ProfileScreen from "../src/features/profile/ProfileScreen";
 import JourneyScreen from "../src/features/journey/JourneyScreen";
 import { Screen, Body, Button } from "../src/components/Screen";
+import { LoadingScreen } from "../src/components/LoadingScreen";
 export default function Index() {
   const a = useAuth(),
     { t } = useLanguage();
@@ -22,7 +22,7 @@ export default function Index() {
     });
     return () => { active = false; };
   }, [ready]);
-  if (a.loading) return <Text>{t("loading")}</Text>;
+  if (a.loading) return <LoadingScreen />;
   if (a.error)
     return (
       <Screen>

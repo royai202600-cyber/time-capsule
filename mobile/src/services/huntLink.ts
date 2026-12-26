@@ -15,6 +15,8 @@ export async function inviteCode(user: string): Promise<string | null> {
 }
 /** Signing in can leave the page and come back to "/", so the city is kept until the hunt opens. */
 export const rememberHunt = (city: string) => AsyncStorage.setItem(KEY, city).catch(() => {});
+/** The city of the link that brought someone here, while they are still signing in. */
+export const pendingHunt = () => AsyncStorage.getItem(KEY).catch(() => null);
 export async function takePendingHunt() {
   const city = await AsyncStorage.getItem(KEY).catch(() => null);
   if (city) await AsyncStorage.removeItem(KEY).catch(() => {});

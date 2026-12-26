@@ -95,5 +95,3 @@ export function distanceMeters(a: number, b: number, c: number, d: number) {
     )
   );
 }
-export const editionLabel = (brand: string, n: number) =>
-  `${brand} No.${String(n).padStart(3, "0")}`;

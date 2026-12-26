@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Image, type ImageSourcePropType, KeyboardAvoidingView, Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Animated, Easing, Image, type ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { gameArt, vesselParts } from "../../art/manifest";
 import { ArtIcon } from "../../components/ArtIcon";
@@ -7,7 +7,7 @@ import { Avatar } from "../../components/Avatar";
 import { haptics } from "../../components/haptics";
 import { useAuth } from "../../services/auth";
 import { huntLink, inviteCode } from "../../services/huntLink";
-import { lessonDue, mandarin } from "../../services/mandarin";
+import { lessonDue, mandarin, type Lesson } from "../../services/mandarin";
 import { localPriceText, localText, parseGuess, usdText, type ExplorerCity, type GuessMark } from "../../services/cityPuzzle";
 import { type CorruptedCapsule, type GameState } from "../../services/game";
 import { guessHint, type Quest, type QuestResult } from "../../services/quests";
@@ -28,6 +28,7 @@ import { HUNT_COPIES, huntCopies } from "../../services/cityLevels";
 import { CoinChip, type CityGame } from "../city/useCityGame";
 import { CoinIcon } from "../../components/CoinIcon";
 import { COINS, UNLIMITED_BALLS } from "../../services/waxBalls";
+import { Rise, useCounted } from "../../components/motion";
 import { shareText } from "../../components/shareText";
 import { hopMs } from "../journey/live/hop";
 import { LessonCard } from "../quests/LessonCard";
@@ -44,17 +45,30 @@ const spot = (q: Quest): Spot => ({ lat: q.location_lat, lng: q.location_lng });
 const pinId = (q: Quest) => `hunt-day-${q.quest_id}`;
 const FALLBACK_STATE: GameState = { xp: 0, level: 1, xp_to_next: 0, wax_balls: 0, gold_balls: 0 };
 
+/** Where the hunt's days and answers come from. The app always plays the live one; the demo (features/demo) brings its own. */
+export type HuntSource = Pick<typeof todaysHunt, "today" | "start" | "attempt" | "board"> & {
+  lesson: (q: Quest | null) => Lesson | null; lessonDone: (city: string, ordinal: number, lesson: Lesson) => Promise<void>;
+  /** The streets from here to a pin; without one the figure goes straight. */ path?: (to: Quest) => Spot[] | undefined;
+  /** What the finished day pays in capsule copies, when not the two furthest behind. */ copies?: string[];
+  /** Your picture, when it isn't your profile's. */ avatar?: Record<string, unknown>;
+};
+const LIVE: HuntSource = { ...todaysHunt, lesson: lessonDue, lessonDone: (city, ordinal, lesson) => mandarin.done(city, ordinal, lesson) };
+
+/** On its own, so counting up redraws only the number. */
+const Score = ({ value, text }: { value: number; text: (n: number) => string }) =>
+  <Text style={{ fontFamily: serif, fontSize: 16, color: C.white, fontVariant: ["tabular-nums"] }}>{text(useCounted(value))}</Text>;
+
 /**
  * Today's Hunt over the Journey map (docs/design/hunt-loop.md, section 1): the pins drop in, the figure hops
  * along a trail to each one, its quest card flips up, the pin turns purple, and a treasure chest opens at the end.
  * Played from anywhere; nothing here checks location.
  */
-export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onState, onMap, onFinish, onClose }: {
+export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onState, onMap, onFinish, onClose, source = LIVE }: {
   city: ExplorerCity; language: "zh" | "en"; map: React.RefObject<LiveMapHandle | null>; gameState: GameState | null;
   /** The city these coins rebuild; without it the hunt pays no copies. */ cityGame?: CityGame | null;
   onState: (s: GameState) => void; onMap: (m: HuntMap | null) => void;
   /** The day just finished: the server paid its wax balls, so the game state needs a refresh. */
-  onFinish: () => void; onClose: () => void;
+  onFinish: () => void; onClose: () => void; source?: HuntSource;
 }) {
   const t = useTodaysHuntText();
   const nameOf = useNameOf();
@@ -62,6 +76,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   const zh = language === "zh";
   const reduced = useReducedMotion();
   const { profile, session } = useAuth();
+  const avatar = source.avatar ?? profile?.avatar;
   const { height, width } = useWindowDimensions();
   const room = useQuestCardRoom();
   const [day, setDay] = useState<TodaysHunt | null>(null);
@@ -81,7 +96,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   const [rows, setRows] = useState<BoardRow[] | null>(null);
   // F2: with the dungeon on, `run` holds the 3 stages' line-ups and `lives` carries over between them.
   // F3: `cards` are the run's skill cards, picked after stages 1 and 2 and lost when the run ends.
-  const [catching, setCatching] = useState<{ n: number; caught: number; results: boolean[]; lives?: number; run?: Enemy[][]; cards?: Cards }>({ n: 0, caught: 0, results: [] });
+  const [catching, setCatching] = useState<{ n: number; caught: number; results: boolean[]; lives?: number; run?: Enemy[][]; cards?: Cards; /** The quest whose dungeon was left part way. */ left?: string }>({ n: 0, caught: 0, results: [] });
   const stageLives = useRef(DUNGEON_LIVES);
   const stageCards = useRef<Cards>({});
   const [score, setScore] = useState(0);
@@ -91,9 +106,10 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   const [combo, setCombo] = useState(0);
   const [shot, setShot] = useState(0);
   const [arriving, setArriving] = useState<string | null>(null);
-  const arrived = useRef<() => void>(() => {});
   const speed = useRef(1);
   const alive = useRef(true);
+  /** The day couldn't be loaded, which is not the same as having no hunt today. */
+  const [failed, setFailed] = useState(false);
   const start = useRef<Spot>({ lat: city.lat, lng: city.lng });
   const flip = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
@@ -113,11 +129,15 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   const show = (d: TodaysHunt, drop = false) => onMap({ pins: pins(d, drop), you: start.current });
   const everything = (d: TodaysHunt) => [{ lat: city.lat, lng: city.lng }, ...d.quests.map(spot)];
 
+  const load = () => {
+    setFailed(false); setPhase("loading");
+    source.today(city.id).then((d) => { if (alive.current) void begin(d); }).catch((e) => { if (!alive.current) return; setFailed(!(e instanceof TodaysHuntError && e.code === "hunt_unavailable")); setPhase("empty"); });
+  };
   useEffect(() => {
     alive.current = true;
     map.current?.motion({ type: "hopReset" });
     map.current?.motion({ type: "speed", k: 1 });
-    todaysHunt.today(city.id).then((d) => { if (alive.current) void begin(d); }).catch((e) => { if (!alive.current) return; if (!(e instanceof TodaysHuntError && e.code === "hunt_unavailable")) setNote(x.error); setPhase("empty"); });
+    load();
     return () => { alive.current = false; map.current?.motion({ type: "hopReset" }); map.current?.motion({ type: "speed", k: 1 }); onMap(null); };
   }, [city.id]);
 
@@ -126,7 +146,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     setScore(d.score);
     if (!d.quests.length) { setPhase("empty"); return; }
     // The leaderboard's clock. A lost call only means no time today, so it never holds up the hunt.
-    if (!d.finished) void todaysHunt.start(city.id).catch(() => {});
+    if (!d.finished) void source.start(city.id).catch(() => {});
     // A day already under way starts where the last finished quest was.
     const lastDone = [...d.quests].reverse().find((q) => q.done);
     start.current = lastDone ? spot(lastDone) : { lat: city.lat, lng: city.lng };
@@ -134,7 +154,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     // The camera swoops in over the whole day while the pins drop from the sky.
     map.current?.fit(everything(d), { padding: { top: 130, bottom: 260, left: 50, right: 50 }, pitch: 52, bearing: -12, ms: 1500 });
     if (d.finished) { await wait(900); void finale(d); return; }
-    await wait(lastDone ? 1100 : 2100);
+    await wait(lastDone ? 900 : 1400);
     if (alive.current) void next(d);
   };
 
@@ -146,17 +166,15 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     setActive(null); setResult(null); setRestored(null); setPicked(null); setMarks([]); setText(""); setMood("idle");
     // The figure hops along the trail it draws; the camera turns toward the pin.
     const walk = hopMs(start.current ?? { lat: city.lat, lng: city.lng }, spot(q));
-    map.current?.motion({ type: "hop", lat: q.location_lat, lng: q.location_lng, ms: walk });
+    map.current?.motion({ type: "hop", lat: q.location_lat, lng: q.location_lng, ms: walk, path: source.path?.(q) });
     await wait(walk + 100);
     if (!alive.current) return;
     start.current = spot(q);
     map.current?.motion({ type: "ping", id: pinId(q), kind: "arrive" });
     void haptics.success();
-    // "Arrived!" lands like a stamp before the card flips up (skipped at ×4 speed).
-    if (speed.current === 1) {
-      await new Promise<void>((done) => { arrived.current = done; setArriving(zh ? q.name_zh : q.name_en); });
-      setArriving(null);
-    } else await wait(380);
+    // "Arrived!" lands like a stamp and the card comes up under it, so nobody waits for the stamp (skipped at ×4 speed).
+    if (speed.current === 1) setArriving(zh ? q.name_zh : q.name_en);
+    await wait(speed.current === 1 ? 620 : 380);
     if (!alive.current) return;
     setActive(i);
     setPhase("card");
@@ -178,7 +196,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     if (cityGame && !fresh) showCity();
     // Pull back to show the whole trail, then the day's result pops up (the chest covers it the first time).
     else map.current?.fit(everything(d), { padding: { top: 120, bottom: Math.round(height * .5), left: 50, right: 50 }, pitch: 30, bearing: 0, ms: 1400 });
-    void todaysHunt.board(city.id, { id: session?.user.id ?? "me", score: Math.max(d.score, score), finished: true }).then((r) => { if (alive.current) setRows(r); }).catch(() => {});
+    void source.board(city.id, { id: session?.user.id ?? "me", score: Math.max(d.score, score), finished: true }).then((r) => { if (alive.current) setRows(r); }).catch(() => {});
     await wait(1100);
     if (!alive.current) return;
     void haptics.success();
@@ -189,20 +207,20 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   const board = rows ?? ranked([{ name: "", avatar: null, score, finished: true, you: true, time_s: null }]);
   const mine = board.find((r) => r.you);
   const boardRow = (r: BoardRow, key: string) => <View key={key} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 8, borderRadius: 14, backgroundColor: r.you ? "#E8F0F8" : undefined }}>
-    <Text style={{ minWidth: 24, fontFamily: serif, fontSize: 17, color: r.rank === 1 ? C.brass : C.muted, textAlign: "center" }}>{r.rank}</Text>
-    <Avatar avatar={r.you ? profile?.avatar as Record<string, unknown> | null : r.avatar} size={36} />
+    <Text style={{ minWidth: 24, fontFamily: serif, fontSize: 17, color: r.rank === 1 ? C.brassInk : C.muted, textAlign: "center" }}>{r.rank}</Text>
+    <Avatar avatar={r.you ? avatar as Record<string, unknown> | null : r.avatar} size={36} />
     <Text numberOfLines={1} style={{ flex: 1, fontFamily: sans, fontSize: 16, color: C.ink, fontWeight: r.you ? "600" : "400" }}>{r.you ? t.you : r.name}</Text>
     {r.time_s !== null && <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted, fontVariant: ["tabular-nums"] }}>{clockText(r.time_s)}</Text>}
     <Text style={{ minWidth: 58, fontFamily: serif, fontSize: 18, color: r.finished ? C.ink : C.muted, textAlign: "right" }}>{t.score(r.score)}</Text>
   </View>;
 
   // Pins 1 and 2 in Taipei ask a quick Mandarin question first; it gives no points and never blocks the day.
-  const lesson = lessonDue(quest);
+  const lesson = source.lesson(quest);
   const lessonDone = async () => {
     if (!quest || !lesson) return;
     setBusy(true);
     // If saving fails, play goes on; the word is simply not counted as learned today.
-    await mandarin.done(city.id, quest.ordinal, lesson).catch(() => setNote(x.error));
+    await source.lessonDone(city.id, quest.ordinal, lesson).catch(() => setNote(x.error));
     setBusy(false);
     if (!alive.current) return;
     setDay((d) => d && { ...d, quests: d.quests.map((q) => q.quest_id === quest.quest_id && q.lesson ? { ...q, lesson: { ...q.lesson, done: true } } : q) });
@@ -233,14 +251,14 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     setFlying(null);
     setScore((n) => n + out.points);
     // The server's view of the day (score, finished, streak) once the quest is in.
-    void todaysHunt.today(city.id).then((fresh) => { if (!alive.current) return; setDay(fresh); setScore(fresh.score); if (fresh.finished && !d.finished) onFinish(); }).catch(() => {});
+    void source.today(city.id).then((fresh) => { if (!alive.current) return; setDay(fresh); setScore(fresh.score); if (fresh.finished && !d.finished) onFinish(); }).catch(() => {});
   };
   const shakeCard = () => run(Animated.sequence([-1, 1, -.7, .7, -.35, 0].map((v) => Animated.timing(shake, { toValue: v, duration: ms(70) || 1, useNativeDriver: true }))));
 
   const attempt = async (answer: Parameters<typeof todaysHunt.attempt>[2]) => {
     if (!quest || busy) return null;
     setBusy(true);
-    try { return await todaysHunt.attempt(city.id, quest.ordinal, answer); }
+    try { return await source.attempt(city.id, quest.ordinal, answer); }
     catch (e) {
       void haptics.warn();
       setNote(e instanceof TodaysHuntError && e.code === "bad_answer" ? x.badGuess : x.error);
@@ -269,14 +287,16 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
   };
   // Catch from home: one free throw screen per capsule, then the count goes to the server.
   const catchCount = quest?.catch_count ?? 3;
+  /** Back to the card. Start picks the run up at this stage, and the hunt can go on without it. */
+  const quitStage = () => { setCatching((c) => ({ ...c, lives: DUNGEON_LIVES, left: quest?.quest_id })); setPhase("card"); };
   const caughtOne = (caught: boolean) => {
     if (catching.run) {
-      // The dungeon: losing ends the run and leaves the quest open; winning all 3 stages restores every capsule.
-      if (!caught) { setCatching({ n: 0, caught: 0, results: [] }); setPhase("card"); return; }
+      // The dungeon: a lost stage is played again from its start with full lives; winning all 3 restores every capsule.
+      if (!caught) { quitStage(); return; }
       // Restore gives lives back as the next stage starts.
       const next = { ...catching, n: catching.n + 1, caught: catching.caught + 1, results: [...catching.results, true],
         cards: stageCards.current, lives: livesIntoStage(stageLives.current, stageCards.current) };
-      setCatching(next);
+      setCatching(next.n >= DUNGEON_STAGES ? { ...next, left: quest?.quest_id } : next);
       if (next.n >= DUNGEON_STAGES) {
         // One restored capsule per stage, from the city's catch vessels (the same ones the dungeon's elites use).
         const vs = HOME_CATCH_VESSELS[city.id] ?? HOME_CATCH_VESSELS.taipei;
@@ -322,16 +342,15 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
     };
     const props = { capsule, state: gameState ?? FALLBACK_STATE, onState, onClose: caughtOne };
     if (catching.run) {
-      const quit = () => { setCatching({ n: 0, caught: 0, results: [] }); setPhase("card"); };
-      return <DodgeFightScreen key={catching.n} {...props} avatar={profile?.avatar}
-        home={{ onQuit: quit, onBack: quit, index: catching.n, total: DUNGEON_STAGES, results: catching.results,
+      return <DodgeFightScreen key={catching.n} {...props} avatar={avatar}
+        home={{ onQuit: quitStage, onBack: quitStage, index: catching.n, total: DUNGEON_STAGES, results: catching.results,
           stage: { enemies: catching.run[catching.n], lives: catching.lives ?? DUNGEON_LIVES, maxLives: DUNGEON_LIVES,
             cards: catching.cards ?? {}, gates: stageHasGates(catching.n) },
           onLives: (lives) => { stageLives.current = lives; },
           onPick: pickAfter(catching.n) ? (card) => { stageCards.current = { ...stageCards.current, [card]: cardLevel(stageCards.current, card) + 1 }; } : undefined }} />;
     }
     const onQuit = () => void endCatch(catching.caught);
-    return <DodgeFightScreen key={catching.n} {...props} avatar={profile?.avatar}
+    return <DodgeFightScreen key={catching.n} {...props} avatar={avatar}
       home={{ onQuit, onBack: () => setPhase("card"), index: catching.n, total: catchCount, results: catching.results }} />;
   }
 
@@ -355,7 +374,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
         <View style={{ flex: 1 }} pointerEvents="none" />
         <Combo n={combo} label={t.combo(combo)} />
         {phase === "finale" && cityGame ? <CoinChip coins={cityGame.city.coins ?? 0} /> : <View accessibilityRole="text" accessibilityLabel={t.score(score)} style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: C.blue, justifyContent: "center", ...shadows.card }}>
-          <Text style={{ fontFamily: serif, fontSize: 16, color: C.white }}>{t.score(score)}</Text>
+          <Score value={score} text={t.score} />
         </View>}
       </View>
       {(phase === "loading" || phase === "moving") && !reduced && <View pointerEvents="box-none" style={{ alignItems: "flex-end", paddingHorizontal: spacing.md, paddingTop: spacing.sm }}>
@@ -377,6 +396,11 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
           {lesson ? <LessonCard key={lesson.lesson_id} lesson={lesson} zh={zh} still={reduced} busy={busy} onRight={() => void lessonDone()} onMiss={() => void shakeCard()}
             tag={`${quest.ordinal} · ${t.mandarin} · ${zh ? quest.name_zh : quest.name_en}`} /> : <QuestScroll key={`ask-${quest.quest_id}`} answered={!!result}><QuestCard quest={quest} zh={zh} result={result} picked={picked} marks={marks} text={text} busy={busy} catchCount={catchCount}
             caught={catching.caught} mood={mood} onText={setText} onChoose={choose} onGuess={guess} onCatch={() => {
+              if (catching.left === quest.quest_id) {
+                // All three stages won but not saved yet: save again instead of fighting again.
+                if (catching.n >= DUNGEON_STAGES) void endCatch(catchCount); else setPhase("catch");
+                return;
+              }
               const vessels = HOME_CATCH_VESSELS[city.id] ?? HOME_CATCH_VESSELS.taipei;
               stageCards.current = {};
               setCatching(FIGHT_DUNGEON
@@ -384,6 +408,8 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
                 : { n: 0, caught: 0, results: [] });
               setPhase("catch");
             }} /></QuestScroll>}
+          {quest.type === "catch" && !lesson && !result && <Pressable accessibilityRole="button" disabled={busy} onPress={() => { void haptics.tap(); void endCatch(catching.left === quest.quest_id ? catching.caught : 0); }} hitSlop={6}
+            style={({ pressed }) => ({ alignItems: "center", paddingVertical: 10, opacity: pressed ? .6 : 1 })}><Text style={{ fontFamily: sans, fontSize: 15, fontWeight: "600", color: C.blue }}>{t.skipFight}</Text></Pressable>}
           {result && <ResultBar key={quest.quest_id} ok={result.ok} title={result.ok ? t.cheers[(quest.ordinal - 1) % t.cheers.length] : t.wrong}
             sub={[t.points(result.points), !(result.ok && quest.type === "question") && answerText(quest, result) ? t.answerWas(answerText(quest, result)) : ""].filter(Boolean).join(" · ")}
             action={last ? t.result : t.next} still={reduced} onPress={() => { if (day) void next(day); }} />}
@@ -392,7 +418,7 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
         {phase === "finale" && day && <View style={[card, { gap: 12 }]}>
           <Text accessibilityRole="header" style={{ fontFamily: serif, fontSize: 20, color: C.ink }}>{t.board}</Text>
           <ScrollView style={{ maxHeight: 264, marginHorizontal: -8 }}>
-            {board.map((r, i) => boardRow(r, String(i)))}
+            {board.map((r, i) => <Rise key={`${rows ? "all" : "you"}${i}`} turn={i}>{boardRow(r, String(i))}</Rise>)}
           </ScrollView>
           {/* Further down than the list shows at first: your own line stays in sight below it. */}
           {!!mine && board.indexOf(mine) >= 5 && <View style={{ marginHorizontal: -8 }}>{boardRow(mine, "you")}</View>}
@@ -403,8 +429,11 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
         </View>}
 
         {phase === "empty" && <View style={[card, { gap: 10 }]}>
-          <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{t.nothing}</Text>
-          <Btn title={t.close} onPress={close} />
+          <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{failed ? x.error : t.nothing}</Text>
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            <Btn flex quiet={failed} title={t.close} onPress={close} />
+            {failed && <Btn flex title={t.retry} onPress={load} />}
+          </View>
         </View>}
         {!!note && <Text accessibilityRole="alert" style={{ alignSelf: "center", marginTop: 8, backgroundColor: C.ink, color: C.white, fontFamily: sans, fontSize: 13, paddingHorizontal: 16, paddingVertical: 9, borderRadius: radii.pill, overflow: "hidden" }}>{note}</Text>}
       </SafeAreaView>
@@ -417,11 +446,11 @@ export function TodaysHuntScreen({ city, language, map, gameState, cityGame, onS
       items={[
         UNLIMITED_BALLS ? { key: "coins", icon: <CoinIcon size={46} />, name: t.rewardCoins, sub: `×${COINS.todaysHunt}` }
           : { key: "wax", image: gameArt.ball.wax, name: t.rewardWax, sub: `×${TODAYS_HUNT_REWARD}` },
-        ...(cityGame ? huntCopies(cityGame.city).map((v) => ({ key: v, image: (vesselParts as Record<string, { assembled?: ImageSourcePropType }>)[v]?.assembled ?? gameArt.ball.wax, name: nameOf(v), sub: `×${HUNT_COPIES}` })) : []),
+        ...(cityGame ? (source.copies ?? huntCopies(cityGame.city)).map((v) => ({ key: v, image: (vesselParts as Record<string, { assembled?: ImageSourcePropType }>)[v]?.assembled ?? gameArt.ball.wax, name: nameOf(v), sub: `×${HUNT_COPIES}` })) : []),
         { key: "score", icon: <Text style={{ fontFamily: serif, fontSize: 26, color: C.blue }}>{score}</Text>, name: t.rewardScore, sub: t.score(score) },
         ...(day.streak > 0 ? [{ key: "streak", icon: <Text style={{ fontSize: 34 }}>🔥</Text>, name: t.rewardStreak, sub: t.days(day.streak) }] : []),
       ]} actions={[{ label: t.collect, onPress: collect }]} />}
-    {arriving != null && <ArrivalStamp title={t.arrived} place={arriving} onDone={() => arrived.current()} still={reduced} />}
+    {arriving != null && <ArrivalStamp title={t.arrived} place={arriving} onDone={() => setArriving(null)} still={reduced} />}
     <Confetti shot={shot} width={width} still={reduced} />
   </View>;
 }

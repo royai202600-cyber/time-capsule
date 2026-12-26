@@ -1,5 +1,6 @@
 // Translation values are preserved from the original screen dictionaries.
 // @ts-nocheck
+import appName from "../../appName.json";
 export const sharedStrings = {
   zh: {
     back: "返回",
@@ -8,13 +9,13 @@ export const sharedStrings = {
     from: "From",
     to: "To",
     cancel: "取消",
-    appName: "時光膠囊",
+    appName: appName.zh,
     future: "未來的自己",
     loading: "載入中…",
     save: "儲存",
     saved: "已儲存",
     errGeneric: "出了點問題，請再試一次。",
-    appTitle: "時光膠囊",
+    appTitle: appName.zh,
     retry: "重試",
     coming: (n: string) => `即將在 ${n} 完成`,
     playground: "示範場景",
@@ -38,13 +39,13 @@ export const sharedStrings = {
     from: "From",
     to: "To",
     cancel: "Cancel",
-    appName: "Time Capsule",
+    appName: appName.en,
     future: "Future me",
     loading: "Loading…",
     save: "Save",
     saved: "Saved",
     errGeneric: "Something went wrong. Please try again.",
-    appTitle: "Time Capsule",
+    appTitle: appName.en,
     retry: "Retry",
     coming: (n: string) => `Coming in ${n}`,
     playground: "Playground",

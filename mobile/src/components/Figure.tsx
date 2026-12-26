@@ -5,12 +5,14 @@ import { characters } from "../art/manifest";
 /** The full-body map figure that matches a profile's illustrated portrait (old SVG avatars use 01). */
 export function figureFor(avatar: unknown): ImageSourcePropType {
   const a = avatar as { set?: string; id?: string } | null;
+  if (a?.set === "keeper") return characters.keeper;
   return (a?.set === "illus" && a.id && characters.figures[a.id]) || characters.figures["01"];
 }
 
-/** The walk cycle strip for the same figure (map only). */
-export function walkFor(avatar: unknown): ImageSourcePropType {
+/** The walk cycle strip for the same figure (map only). The Letter Keeper has none. */
+export function walkFor(avatar: unknown): ImageSourcePropType | null {
   const a = avatar as { set?: string; id?: string } | null;
+  if (a?.set === "keeper") return null;
   return (a?.set === "illus" && a.id && characters.walks[a.id]) || characters.walks["01"];
 }
 

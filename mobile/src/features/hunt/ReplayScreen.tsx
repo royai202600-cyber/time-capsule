@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { PanResponder, Platform, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { portraits } from "../../art/manifest";
+import { characters, portraits } from "../../art/manifest";
 import { ArtIcon } from "../../components/ArtIcon";
 import { Avatar } from "../../components/Avatar";
 import { figureFor, walkFor } from "../../components/Figure";
@@ -20,7 +20,8 @@ import { useOnFootText } from "./onFootStrings";
 import { DemoTag } from "./ReplayList";
 
 const COLORS = [C.blue, C.wax, "#2E7D6B", "#8A6420"];
-const SPEEDS = [4, 8, 16];
+/** A long run plays faster, so any race is over in a minute or two. */
+const speedsFor = (seconds: number) => seconds > 900 ? [8, 20, 40] : [4, 8, 16];
 /** Slower around a flag, so you see it found. */
 const AT_FLAG = 3;
 const THUMB = 24;
@@ -42,6 +43,7 @@ export function ReplayScreen({ run, list, demo, zh, avatar, map, onMap, onClose 
   const runners = useMemo(() => on.flatMap((id) => list.find((r) => r.id === id && r.points.length) ?? []), [on, list]);
   const colorOf = (id: string) => COLORS[on.indexOf(id)] ?? C.line;
   const end = Math.max(1, ...runners.map(runEnd));
+  const SPEEDS = useMemo(() => speedsFor(end), [end]);
   const seen = runners.find((r) => r.id === who) ?? runners[0];
   const stopAt = seen ? Math.min(end, runEnd(seen) + 2) : end;
   const nameOf = (r: SavedRoute) => r.you ? t.you : r.name;
@@ -59,7 +61,7 @@ export function ReplayScreen({ run, list, demo, zh, avatar, map, onMap, onClose 
   useEffect(() => {
     map.current?.motion({ type: "runs", who, sport, ordered: run.ordered, stops: run.stops.map(({ n, lat, lng, type }) => ({ n, lat, lng, ...(sport ? null : questPinFace(type ?? "arrive", run.kind === "city" ? "blue" : "brass", false, null)) })),
       runs: runners.map((r) => ({ id: r.id, name: nameOf(r), view: t.view(r.you ? "" : r.name), color: colorOf(r.id),
-        figure: assetUri(figureFor(face(r))) ?? null, walk: assetUri(walkFor(face(r))) ?? null, face: assetUri(portraits[String(face(r)?.id ?? "01")] ?? portraits["01"]) ?? null, points: r.points.map((p) => [p.t, p.lat, p.lng]),
+        figure: assetUri(figureFor(face(r))) ?? null, walk: assetUri(walkFor(face(r))) ?? null, face: assetUri(face(r)?.set === "keeper" ? characters.keeperPortrait : portraits[String(face(r)?.id ?? "01")] ?? portraits["01"]) ?? null, points: r.points.map((p) => [p.t, p.lat, p.lng]),
         hits: r.punches.flatMap((p) => { const i = run.stops.findIndex((s) => s.id === p.quest_id); return i < 0 ? [] : [[i, p.t] as [number, number]]; }) })) });
     map.current?.motion({ type: "runsAt", t: clock.current, play: false });
   }, [runners, zh]);
@@ -95,6 +97,11 @@ export function ReplayScreen({ run, list, demo, zh, avatar, map, onMap, onClose 
     if (!on.includes(id)) { const out = [...on].reverse().find((x) => x !== who) ?? who; setOn(on.map((x) => x === out ? id : x)); }
     setWho(id); map.current?.motion({ type: "runsWho", id });
   };
+  // Walked in order: how far behind the first to reach the same stop each runner was, as it stands at this moment.
+  const behind = (r: SavedRoute) => {
+    const last = run.ordered && runners.includes(r) ? r.punches.filter((p) => p.t <= time).pop() : undefined;
+    return last && time < end ? last.t - Math.min(...runners.flatMap((o) => o.punches.filter((p) => p.quest_id === last.quest_id).map((p) => p.t))) : null;
+  };
   const ticks = (seen?.punches ?? []).map((p) => Math.min(1, p.t / end));
 
   return <View pointerEvents="box-none" style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, zIndex: 36 }}>
@@ -111,13 +118,13 @@ export function ReplayScreen({ run, list, demo, zh, avatar, map, onMap, onClose 
     <SafeAreaView edges={["bottom"]} pointerEvents="box-none" onLayout={(e) => setPanel(Math.round(e.nativeEvent.layout.height))} style={{ marginLeft: wide ? "50%" : 0, paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
       <View style={{ width: "100%", maxWidth: 560, alignSelf: "center", gap: 10, backgroundColor: "rgba(255,255,255,.97)", borderRadius: 22, padding: 12, borderWidth: 1, borderColor: C.line, ...shadows.card }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="radiogroup" contentContainerStyle={{ gap: spacing.sm }}>
-          {list.map((r) => { const shown = on.includes(r.id), mine = r.id === seen?.id, got = r.punches.filter((p) => p.t <= time).length; return <Pressable key={r.id} accessibilityRole="radio" accessibilityState={{ checked: mine }}
+          {list.map((r) => { const shown = on.includes(r.id), mine = r.id === seen?.id, got = r.punches.filter((p) => p.t <= time).length, gap = shown ? behind(r) : null; return <Pressable key={r.id} accessibilityRole="radio" accessibilityState={{ checked: mine }}
             accessibilityLabel={`${t.view(r.you ? "" : r.name)}, ${clockText(r.duration_s)}`} onPress={() => watch(r.id)}
             style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 5, paddingLeft: 5, paddingRight: 12, borderRadius: radii.pill, borderWidth: 2, borderColor: mine ? colorOf(r.id) : C.line, backgroundColor: C.white, opacity: shown ? 1 : .55 }}>
             <Avatar avatar={face(r)} size={32} />
             <View>
               <Text style={{ fontFamily: sans, fontWeight: "600", fontSize: 13, color: shown ? colorOf(r.id) : C.ink }}>{nameOf(r)}</Text>
-              <Text style={{ fontFamily: sans, fontSize: 11, color: C.muted, fontVariant: ["tabular-nums"] }}>{shown ? `${got}/${run.stops.length} · ` : ""}{clockText(r.duration_s)}</Text>
+              <Text style={{ fontFamily: sans, fontSize: 11, color: C.muted, fontVariant: ["tabular-nums"] }}>{shown ? `${got}/${run.stops.length} · ` : ""}{gap === null ? clockText(r.duration_s) : gap < 1 ? t.first : `+${clockText(gap)}`}</Text>
             </View>
           </Pressable>; })}
         </ScrollView>

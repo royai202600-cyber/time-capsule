@@ -3,12 +3,12 @@ import { View } from "react-native";
 import { mapLink } from "./mapLink";
 import type { LiveMapHandle, LiveMapProps, MapMessage } from "./types";
 
-export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap({ html, state, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder }, ref) {
+export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap({ html, state, onDrawn, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder }, ref) {
   const frame = useRef<HTMLIFrameElement | null>(null);
   // Counts the times the page has loaded: the state goes out again after each.
   const [ready, setReady] = useState(0);
-  const handlers = useRef({ onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder });
-  handlers.current = { onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder };
+  const handlers = useRef({ onDrawn, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder });
+  handlers.current = { onDrawn, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder };
   const send = (m: object) => frame.current?.contentWindow?.postMessage({ __tcin: JSON.stringify(m) }, "*");
   const [link] = useState(() => mapLink(send));
   const post = link.post;
@@ -18,6 +18,7 @@ export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap(
       if (e.source !== frame.current?.contentWindow || typeof e.data?.__tcmap !== "string") return;
       const m = JSON.parse(e.data.__tcmap) as MapMessage;
       if (m.type === "ready") { setReady((n) => n + 1); link.ready(); }
+      else if (m.type === "drawn") handlers.current.onDrawn?.();
       else if (m.type === "select") handlers.current.onSelect(m.id);
       else if (m.type === "tap") handlers.current.onTap?.(m.lat, m.lng);
       else if (m.type === "follow") handlers.current.onFollowChange?.(m.follow);

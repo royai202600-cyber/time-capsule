@@ -1,3 +1,4 @@
+import appName from "../../appName.json";
 import { useLanguage } from "../../i18n";
 import { MAX_GUESSES } from "../../services/cityPuzzle";
 
@@ -20,7 +21,7 @@ const strings = {
     balls: (n: number) => `${n} 個蠟球`,
     puzzleTitle: "猜價",
     puzzleSub: (city: string, no: number) => `${city} · 第 ${no} 題`,
-    inUsd: (rate: string) => `用美元猜，我們幫你換算成當地的錢。US$ 1 ≈ ${rate}`,
+    inUsd: (rate: string) => `用美元猜，我們幫你換算成當地的錢。US$ 1 ≈ ${rate.replace(/ /g, "\u00a0")}`,
     slot: (n: number) => `第 ${n} 次`,
     higher: "再高一點",
     lower: "再低一點",
@@ -40,7 +41,7 @@ const strings = {
     share: "分享結果",
     done: "完成",
     copied: "已複製結果",
-    shareHead: "時光膠囊 猜價",
+    shareHead: `${appName.zh} 猜價`,
     error: "暫時沒有回應，請再試一次。",
     alreadyDone: "今天這一題已經玩過了。",
     badGuess: "請輸入一個金額，例如 1.5。",
@@ -71,7 +72,7 @@ const strings = {
     balls: (n: number) => `${n} wax ${n === 1 ? "ball" : "balls"}`,
     puzzleTitle: "Guess the price",
     puzzleSub: (city: string, no: number) => `${city} · No. ${no}`,
-    inUsd: (rate: string) => `Guess in US dollars and we'll show it in local money. US$ 1 ≈ ${rate}`,
+    inUsd: (rate: string) => `Guess in US dollars and we'll show it in local money. US$ 1 ≈ ${rate.replace(/ /g, "\u00a0")}`,
     slot: (n: number) => `Guess ${n}`,
     higher: "Higher",
     lower: "Lower",
@@ -91,7 +92,7 @@ const strings = {
     share: "Share result",
     done: "Done",
     copied: "Result copied",
-    shareHead: "Time Capsule · Guess the price",
+    shareHead: `${appName.en} · Guess the price`,
     error: "No response just now. Please try again.",
     alreadyDone: "You've already played this one today.",
     badGuess: "Enter an amount, for example 1.5.",
@@ -105,7 +106,6 @@ const strings = {
 };
 
 export type ExplorerText = typeof strings.zh;
-export const explorerStrings = strings;
 export function useExplorerText(): ExplorerText {
   const { language } = useLanguage();
   return strings[language];

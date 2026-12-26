@@ -33,11 +33,11 @@ function AlbumCard({ card, width, name }: { card: Card; width: number; name: str
     </View>;
   }
   return <View style={{ width, height, borderRadius: 12, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", paddingVertical: 8, paddingHorizontal: 4 }}>
-    <Text style={{ alignSelf: "flex-start", marginLeft: 4, fontFamily: serif, fontSize: 11, color: C.brass }}>{number(card.no)}</Text>
+    <Text style={{ alignSelf: "flex-start", marginLeft: 4, fontFamily: serif, fontSize: 11, color: C.brassInk }}>{number(card.no)}</Text>
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}><Vessel kind={card.id} size={width * .62} /></View>
     <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 11, color: C.ink }}>{name}</Text>
     {card.copies !== undefined
-      ? <Text accessibilityLabel={cp.label(card.copies)} style={{ fontFamily: serif, fontSize: 11, color: card.copies === 0 ? C.plum : C.brass }}>{cp.count(card.copies)}</Text>
+      ? <Text accessibilityLabel={cp.label(card.copies)} style={{ fontFamily: serif, fontSize: 11, color: card.copies === 0 ? C.plum : C.brassInk }}>{cp.count(card.copies)}</Text>
       : card.stars > 0 && <Text accessibilityLabel={`${card.stars} / 5`} style={{ fontSize: 9, letterSpacing: 1, color: C.brass }}>{"★".repeat(card.stars)}</Text>}
   </View>;
 }

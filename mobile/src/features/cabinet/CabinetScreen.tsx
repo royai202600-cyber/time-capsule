@@ -303,7 +303,7 @@ export function CabinetView({ items, notice, error }: { items: CabinetItem[]; no
         </View>}
         ListFooterComponent={<View style={{ width, alignSelf: "center" }}>
           <View style={{ width, height: baseHeight }}>{piece(ART.base, baseHeight)}</View>
-          {!!error && <Text style={{ color: C.wax, marginTop: 12 }}>{error}</Text>}
+          {!!error && <Text accessibilityRole="alert" style={{ fontFamily: sans, color: C.wax, marginTop: 12 }}>{error}</Text>}
         </View>}
         renderItem={({ item: row }) => <View style={{ width, height: rowHeight, alignSelf: "center" }}>
           {piece(ART.row, rowHeight)}

@@ -35,7 +35,6 @@ export const useCapsules = (id: string, side: "inbox" | "sent") =>
     },
     [id, side],
   );
-export const useProfile = (id: string) => useData(() => profiles.get(id), [id]);
 export const useFriends = (id: string) =>
   useData(() => friendships.list(id), [id]);
 export const usePlaces = () => useData(() => places.list(), []);

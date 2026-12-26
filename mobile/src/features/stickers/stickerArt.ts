@@ -124,10 +124,9 @@ export const kf = (rows: number[][], col: number) => ({ inputRange: rows.map((r)
 
 /** The rarity box colours around stickers (Shop odds, opening, tray, My stickers). */
 export const BOX: Record<Colour, { bg: string; line: string }> = {
-  grey: { bg: "#E9EDF1", line: "#8896A7" }, blue: { bg: "#E5EFF9", line: "#5684AA" },
-  yellow: { bg: "#FBF2D5", line: "#B59736" }, orange: { bg: "#FCEBDD", line: "#C27030" },
+  grey: { bg: "#ECEBE8", line: "#908E89" }, blue: { bg: "#CFE3F8", line: "#2F6FB0" },
+  yellow: { bg: "#FCEBA4", line: "#B98F12" }, orange: { bg: "#FBD6B8", line: "#D0661A" },
 };
 export const RAINBOW = ["#f4a6cb", "#f9c99c", "#f3e486", "#a8e6c3", "#92ccf2", "#bba7f0"];
 /** Orange sparkles: [left %, top %, delay s, size px at a 112 px sticker]. */
 export const SPARKS: [number, number, number, number][] = [[2, 14, 0, 16], [86, 4, .5, 12], [94, 62, 1, 15], [6, 78, 1.4, 11], [60, 96, .8, 10]];
-export const SPARK_PATH = "M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z";

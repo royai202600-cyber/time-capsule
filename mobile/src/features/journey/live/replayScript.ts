@@ -102,18 +102,39 @@ function build(){if(!runs.length||world)return;if(tries++<24&&(map.isMoving()||!
     if(route.some((a,n)=>n&&hyp(a,route[n-1])<60&&segD(t,route[n-1],a)<2.7))continue;trees.push([t,R(i,j,4)])}}
   const f=[],oct=(c,r,b,h,col)=>f.push({type:'Feature',properties:{b,h,c:col},geometry:{type:'Polygon',coordinates:[Array.from({length:9},(_,i)=>LL([c[0]+r*Math.cos(i*Math.PI/4+.4),c[1]+r*Math.sin(i*Math.PI/4+.4)]))]}});
   for(const[t,k]of trees){const s=.85+k*.6,g=[['#7FA867','#8FB874','#A3C886'],['#6F9C62','#80AD6E','#95BE80'],['#8DB06A','#9DC079','#B0D08C']][k*3|0];oct(t,.17*s,0,2.7*s,'#8A6A4C');oct(t,1.5*s,2.3*s,3.2*s,g[0]);oct(t,2.1*s,3.2*s,4.8*s,g[1]);oct(t,1.5*s,4.8*s,5.9*s,g[2]);oct(t,.75*s,5.9*s,6.5*s,g[2])}
-  world.trees={type:'FeatureCollection',features:f};const src=sv&&sv.getSource('trees');if(src)src.setData(world.trees);placeFlags();wake()}
+  world.trees={type:'FeatureCollection',features:[...f,...signs(route)]};const src=sv&&sv.getSource('trees');if(src)src.setData(world.trees);placeFlags();wake()}
 // ---- the street ----
 let box=null,over=null,sv=null,things=[],pals=[],head=0,snap=true,hitAt=-1,seenAt=0,roadAt=0;
-function facade(name,wall,trim){const n=64,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle=wall;g.fillRect(0,0,n,n);g.fillStyle=trim;g.fillRect(0,n-6,n,6);
-  for(const x of[8,36]){g.fillStyle=trim;g.fillRect(x-2,12,24,34);g.fillStyle='#7D99B3';g.fillRect(x,14,20,30);g.fillStyle='#A9C1D6';g.fillRect(x,14,9,30);g.fillStyle='rgba(22,38,63,.18)';g.fillRect(x,14,20,4)}
-  sv.addImage(name,g.getImageData(0,0,n,n),{pixelRatio:1})}
+// Walls are drawn here, not downloaded: small tiles, window grilles and air conditioners as on an ordinary street, glass
+// for the towers, and shops along the pavement. The pattern starts at the ground and 44 px are 3 m, the ground floor;
+// above it a floor is 64 px.
+const drawn=(name,w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),box=(k,x,y,a,b)=>{g.fillStyle=k;g.fillRect(x,y,a,b)};draw(box);sv.addImage(name,g.getImageData(0,0,w,h),{pixelRatio:2})};
+function facade(name,wall,trim,line){drawn(name,128,128,box=>{box(wall,0,0,128,128);
+  for(let y=0;y<128;y+=8)box(line,0,y,128,1);for(let x=0;x<128;x+=16)box(line,x,0,1,128);
+  for(const y of[20,84]){box(trim,0,y-6,128,6);box('rgba(22,38,63,.16)',0,y-1,128,1)}
+  [[8,30,0],[40,30,1],[76,30,2],[104,30,0],[8,94,2],[40,94,0],[76,94,1],[104,94,3],[8,-34,2],[40,-34,0],[76,-34,1],[104,-34,3]].forEach(([x,y,kind])=>{const w=x===104?16:22;box(trim,x-2,y-2,w+4,38);box('#5F7486',x,y,w,34);box('#8FA6B6',x,y,w/2-1,34);box('rgba(20,30,45,.35)',x,y,w,5);
+    if(kind===1){for(let k=0;k<w;k+=4)box('#D9DDDC',x+k,y+8,1,28);for(const k of[8,17,26,35])box('#D9DDDC',x-1,y+k,w+2,1)}
+    if(kind===2){box('#F1F1EC',x+2,y+36,16,11);box('#A9AFB0',x+4,y+38,8,7);box('rgba(22,38,63,.25)',x+2,y+47,16,2)}
+    if(kind===3)box('#E8D9B0',x,y+5,w/2-1,29)})})}
+const tower=(name,a,b)=>drawn(name,64,64,box=>{box(a,0,0,64,64);for(let x=0;x<64;x+=16){box(b,x,0,8,50);box('#DDE6EC',x,0,1,64)}box('#7C95A8',0,50,64,14);box('#DDE6EC',0,50,64,1);box('#DDE6EC',0,63,64,1)});
+const shops=(name,sign,glow)=>drawn(name,256,64,box=>{box('#5B5650',0,0,256,64);for(const[x,k]of[[0,0],[64,1],[128,2],[192,1]]){box(sign[k],x+3,21,58,10);box(k===1?'rgba(22,38,63,.5)':'rgba(255,255,255,.85)',x+12,24,k?26:38,4);
+  if(k===2){box('#A7ABA9',x+5,32,54,32);for(let y=33;y<64;y+=3)box('#8E9391',x+5,y,54,1)}else{box('#39434D',x+5,32,54,32);box(glow,x+7,34,k?26:50,22);box('rgba(22,38,63,.18)',x+7,46,k?26:50,2);if(k)box('#6E7F8B',x+36,34,20,30)}
+  box('#D8D0C2',x-3,20,6,44);box('#D8D0C2',253,20,3,44);box('rgba(22,38,63,.22)',x+3,20,1,44)}});
+// Signs hang out over the pavement from the houses along the route, blank like the shops they stand for.
+const SIGN=['#C6402F','#E7B53C','#2F7D5B','#F3EFE4','#2F5D8A','#D9743A'];
+function signs(route){const f=[],rnd=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+  for(const h of world.houses){if(!route.some(q=>q[0]>h.x0-40&&q[0]<h.x1+40&&q[1]>h.y0-40&&q[1]<h.y1+40))continue;const turn=h.q.reduce((n,p,i)=>i?n+h.q[i-1][0]*p[1]-p[0]*h.q[i-1][1]:0,0)>0?1:-1;
+    for(let i=1;i<h.q.length&&f.length<1600;i++){const a=h.q[i-1],b=h.q[i],d=hyp(a,b);if(d<4)continue;const u=[(b[0]-a[0])/d,(b[1]-a[1])/d],out=[u[1]*turn,-u[0]*turn];
+      for(let k=2;k<d-1;k+=6.5){const p=[a[0]+u[0]*k,a[1]+u[1]*k],v=rnd(p[0]|0,p[1]|0);if(v<.4||!route.some((q,n)=>n&&Math.abs(q[0]-p[0])<40&&segD(p,route[n-1],q)<16))continue;const w=.7+v*.5,x=[p[0]+out[0]*.15,p[1]+out[1]*.15];
+        if(within(world.houses,[x[0]+out[0]*(w+.6),x[1]+out[1]*(w+.6)],0))continue;const e=[x[0]+out[0]*w,x[1]+out[1]*w],t=.09,low=3.3+(v*10%1)*.8,ring=[[x,-t],[e,-t],[e,t],[x,t],[x,-t]].map(([z,o])=>LL([z[0]+u[0]*o,z[1]+u[1]*o]));
+        f.push({type:'Feature',properties:{b:low,h:low+1.6+v*2,c:SIGN[v*97%6|0]},geometry:{type:'Polygon',coordinates:[ring]}})}}}return f}
 function openStreet(){if(sv||!map.getSource('base'))return;document.body.classList.add('split');map.resize();
   box=document.getElementById('street');box.innerHTML='<div class="sv"></div><div class="on"></div><div class="sv-tag"></div><div class="sv-road"></div>';over=box.querySelector('.on');
   const m=(k,z)=>k/(40075016.686*Math.cos(O.lat*Math.PI/180)/512/Math.pow(2,z)),wide=v=>['interpolate',['exponential',2],['zoom'],12,typeof v==='number'?m(v,12):v(12),24,typeof v==='number'?m(v,24):v(24)];
   const lane=z=>['match',['get','kind'],'highway',m(17,z),'major_road',m(13,z),m(6.5,z)],round={'line-cap':'round','line-join':'round'},floors=['*',3.4,['+',4,['%',['to-number',['id'],1],5]]],H=['coalesce',['get','height'],floors];
-  const base=(id,type,src,filter,paint,layout)=>({id,type,source:'base','source-layer':src,...(filter?{filter}:{}),paint,layout:layout||{}}),WALL=[['#E9CDB4','#FBF3E6'],['#C7D5E3','#F4F7FA'],['#E5CBC3','#FAF0EC'],['#D3DCC4','#F6F8EF'],['#EBDDB6','#FCF7E8'],['#D8D1E3','#F6F3FA']];
-  const pick=l=>['match',['%',['to-number',['id'],0],6],...l.flatMap((x,i)=>[i,x]),l[0]];
+  const base=(id,type,src,filter,paint,layout)=>({id,type,source:'base','source-layer':src,...(filter?{filter}:{}),paint,layout:layout||{}}),
+  WALL=[['#D9CDBB','#EFE8DC','#CBBEAA'],['#C4C6C6','#DEDFDD','#B3B6B7'],['#B98F7C','#D9C4B4','#A77D6B'],['#E4DFD3','#F4F0E8','#D3CDBF'],['#B9BEBA','#D9DBD6','#A9AFAB'],['#CDB79C','#E9DCC8','#BCA588'],['#D3D8DA','#EEF0EF','#C2C8CB']];
+  const pick=l=>['match',['%',['to-number',['id'],0],l.length],...l.flatMap((x,i)=>[i,x]),l[0]];
   try{sv=new maplibregl.Map({container:box.querySelector('.sv'),interactive:false,attributionControl:false,center:[O.lng,O.lat],zoom:19,maxZoom:24,maxPitch:85,pitch:85,fadeDuration:0,style:{version:8,
     sky:{'sky-color':'#8DB9DF','horizon-color':'#E8F1F8','fog-color':'#E8F1F8','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.7},
     sources:{base:map.getStyle().sources.base,trees:{type:'geojson',data:world&&world.trees||NONE,maxzoom:16}},
@@ -122,9 +143,10 @@ function openStreet(){if(sv||!map.getSource('base'))return;document.body.classLi
       base('road','line','roads',kinds(ROAD),{'line-color':'#939AA4','line-width':wide(lane)},round),base('dash','line','roads',kinds(['highway','major_road']),{'line-color':'#F6F1E6','line-width':wide(.2),'line-dasharray':[14,18]}),
       {id:'trees',type:'fill-extrusion',source:'trees',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h']}}]}})}catch(e){sv=null;closeStreet();return}
   sv.setVerticalFieldOfView(FOV);
-  sv.on('load',()=>{if(!sv)return;WALL.forEach((c,i)=>facade('wall'+i,c[0],c[1]));
-    sv.addLayer(base('house','fill-extrusion','buildings',null,{'fill-extrusion-pattern':pick(WALL.map((_,i)=>'wall'+i)),'fill-extrusion-base':['max',3,['coalesce',['get','min_height'],0]],'fill-extrusion-height':['max',3,H],'fill-extrusion-vertical-gradient':false}),'trees');
-    sv.addLayer(base('shop','fill-extrusion','buildings',['!',['has','min_height']],{'fill-extrusion-color':pick(['#8A7C73','#7C8794','#8B7470','#7F8876','#8E8268','#80788C']),'fill-extrusion-height':['min',3,H],'fill-extrusion-vertical-gradient':false}),'trees')});
+  sv.on('load',()=>{if(!sv)return;WALL.forEach((c,i)=>facade('wall'+i,...c));tower('glass0','#9FB9CB','#87A5BB');tower('glass1','#A9BFC6','#93AEB7');
+    shops('shop0',['#C6402F','#F3EFE4','#2F7D5B'],'#F6E3B4');shops('shop1',['#E7B53C','#2F5D8A','#F3EFE4'],'#E6EDF0');shops('shop2',['#F3EFE4','#D9743A','#7A4B3A'],'#F9EBCB');
+    sv.addLayer(base('house','fill-extrusion','buildings',null,{'fill-extrusion-pattern':['case',['>=',H,70],pick(['glass0','glass1']),pick(WALL.map((_,i)=>'wall'+i))],'fill-extrusion-base':['max',3,['coalesce',['get','min_height'],0]],'fill-extrusion-height':['max',3,H],'fill-extrusion-vertical-gradient':false}),'trees');
+    sv.addLayer(base('shop','fill-extrusion','buildings',['!',['has','min_height']],{'fill-extrusion-pattern':pick(['shop0','shop1','shop2']),'fill-extrusion-height':['min',3,H],'fill-extrusion-vertical-gradient':false}),'trees')});
   window.__tcstreet=sv}
 function closeStreet(){document.body.classList.remove('split');if(sv){sv.remove();sv=null}if(box)box.innerHTML='';things=[];pals=[];world=null;tries=0;map.resize()}
 const FLAG=n=>'<svg width="74" height="118" viewBox="0 0 74 118" style="display:block"><path d="M37 58v60" stroke="#5F6F84" stroke-width="5"/><path d="M6 6h62v56H6z" fill="#fff"/><path d="M6 62V6h62z" fill="#F07A1E"/><path d="M6 6h62v56H6z" fill="none" stroke="#7A3A08" stroke-width="2.4"/><rect x="20" y="67" width="34" height="26" rx="4" fill="#fff" stroke="#16263F" stroke-width="2.4"/><text x="37" y="87" text-anchor="middle" font-size="20" font-weight="800" fill="#16263F">'+n+'</text></svg>';

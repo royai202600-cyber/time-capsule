@@ -5,18 +5,6 @@ import { C } from '../theme';
 // Hand-built dock icons in the icon-reference style: plum ink lines over soft paper and brass fills.
 const PAPER = '#FBF1E1', PAPER_SHADE = '#F1DFC4', GLASS = '#E3ECF5', BRASS = '#C9A15A', INK = C.plum;
 
-/** Journey: a folded paper map with a dotted route to a wax-red pin. */
-export function JourneyIcon({ size = 30 }: { size?: number }) {
-  return <Svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-    <Path d="M4 8 L11 5 L20 8 L28 5 V24 L20 27 L11 24 L4 27 Z" fill={PAPER} />
-    <Path d="M11 5 L20 8 V27 L11 24 Z" fill={PAPER_SHADE} />
-    <Path d="M7 22 C9.5 18.5 12.5 21 15 17 S20 13.5 22 12.5" stroke={C.blue} strokeWidth={1.3} strokeLinecap="round" strokeDasharray="0.2 2.4" />
-    <Path d="M4 8 L11 5 L20 8 L28 5 V24 L20 27 L11 24 L4 27 Z M11 5 V24 M20 8 V27" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" />
-    <Path d="M23.5 16 C21.2 13.2 19.7 11.4 19.7 9.4 a3.8 3.8 0 0 1 7.6 0 c0 2 -1.5 3.8 -3.8 6.6 Z" fill={C.wax} stroke={INK} strokeWidth={1.1} strokeLinejoin="round" />
-    <Circle cx={23.5} cy={9.4} r={1.35} fill={BRASS} />
-  </Svg>;
-}
-
 /** Cabinet: a little glass-fronted display cabinet with a dome and a jar on its shelves. */
 export function CabinetIcon({ size = 30 }: { size?: number }) {
   return <Svg width={size} height={size} viewBox="0 0 32 32" fill="none">

@@ -15,7 +15,10 @@ describe('Mandarin lessons', () => {
     expect(lessonRight(l, ['want', 'beef-noodles'])).toBe(true);
     expect(lessonRight(l, ['beef-noodles', 'want'])).toBe(false);
     expect(lessonRight(l, ['want'])).toBe(false);
-    expect(lessonRight(l, ['want', 'beef-noodles', 'thanks'])).toBe(false);
+    expect(lessonRight(l, ['want', 'beef-noodles', 'exit'])).toBe(false);
+    expect(lessonRight(l, ['want', 'beef-noodles', 'thank-you'])).toBe(true);
+    expect(lessonRight(l, ['thank-you', 'want', 'beef-noodles'])).toBe(false);
+    expect(lessonRight(l, ['hello', 'want', 'beef-noodles'])).toBe(true);
   });
   it('gives every lesson a word for each option and answer', () => {
     for (const l of Object.values(SAMPLE_LESSONS)) for (const id of [...l.answer, ...l.options]) expect(l.words.some((w) => w.id === id)).toBe(true);

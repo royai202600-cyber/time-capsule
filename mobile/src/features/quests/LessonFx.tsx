@@ -91,7 +91,7 @@ export function KeeperSay({ children, mood = "idle" }: { children: React.ReactNo
 export function ResultBar({ ok, title, sub, action, onPress, still }: { ok: boolean; title: string; sub?: string; action: string; onPress: () => void; still?: boolean }) {
   const reduced = useStill(still);
   const a = useRef(new Animated.Value(reduced ? 1 : 0)).current;
-  useEffect(() => { if (!reduced) Animated.spring(a, { toValue: 1, friction: 6, tension: 120, useNativeDriver: true }).start(); }, []);
+  useEffect(() => { if (!reduced) Animated.timing(a, { toValue: 1, duration: 320, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(); }, []);
   // Reduce Motion turned on mid-slide: jump to the end.
   useEffect(() => { if (reduced) { a.stopAnimation(); a.setValue(1); } }, [reduced]);
   const tone = ok ? LESSON.right : C.wax;
@@ -135,16 +135,16 @@ export function Confetti({ shot, width, count = 18, still }: { shot: number; wid
   </View>;
 }
 
-/** The flame and "N in a row" once two answers in a row are right. */
+/** The flame and how many once two answers in a row are right. */
 export function Combo({ n, label }: { n: number; label: string }) {
   if (n < 2) return null;
   return <View accessibilityRole="text" accessibilityLabel={label} style={{ flexDirection: "row", alignItems: "center", gap: 3, height: 32, paddingHorizontal: 10, borderRadius: 16, backgroundColor: "rgba(246,248,251,.94)" }}>
     <Text style={{ fontSize: 13, color: "#E08A3C" }}>🔥</Text>
-    <Text style={{ fontFamily: sans, fontSize: 13, fontWeight: "900", color: C.brass }}>{label}</Text>
+    <Text style={{ fontFamily: sans, fontSize: 13, fontWeight: "900", color: C.brassInk }}>{n}</Text>
   </View>;
 }
 
-/** "Arrived!" lands like a stamp over a burst of light, then calls onDone. */
+/** "Arrived!" lands like a stamp over a burst of light, above where the card comes up, then calls onDone. */
 export function ArrivalStamp({ title, place, onDone, still }: { title: string; place: string; onDone: () => void; still?: boolean }) {
   const reduced = useStill(still);
   const a = useRef(new Animated.Value(0)).current;
@@ -159,7 +159,7 @@ export function ArrivalStamp({ title, place, onDone, still }: { title: string; p
   }, []);
   // Reduce Motion turned on mid-stamp: stop (which finishes the sequence and calls onDone) and show it still.
   useEffect(() => { if (reduced) { a.stopAnimation(); out.stopAnimation(); a.setValue(1); out.setValue(1); } }, [reduced]);
-  return <Animated.View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center", opacity: out }}>
+  return <Animated.View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: "40%", alignItems: "center", justifyContent: "center", opacity: out }}>
     {!reduced && <Animated.Image source={lightBurst} resizeMode="contain" style={{ position: "absolute", width: 420, height: 420,
       opacity: a.interpolate({ inputRange: [0, .3, 1], outputRange: [0, 1, .5] }),
       transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [.3, 1.1] }) }, { rotate: a.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "30deg"] }) }] }} />}
@@ -194,7 +194,7 @@ export function RewardBoxes({ items, still }: { items: Reward[]; still?: boolean
       <View style={{ height: 52, alignItems: "center", justifyContent: "center" }}>
         {r.image ? <Image source={r.image} resizeMode="contain" style={{ width: 56, height: 48 }} accessibilityIgnoresInvertColors /> : r.icon}
       </View>
-      <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 12, fontWeight: "700", color: C.ink }}>{r.name}</Text>
+      <Text numberOfLines={2} style={{ fontFamily: sans, fontSize: 12, fontWeight: "700", color: C.ink, textAlign: "center" }}>{r.name}</Text>
       <Text style={{ fontFamily: serif, fontSize: 15, color: C.ink }}>{r.sub}</Text>
     </Animated.View>)}
   </View>;

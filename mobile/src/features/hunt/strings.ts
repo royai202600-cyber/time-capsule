@@ -1,3 +1,4 @@
+import appName from "../../appName.json";
 import { useLanguage } from "../../i18n";
 import type { HuntErrorCode, CityHuntQuestType } from "../../services/cityHunt";
 import type { PrivateHuntQuestType, PrivateHuntErrorCode } from "../../services/privateHunt";
@@ -92,7 +93,7 @@ const strings = {
     questCount: (done: number, total: number) => `${done} / ${total} 個任務`,
     pointsOf: (got: number, total: number) => `${got} / ${total} 分`,
     pointsShort: (n: number) => `${n} 分`,
-    questTypes: { arrive: "到達", spin: "轉盤", puzzle: "謎題", restore: "抓膠囊" } satisfies Record<PrivateHuntQuestType, string>,
+    questTypes: { arrive: "抵達", spin: "轉盤", puzzle: "問答", restore: "遊戲" } satisfies Record<PrivateHuntQuestType, string>,
     questHowQr: "走到這個地點，掃描主辦人留在現場的 QR 碼。",
     questHow: {
       arrive: "走到這個地點，然後按打卡。",
@@ -251,7 +252,7 @@ const strings = {
     questCount: (done: number, total: number) => `${done} / ${total} quests`,
     pointsOf: (got: number, total: number) => `${got} / ${total} points`,
     pointsShort: (n: number) => `${n} pt${n === 1 ? "" : "s"}`,
-    questTypes: { arrive: "Arrive", spin: "Spin", puzzle: "Puzzle", restore: "Catch" } satisfies Record<PrivateHuntQuestType, string>,
+    questTypes: { arrive: "Arrival", spin: "Spin", puzzle: "Question", restore: "Game" } satisfies Record<PrivateHuntQuestType, string>,
     questHowQr: "Walk to this spot and scan the QR code the organizer left there.",
     questHow: {
       arrive: "Walk to this spot, then tap Check in.",
@@ -267,7 +268,7 @@ const strings = {
     scanHint: "Fit the QR code at the spot inside the frame.",
     cameraWhy: "This quest needs the QR code the organizer left at the spot, so it uses the camera.",
     cameraAllow: "Allow the camera",
-    cameraDenied: "The camera is off for Time Capsule. Turn it on in Settings, or type the code printed under the QR below.",
+    cameraDenied: `The camera is off for ${appName.en}. Turn it on in Settings, or type the code printed under the QR below.`,
     typeQrCode: "Or type the code under the QR",
     useQrCode: "Send",
     spinHere: "Spin the Waypost",

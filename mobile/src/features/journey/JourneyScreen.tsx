@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { ArtIcon } from "../../components/ArtIcon";
+import { LoadingScreen } from "../../components/LoadingScreen";
 import { Avatar } from "../../components/Avatar";
 import { figureFor, walkFor } from "../../components/Figure";
 import { haptics } from "../../components/haptics";
@@ -125,6 +126,9 @@ export default function JourneyScreen() {
   latestFix.current = fix;
   const you = fix ? { lat: fix.lat, lng: fix.lng } : null;
   const map = useRef<LiveMapHandle>(null);
+  // The loading screen stays until the map is drawn. A slow map never keeps the buttons waiting longer than 6 seconds.
+  const [mapDrawn, setMapDrawn] = useState(false);
+  useEffect(() => { const late = setTimeout(() => setMapDrawn(true), 6000); return () => clearTimeout(late); }, []);
   const [publicCapsules, setPublicCapsules] = useState<PublicCapsule[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [walkTo, setWalkTo] = useState<{ lat: number; lng: number } | null>(null);
@@ -735,9 +739,10 @@ export default function JourneyScreen() {
     questLabel={h.quest} questDot={questDot} onQuest={GAME_ENABLED ? () => setQuestOpen(true) : undefined} />;
 
   return <JourneyViewport>
+    {!mapDrawn && (you || exploring || replay) && <LoadingScreen over />}
     <View style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, zIndex: 0 }}>
     {you || exploring || replay
-      ? <LiveMap ref={map} html={html} state={mapState} onSelect={(id) => { if (!exploring && !replay) onPin(id); }}
+      ? <LiveMap ref={map} html={html} state={mapState} onDrawn={() => setMapDrawn(true)} onSelect={(id) => { if (!exploring && !replay) onPin(id); }}
         // Another city is for looking only: nothing on the map answers a tap while exploring.
         onTap={(lat, lng) => { if (exploring || replay) return; if (filterOpen) setFilterOpen(false); else if (keeperOpen) setKeeperId(null); else if (guideOpen) setGuideOpen(null); else if (gameCard) setGameCard(null); else if (selectedId) setSelectedId(null);
           // Inside the pickup circle your figure walks there (only the picture moves); outside, only someone allowed to walk the map can jump.
@@ -800,7 +805,7 @@ export default function JourneyScreen() {
         <Text style={{ fontFamily: serif, fontSize: 15, color: C.white }}>{g("close")}</Text>
       </Pressable>
     </View>}
-    {exploring && CITIES.length > 0 && !huntCity && !playing && !event && !replay && <CityExplorer cities={CITIES} day={puzzleDay} hunt={TODAYS_HUNT ? huntDays : undefined} index={cityIndex} onIndex={setCityIndex} balls={gameState?.wax_balls ?? null} language={language}
+    {exploring && CITIES.length > 0 && !huntCity && !playing && !event && !replay && <CityExplorer cities={CITIES} day={puzzleDay} hunt={TODAYS_HUNT ? huntDays : undefined} index={cityIndex} onIndex={setCityIndex} balls={UNLIMITED_BALLS ? null : gameState?.wax_balls ?? null} language={language}
       cityGame={cityPlay.gameOf} header={homeBar} footer={homeDock} onClose={toExplore} onPlay={(c) => TODAYS_HUNT ? setHuntCity(c.id) : setPlaying(c.id)} />}
     {exploring && huntCity && <TodaysHuntScreen city={CITIES.find((c) => c.id === huntCity)!} language={language} map={map} gameState={gameState} cityGame={cityPlay.gameOf(huntCity)}
       onState={setGameState} onMap={setHuntMap} onFinish={() => { earnSample(COINS.todaysHunt, huntCity); void loadGame(); }} onClose={closeHunt} />}

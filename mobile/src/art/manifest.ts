@@ -2350,14 +2350,11 @@ export const questPinFrames = {
   brass: require('../../../public/art/quest-pins/quest-pin-brass.webp'),
   plum: require('../../../public/art/quest-pins/quest-pin-plum.webp'),
 };
-export const QUEST_PIN_GEOMETRY = { canvas: 1024, window: { x: 506, y: 399, radius: 237 }, tip: { x: 506, y: 955 } } as const;
 export const sealWax = require('../../../public/art/seal-wax.webp');
 export const lightBurst = require('../../../public/art/fx/fx-light-burst.webp');
-// Idle glints (art A2, PR #32): a small sparkle for wax and brass (the dome's glass highlight is in its spec).
-export const domeGlint = vesselParts.dome.glint!;
+// Idle glints (art A2, PR #32): a small sparkle for wax and brass.
 export const fxGlint = require('../../../public/art/fx/fx-glint.webp');
 export const paperLetter = require('../../../public/art/textures/paper-letter.webp');
-export const cabinetWall = require('../../../public/art/cabinet/cabinet-wall.webp');
 // A3 tiling cabinet (PR #44): crown, one row repeated per row of vessels, base. Geometry is in design/art/manifest.json.
 export const cabinetTiles = {
   crown: require('../../../public/art/cabinet/cabinet-crown.webp'),

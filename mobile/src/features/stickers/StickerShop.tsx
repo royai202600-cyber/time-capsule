@@ -39,7 +39,8 @@ export function StickerShop({ onCoins, onFound, book, tab: first }: { onCoins?: 
   const [tab, setTab] = useState<"packs" | "mine">(first ?? (book ? "mine" : "packs")), [packId, setPackId] = useState("");
   const [opening, setOpening] = useState<string | null>(null), [detail, setDetail] = useState<string | null>(null);
   const [error, setError] = useState(""), [notice, setNotice] = useState("");
-  const say = (m: string) => { setNotice(m); setTimeout(() => setNotice(""), 1900); };
+  const clearing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const say = (m: string) => { setNotice(m); clearTimeout(clearing.current); clearing.current = setTimeout(() => setNotice(""), 1900); };
   const load = useCallback(async () => {
     try { const [c, w] = await Promise.all([stickers.catalogue(), stickers.wallet()]); setCat(c); setWallet(w); onCoins?.(w.gold_coins); setError(""); }
     catch { setError(s.errors.unknown); }
@@ -156,7 +157,7 @@ function Album({ cat, wallet, cname, onOpen, onMissing }: { cat: Catalogue; wall
       return <View key={c.city_id} style={{ gap: 10 }}>
         <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", borderBottomWidth: 1, borderBottomColor: "rgba(201,161,90,.5)", borderStyle: "dashed", paddingBottom: 4 }}>
           <Text style={{ fontFamily: serif, fontSize: 19, color: C.plum }}>{cname(c)}</Text>
-          <Text style={{ fontFamily: serif, fontSize: 13, color: C.brass }}>{n} / {c.stickers.length}</Text>
+          <Text style={{ fontFamily: serif, fontSize: 13, color: C.brassInk }}>{n} / {c.stickers.length}</Text>
         </View>
         <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, rowGap: 12 }}>
           {c.stickers.map((x, k) => {
@@ -166,14 +167,14 @@ function Album({ cat, wallet, cname, onOpen, onMissing }: { cat: Catalogue; wall
             return <Pressable key={x.vessel_id} accessibilityRole="button" accessibilityLabel={got ? name(x.vessel_id) : `${String(no).padStart(2, "0")} · ${s.notFound}`} onPress={() => got ? onOpen(c.city_id, x.vessel_id) : onMissing()}
               style={{ width: "31%", flexGrow: 1, maxWidth: "33%", minHeight: 138, alignItems: "center", justifyContent: "flex-end", gap: 2, paddingTop: 16, paddingBottom: 6, paddingHorizontal: 4,
                 borderRadius: 12, borderWidth: 1, borderStyle: "dashed", borderColor: got ? "transparent" : "rgba(201,161,90,.7)", backgroundColor: got ? "transparent" : "rgba(255,249,234,.65)" }}>
-              <Text style={{ position: "absolute", left: 8, top: 4, fontFamily: serif, fontSize: 11, color: C.brass }}>{String(no).padStart(2, "0")}</Text>
+              <Text style={{ position: "absolute", left: 8, top: 4, fontFamily: serif, fontSize: 11, color: C.brassInk }}>{String(no).padStart(2, "0")}</Text>
               <View style={{ height: 84, justifyContent: "center", transform: [{ rotate: got ? `${tilt}deg` : "0deg" }] }}>
                 {got ? <Sticker art={x.art_key} colour={x.colour} size={76} /> : <View style={{ opacity: .35 }}><Sticker art={x.art_key} colour={x.colour} size={64} ghost still /></View>}
               </View>
               {got ? <>
                 <Text numberOfLines={2} style={{ fontFamily: serif, fontSize: 12.5, lineHeight: 16, color: C.ink, textAlign: "center" }}>{name(x.vessel_id)}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><TierTag c={x.colour} />{copies > 1 && <Text style={{ fontFamily: serif, fontSize: 12, color: C.muted }}>×{copies}</Text>}</View>
-              </> : <Text style={{ fontFamily: serif, fontSize: 12, color: C.brass, opacity: .8 }}>{s.colour[x.colour]}</Text>}
+              </> : <Text style={{ fontFamily: serif, fontSize: 12, color: C.brassInk }}>{s.colour[x.colour]}</Text>}
             </Pressable>;
           })}
         </View>
@@ -282,7 +283,7 @@ function StickerSheet({ cat, pick, wallet, cname, onClose }: { cat: Catalogue; p
       {PHRASE_INFO[x.vessel_id] && <View style={{ alignSelf: "stretch", marginTop: 6, gap: 2, paddingTop: 10, borderTopWidth: 1, borderStyle: "dashed", borderTopColor: "rgba(201,161,90,.55)" }}>
         {([[s.romanisation, PHRASE_INFO[x.vessel_id].say], [s.meaning, PHRASE_INFO[x.vessel_id][language]]] as const).map(([k, v]) =>
           <View key={k} style={{ flexDirection: "row", gap: 12, paddingVertical: 3 }}>
-            <Text style={{ fontFamily: serif, fontSize: 13.5, color: C.brass, width: 44 }}>{k}</Text>
+            <Text style={{ fontFamily: serif, fontSize: 13.5, color: C.brassInk, width: 44 }}>{k}</Text>
             {/* Tâi-lô uses combining marks (a̍, U+030D) the app's fonts don't draw, so the reading uses the system font. */}
             <Text style={{ flex: 1, fontFamily: k === s.romanisation ? SYSTEM : serif, fontSize: 14.5, lineHeight: 21, color: C.ink }}>{v}</Text>
           </View>)}

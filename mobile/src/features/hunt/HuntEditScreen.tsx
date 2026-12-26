@@ -392,7 +392,7 @@ export default function HuntEditScreen() {
         {problems.map((p) => <Text key={p} style={{ fontFamily: sans, fontSize: 13, color: C.wax }}>· {o.problems[p]}</Text>)}
       </View>}
       {!!code && <View style={{ alignItems: "center", gap: spacing.md, backgroundColor: C.white, borderRadius: radii.md, borderWidth: 1, borderColor: C.line, padding: spacing.lg, ...shadows.card }}>
-        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brass }}>{o.codeLabel}</Text>
+        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brassInk }}>{o.codeLabel}</Text>
         <Text selectable style={{ fontFamily: serif, fontSize: 34, letterSpacing: 8, color: C.ink }}>{code}</Text>
         <GiftQr value={shareLink(code)} label={o.qrAlt(code)} />
         <Text selectable style={{ fontFamily: sans, fontSize: 12, color: C.muted, textAlign: "center" }}>{shareLink(code)}</Text>

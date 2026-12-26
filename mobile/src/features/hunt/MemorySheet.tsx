@@ -30,8 +30,8 @@ export function MemorySheet({ hunt, me, onClose, onSaved }: {
   const [page, setPage] = useState<GroupPage | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
-  useEffect(() => { let on = true; void groupEvent.myPage(hunt, me).then((p) => { if (on) setPage(p ?? BLANK); }); return () => { on = false; }; }, [hunt.id]);
-  const set = (patch: Partial<GroupPage>) => setPage((p) => ({ ...(p ?? BLANK), ...patch }));
+  useEffect(() => { let on = true; void groupEvent.myPage(hunt, me).then((p) => { if (on) setPage(p ?? BLANK); }, () => { if (on) setNote(e.memoryLoad); }); return () => { on = false; }; }, [hunt.id]);
+  const set = (patch: Partial<GroupPage>) => setPage((p) => p && ({ ...p, ...patch }));
   const pick = async (source: "camera" | "library") => {
     setNote("");
     try {
@@ -73,8 +73,8 @@ export function MemorySheet({ hunt, me, onClose, onSaved }: {
                 style={{ position: "absolute", top: 8, right: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(246,248,251,.94)", alignItems: "center", justifyContent: "center" }}><ArtIcon name="close" size={18} /></Pressable>
             </View>
             : <View style={{ flexDirection: "row", gap: spacing.sm }}>
-              {([["library", e.photo, "plus"], ["camera", e.camera, "camera"]] as const).map(([source, label, icon]) => <Pressable key={source} accessibilityRole="button" onPress={() => void pick(source)}
-                style={({ pressed }) => ({ flex: 1, height: 120, borderRadius: radii.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: C.lightBlue, backgroundColor: pressed ? C.glass : C.white, alignItems: "center", justifyContent: "center", gap: 8 })}>
+              {([["library", e.photo, "plus"], ["camera", e.camera, "camera"]] as const).map(([source, label, icon]) => <Pressable key={source} accessibilityRole="button" disabled={!page} onPress={() => void pick(source)}
+                style={({ pressed }) => ({ opacity: page ? 1 : .45, flex: 1, height: 120, borderRadius: radii.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: C.lightBlue, backgroundColor: pressed ? C.glass : C.white, alignItems: "center", justifyContent: "center", gap: 8 })}>
                 <ArtIcon name={icon} size={26} color={C.blue} />
                 <Text style={{ fontFamily: sans, fontSize: 14, color: C.blue }}>{label}</Text>
               </Pressable>)}

@@ -59,14 +59,14 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
   const head = <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
     <Image source={face} style={{ width: 52, height: 52, borderRadius: 26, borderWidth: 2.5, borderColor: quest.done ? C.plum : tint }} />
     <View style={{ flex: 1 }}>
-      <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: .6, color: tint }}>{quest.ordinal} · {pin ? q.kind[quest.type] : t.kind[quest.type]}</Text>
+      <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: .6, color: tint }}>{quest.ordinal} · {q.group[quest.type]}</Text>
       <Text numberOfLines={1} style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{zh ? quest.name_zh : quest.name_en}</Text>
     </View>
   </View>;
   // Today's Hunt (played from home): the Letter Keeper asks the question in a speech bubble, as in the demo.
   const tag = <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
     <Image source={face} style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: quest.done ? C.plum : tint }} />
-    <Text numberOfLines={1} style={{ flex: 1, fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: tint }}>{quest.ordinal} · {t.kind[quest.type]} · {zh ? quest.name_zh : quest.name_en}</Text>
+    <Text numberOfLines={1} style={{ flex: 1, fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: tint }}>{quest.ordinal} · {q.group[quest.type]} · {zh ? quest.name_zh : quest.name_en}</Text>
   </View>;
   // A question about a sticker shows it, so the picture is part of the question (Roy, 2026-12-11).
   const sticker = !!quest.sticker && !!stickerSource(quest.sticker) && <View style={{ alignItems: "center", paddingTop: 4, paddingBottom: 8 }}>
@@ -146,7 +146,7 @@ export function QuestCard({ quest, zh, result, picked, wrong = [], marks, text, 
     return <>
       {head}
       <Text style={{ fontFamily: sans, fontSize: 14, lineHeight: 21, color: C.ink }}>
-        {pin.started ? (catching ? q.catchStarted(catchCount) : q.fightStarted) : q.sub[quest.type]}
+        {pin.started ? (catching ? q.catchStarted(catchCount) : q.fightStarted) : catching ? q.sub.catch : q.fightHere}
       </Text>
       {awayLine}
       {!result && !pin.started && action(catching ? (QUEST_DUNGEON ? q.enterDungeon : q.startCatch(catchCount)) : q.startFight, pin.onStart, C.wax)}

@@ -1,11 +1,12 @@
 // The admin's wording (docs/design/admin.md). Kept apart from strings.ts like the organizer's, since
 // players never see it.
+import appName from "../../appName.json";
 import { useLanguage } from "../../i18n";
 import type { AdminRole, Habitat, QueueKind } from "../../services/admin";
 
 const strings = {
   zh: {
-    title: "時光膠囊 管理",
+    title: `${appName.zh} 管理`,
     short: "管理",
     sample: "開發用範例資料，不是正式資料",
     viewAs: "以這個身份檢視",
@@ -287,7 +288,7 @@ const strings = {
     },
   },
   en: {
-    title: "Time Capsule Admin",
+    title: `${appName.en} Admin`,
     short: "Admin",
     sample: "Sample data for development, not live data",
     viewAs: "View as",

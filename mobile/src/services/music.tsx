@@ -33,7 +33,14 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       if (i >= steps) { if (fade.current) clearInterval(fade.current); fade.current = null; then?.(); }
     }, 50);
   };
-  const play = () => { const p = player.current; if (!p || !onRef.current || holds.current > 0) return; if (!p.playing) { p.volume = 0; p.play(); } fadeTo(VOLUME, 2500); };
+  // The music is 2 MB, so it is fetched when it first plays. Browsers only allow that after the first tap or key press.
+  const heard = useRef(Platform.OS !== "web");
+  const make = () => {
+    const p = createAudioPlayer(require("../../assets/audio/background.m4a"));
+    p.loop = true; p.volume = 0;
+    return player.current = p;
+  };
+  const play = () => { if (!heard.current || !onRef.current || holds.current > 0) return; const p = player.current ?? make(); if (!p.playing) { p.volume = 0; p.play(); } fadeTo(VOLUME, 2500); };
   const pause = () => { const p = player.current; if (!p?.playing) return; fadeTo(0, 600, () => p.pause()); };
 
   useEffect(() => {
@@ -41,22 +48,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     // Respect the iPhone silent switch and mix with other audio rather than stopping it.
     if (Platform.OS !== "web") void setAudioModeAsync({ playsInSilentMode: false, interruptionMode: "mixWithOthers", shouldPlayInBackground: false }).catch(() => {});
     prepareSoundEffects();
-    const p = createAudioPlayer(require("../../assets/audio/background.m4a"));
-    p.loop = true; p.volume = 0;
-    player.current = p;
-    return () => { if (fade.current) clearInterval(fade.current); p.remove(); releaseSoundEffects(); player.current = null; };
+    return () => { if (fade.current) clearInterval(fade.current); player.current?.remove(); releaseSoundEffects(); player.current = null; };
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     if (!on) { pause(); return; }
-    if (Platform.OS !== "web") { play(); }
+    if (heard.current) play();
     else {
-      // Browsers only allow sound after the first tap or key press.
-      const unlock = () => { play(); remove(); };
+      const unlock = () => { heard.current = true; play(); remove(); };
       const remove = () => { window.removeEventListener("pointerdown", unlock); window.removeEventListener("keydown", unlock); };
       window.addEventListener("pointerdown", unlock); window.addEventListener("keydown", unlock);
-      play();
       return remove;
     }
   }, [on, ready]);

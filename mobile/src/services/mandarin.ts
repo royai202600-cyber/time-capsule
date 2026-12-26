@@ -30,8 +30,10 @@ export type Learning = {
 };
 
 export const wordOf = (l: Lesson, id: string) => l.words.find((w) => w.id === id);
-/** Right only with every answer word, in order; one spare tile must stay out. */
-export const lessonRight = (l: Lesson, picked: string[]) => picked.length === l.answer.length && picked.every((id, i) => id === l.answer[i]);
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
+/** Right with every answer word, in order. Saying hello first or thank you last is polite, not wrong. */
+export const lessonRight = (l: Lesson, picked: string[]) => same(picked, l.answer)
+  || (l.kind === "build" && same(picked.slice(picked[0] === "hello" ? 1 : 0, picked[picked.length - 1] === "thank-you" ? -1 : undefined), l.answer));
 /** A new order that differs from the given one whenever it can, so a lesson that comes back isn't answered by position. */
 export function reshuffle<T>(list: readonly T[], random: () => number = Math.random): T[] {
   const out = [...list];

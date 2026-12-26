@@ -162,7 +162,7 @@ export function TaskList({ rows, compact = false }: { rows: TaskRow[]; compact?:
 export const locatedTasks = (quests: Quest[], language: "zh" | "en", t: HuntText, q: QuestText, onPress?: (x: Quest) => void, compact = false): TaskRow[] =>
   [...quests].sort((a, b) => a.ordinal - b.ordinal).map((x) => ({
     key: x.quest_id, label: `${x.ordinal} · ${language === "zh" ? x.name_zh : x.name_en}`, done: x.done, locked: x.locked,
-    sub: compact ? undefined : q.kind[x.type] + (x.type === "catch" && !QUEST_DUNGEON && x.catch_count ? ` × ${x.catch_count}` : "") + (x.locked && !x.done ? `　${t.questLocked}` : ""),
+    sub: compact ? undefined : q.group[x.type] + (x.type === "catch" && !QUEST_DUNGEON && x.catch_count ? ` × ${x.catch_count}` : "") + (x.locked && !x.done ? `　${t.questLocked}` : ""),
     right: compact ? undefined : t.pointsShort(x.points),
     glyph: <QuestGlyph type={x.type} size={compact ? 13 : 15} color={C.blue} />,
     onPress: onPress && !x.locked && !x.done ? () => onPress(x) : undefined,
@@ -326,7 +326,7 @@ export function KeeperCard({ hunt, quests = [], meters, busy, onJoin, onCheckIn,
     <View style={{ flexDirection: "row", gap: spacing.md, alignItems: "flex-start" }}>
       <Image source={keeperPortrait} style={{ width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: C.brass }} />
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brass }}>{t.keeper}</Text>
+        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brassInk }}>{t.keeper}</Text>
         <Text style={{ fontFamily: serif, fontSize: 16, lineHeight: 25, color: C.ink }}>{line}</Text>
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={t.close} onPress={onClose} hitSlop={8} style={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}><ArtIcon name="close" size={18} color={C.muted} /></Pressable>

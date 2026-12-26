@@ -5,7 +5,7 @@ const Web = WebView as unknown as React.ComponentType<Record<string, unknown> & 
 import { mapLink } from "./mapLink";
 import type { LiveMapHandle, LiveMapProps, MapMessage } from "./types";
 
-export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap({ html, state, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder }, ref) {
+export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap({ html, state, onDrawn, onSelect, onTap, onFollowChange, onNames, onViewport, onBuilder }, ref) {
   const web = useRef<{ injectJavaScript: (js: string) => void }>(null);
   // Counts the times the page has loaded: the state goes out again after each.
   const [ready, setReady] = useState(0);
@@ -22,6 +22,7 @@ export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap(
     onMessage={(e: WebViewMessageEvent) => {
       let m: MapMessage; try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
       if (m.type === "ready") { setReady((n) => n + 1); link.ready(); }
+      else if (m.type === "drawn") onDrawn?.();
       else if (m.type === "select") onSelect(m.id);
       else if (m.type === "tap") onTap?.(m.lat, m.lng);
       else if (m.type === "follow") onFollowChange?.(m.follow);

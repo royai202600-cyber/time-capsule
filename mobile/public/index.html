@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="每天三個任務，走進一座城市。Explore a city, three quests a day." />
+    <meta name="theme-color" content="#F6F8FB" />
+    <!-- What a shared link shows in chats and social apps. They need the picture's full address. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="時光膠囊 Time Capsule" />
+    <meta property="og:title" content="時光膠囊 Time Capsule" />
+    <meta property="og:description" content="每天三個任務，走進一座城市。Explore a city, three quests a day." />
+    <meta property="og:url" content="https://time-capsule-pi-two.vercel.app/" />
+    <meta property="og:image" content="https://time-capsule-pi-two.vercel.app/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="守信人、台北101和珍珠奶茶 The Letter Keeper, Taipei 101 and a bubble tea" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/NotoSerifTC-0.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/NotoSansTC-0.woff2" crossorigin />
+    <!-- The loading screen: it shows before the app's code arrives and stays until the map is drawn
+         (src/components/LoadingScreen.web.tsx). The phone app's twin is LoadingScreen.tsx: change both together. -->
+    <link rel="preload" as="image" href="/loading-walk.webp" />
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #F6F8FB; transition: opacity .35s ease-out; }
+      #splash.done { opacity: 0; pointer-events: none; }
+      #splash .road { position: relative; width: 288px; height: 132px; --go: 9s cubic-bezier(.1,.6,.3,1) both; }
+      #splash .road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; border-top: 3px dashed #2F5D8A; opacity: .35; }
+      #splash svg { position: absolute; bottom: 30px; margin-left: -16px; }
+      #splash .ok { opacity: 0; animation: splash-ok .25s ease-out forwards; }
+      #splash .walker { position: absolute; left: -56px; bottom: -8px; width: 112px; height: 112px; background: url(/loading-walk.webp) 0 0 / 400% 100%; animation: splash-legs .4s steps(4) infinite, splash-go var(--go); }
+      #splash button { position: absolute; bottom: 12%; padding: 12px 24px; border: 0; border-radius: 999px; background: #2F5D8A; color: #fff; font: 15px NotoSansTC, sans-serif; }
+      @keyframes splash-legs { to { background-position: -448px 0; } }
+      @keyframes splash-go { to { transform: translateX(288px); } }
+      @keyframes splash-ok { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #splash .walker { animation: none; transform: translateX(144px); } #splash .ok { animation: none; } #splash .ok.first { opacity: 1; } }
+    </style>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; background: #F6F8FB; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <div id="splash" role="progressbar" aria-label="載入中 Loading">
+      <div class="road">
+        <svg width="32" height="42" viewBox="0 0 26 34" style="left:54px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok first" style="animation-delay:0.39s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
+        <svg width="32" height="42" viewBox="0 0 26 34" style="left:144px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok" style="animation-delay:1.34s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
+        <svg width="32" height="42" viewBox="0 0 26 34" style="left:234px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok" style="animation-delay:3.60s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
+        <div class="walker"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var splash = document.getElementById("splash"), en = false;
+        try { en = localStorage.getItem("tc-lang") === "en"; } catch (e) {}
+        // Offer to try again: at once if a file of the app's code fails, or after 12 seconds if one never arrives.
+        function offer() {
+          if (!splash.isConnected || splash.querySelector("button")) return;
+          var again = document.createElement("button");
+          again.textContent = en ? "Try again" : "重試";
+          again.onclick = function () { location.reload(); };
+          splash.appendChild(again);
+        }
+        document.addEventListener("error", function (e) { if (e.target.tagName === "SCRIPT") offer(); }, true);
+        setTimeout(offer, 12000);
+      })();
+    </script>
+  </body>
+</html>

@@ -9,6 +9,7 @@ import { useReducedMotion } from "../../useReducedMotion";
 import { C, sans, serif } from "../../theme";
 import { Sticker } from "./Sticker";
 import { CoinIcon } from "../../components/CoinIcon";
+import { useCounted } from "../../components/motion";
 import { BOX, PACKS, type Foil } from "./stickerArt";
 import { useStickerText } from "./strings";
 
@@ -23,8 +24,13 @@ export { CoinIcon };
 /** Gold coins, top right of the Shop and the Waypost board. */
 export function CoinCount({ n }: { n: number | null }) {
   const s = useStickerText();
-  return <View accessibilityLabel={n === null ? undefined : s.coins(n)} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-    <CoinIcon /><Text style={{ fontFamily: serif, fontSize: 14, color: C.ink }}>{n ?? "–"}</Text>
+  // The first number to arrive is simply shown; later ones count up or down to it.
+  return n === null ? <Coins text="–" /> : <CountedCoins n={n} label={s.coins(n)} />;
+}
+const CountedCoins = ({ n, label }: { n: number; label: string }) => <Coins text={String(useCounted(n))} label={label} />;
+function Coins({ text, label }: { text: string; label?: string }) {
+  return <View accessibilityLabel={label} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+    <CoinIcon /><Text style={{ fontFamily: serif, fontSize: 14, color: C.ink, fontVariant: ["tabular-nums"] }}>{text}</Text>
   </View>;
 }
 
@@ -50,8 +56,8 @@ export function Pill({ title, onPress, disabled, kind = "blue", coin, style }: {
 export function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: React.ReactNode }) {
   const reduced = useReducedMotion();
   return <Modal transparent visible={visible} animationType={reduced ? "fade" : "slide"} onRequestClose={onClose}>
-    <Pressable style={{ flex: 1, backgroundColor: "rgba(22,38,63,.35)", justifyContent: "flex-end" }} onPress={onClose}>
-      <Pressable onPress={() => undefined} style={{ maxHeight: "88%", width: "100%", maxWidth: 560, alignSelf: "center", backgroundColor: C.paper, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24, gap: 12 }}>
+    <Pressable style={{ flex: 1, backgroundColor: "rgba(22,38,63,.4)", justifyContent: "flex-end" }} onPress={onClose}>
+      <Pressable onPress={() => undefined} style={{ maxHeight: "88%", width: "100%", maxWidth: 560, alignSelf: "center", backgroundColor: C.paper, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24, gap: 12 }}>
         <View style={{ width: 40, height: 4, borderRadius: 99, backgroundColor: C.line, alignSelf: "center" }} />
         {children}
       </Pressable>
@@ -59,8 +65,6 @@ export function Sheet({ visible, onClose, children }: { visible: boolean; onClos
   </Modal>;
 }
 
-/** The "New" mark for things that don't exist in the app today. */
-export const NewMark = ({ label }: { label: string }) => <Text style={{ fontFamily: sans, fontWeight: "700", fontSize: 10, color: C.wax, borderWidth: 1, borderColor: C.wax, borderRadius: 999, paddingHorizontal: 6, overflow: "hidden" }}>{label}</Text>;
 
 /**
  * A city pack: Codex's pack body and tear strip on one square canvas, with 時光膠囊貼紙, the city's sticker,

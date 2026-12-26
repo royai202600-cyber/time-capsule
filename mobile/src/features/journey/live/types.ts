@@ -55,7 +55,8 @@ export type MapCommand =
 export type FitView = { padding?: { top: number; bottom: number; left: number; right: number }; pitch?: number; bearing?: number; ms?: number };
 /** ms are at normal speed; the map divides them by the current speed. Reduce Motion makes them instant. */
 export type MapMotion =
-  | { type: "hop"; lat: number; lng: number; ms: number }
+  /** With `path` (the streets in between, without either end) the figure walks along them at a steady pace; otherwise it goes straight. */
+  | { type: "hop"; lat: number; lng: number; ms: number; path?: { lat: number; lng: number }[] }
   | { type: "ping"; id: string; kind: "arrive" | "burst" | "shake" }
   | { type: "speed"; k: number }
   /** Replays (replayScript.ts): the map beside the street as `who` sees it. No runs ends the replay. Points are [seconds, lat, lng]; hits are [index in stops, seconds]. */
@@ -75,6 +76,8 @@ export type LiveMapProps = {
   html: string;
   state: LiveState;
   onSelect: (id: string) => void;
+  /** The first view of the map is on screen. */
+  onDrawn?: () => void;
   onTap?: (lat: number, lng: number) => void;
   onFollowChange?: (follow: boolean) => void;
   /** Answers to builder commands. */
@@ -83,7 +86,7 @@ export type LiveMapProps = {
   onViewport?: (m: Extract<MapMessage, { type: "viewport" }>) => void;
   onBuilder?: (m: Extract<MapMessage, { type: "drag" | "box" | "namesMany" | "building" }>) => void;
 };
-export type MapMessage = { type: "ready" } | { type: "select"; id: string } | { type: "tap"; lat: number; lng: number } | { type: "follow"; follow: boolean } | { type: "error"; message: string }
+export type MapMessage = { type: "ready" } | { type: "drawn" } | { type: "select"; id: string } | { type: "tap"; lat: number; lng: number } | { type: "follow"; follow: boolean } | { type: "error"; message: string }
   | { type: "names"; seq: number; names: { zh: string; en: string; kind: string; meters: number }[]; area: string | null; habitat?: string | null; same: { id: string; meters: number }[] }
   | { type: "drag"; id: string; lat: number; lng: number }
   | { type: "viewport"; south: number; west: number; north: number; east: number }

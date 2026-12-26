@@ -68,6 +68,8 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
   const [arriving, setArriving] = useState<string | null>(null);
   const [rows, setRows] = useState<LeaderRow[] | null>(null);
   const [writing, setWriting] = useState(false);
+  /** The reward didn't arrive (no connection): the button asks for it again. */
+  const [unpaid, setUnpaid] = useState(false);
   const arrived = useRef<() => void>(() => {});
   const alive = useRef(true);
   const at = useRef<Spot>({ lat: first.area.lat, lng: first.area.lng });
@@ -159,8 +161,11 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
     setPhase("finale"); setActiveId(null);
     overview(Math.round(height * .55));
     if (guideStage(p) === "collect") {
+      setBusy(true);
       const got = await eventHunts.collect(p, null).catch(() => null);
-      if (got && alive.current) { setHunt(got); setShot((n) => n + 1); }
+      if (!alive.current) return;
+      setBusy(false); setUnpaid(!got);
+      if (got) { setHunt(got); setShot((n) => n + 1); }
     }
     onChange();
     if (p.leaderboard_visible) void eventHunts.leaderboard(p).then((r) => { if (alive.current) setRows(r); }).catch(() => {});
@@ -179,7 +184,7 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
     try { return await groupEvent.answer(hunt, quest, a); }
     catch (err) {
       const code = (err as { code?: string }).code ?? "unknown";
-      if (code === "time_up" || code === "closed") { void refresh().then((p) => finale(p ?? hunt)); return null; }
+      if (code === "time_up" || code === "closed") { void refresh().catch(() => null).then((p) => finale(p ?? hunt)); return null; }
       void haptics.warn();
       setNote((err instanceof PrivateHuntError ? h.perr[err.code] : q.errors[code]) ?? q.errors.unknown);
       return null;
@@ -255,7 +260,7 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} pointerEvents="box-none">
       <SafeAreaView edges={["bottom"]} pointerEvents="box-none" style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
         {phase === "lobby" && <View style={[card, { gap: 14, alignItems: "center" }]}>
-          <Text style={{ fontFamily: sans, fontSize: 12, color: C.brass, letterSpacing: 1 }}>{[e.play.from_home, hunt.time_limit_min ? e.limit(hunt.time_limit_min) : ""].filter(Boolean).join(" · ")}</Text>
+          <Text style={{ fontFamily: sans, fontSize: 12, color: C.brassInk, letterSpacing: 1 }}>{[e.play.from_home, hunt.time_limit_min ? e.limit(hunt.time_limit_min) : ""].filter(Boolean).join(" · ")}</Text>
           {!!hunt.join_code && <Pressable accessibilityRole="button" accessibilityLabel={`${e.shareCode} ${hunt.join_code}`} onPress={() => void invite()} hitSlop={8}>
             <Text style={{ fontFamily: serif, fontSize: 32, letterSpacing: 7, color: C.ink, marginRight: -7 }}>{hunt.join_code}</Text>
           </Pressable>}
@@ -277,7 +282,7 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
         {phase === "card" && quest && shown && <Animated.View style={[card, cardStyle, { maxHeight: room }]}>
           <QuestScroll answered={!!result}>{shown.type === "arrive"
             ? <>
-              <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: C.brass }}>{quest.ordinal} · {q.kind.arrive} · {quest.name}</Text>
+              <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 12, fontWeight: "700", letterSpacing: .6, color: C.brassInk }}>{quest.ordinal} · {q.group.arrive} · {quest.name}</Text>
               <KeeperSay mood={mood}><Text style={{ fontFamily: serif, fontSize: 18, lineHeight: 26, fontWeight: "700", color: C.ink }}>{quest.description?.trim() || quest.name}</Text></KeeperSay>
               {!result && <Btn title={e.imHere} disabled={busy} onPress={() => void arrive()} />}
             </>
@@ -307,6 +312,10 @@ export function EventScreen({ hunt: first, language, map, onMap, onChange, onClo
               <Text style={{ fontFamily: serif, fontSize: 15, color: C.ink }}>{h.rankPoints(r.points)}</Text>
             </View>; })}
           </ScrollView>}
+          {unpaid && <>
+            <Text accessibilityRole="alert" style={{ alignSelf: "center", fontFamily: sans, fontSize: 13, color: C.wax }}>{e.rewardError}</Text>
+            <Btn quiet title={e.retry} disabled={busy} onPress={() => void finale(hunt)} />
+          </>}
           {me && canRemember(hunt) ? <Btn title={e.remember} onPress={() => setWriting(true)} /> : <Btn title={e.close} onPress={close} />}
         </View>}
         {!!note && <Text accessibilityRole="alert" style={{ alignSelf: "center", marginTop: 8, backgroundColor: C.ink, color: C.white, fontFamily: sans, fontSize: 13, paddingHorizontal: 16, paddingVertical: 9, borderRadius: radii.pill, overflow: "hidden" }}>{note}</Text>}

@@ -2,11 +2,6 @@ import { useLanguage } from "../../i18n";
 
 const strings = {
   zh: {
-    kindTitle: "寄甚麼？",
-    kindLetter: "一封信",
-    kindLetterNote: "寫給那一天的話",
-    kindPrediction: "一個預言",
-    kindPredictionNote: "到時候看看會不會成真",
     write: "寫下你的預言",
     label: "我預言",
     placeholder: "例如：明年夏天，你會搬去台北，而且會養一隻貓。",
@@ -39,11 +34,6 @@ const strings = {
     recordClose: "關閉預言紀錄",
   },
   en: {
-    kindTitle: "What are you sending?",
-    kindLetter: "A letter",
-    kindLetterNote: "Words for that day",
-    kindPrediction: "A prediction",
-    kindPredictionNote: "See if it comes true",
     write: "Write your prediction",
     label: "I predict",
     placeholder: "e.g. By next summer you'll have moved to Taipei, and you'll have a cat.",

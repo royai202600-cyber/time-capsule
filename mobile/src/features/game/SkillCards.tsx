@@ -44,11 +44,11 @@ function Face({ id }: { id: string }) {
   </Svg>;
 }
 
-/** One card: a navy face, a brass frame, an icon medallion, a name strip and a Lv tab. The name is the only text. */
+/** One card: a navy face, a brass frame, an icon medallion, a name strip and a Lv tab. Under the name, what it does in two or three words. */
 function SkillCard({ id, level, width }: { id: CardId; level: number; width: number }) {
   const { language } = useLanguage();
-  const name = cardStrings[language].cards[id].name;
-  const medal = width * .58;
+  const { name, short } = cardStrings[language].cards[id];
+  const medal = width * .52;
   return <View style={[styles.card, { width, height: width / .68 }]}>
     <Face id={`card-${id}`} />
     <View style={styles.lvTab}><Text allowFontScaling={false} style={styles.lvText}>Lv {level}</Text></View>
@@ -65,7 +65,10 @@ function SkillCard({ id, level, width }: { id: CardId; level: number; width: num
       </Svg>
       <View><CardIcon id={id} size={medal * .56} /></View>
     </View>
-    <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit style={styles.name}>{name}</Text>
+    <View style={styles.name}>
+      <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit style={styles.nameText}>{name}</Text>
+      <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit style={styles.short}>{short(level)}</Text>
+    </View>
   </View>;
 }
 
@@ -158,8 +161,9 @@ const styles = StyleSheet.create({
   lvTab: { paddingHorizontal: 9, paddingVertical: 2, borderBottomLeftRadius: 8, borderBottomRightRadius: 8, backgroundColor: "#E2C27F" },
   lvText: { fontFamily: sans, fontSize: 11, fontWeight: "700", color: C.ink },
   medal: { alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: BRASS, overflow: "hidden" },
-  name: { alignSelf: "stretch", marginHorizontal: 6, marginBottom: 8, paddingVertical: 5, paddingHorizontal: 2, borderRadius: 6, overflow: "hidden",
-    textAlign: "center", fontFamily: sans, fontSize: 12, fontWeight: "700", color: CREAM, backgroundColor: "rgba(10,20,40,.45)" },
+  name: { alignSelf: "stretch", marginHorizontal: 6, marginBottom: 8, paddingVertical: 5, paddingHorizontal: 2, borderRadius: 6, overflow: "hidden", backgroundColor: "rgba(10,20,40,.45)" },
+  nameText: { textAlign: "center", fontFamily: sans, fontSize: 12, fontWeight: "700", color: CREAM },
+  short: { textAlign: "center", fontFamily: sans, fontSize: 11, color: "#E2C27F" },
   effect: { minHeight: 34, fontFamily: sans, fontSize: 13, color: CREAM, textAlign: "center",
     textShadowColor: C.ink, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
   chips: { alignItems: "flex-end", gap: 4 },

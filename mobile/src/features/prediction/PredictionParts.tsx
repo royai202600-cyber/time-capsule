@@ -11,22 +11,6 @@ import { usePredictionText } from "./strings";
 export const slip = { backgroundColor: C.cream, borderWidth: 1, borderColor: "#E5CF9E", borderTopLeftRadius: 4, borderBottomRightRadius: 4, borderTopRightRadius: 16, borderBottomLeftRadius: 16 } as const;
 const kicker = { fontFamily: sans, fontSize: 12, fontWeight: "700", color: C.plum, letterSpacing: 1 } as const;
 
-/** Create step 1: letter or prediction. Same flow afterwards. */
-export function KindChoice({ kind, onChange }: { kind: "letter" | "prediction"; onChange: (k: "letter" | "prediction") => void }) {
-  const p = usePredictionText();
-  return <View style={{ gap: 8 }}>
-    <Text style={{ fontFamily: sans, color: C.ink }}>{p("kindTitle")}</Text>
-    <View style={{ flexDirection: "row", gap: 10 }}>{(["letter", "prediction"] as const).map(k => {
-      const on = kind === k;
-      return <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => { onChange(k); void haptics.tick(); }}
-        style={[k === "prediction" ? slip : { borderWidth: 1.5, borderRadius: 16, backgroundColor: C.white }, { flex: 1, padding: 12, gap: 2, borderColor: on ? C.blue : k === "prediction" ? "#E5CF9E" : C.line, borderWidth: on ? 2 : 1.5 }]}>
-        <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{p(k === "letter" ? "kindLetter" : "kindPrediction")}</Text>
-        <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{p(k === "letter" ? "kindLetterNote" : "kindPredictionNote")}</Text>
-      </Pressable>;
-    })}</View>
-  </View>;
-}
-
 /** Create step 2 for a prediction capsule: the prediction line, written by hand-feel font. */
 export function PredictionInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const p = usePredictionText();

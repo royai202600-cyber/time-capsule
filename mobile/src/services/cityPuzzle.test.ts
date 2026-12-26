@@ -1,3 +1,4 @@
+import appName from "../appName.json";
 import { describe, expect, it, vi } from "vitest";
 import { PostgrestError } from "@supabase/supabase-js";
 
@@ -48,12 +49,12 @@ describe("money", () => {
 describe("shareText", () => {
   const base: CityPuzzle = { city: "taipei", no: 12, question_zh: "", question_en: "", venue_zh: "", venue_en: "", photo: null, vessel: "bubble-tea", currency: "NT$", rate: 32, guesses: [], done: true, won: true, answer: null, reward: 3 };
   it("shows arrows and the count, never a price", () => {
-    const text = shareText({ ...base, guesses: [{ usd: 1, hint: "higher", close: false }, { usd: 5, hint: "lower", close: false }, { usd: 1.9, hint: "solved", close: true }] }, "Taipei", "Time Capsule");
-    expect(text).toBe("Time Capsule · Taipei #12 · 3/6\n⬆️⬇️✅");
+    const text = shareText({ ...base, guesses: [{ usd: 1, hint: "higher", close: false }, { usd: 5, hint: "lower", close: false }, { usd: 1.9, hint: "solved", close: true }] }, "Taipei", appName.en);
+    expect(text).toBe(`${appName.en} · Taipei #12 · 3/6\n⬆️⬇️✅`);
   });
   it("marks a miss with X", () => {
-    const text = shareText({ ...base, won: false, guesses: Array.from({ length: MAX_GUESSES }, () => ({ usd: 1, hint: "higher" as const, close: false })) }, "台北", "時光膠囊");
-    expect(text.startsWith("時光膠囊 · 台北 #12 · X/6")).toBe(true);
+    const text = shareText({ ...base, won: false, guesses: Array.from({ length: MAX_GUESSES }, () => ({ usd: 1, hint: "higher" as const, close: false })) }, "台北", appName.zh);
+    expect(text.startsWith(`${appName.zh} · 台北 #12 · X/6`)).toBe(true);
   });
 });
 

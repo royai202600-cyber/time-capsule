@@ -6,9 +6,12 @@ export const C = {
   lightBlue: "#5A8FD0",
   plum: "#6E2B3F",
   brass: "#C9A15A",
+  /** Brass for small words on a light background, where brass itself is too faint to read. */
+  brassInk: "#80622A",
   wax: "#A3364F",
   line: "#D5DDE7",
-  muted: "#748195",
+  /** Secondary text: 4.9:1 on paper, so it reads outdoors. */
+  muted: "#5F6D82",
   glass: "#DCE8F2",
   white: "#FFFFFF",
   wood: "#A87954",

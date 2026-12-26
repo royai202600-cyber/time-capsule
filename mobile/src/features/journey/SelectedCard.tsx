@@ -34,7 +34,7 @@ export function SelectedCard({ item, busy, count, index, onStep, onPickUp, onDir
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
         <Vessel kind={(item.pin.vessel ?? "dome") as VesselKind} size={48} idle />
         <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: sans, fontSize: 11, color: C.brass }}>{s("yourCapsule")}</Text>
+          <Text style={{ fontFamily: sans, fontSize: 11, color: C.brassInk }}>{s("yourCapsule")}</Text>
           <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>{name}</Text>
           <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{near ? s("here") : s("away", distanceText(item.meters))}</Text>
         </View>
@@ -54,7 +54,7 @@ export function SelectedCard({ item, busy, count, index, onStep, onPickUp, onDir
         <View style={{ position: "absolute", right: -6, top: -4, borderRadius: 14, borderWidth: 2, borderColor: C.white }}><Avatar avatar={b.sender.avatar} size={24} /></View>
       </View>
       <View style={{ flex: 1 }}>
-        <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 11, color: C.brass }}>{s("publicCapsuleFrom", b.sender.name)}</Text>
+        <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 11, color: C.brassInk }}>{s("publicCapsuleFrom", b.sender.name)}</Text>
         <Text numberOfLines={2} style={{ fontFamily: serif, fontSize: 17, color: C.ink }}>「{b.hint}」</Text>
         <Text numberOfLines={1} style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>
           {rack

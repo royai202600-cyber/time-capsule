@@ -1,7 +1,7 @@
 import React from "react";
 import { SvgXml } from "react-native-svg";
 import { Image, View } from "react-native";
-import { portraits } from "../art/manifest";
+import { characters, portraits } from "../art/manifest";
 import { face, PORTRAITS } from "./portraitSvg";
 export { PORTRAITS };
 export function Avatar({
@@ -13,7 +13,7 @@ export function Avatar({
   size?: number;
   future?: boolean;
 }) {
-  const portrait = future ? portraits.future : avatar?.set === "illus" && typeof avatar.id === "string" ? portraits[avatar.id] : undefined;
+  const portrait = future ? portraits.future : avatar?.set === "keeper" ? characters.keeperPortrait : avatar?.set === "illus" && typeof avatar.id === "string" ? portraits[avatar.id] : undefined;
   if (portrait)
     return (
       <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden' }}>

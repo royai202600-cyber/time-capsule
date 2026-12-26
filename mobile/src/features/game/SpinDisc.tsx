@@ -50,7 +50,7 @@ export function SpinDisc({ source, spinnable, dim, size = DISC, label, onSpin, c
     busy.current = true;
     setSpun(true);
     void haptics.tap();
-    Animated.timing(rotation, { toValue: turned.current + direction * 1440, duration: 1500, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE }).start();
+    Animated.timing(rotation, { toValue: turned.current + direction * 1440, duration: reduced ? 0 : 1500, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE }).start();
     onSpin(direction);
   };
   const spinRef = useRef(spin);

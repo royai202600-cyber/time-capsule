@@ -28,11 +28,19 @@ export const mapPalette = {
   building: "#E6E0D3", buildingTop: "#EEE9DE", road: "#FFFFFF", roadCase: "#D5DDE7", major: "#F1E2BF", label: C.blue, halo: "#F6F8FB",
 };
 
-const BUILDING_H = ["min", ["*", ["coalesce", ["get", "height"], 9], TOY_SCALE], TOY_MAX_M];
+/** One of a few values, always the same one for the same building. */
+const each = (values: unknown[]) => ["match", ["%", ["to-number", ["id"], 0], values.length], ...values.slice(1).flatMap((v, i) => [i + 1, v]), values[0]];
+// Most buildings in the tiles have no height. Those stand 3 to 6 floors high, so a street's roofs aren't one flat sheet.
+const REAL_H = ["coalesce", ["get", "height"], each([13, 10, 16, 12, 19, 14, 9])];
+const BUILDING_H = ["min", ["*", REAL_H, TOY_SCALE], TOY_MAX_M];
+// Tile, plaster, brick and concrete side by side, and glass for the towers: quiet enough for the pins to stand out.
+const BUILDING_COLOR = ["case", [">=", REAL_H, 70], each(["#C3D3DF", "#CBD8DC", "#B9CBDA"]), each(["#EDE4D3", "#E2DED6", "#E9D8C8", "#DADDD8", "#F0E8DC", "#DFCFC2", "#D9DFE3"])];
 function vectorStyle(pmtiles: string, builder = false) {
   return {
     version: 8,
     glyphs: "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf",
+    // Low sun from behind the camera's left shoulder: walls keep their colour and still turn a corner.
+    light: { anchor: "viewport", position: [1.15, 210, 35], intensity: .28 },
     sources: { base: { type: "vector", url: `pmtiles://${pmtiles}`, attribution: "© OpenStreetMap · Protomaps" } },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": mapPalette.water } },
@@ -43,10 +51,11 @@ function vectorStyle(pmtiles: string, builder = false) {
       { id: "waterline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": mapPalette.waterLine, "line-width": 1.2 } },
       { id: "road-case", type: "line", source: "base", "source-layer": "roads", filter: ["in", ["get", "kind"], ["literal", ["highway", "major_road", "minor_road"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": mapPalette.roadCase, "line-width": ["interpolate", ["linear"], ["zoom"], 13, 2, 17, 12, 19, 22] } },
       { id: "roads", type: "line", source: "base", "source-layer": "roads", filter: ["in", ["get", "kind"], ["literal", ["highway", "major_road", "minor_road", "path"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["match", ["get", "kind"], ["highway", "major_road"], mapPalette.major, mapPalette.road], "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1, 17, ["match", ["get", "kind"], "path", 2, 9], 19, ["match", ["get", "kind"], "path", 4, 18]] } },
-      { id: "buildings", type: "fill-extrusion", source: "base", "source-layer": "buildings", minzoom: 15, filter: ["!", ["in", ["id"], ["literal", SEED_IDS]]], paint: { "fill-extrusion-color": mapPalette.building, "fill-extrusion-height": BUILDING_H, "fill-extrusion-opacity": .82 } },
+      { id: "buildings", type: "fill-extrusion", source: "base", "source-layer": "buildings", minzoom: 15, filter: ["!", ["in", ["id"], ["literal", SEED_IDS]]], paint: { "fill-extrusion-color": BUILDING_COLOR, "fill-extrusion-height": BUILDING_H, "fill-extrusion-opacity": .94 } },
       // Landmark buildings from the tiles, repainted in the monument blue.
       { id: "monument-tiles", type: "fill-extrusion", source: "base", "source-layer": "buildings", minzoom: 15, filter: ["in", ["id"], ["literal", SEED_IDS]], paint: { "fill-extrusion-base": ["*", ["coalesce", ["get", "min_height"], 0], tileMatch(SEED, 0, 0)], "fill-extrusion-height": ["*", ["coalesce", ["get", "height"], 9], tileMatch(SEED, 0, 0)], "fill-extrusion-color": tileMatch(SEED, 1, C.blue), "fill-extrusion-opacity": 1, "fill-extrusion-vertical-gradient": true } },
-      ...(builder ? BUILDER_LAYERS : []),
+      ...(builder ? BUILDER_LAYERS : [{ id: "streets", type: "symbol", source: "base", "source-layer": "roads", minzoom: 16, filter: ["in", ["get", "kind"], ["literal", ["major_road", "minor_road"]]],
+        layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["coalesce", ["get", "name:zh-Hant"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-letter-spacing": .1 }, paint: { "text-color": C.muted, "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } }]),
       { id: "places", type: "symbol", source: "base", "source-layer": "places", filter: ["in", ["get", "kind"], ["literal", ["neighbourhood", "locality", "macrohood"]]], layout: { "text-field": ["coalesce", ["get", "name:zh-Hant"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-letter-spacing": .08 }, paint: { "text-color": mapPalette.label, "text-halo-color": mapPalette.halo, "text-halo-width": 1.6 } },
     ],
   };
@@ -293,7 +302,12 @@ map.on('load',()=>{
   // Replays: one line per runner, drawn as far as they have walked.
   map.addSource('runs',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'runs',type:'line',source:'runs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':4,'line-opacity':.85}});
-  ${builder ? "builderLayers();" : ""}loaded=true;send({type:'ready'});render();rescale();inbox.splice(0).forEach(recv);
+  ${builder ? "builderLayers();" : ""}loaded=true;send({type:'ready'});
+  // The first streets are on screen where the map is looking (not only an empty view before it moves to the city).
+  const vector=Object.values(map.getStyle().sources).some(q=>q.type==='vector');
+  const drawn=setInterval(()=>{const c=map.getContainer(),x=c.clientWidth/2,y=c.clientHeight/2;
+    if(map.areTilesLoaded()&&(!vector||map.queryRenderedFeatures([[x-80,y-80],[x+80,y+80]]).some(f=>f.sourceLayer))){clearInterval(drawn);send({type:'drawn'})}},150);
+  render();rescale();inbox.splice(0).forEach(recv);
 });
 map.on('dragstart',()=>{if(follow){follow=false;send({type:'follow',follow:false})}});
 // Pin size follows the zoom: full size at the pickup zoom (never bigger), half per level out, at least 40%;
@@ -420,21 +434,26 @@ function stroll(to,after){if(!youMark)return;const from=youMark.getLngLat(),f={l
   requestAnimationFrame(step)}
 const setTrail=pts=>map.getSource('trail')&&map.getSource('trail').setData({type:'FeatureCollection',features:pts.length>1?[{type:'Feature',geometry:{type:'LineString',coordinates:pts.map(p=>[p.lng,p.lat])}}]:[]});
 const bearingTo=(a,b)=>Math.atan2((b.lng-a.lng)*Math.cos(a.lat*Math.PI/180),b.lat-a.lat)*180/Math.PI;
-function hop(to,ms0){if(!youMark)return;const from=youMark.getLngLat(),f={lat:from.lat,lng:from.lng};if(!trail.length)trail=[f];
+// The streets between two pins, as one line walked by distance: at(k) is the spot k (0 to 1) of the way along it.
+function lineOf(pts){const far=[0];for(let i=1;i<pts.length;i++)far.push(far[i-1]+metres(pts[i-1],pts[i]));const all=far[far.length-1]||1;let i=1;
+  return k=>{const d=k*all;while(i<pts.length-1&&far[i]<d)i++;const a=pts[i-1],b=pts[i],q=Math.max(0,Math.min(1,(d-far[i-1])/(far[i]-far[i-1]||1)));return{lat:a.lat+(b.lat-a.lat)*q,lng:a.lng+(b.lng-a.lng)*q,past:pts.slice(1,i),next:b}}}
+function hop(to,ms0,path){if(!youMark)return;const from=youMark.getLngLat(),f={lat:from.lat,lng:from.lng};if(!trail.length)trail=[f];
   const a=map.project([f.lng,f.lat]),b=map.project([to.lng,to.lat]);if(Math.abs(b.x-a.x)>4)walkLeft=b.x<a.x;
-  const ms=still?0:ms0/speed,t0=performance.now(),yel=youMark.getElement(),id=++strollId;strolling=true;yel.classList.add('hopping');render();
+  // Speeding up in the middle of a walk counts at once; it never gets slower than it set off, as the screen waits by that.
+  const k0=speed,ms=still?0:ms0/k0,yel=youMark.getElement(),id=++strollId;let gone=0,last=performance.now();strolling=true;yel.classList.add('hopping');render();
   // The camera comes down close (as in the city-colour demo, about the pickup zoom) and rides along with the
   // figure, turning a little toward the pin, so you watch the walk instead of a far-away overview.
   const turn=Math.max(-40,Math.min(40,bearingTo(f,to))),z0=map.getZoom(),b0=map.getBearing(),p0=map.getPitch(),zt=pickupZoom(to.lat,100)-.3;
   const db=((turn-b0+540)%360)-180,ce=Math.min(1,ms?300/ms:1);
-  let lastStep=0;
-  const step=now=>{if(id!==strollId)return;const k=ms?Math.min(1,(now-t0)/ms):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p={lng:f.lng+(to.lng-f.lng)*e,lat:f.lat+(to.lat-f.lat)*e};
+  const along=path&&path.length?lineOf([f,...path,to]):null;let lastStep=0,lastTrail=0;
+  const step=now=>{if(id!==strollId)return;gone+=Math.max(0,now-last)*Math.max(k0,speed)/k0;last=now;const k=ms?Math.min(1,gone/ms):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=along?along(k):{lng:f.lng+(to.lng-f.lng)*e,lat:f.lat+(to.lat-f.lat)*e};
+    if(along){const m=map.project([p.lng,p.lat]),n=map.project([p.next.lng,p.next.lat]);if(Math.abs(n.x-m.x)>6&&walkLeft!==n.x<m.x){walkLeft=n.x<m.x;const me=yel.querySelector('.me');me&&me.classList.toggle('left',walkLeft)}}
     // Zoom, turn and tilt settle in the first part of the walk; the centre stays on the figure the whole way.
     const c=Math.min(1,k/(ce+.25)),ce2=1-Math.pow(1-c,3);
     map.jumpTo({center:[p.lng,p.lat],zoom:z0+(zt-z0)*ce2,bearing:b0+db*ce2,pitch:p0+(55-p0)*ce2});
-    youMark.setLngLat([p.lng,p.lat]);setTrail([...trail,p]);
+    youMark.setLngLat([p.lng,p.lat]);if(k>=1||now-lastTrail>60){lastTrail=now;setTrail([...trail,...(along?p.past:[]),p])}
     if(!still&&now-lastStep>140/speed){lastStep=now;const d=document.createElement('div');d.className='step';const s=new maplibregl.Marker({element:d}).setLngLat([p.lng,p.lat]).addTo(map);setTimeout(()=>s.remove(),1700/speed)}
-    if(k<1)requestAnimationFrame(step);else{strolling=false;yel.classList.remove('hopping');hopAt={lat:to.lat,lng:to.lng};trail.push(hopAt);setTrail(trail);render()}};
+    if(k<1)requestAnimationFrame(step);else{strolling=false;yel.classList.remove('hopping');hopAt={lat:to.lat,lng:to.lng};if(along)trail.push(...path);trail.push(hopAt);setTrail(trail);render()}};
   requestAnimationFrame(step)}
 function ping(id,kind){const m=marks.get(id);if(!m)return;const el=m.marker.getElement();
   if(kind==='burst'){const ph=el.querySelector('.photo');if(ph&&!ph.querySelector('.spark'))for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';const a=i/8*Math.PI*2;s.style.setProperty('--sx',(Math.cos(a)*46).toFixed(0)+'px');s.style.setProperty('--sy',(Math.sin(a)*46).toFixed(0)+'px');ph.appendChild(s)}}
@@ -481,6 +500,7 @@ if(${cityWave}){map.on('moveend',render);map.on('resize',render)}
 const figureHtml=()=>'<div class="me'+(state.walk?' drawn':'')+'"><i class="stand" style="background-image:url('+state.figure+')"></i>'+(state.walk?'<i class="gait" style="background-image:url('+state.walk+')"></i>':'')+'</div>';
 function render(){
   if(CITY)CITY.set(state.city);
+  if(youMark)youMark.getElement().style.display=you?'':'none';
   if(you){
     if(!youMark){const el=document.createElement('div');el.className='you'+(state.figure?' fig':'');el.innerHTML='<div class="pulse"></div><div class="cone"></div>'+(state.figure?figureHtml():face(state.portrait));youMark=new maplibregl.Marker({element:el,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat(shown()).addTo(map)}
     else if(!strolling)youMark.setLngLat(shown());
@@ -549,7 +569,7 @@ function recv(m){
   if(RP.on()&&['recenter','walk','hop','fit','city','cityView','cityReveal','focus'].includes(m.type))return;
   if(m.type==='recenter'&&you){follow=true;map.easeTo({center:[you.lng,you.lat],zoom:pickupZoom(you.lat,state.reach||100),pitch:40,bearing:0,duration:900,padding:cameraPadding})}
   if(m.type==='walk'&&you)walkTo({lat:m.lat,lng:m.lng});
-  if(m.type==='hop')hop({lat:m.lat,lng:m.lng},m.ms);
+  if(m.type==='hop')hop({lat:m.lat,lng:m.lng},m.ms,m.path);
   if(m.type==='ping')ping(m.id,m.kind);
   if(m.type==='runs')RP.start(m);
   if(m.type==='runsFit')RP.fit(m);

@@ -2,7 +2,7 @@
 // from pin to pin, no location needed) or On foot, and a group capsule everyone adds a memory to at the end.
 // The contract is Codex's Release 2 backend. Until it is live, development builds have one sample event.
 import { judge } from "./cityPuzzle";
-import { groupError, groups, type GroupPage, type GroupPerson } from "./groupCapsules";
+import { GroupError, groupError, groups, type GroupPage, type GroupPerson } from "./groupCapsules";
 import {
   byRank, cleanCode, fromHome, privateHunt, PrivateHuntError, sameAnswer, sharedQuest,
   type LeaderRow, type PrivateHunt, type Quest,
@@ -47,8 +47,11 @@ export const groupEvent = {
   /** The page I already wrote, so adding again changes it instead of losing it. */
   async myPage(h: PrivateHunt, me: GroupPerson): Promise<GroupPage | null> {
     if (isSample(h)) return sample.page;
-    // Someone who hasn't written isn't a writer yet, so the group refuses them: that just means no page.
-    return h.group_capsule_id ? groups.myPage(h.group_capsule_id, me).catch(() => null) : null;
+    if (!h.group_capsule_id) return null;
+    try { return await groups.myPage(h.group_capsule_id, me); }
+    // Someone who hasn't written isn't a writer yet, so the group refuses them: that just means no page. A lost
+    // connection is different: an empty page then would be saved over the one already written.
+    catch (e) { if (e instanceof GroupError && e.code !== "unknown") return null; throw e; }
   },
   /** Joins the event's group capsule (the first memory creates it) and saves my page. Returns the capsule's id. */
   async remember(h: PrivateHunt, me: GroupPerson, page: GroupPage): Promise<string | null> {

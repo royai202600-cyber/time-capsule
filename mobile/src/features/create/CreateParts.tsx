@@ -10,8 +10,8 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
   return <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
       {/* The shade is a sibling, not a parent, so the options aren't buttons nested in a button on web. */}
-      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onClose} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(22,38,63,.38)' }} />
-      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', maxHeight: '78%', backgroundColor: C.paper, borderTopLeftRadius: 18, borderTopRightRadius: 18, paddingTop: 8, paddingBottom: 24 }}>
+      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onClose} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(22,38,63,.4)' }} />
+      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', maxHeight: '78%', backgroundColor: C.paper, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingTop: 8, paddingBottom: 24 }}>
         <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: C.line, alignSelf: 'center', marginBottom: 10 }} />
         <Text style={{ fontFamily: serif, fontSize: 17, color: C.ink, paddingHorizontal: 20, marginBottom: 6 }}>{title}</Text>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 12, gap: 2 }}>{children}</ScrollView>
@@ -149,7 +149,7 @@ export function TimeStepper({ value, onChange, label, hour, minute }: { value: D
     {([-1, 1] as const).map(n => <React.Fragment key={n}>
       {n === 1 && <Text style={{ fontFamily: serif, fontSize: 24, color: C.ink, minWidth: 34, textAlign: 'center' }}>{text}</Text>}
       <Pressable accessibilityRole="button" accessibilityLabel={`${unit === 'h' ? hour : minute} ${n < 0 ? '−' : '+'}`} onPress={() => step(unit, n)}
-        style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 18, color: C.blue }}>{n < 0 ? '−' : '+'}</Text></Pressable>
+        style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 18, color: C.blue }}>{n < 0 ? '−' : '+'}</Text></Pressable>
     </React.Fragment>)}
   </View>;
   const pad = (n: number) => String(n).padStart(2, '0');

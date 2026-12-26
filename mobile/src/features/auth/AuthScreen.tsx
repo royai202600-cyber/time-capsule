@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Image, TextInput, Text, View, Pressable, useWindowDimensions } from "react-native";
 import { KeyboardScrollView } from "../../components/Screen";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -8,6 +8,8 @@ import { Avatar } from "../../components/Avatar";
 import { LegalLinks } from "../../components/LegalLinks";
 import { useLanguage } from "../../i18n";
 import { useAuth, redirectUri, signInGoogle } from "../../services/auth";
+import { CITIES } from "../../services/cityPuzzle";
+import { pendingHunt } from "../../services/huntLink";
 import { supabase, isConfigured } from "../../services/supabase";
 import { C, handwriting, sans, serif } from "../../theme";
 
@@ -23,6 +25,11 @@ export default function AuthScreen({ beforeExternalAuth }: { beforeExternalAuth?
   const { t, language, setLanguage } = useLanguage(),
     auth = useAuth();
   const { width } = useWindowDimensions();
+  // A friend's link leads to one city's hunt: say which, so signing in has a reason. The link is read a moment after the
+  // first screen, together with who sent it.
+  const [city, setCity] = useState<string | null>(null);
+  useEffect(() => { void pendingHunt().then(setCity); }, [auth.inviter]);
+  const hunt = CITIES.find((c) => c.playable && c.id === city);
   const welcomeWidth = Math.min(320, width - 44);
   const [mode, setMode] = useState<"signin" | "signup" | "forgot" | "check">(
       "signin",
@@ -98,9 +105,9 @@ export default function AuthScreen({ beforeExternalAuth }: { beforeExternalAuth?
   };
   const primary = auth.recovery ? "newPwBtn" : mode === "forgot" ? "sendReset" : mode === "signup" ? "signUpBtn" : "signInBtn";
   return <SafeAreaView style={{ flex: 1, backgroundColor: C.paper }}><KeyboardScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, width: "100%", maxWidth: 600, alignSelf: "center", paddingHorizontal: 22, paddingBottom: 28 }}>
-    <View style={{ alignItems: "flex-end", paddingTop: 10 }}><Pressable accessibilityRole="button" accessibilityLabel={t("langAria")} onPress={() => setLanguage(language === "zh" ? "en" : "zh")} style={{ height: 30, minWidth: 34, paddingHorizontal: 8, borderWidth: 1.5, borderColor: "#CDD5DF", borderRadius: 999, backgroundColor: C.white, justifyContent: "center", alignItems: "center" }}><Text style={{ color: "#4A5466", fontSize: 13, fontFamily: sans }}>{language === "zh" ? "EN" : "繁中"}</Text></Pressable></View>
+    <View style={{ alignItems: "flex-end", paddingTop: 10 }}><Pressable accessibilityRole="button" accessibilityLabel={t("langAria")} hitSlop={8} onPress={() => setLanguage(language === "zh" ? "en" : "zh")} style={{ height: 30, minWidth: 34, paddingHorizontal: 8, borderWidth: 1.5, borderColor: "#CDD5DF", borderRadius: 999, backgroundColor: C.white, justifyContent: "center", alignItems: "center" }}><Text style={{ color: "#4A5466", fontSize: 13, fontFamily: sans }}>{language === "zh" ? "EN" : "繁中"}</Text></Pressable></View>
     <View style={{ alignItems: "center", marginTop: 8 }}><Image source={scenes.welcome} resizeMode="contain" accessibilityLabel={t("appTitle")} style={{ width: welcomeWidth, height: welcomeWidth * 2 / 3 }} /><Text style={{ fontFamily: serif, fontWeight: "700", fontSize: 30, color: C.ink, letterSpacing: language === "zh" ? 3 : 0, marginTop: 10 }}>{t("appTitle")}</Text><Text style={{ fontFamily: handwriting, color: "#4A5466", fontSize: 17, textAlign: "center", marginBottom: 18 }}>{t("tagline")}</Text></View>
-    {auth.inviter && <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, borderRadius: 12, padding: 12, marginBottom: 14 }}><Avatar avatar={auth.inviter.avatar} size={36} /><Text style={{ color: C.ink, flex: 1 }}>{t("inviteBanner", auth.inviter.name)}</Text></View>}
+    {auth.inviter && <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, borderRadius: 12, padding: 12, marginBottom: 14 }}><Avatar avatar={auth.inviter.avatar} size={36} /><Text style={{ color: C.ink, flex: 1 }}>{hunt ? t("inviteHunt", auth.inviter.name, language === "zh" ? hunt.name_zh : hunt.name_en) : t("inviteBanner", auth.inviter.name)}</Text></View>}
     {!isConfigured && <Text style={{ color: C.wax }}>{t("configMissing")}</Text>}
     {mode === "check" && !auth.recovery ? <View style={{ gap: 16 }}><Text style={{ fontFamily: serif, fontSize: 20, color: C.ink }}>{t("checkEmail")}</Text><Text style={{ color: C.ink }}>{t(checkKind === "reset" ? "checkReset" : "checkVerify", email)}</Text><Pressable onPress={() => setMode("signin")} style={[pill, { backgroundColor: C.blue }]}><Text style={{ color: C.white }}>{t("backToSignIn")}</Text></Pressable></View> : <>
       {!auth.recovery && mode !== "forgot" && <><Pressable accessibilityRole="button" disabled={busy || !isConfigured} onPress={() => void google()} style={[pill, { backgroundColor: C.white, borderWidth: 1, borderColor: "#4A5466" }]}><GoogleMark /><Text style={{ fontFamily: sans, fontSize: 16, color: "#1F1F1F" }}>{t("google")}</Text></Pressable><View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 18, marginBottom: 10 }}><View style={{ flex: 1, height: 1, backgroundColor: "#CDD5DF" }} /><Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>{t("orEmail")}</Text><View style={{ flex: 1, height: 1, backgroundColor: "#CDD5DF" }} /></View><View accessibilityRole="tablist" style={{ flexDirection: "row", borderWidth: 1.5, borderColor: "#4A5466", borderRadius: 999, padding: 3, backgroundColor: C.white, marginBottom: 14 }}>{(["signin", "signup"] as const).map(m => <Pressable key={m} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} onPress={() => setMode(m)} style={{ flex: 1, borderWidth: 1.5, borderColor: mode === m ? "#4A5466" : "transparent", borderRadius: 999, alignItems: "center", paddingVertical: 6 }}><Text style={{ color: mode === m ? C.blue : "#4A5466", fontFamily: serif, fontWeight: mode === m ? "700" : "400", fontSize: 17 }}>{t(m === "signin" ? "signInTab" : "signUpTab")}</Text></Pressable>)}</View></>}

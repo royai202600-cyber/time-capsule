@@ -3,10 +3,12 @@ import { useLanguage } from "../../i18n";
 import type { QuestKind } from "../../services/quests";
 import type { StopProblem } from "../../services/routes";
 
-// The five quest types, as the quest editor, the route builder and the quest card show them
+// Players meet three kinds of quest: Arrival, Question and Game (`group`). Whoever makes a quest still picks one of the
+// five types behind them (`kind`), as the quest editor and the route builder show them
 // (docs/design/hunt-loop.md, "Five quest types").
 const strings = {
   zh: {
+    group: { arrive: "抵達", question: "問答", price: "問答", catch: "遊戲", landmark: "遊戲" } satisfies Record<QuestKind, string>,
     kind: { arrive: "抵達", question: "問答", price: "猜價格", catch: QUEST_DUNGEON ? "地城" : "抓破損膠囊", landmark: "地標" } satisfies Record<QuestKind, string>,
     sub: {
       arrive: "走到圖釘就完成。",
@@ -39,6 +41,7 @@ const strings = {
     needLocation: "需要你的位置才能完成這個任務。",
     startCatch: (n: number) => `開始抓（${n} 個）`,
     catchStarted: (n: number) => `破損膠囊出現在圖釘旁邊了。抓到 ${n} 個就完成。`,
+    fightHere: "在地標打敗巨大膠囊。",
     startFight: "開始地標挑戰",
     enterDungeon: "進入地城",
     dungeonLost: "這次沒打過，可以再挑戰。",
@@ -89,6 +92,7 @@ const strings = {
     } satisfies Record<StopProblem, string>,
   },
   en: {
+    group: { arrive: "Arrival", question: "Question", price: "Question", catch: "Game", landmark: "Game" } satisfies Record<QuestKind, string>,
     kind: { arrive: "Arrive", question: "Question", price: "Guess the price", catch: QUEST_DUNGEON ? "Dungeon" : "Catch", landmark: "Landmark" } satisfies Record<QuestKind, string>,
     sub: {
       arrive: "Reach the pin and it's done.",
@@ -120,6 +124,7 @@ const strings = {
     needLocation: "This quest needs your location.",
     startCatch: (n: number) => `Start catching (${n})`,
     catchStarted: (n: number) => `Corrupted Capsules have appeared by the pin. Catch ${n} to finish.`,
+    fightHere: "Beat the giant capsule at the Landmark.",
     startFight: "Start the Landmark fight",
     enterDungeon: "Enter the dungeon",
     dungeonLost: "Not this time. You can try again.",

@@ -92,7 +92,7 @@ function PrivatePreview({ hunt, busy, onJoin }: { hunt: PrivateHunt; busy: boole
       ? <Image source={{ uri: hunt.cover }} style={{ width: "100%", aspectRatio: 16 / 9 }} resizeMode="cover" />
       : <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: C.glass, alignItems: "center", justifyContent: "center" }}><ArtIcon name="map" size={40} color={C.blue} /></View>}
     <View style={{ padding: spacing.md, paddingTop: 0, gap: spacing.sm }}>
-      <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brass }}>{[t.privateKicker, hunt.play_mode && e.play[hunt.play_mode], isOrienteering(hunt) && f.styles.orienteering].filter(Boolean).join(" · ")}</Text>
+      <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brassInk }}>{[t.privateKicker, hunt.play_mode && e.play[hunt.play_mode], isOrienteering(hunt) && f.styles.orienteering].filter(Boolean).join(" · ")}</Text>
       <Text style={{ fontFamily: serif, fontSize: 20, color: C.ink }}>{hunt.name}</Text>
       {!!hunt.description && <Text style={{ fontFamily: sans, fontSize: 13, lineHeight: 20, color: C.ink }}>{hunt.description}</Text>}
       <Text style={{ fontFamily: sans, fontSize: 13, color: C.ink }}>{t.questCount(0, hunt.quests.length)}　{t.pointsShort(totalPoints(hunt))}</Text>
@@ -168,7 +168,8 @@ export function PrivateHuntCard({ hunt, busy, onShowOnMap, onCollect, onOpenQues
 export function useQuestTypeName() {
   const t = useHuntText();
   const q = useQuestText();
-  return (type: Quest["quest_type"]) => type in t.questTypes ? t.questTypes[type as keyof HuntText["questTypes"]] : q.kind[questKindOf(type)];
+  // A Spin stop from an older hunt is an arrival now.
+  return (type: Quest["quest_type"]) => type !== "spin" && type in t.questTypes ? t.questTypes[type as keyof HuntText["questTypes"]] : q.group[questKindOf(type)];
 }
 
 function privateTasks(hunt: PrivateHunt, t: HuntText, typeName: (type: Quest["quest_type"]) => string, onPress?: (w: Quest) => void): TaskRow[] {
@@ -215,7 +216,7 @@ export function GuideCard({ hunt, near, busy, onStart, onCollect, onClose }: {
     <View style={{ flexDirection: "row", gap: spacing.md, alignItems: "flex-start" }}>
       <Image source={keeperPortrait} style={{ width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: C.brass }} />
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brass }}>{t.keeper} · {hunt.name}</Text>
+        <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: C.brassInk }}>{t.keeper} · {hunt.name}</Text>
         <Text style={{ fontFamily: serif, fontSize: 16, lineHeight: 25, color: C.ink }}>{line}</Text>
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={t.close} onPress={onClose} hitSlop={8} style={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}><ArtIcon name="close" size={18} color={C.muted} /></Pressable>

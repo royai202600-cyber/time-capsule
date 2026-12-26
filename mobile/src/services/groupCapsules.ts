@@ -91,7 +91,6 @@ export function groupState(g: GroupCapsule, side: "inbox" | "sent", now = Date.n
   return side === "inbox" ? "ready" as const : "waiting" as const;
 }
 const daysFrom = (n: number, from = Date.now()) => new Date(from + n * 86_400_000).toISOString();
-export const deadlineDate = (d: Deadline) => daysFrom(DEADLINES[d]);
 
 // ---------- Development sample: group capsules kept on this device ----------
 

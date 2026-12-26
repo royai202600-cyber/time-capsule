@@ -20,7 +20,7 @@ export function RoutePage({ stops, zh, onWalk }: { stops: Quest[]; zh: boolean; 
         <Image source={questPicture(s.type)} style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: s.done ? C.plum : C.brass }} />
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text numberOfLines={1} style={{ fontFamily: serif, fontSize: 16, color: C.ink }}>{zh ? s.name_zh : s.name_en}</Text>
-          <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{q.kind[s.type]}</Text>
+          <Text style={{ fontFamily: sans, fontSize: 12, color: C.muted }}>{q.group[s.type]}</Text>
         </View>
       </View>)}
     </View>

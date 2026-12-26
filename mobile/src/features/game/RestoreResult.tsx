@@ -29,10 +29,10 @@ export function RestoreResultCard({ result, bottom, onCollect }: { result: Resto
   const name = VESSELS[result.vessel as keyof typeof VESSELS]?.name[language];
   return <View style={{ position: "absolute", left: spacing.md, right: spacing.md, bottom: bottom + spacing.md, alignItems: "center", gap: 6, backgroundColor: "rgba(255,255,255,.97)", borderRadius: 22, padding: spacing.lg, borderWidth: 1, borderColor: C.line, ...shadows.card }}>
     {/* With copies on, `copies` is the balance after the catch, shown below instead of stars. */}
-    {(result.is_new || !COPIES) && <Text style={{ fontFamily: sans, fontSize: 12, letterSpacing: 1.2, color: C.brass }}>{result.is_new ? s("newFind") : s("copies", result.copies ?? 0)}</Text>}
+    {(result.is_new || !COPIES) && <Text style={{ fontFamily: sans, fontSize: 12, letterSpacing: 1.2, color: C.brassInk }}>{result.is_new ? s("newFind") : s("copies", result.copies ?? 0)}</Text>}
     <Text style={{ fontFamily: serif, fontSize: 24, color: C.ink }}>{s("restored")}{name ? ` · ${name}` : ""}</Text>
     {COPIES
-      ? <Text style={{ fontFamily: serif, fontSize: 16, color: C.brass }}>{cp.label(result.copies)}</Text>
+      ? <Text style={{ fontFamily: serif, fontSize: 16, color: C.brassInk }}>{cp.label(result.copies)}</Text>
       : <Text accessibilityLabel={`${result.stars} / 5`} style={{ fontSize: 16, letterSpacing: 3, color: C.brass }}>{"★".repeat(result.stars)}<Text style={{ color: C.line }}>{"★".repeat(5 - result.stars)}</Text></Text>}
     <Text style={{ fontFamily: sans, fontSize: 13, color: C.muted }}>{s("xp", result.xp_gained)}</Text>
     <Pressable accessibilityRole="button" onPress={onCollect} style={{ marginTop: 8, alignSelf: "stretch", alignItems: "center", backgroundColor: C.wax, borderRadius: radii.pill, paddingVertical: 12 }}>

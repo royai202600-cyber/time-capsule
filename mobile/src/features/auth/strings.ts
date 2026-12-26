@@ -1,5 +1,6 @@
 // Translation values are preserved from the original screen dictionaries.
 // @ts-nocheck
+import appName from "../../appName.json";
 export const authStrings = {
   zh: {
     checkH: "查看你的電郵",
@@ -26,7 +27,7 @@ export const authStrings = {
     badCode: "登入碼不正確或已過期。",
     changeEmail: "用另一個電郵",
     tagline: "有些話，要等時間到了才說。",
-    signInH: "登入時光膠囊",
+    signInH: `登入${appName.zh}`,
     signInSub: "輸入你的電郵，我們會寄一封登入電郵給你，不需要密碼。",
     google: "使用 Google 帳戶登入",
     orEmail: "或用電郵",
@@ -76,7 +77,7 @@ export const authStrings = {
     badCode: "That code is wrong or has expired.",
     changeEmail: "Use a different email",
     tagline: "Some things are meant to be said when the time comes.",
-    signInH: "Sign in to Time Capsule",
+    signInH: `Sign in to ${appName.en}`,
     signInSub:
     "Enter your email and we'll send you a sign-in email. No password needed.",
     google: "Continue with Google",

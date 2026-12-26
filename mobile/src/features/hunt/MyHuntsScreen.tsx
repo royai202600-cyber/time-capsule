@@ -57,7 +57,7 @@ export default function MyHuntsScreen() {
       style={({ pressed }) => ({ gap: 6, backgroundColor: C.white, borderRadius: radii.md, borderWidth: 1, borderColor: pressed ? C.lightBlue : C.line, padding: spacing.md, ...shadows.card })}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
         <Text style={{ fontFamily: sans, fontSize: 11, letterSpacing: 1.2, color: TONE[x.status] }}>{o.status[x.status]}</Text>
-        {!!x.join_code && <Text style={{ fontFamily: serif, fontSize: 12, letterSpacing: 2, color: C.brass }}>{x.join_code}</Text>}
+        {!!x.join_code && <Text style={{ fontFamily: serif, fontSize: 12, letterSpacing: 2, color: C.brassInk }}>{x.join_code}</Text>}
         {x.role === "co_admin" && <Text style={{ marginLeft: "auto", fontFamily: sans, fontSize: 11, color: C.blue, borderWidth: 1, borderColor: C.lightBlue, borderRadius: radii.pill, paddingHorizontal: 8, paddingVertical: 2 }}>{o.coAdminTag}</Text>}
       </View>
       <Text style={{ fontFamily: serif, fontSize: 19, color: C.ink }}>{x.name || o.untitled}</Text>

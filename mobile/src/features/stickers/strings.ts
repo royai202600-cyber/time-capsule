@@ -1,3 +1,4 @@
+import appName from "../../appName.json";
 import { useLanguage } from "../../i18n";
 import type { Colour } from "../../services/stickers";
 
@@ -48,7 +49,7 @@ const strings = {
     series: (n: number) => `第 ${n} 彈`,
     romanisation: "讀音", meaning: "意思",
     packSize: (n: number) => `${n} 張`,
-    brand: "時光膠囊貼紙",
+    brand: `${appName.zh}貼紙`,
     buy: (n: number) => `${n} 買一包`,
     short: (n: number) => `還差 ${n} 金幣`,
     earn: "賺金幣",
@@ -62,7 +63,8 @@ const strings = {
     isNew: "NEW",
     progress: (city: string, n: number, of: number) => `${city} ${n} / ${of}`,
     notFound: "還沒拿到這張",
-    colour: { grey: "灰", blue: "藍", yellow: "黃", orange: "橙" } as Record<Colour, string>,
+    // The tier's name; its colour is the box around it (grey, blue, yellow, orange).
+    colour: { grey: "普通", blue: "魔法", yellow: "稀有", orange: "傳說" } as Record<Colour, string>,
     errors: { insufficient_coins: "金幣不夠", insufficient_stickers: "這張不夠", unknown: "出了點問題，再試一次" } as Record<string, string>,
     close: "關閉",
     from: (city: string) => `${city}貼紙包 · 商店`,
@@ -128,7 +130,7 @@ const strings = {
     series: (n: number) => `Series ${n}`,
     romanisation: "Say it", meaning: "Meaning",
     packSize: (n: number) => `${n} stickers`,
-    brand: "Time Capsule",
+    brand: appName.en,
     buy: (n: number) => `Buy for ${n}`,
     short: (n: number) => `${n} more coins needed`,
     earn: "Earn coins",
@@ -142,7 +144,7 @@ const strings = {
     isNew: "NEW",
     progress: (city: string, n: number, of: number) => `${city} ${n} / ${of}`,
     notFound: "Not found yet",
-    colour: { grey: "Grey", blue: "Blue", yellow: "Yellow", orange: "Orange" } as Record<Colour, string>,
+    colour: { grey: "Normal", blue: "Magic", yellow: "Rare", orange: "Legend" } as Record<Colour, string>,
     errors: { insufficient_coins: "Not enough coins", insufficient_stickers: "Not enough of this sticker", unknown: "Something went wrong. Try again." } as Record<string, string>,
     close: "Close",
     from: (city: string) => `${city} pack · Shop`,

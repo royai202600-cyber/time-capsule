@@ -1,5 +1,6 @@
 // Translation values are preserved from the original screen dictionaries.
 // @ts-nocheck
+import appName from "../../appName.json";
 export const shopStrings = {
   zh: {
     brandH: "把禮物留在精品店，等對方親自來打開",
@@ -24,7 +25,7 @@ export const shopStrings = {
     shop: "容器商店",
     "shop.title": "容器商店",
     "shop.loading": "正在載入…",
-    "shop.brandTitle": "Maison Aurèle × 時光膠囊",
+    "shop.brandTitle": `Maison Aurèle × ${appName.zh}`,
     "shop.brandBody": "把禮物留在精品店，等對方親自到場打開。",
     "shop.stock": (n: number, total: number) => `尚餘 ${n} / ${total}`,
     "shop.yourNo": (n: number, total: number) => `你的編號 No.${String(n).padStart(3, "0")} / ${total}`,
@@ -244,7 +245,7 @@ export const shopStrings = {
     shop: "Vessel shop",
     "shop.title": "Vessel shop",
     "shop.loading": "Loading…",
-    "shop.brandTitle": "Maison Aurèle × Time Capsule",
+    "shop.brandTitle": `Maison Aurèle × ${appName.en}`,
     "shop.brandBody": "Leave a gift at the boutique until they arrive to open it.",
     "shop.stock": (n: number, total: number) => `${n} / ${total} remaining`,
     "shop.yourNo": (n: number, total: number) => `Your No.${String(n).padStart(3, "0")} / ${total}`,

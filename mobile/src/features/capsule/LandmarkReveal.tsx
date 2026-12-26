@@ -63,7 +63,7 @@ export function LandmarkReveal({ kind, vesselName, labels, onCabinet, onClose }:
           transform: [{ translateX: p.x }, { translateY: p.y }, { scale: sparks[i].interpolate({ inputRange: [0, .3, 1], outputRange: [.2, 1.2, .6] }) }, { rotate: sparks[i].interpolate({ inputRange: [0, 1], outputRange: ["0deg", "60deg"] }) }] }} />)}
       </View>
       <Animated.View style={[{ alignItems: "center", gap: 6, marginTop: 4 }, up(words)]}>
-        <Text style={{ color: C.brass, fontFamily: sans, fontSize: 12, letterSpacing: language === "zh" ? 2 : 0 }}>{labels.kicker.toUpperCase()}</Text>
+        <Text style={{ color: C.brassInk, fontFamily: sans, fontSize: 12, letterSpacing: language === "zh" ? 2 : 0 }}>{labels.kicker.toUpperCase()}</Text>
         <Text style={{ color: "#4A5466", fontFamily: sans, fontSize: 14, textAlign: "center" }}>{labels.title}</Text>
         <Text style={{ color: C.ink, fontFamily: serif, fontSize: 24, textAlign: "center" }}>{vesselName}</Text>
         <Text style={{ color: C.muted, fontFamily: sans, fontSize: 13, textAlign: "center", lineHeight: 20, marginTop: 2 }}>{labels.body}</Text>

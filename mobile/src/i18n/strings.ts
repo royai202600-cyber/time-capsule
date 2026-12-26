@@ -12,7 +12,6 @@ import { createStrings } from "../features/create/strings";
 import { homeStrings } from "../features/home/strings";
 import { capsuleStrings } from "../features/capsule/strings";
 
-export const featureStrings = { voice: voiceStrings, shared: sharedStrings, shop: shopStrings, friends: friendsStrings, me: meStrings, auth: authStrings, invite: inviteStrings, cabinet: cabinetStrings, profile: profileStrings, journey: journeyStrings, create: createStrings, home: homeStrings, capsule: capsuleStrings };
 export const strings = {
   zh: { ...voiceStrings.zh, ...sharedStrings.zh, ...shopStrings.zh, ...friendsStrings.zh, ...meStrings.zh, ...authStrings.zh, ...inviteStrings.zh, ...cabinetStrings.zh, ...profileStrings.zh, ...journeyStrings.zh, ...createStrings.zh, ...homeStrings.zh, ...capsuleStrings.zh },
   en: { ...voiceStrings.en, ...sharedStrings.en, ...shopStrings.en, ...friendsStrings.en, ...meStrings.en, ...authStrings.en, ...inviteStrings.en, ...cabinetStrings.en, ...profileStrings.en, ...journeyStrings.en, ...createStrings.en, ...homeStrings.en, ...capsuleStrings.en },

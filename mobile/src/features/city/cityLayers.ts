@@ -22,7 +22,7 @@ export const CITY_CSS = `
 /** Runs inside mapHtml, which owns `map` and `still`. `BUILDING_H` is the live map's own building height. */
 export const cityJs = (height: string) => `const CITY=(()=>{
 const H=${height};let HOME=[0,0],KX=1,SPOTS=[],want=false;
-let state=null,shown=-1,levels=[],near=new Map(),walkers=[],net=null,own=null,ticking=false,key='';
+let state=null,shown=-1,levels=[],LIGHT=null,near=new Map(),walkers=[],net=null,own=null,ticking=false,key='';
 // Close above the Landmark, clear of the card at the bottom. Asked before the city has loaded, it waits for it.
 const view=ms=>{if(runs.length)return;if(!state){want=true;return}map.easeTo({center:HOME,zoom:15.2,pitch:55,bearing:-14,padding:{top:80,bottom:300,left:0,right:0},duration:still?0:ms,essential:true})};
 const pastel=cs=>['match',['%',['to-number',['id'],0],cs.length],...cs.flatMap((c,i)=>[i,c]),cs[0]];
@@ -41,7 +41,7 @@ const looks=n=>{const L=LOOK[n],o=[],P=(i,k,v)=>o.push([i,'paint',k,v]),V=(i,on)
  P('bg','background-color',L.bg);P('earth','fill-color',L.earth);P('parks','fill-color',L.parks);P('water','fill-color',L.water);P('waterline','line-color',L.wl);P('road-case','line-color',L.case);
  P('roads','line-color',['match',['get','kind'],['highway','major_road'],L.major,L.road]);P('places','text-color',L.label);P('places','text-halo-color',L.halo);
  P('city-windows','fill-extrusion-pattern',pastel(WALL.map((_,i)=>(L.night?'nwin':'win')+i)));P('city-roofs','fill-extrusion-color',pastel(L.night?NROOF:ROOF));
- V('city-footprint',!!L.lines);P('buildings','fill-extrusion-color',BUILDING);V('buildings',!L.windows);V('city-windows',!!L.windows);V('city-roofs',!!L.windows);V('city-trees',!!L.trees);return o};
+ V('city-footprint',!!L.lines);P('buildings','fill-extrusion-color',BUILDING);P('buildings','fill-extrusion-opacity',.82);V('streets',false);V('buildings',!L.windows);V('city-windows',!!L.windows);V('city-roofs',!!L.windows);V('city-trees',!!L.trees);return o};
 const skyOf=n=>({'sky-color':LOOK[n].sky[0],'horizon-color':LOOK[n].sky[1],'sky-horizon-blend':.6,'horizon-fog-blend':.4,'fog-color':LOOK[n].sky[1]});
 
 // ---- metres around the Landmark ----
@@ -84,7 +84,7 @@ let last=0;function step(now){requestAnimationFrame(step);if(now-last<33)return;
     const ll=LL(...w.p);w.m.setLngLat(ll);depth(w.m,ll)}}
 const EXTRA=['city-footprint','city-windows','city-roofs','city-trees'];
 // Our layers go in the first time a city is shown; the live map's own colours are kept, to put back afterwards.
-function layers(){if(own)return;patterns();const rest=map.getFilter('buildings'),at='monument-tiles';
+function layers(){if(own)return;LIGHT=map.getLight();patterns();const rest=map.getFilter('buildings'),at='monument-tiles';
   map.addSource('city-trees',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   const add=l=>map.addLayer({...l,layout:{visibility:'none'}},at),tile=l=>add({...l,source:'base','source-layer':'buildings',minzoom:15,filter:rest});
   tile({id:'city-footprint',type:'line',paint:{'line-color':'#6F757C','line-width':.8}});
@@ -93,12 +93,12 @@ function layers(){if(own)return;patterns();const rest=map.getFilter('buildings')
   add({id:'city-trees',type:'fill-extrusion',source:'city-trees',paint:{'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h'],'fill-extrusion-color':['get','c']}});
   own=looks(0).filter(([id])=>!EXTRA.includes(id)).map(([id,kind,k])=>[id,kind,k,kind==='paint'?map.getPaintProperty(id,k):'visible'])}
 const dress=list=>{for(const[id,kind,k,v]of list)if(map.getLayer(id))kind==='paint'?map.setPaintProperty(id,k,v):map.setLayoutProperty(id,k,v)};
-function setLook(n){shown=n;dress(looks(n));map.setSky(skyOf(n))}
+function setLook(n){shown=n;dress(looks(n));map.setSky(skyOf(n));map.setLight({intensity:.5})}
 function clear(){walkers.forEach(w=>w.m.remove());walkers=[]}
 function set(next){
   if(!map.getSource('base')||!map.getLayer('monument-tiles')||!map.getSource('runs'))return;
   const now=JSON.stringify(next||null);if(now===key)return;key=now;
-  if(!next){if(!state)return;state=null;levels=[];shown=-1;clear();dress(own);EXTRA.forEach(id=>map.setLayoutProperty(id,'visibility','none'));map.setSky(undefined);return}
+  if(!next){if(!state)return;state=null;levels=[];shown=-1;clear();dress(own);map.setLight(LIGHT);EXTRA.forEach(id=>map.setLayoutProperty(id,'visibility','none'));map.setSky(undefined);return}
   layers();const to=next.levels,first=!state||HOME[0]!==next.lng||HOME[1]!==next.lat;if(first){clear();home(next)}const rose=first?-1:to.findIndex((l,i)=>l>levels[i]);state=next;levels=to;
   if(first){setLook(Math.min(...to));paint();if(want){want=false;view(0)}}else if(rose>=0)wave(rose);
   if(!next.show){clear();return}
