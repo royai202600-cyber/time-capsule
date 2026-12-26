@@ -914,7 +914,7 @@ The wax-red cap lifts above the lantern room and reveals a rolled letter on the 
 
 ## Taipei place pictures
 
-These first three place pictures use the park quest template's opaque 1024×1024 format. The 512×512 WebP exports sit under `public/art/places/`. The foreground leaves room for a white Traditional Chinese word added by the app.
+These first three place pictures use the park quest template's opaque 1024×1024 format. The 512×512 WebP exports sit under `public/art/places/`. The courtyard, painted plaza lanes and tabletop carry through to the bottom edge, with the subjects above the area the app uses for its caption.
 
 | Place | PNG master | WebP export | Photo references inspected |
 | --- | --- | --- | --- |
