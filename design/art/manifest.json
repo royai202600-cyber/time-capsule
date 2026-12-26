@@ -42413,5 +42413,56 @@
     "photo_reference": "https://commons.wikimedia.org/wiki/File:Bumboat_on_the_Singapore_River_near_Boat_Quay_-_20060304.jpg",
     "web_export": "public/art/stickers/sticker-bumboat.webp",
     "pose": "idle"
+  },
+  {
+    "path": "design/art/places/place-four-four-south-village.png",
+    "what": "Four Four South Village rooftops and Taipei 101",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": false,
+    "model": "gpt-image-2",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nCreate ONE square place illustration as a fully opaque 1024 by 1024 edge-to-edge storybook scene. The opaque full-bleed scene overrides transparent background and padding in the generic style block. The first attached reference is the app style sheet. The second is quest-template-park: use its clear plum contours, airy watercolor paper, simple cropped landscape, and blue/cream balance, without copying its bench or tree. Keep all defining features in the central square's middle vertical 56% so a centered 16:9 crop keeps them. Make the hero shape readable in a 46px circular center crop and 120px square. Bottom third is one quiet, medium-dark low-detail surface for a separate white caption. Do not draw lettering, logos, flags, people, or a frame.\n\nFour Four South Village, Taipei. Refer to the inspected site photo for architecture and skyline. A small row of connected, modest one-storey cream-grey plaster former military village houses under a low dark gray tiled pitched roof and plain wooden doors in muted blue and wax-red with a little planter beside one door. Open slate-blue paved courtyard in front. The unmistakable teal-blue segmented Taipei 101 with its short spire rises immediately behind near center, visibly taller than the houses, like the photographed view. Use a simplified skyline, house row and full tower within the very center of the image from y=23% to y=70%. Keep the bottom third simply shaded blue pavement with very few lines, and enough contrast under a white word. No added symbols or signage.\n\nPrecisely revise the THIRD attached draft image for the center crop. Preserve the old low houses, simple blue pavement, neighborhood composition and the line art. Adjust only the Taipei 101 tower above the roofs: keep its eight recognizably flared teal modules and pinnacle, but draw the visible tower shorter so the very tip of the spire is at 25 percent of the full square's height, not the current 13 percent. Center crop chops off everything above 22 percent. The tower must end behind the same roofline. Keep enough width for the tiered silhouette to read in the small crop. Retain the opaque square and all quiet lower caption area.",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/quest-templates/quest-template-park.png"
+    ],
+    "postprocess": "Downscale to 1024 square with Lanczos. Export opaque 512 square WebP.",
+    "web_export": "public/art/places/place-four-four-south-village.webp"
+  },
+  {
+    "path": "design/art/places/place-rainbow-starting-line.png",
+    "what": "Rainbow Starting Line at Taipei City Hall",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": false,
+    "model": "gpt-image-2",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nCreate ONE square place illustration as a fully opaque 1024 by 1024 edge-to-edge storybook scene. The opaque full-bleed scene overrides transparent background and padding in the generic style block. The first attached reference is the app style sheet. The second is quest-template-park: use its clear plum contours, airy watercolor paper, simple cropped landscape, and blue/cream balance, without copying its bench or tree. Keep all defining features in the central square's middle vertical 56% so a centered 16:9 crop keeps them. Make the hero shape readable in a 46px circular center crop and 120px square. Bottom third is one quiet, medium-dark low-detail surface for a separate white caption. Do not draw lettering, logos, flags, people, or a frame.\n\nDraw the actual Rainbow Starting Line in front of Taipei City Hall in Xinyi. The inspected city tourism photo shows contiguous colored runway lanes laid side by side across flush plaza paving, a pale tan City Hall block with a recessed colonnade on the left, round planters, and Taipei 101 in the distance. Use that physical site, with a closer storybook view. The hero is six solid parallel long painted lanes in muted wax red, muted terracotta orange, brass yellow, restrained blue-green, light ink blue and plum purple, spanning diagonally across the middle of the scene from lower-left toward right and gently receding (the real painted lane colors override fixed palette for this pavement only). Keep the lanes broad and unmistakable in the 46 px circle. Place the City Hall mass, columns, two simple planters and the small distant silhouette of Taipei 101 above the colored lanes. Keep the lower third a quiet mid-dark blue-gray open plaza with just paper grain. Leave out flags, painted words or numbers, poles, statues, crowds or logos. Avoid any zebra crossing or rainbow arch.",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/quest-templates/quest-template-park.png"
+    ],
+    "postprocess": "Downscale to 1024 square with Lanczos. Export opaque 512 square WebP.",
+    "web_export": "public/art/places/place-rainbow-starting-line.webp"
+  },
+  {
+    "path": "design/art/places/place-bubble-tea-xinyi.png",
+    "what": "Pearl milk tea at a Xinyi A9 tea shop table",
+    "size_px": [
+      1024,
+      1024
+    ],
+    "transparent": false,
+    "model": "gpt-image-2",
+    "prompt": "App: 時光膠囊 / Time Capsule. People send a sealed letter that can only be opened at a set time and place. Mood: tender, human, nostalgic, \"precious in the AI age\". Hand-inked storybook, not glossy 3D.\n- Clean ink line art with a slightly hand-drawn line, flat colour fills plus one soft shading tone, a little paper grain, light hatching only (it must still read at about 120 px). Lines in plum #6E2B3F or navy #16263F.\n- Palette only: ink blue #2F5D8A, light blue #5A8FD0, glass blue #DCE8F2, plum #6E2B3F, brass #C9A15A, wax red #A3364F, navy #16263F, paper #F6F8FB, cream #F3E2BB. Warm brown wood is allowed for wooden objects.\n- Front three-quarter view, soft top-left light. No text, letters, numbers, logos or real brands.\n- Transparent background, object centred, generous padding (object fills about 70% of the canvas), square.\nMatch the attached style sheet exactly.\n\nCreate ONE square place illustration as a fully opaque 1024 by 1024 edge-to-edge storybook scene. The opaque full-bleed scene overrides transparent background and padding in the generic style block. The first attached reference is the app style sheet. The second is quest-template-park: use its clear plum contours, airy watercolor paper, simple cropped landscape, and blue/cream balance, without copying its bench or tree. Keep all defining features in the central square's middle vertical 56% so a centered 16:9 crop keeps them. Make the hero shape readable in a 46px circular center crop and 120px square. Bottom third is one quiet, medium-dark low-detail surface for a separate white caption. Do not draw lettering, logos, flags, people, or a frame.\n\nA single Taiwanese pearl milk tea in a tall clear unbranded gently fluted footed glass, with creamy tan tea, a suggestion of ice or foam, about 10 prominent dark round tapioca pearls low in the glass, and one short stout straw in muted blue. Place it upright near center on a warmly shaded brown tea shop table. Use the actual Xinyi A9 branch's wood screens and warm cream pendant shapes as a subtle backdrop, with zero people or other glasses. The glass follows the restaurant's photographed tall tapered footed glass, but has no graphics. Approved muted natural food colors are allowed for the drink. The silhouette, rim, cluster of pearls and base must survive a centered 16:9 banner, fitting between y=23% and y=73%. A calm warm medium-dark walnut tabletop fills the bottom third so a white two- to four-character caption can read. No printed marks or dramatic shadows.",
+    "references": [
+      "design/art/style-sheet.png",
+      "design/art/quest-templates/quest-template-park.png"
+    ],
+    "postprocess": "Downscale to 1024 square with Lanczos. Export opaque 512 square WebP.",
+    "web_export": "public/art/places/place-bubble-tea-xinyi.webp"
   }
 ]

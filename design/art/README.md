@@ -912,6 +912,18 @@ The wax-red cap lifts above the lantern room and reveals a rolled letter on the 
 
 [HKUST place/hunt beside Xinyi review](_checks/hkust-stamp-review.png) · [Triangle-only pixel proof](_checks/hkust-triangle-fix.json) · [Hunt prompt and references](_checks/hkust-hunt-stamp-prompts.json)
 
+## Taipei place pictures
+
+These first three place pictures use the park quest template's opaque 1024×1024 format. The 512×512 WebP exports sit under `public/art/places/`. The foreground leaves room for a white Traditional Chinese word added by the app.
+
+| Place | PNG master | WebP export | Photo references inspected |
+| --- | --- | --- | --- |
+| Four Four South Village | [Master](places/place-four-four-south-village.png) | [WebP](../../public/art/places/place-four-four-south-village.webp) | [Taipei Travel's village feature](https://www.travel.taipei/en/pictorial/article/66434) and [Mimi Han's courtyard photo](https://img.mimihan.tw/uploads/20200224215617_96.jpg) show tiled single-storey houses, coloured doors and Taipei 101 immediately behind. |
+| Rainbow Starting Line | [Master](places/place-rainbow-starting-line.png) | [WebP](../../public/art/places/place-rainbow-starting-line.webp) | [Taipei City Government's plaza photo by Gao Zanxian](https://www.travel.taipei/content/images/attractions/191906/640x480_attractions-image-y-1yhe8xz0e52lrkjvjqkw.jpg) shows continuous painted lanes, the recessed City Hall entrance and the skyline. |
+| Bubble tea in Xinyi | [Master](places/place-bubble-tea-xinyi.png) | [WebP](../../public/art/places/place-bubble-tea-xinyi.webp) | The tea shop's [A9 interior photo](https://www.chunshuitang.com.tw/upload/location_b/P1013848__24A03PjA6I.webp) and [bubble tea photo](https://www.chunshuitang.com.tw/upload/drink_album_list_pic/enL_drink_album_24E17_OBSVXfjjcN.jpg) show warm wood screens and the footed glass. |
+
+[First three at display size](_checks/taipei-place-pictures.png) shows a 375 px wide three-column grid with sample white labels, 46 px circles and centered 16:9 banners. [Size and opacity audit](_checks/taipei-place-pictures-assets.json).
+
 ## Private-hunt test art
 
 | PNG master | Size | Review |
