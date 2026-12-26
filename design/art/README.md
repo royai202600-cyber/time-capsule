@@ -397,6 +397,8 @@ Option variation: Calm bright overcast light, airy broad slightly irregular tree
 | `scenes/scene-empty-inbox.png` | Empty inbox: open shelf space and waiting bird | 1536×1024 |  |
 | `scenes/scene-empty-sent.png` | Empty sent: blank letter, pen and wax | 1536×1024 |  |
 | `scenes/scene-sea-sealed.png` | Sea bottle sent: drifting away toward a quiet dusk shore | 1536×1024 | processed; see manifest |
+| `scenes/scene-loading-tall.png` | Loading scene, tall, three explorers and five landmarks | 1024×1536 | opaque; loading-tall.webp 148,208 bytes |
+| `scenes/scene-loading-wide.png` | Loading scene, wide, three explorers and five landmarks | 1536×1024 | opaque; loading-wide.webp 146,992 bytes |
 | `scenes/scene-sealed.png` | Letter being sealed with warm glow | 1536×1024 |  |
 | `scenes/scene-welcome.png` | Welcome: hands, sealed letter and dome rose | 1536×1024 |  |
 | `seal-wax.png` | Large rose-imprinted wax seal | 1024×1024 |  |
@@ -845,6 +847,21 @@ Option variation: Calm bright overcast light, airy broad slightly irregular tree
 | `vessels/vessel-orchid-bud-right.png` | Orchid bloom — right curled outside bud petals, isolated along the original ink seam | 1024×1024 | RV-SG · see manifest |
 
 ## Review
+
+### Loading screen
+
+These opaque scenes show the three explorers against a playful skyline of five real landmarks. The device draws the live bar itself. The web uses the portrait or landscape artwork according to orientation.
+
+The landmark shapes were compared with these real exterior photographs.
+
+- [Taipei 101](https://commons.wikimedia.org/wiki/File:Taipei_101,_Taipei,_8_augusti_2023.jpg)
+- [Tsim Sha Tsui Clock Tower](https://commons.wikimedia.org/wiki/File:Clock_Tower_in_Tsim_Sha_Tsui.jpg)
+- [Ruins of St. Paul’s](https://commons.wikimedia.org/wiki/File:StPauls_whole.JPG)
+- [Supertree Grove](https://commons.wikimedia.org/wiki/File:Supertrees_of_Gardens_by_the_Bay_-_September_2024.jpg)
+- [Tokyo Tower](https://commons.wikimedia.org/wiki/File:Tokyo_Tower_during_daytime.jpg)
+
+Browser captures at 375×812, 375×667, 812×375 and 1280×800. [Traditional Chinese](_checks/loading-screen-zh.webp) · [English](_checks/loading-screen-en.webp).
+
 
 [Twin-towers redraw](_checks/twin-towers-redraw-review.png) · [Twin-towers motion](_checks/twin-towers-motion.png) · [B2 contact sheet](_checks/b2-contact-sheet.png) · [Clock-tower motion](_checks/clock-tower-motion.png) · [Clock-tower 40/120 px](_checks/clock-tower-silhouette.png) · [Full contact sheet](_checks/contact-sheet.png) · [B5 contact sheet](_checks/b5-contact-sheet.png) · [Snow globe motion](_checks/snow-globe-motion.png) · [Snow globe 40/120 px](_checks/snow-globe-silhouette.png) · [Vessel 120 px checks](_checks/vessels-at-120px.png) · [Portrait 24/40 px strip](_checks/portraits-small.png) · [Map pin overlay](_checks/map-pins.png) · [Idle glint review](_checks/idle-glint-review.png) · [Cabinet tile review](_checks/cabinet-tiles-review.png)
 

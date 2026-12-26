@@ -23,6 +23,8 @@
     <!-- The loading screen: it shows before the app's code arrives and stays until the map is drawn
          (src/components/LoadingScreen.web.tsx). The phone app's twin is LoadingScreen.tsx: change both together. -->
     <link rel="preload" as="image" href="/loading-walk.webp" />
+    <link rel="preload" as="image" href="/loading-tall.webp" media="(orientation: portrait)" />
+    <link rel="preload" as="image" href="/loading-wide.webp" media="(orientation: landscape)" />
     <style>
       #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #F6F8FB; transition: opacity .35s ease-out; }
       #splash.done { opacity: 0; pointer-events: none; }
@@ -31,11 +33,21 @@
       #splash svg { position: absolute; bottom: 30px; margin-left: -16px; }
       #splash .ok { opacity: 0; animation: splash-ok .25s ease-out forwards; }
       #splash .walker { position: absolute; left: -56px; bottom: -8px; width: 112px; height: 112px; background: url(/loading-walk.webp) 0 0 / 400% 100%; animation: splash-legs .4s steps(4) infinite, splash-go var(--go); }
+      /* The full-screen picture takes over once it has arrived. Until then the walk above is what shows. */
+      #splash picture { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease-out; }
+      #splash img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #splash .bar { display: none; position: absolute; bottom: max(9%, 48px); width: min(76%, 420px); height: 16px; padding: 3px; box-sizing: border-box; border-radius: 8px; background: #16263F; border: 1.5px solid #C9A15A; overflow: hidden; }
+      #splash .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(#5A8FD0, #2F5D8A); transform: scaleX(.05); transform-origin: left; transition: transform .6s ease-out; }
+      #splash.art picture { opacity: 1; }
+      #splash.art .road { visibility: hidden; }
+      #splash.art .bar { display: block; }
+      #splash.art button { bottom: max(7%, 34px); }
+      #splash .bar:has(~ button) { visibility: hidden; }
       #splash button { position: absolute; bottom: 12%; padding: 12px 24px; border: 0; border-radius: 999px; background: #2F5D8A; color: #fff; font: 15px NotoSansTC, sans-serif; }
       @keyframes splash-legs { to { background-position: -448px 0; } }
       @keyframes splash-go { to { transform: translateX(288px); } }
       @keyframes splash-ok { to { opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) { #splash .walker { animation: none; transform: translateX(144px); } #splash .ok { animation: none; } #splash .ok.first { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #splash .walker { animation: none; transform: translateX(144px); } #splash .ok { animation: none; } #splash .ok.first { opacity: 1; } #splash .bar i { transition: none; } }
     </style>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
@@ -48,17 +60,30 @@
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <div id="splash" role="progressbar" aria-label="載入中 Loading">
+      <picture>
+        <source media="(orientation: landscape)" srcset="/loading-wide.webp" />
+        <img src="/loading-tall.webp" alt="" onload="this.closest('#splash').classList.add('art')" />
+      </picture>
       <div class="road">
         <svg width="32" height="42" viewBox="0 0 26 34" style="left:54px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok first" style="animation-delay:0.39s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
         <svg width="32" height="42" viewBox="0 0 26 34" style="left:144px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok" style="animation-delay:1.34s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
         <svg width="32" height="42" viewBox="0 0 26 34" style="left:234px"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#2F5D8A"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/><g class="ok" style="animation-delay:3.60s"><path d="M13 33C10 26 2 20 2 12.5a11 11 0 0 1 22 0C24 20 16 26 13 33Z" fill="#6E2B3F"/><path d="M8.5 12.8l3.2 3.2 6-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
         <div class="walker"></div>
       </div>
+      <div class="bar"><i></i></div>
     </div>
     <script>
       (function () {
         var splash = document.getElementById("splash"), en = false;
         try { en = localStorage.getItem("tc-lang") === "en"; } catch (e) {}
+        // The bar follows what has really happened: each file of the app's code that arrives fills it up to 35%,
+        // then the app itself reports (LoadingScreen.web.tsx). It never goes back.
+        var bar = splash.querySelector(".bar i"), at = .05, came = 0;
+        window.splashAt = function (to, secs) { if (to > at) { at = to; bar.style.transitionDuration = (secs || .6) + "s"; bar.style.transform = "scaleX(" + to + ")"; } };
+        document.addEventListener("load", function (e) {
+          if (e.target.tagName !== "SCRIPT") return;
+          window.splashAt(.05 + .3 * ++came / Math.max(came, document.querySelectorAll("script[src]").length));
+        }, true);
         // Offer to try again: at once if a file of the app's code fails, or after 12 seconds if one never arrives.
         function offer() {
           if (!splash.isConnected || splash.querySelector("button")) return;
