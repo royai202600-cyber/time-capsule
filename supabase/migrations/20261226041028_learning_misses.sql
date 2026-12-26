@@ -10,6 +10,9 @@ create table private.todays_hunt_mandarin_misses (
     references private.todays_hunt_mandarin_lessons(hunt_date, ordinal)
 );
 
+create index todays_hunt_mandarin_misses_booking_idx
+  on private.todays_hunt_mandarin_misses(user_id, hunt_date, ordinal);
+
 alter table private.todays_hunt_mandarin_misses enable row level security;
 revoke all on private.todays_hunt_mandarin_misses
   from public, anon, authenticated, service_role;
@@ -87,9 +90,16 @@ declare
 begin
   if p_attempt_id is null then raise exception 'bad_attempt_id'; end if;
 
-  insert into private.todays_hunt_mandarin_misses(user_id, attempt_id, hunt_date, ordinal)
-    values (player, p_attempt_id, local_day, p_ordinal)
-    on conflict (user_id, attempt_id) do nothing;
+  -- Serialize count and insert for this player and booking across concurrent taps.
+  perform pg_advisory_xact_lock(hashtextextended(
+    'mandarin-miss:' || player::text || ':' || (local_day - date '2000-01-01') || ':' || p_ordinal, 0
+  ));
+  if (select count(*) from private.todays_hunt_mandarin_misses
+      where user_id = player and hunt_date = local_day and ordinal = p_ordinal) < 20 then
+    insert into private.todays_hunt_mandarin_misses(user_id, attempt_id, hunt_date, ordinal)
+      values (player, p_attempt_id, local_day, p_ordinal)
+      on conflict (user_id, attempt_id) do nothing;
+  end if;
   return jsonb_build_object('recorded', true);
 end $$;
 
