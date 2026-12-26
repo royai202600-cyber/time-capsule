@@ -42,5 +42,6 @@ export function dungeonStage(stage: number, vessels: readonly string[], random: 
 /** F3: gates run from stage 2, so stage 1 is only troops. A card pick follows every stage but the last. */
 export const stageHasGates = (stage: number) => FIGHT_CARDS && stage >= 1;
 export const pickAfter = (stage: number) => FIGHT_CARDS && stage < DUNGEON_STAGES - 1;
-/** Restore gives lives back at the start of each later stage, never above the run's maximum. */
-export const livesIntoStage = (lives: number, cards: Cards) => Math.min(DUNGEON_LIVES, lives + cardLevel(cards, "restore"));
+/** Restore gives lives back at the start of each later stage, never above the run's maximum.
+ * Winning with the last ball already in the air can end a stage at zero lives; the next one still starts with one. */
+export const livesIntoStage = (lives: number, cards: Cards) => Math.max(1, Math.min(DUNGEON_LIVES, lives + cardLevel(cards, "restore")));

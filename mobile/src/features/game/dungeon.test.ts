@@ -148,4 +148,8 @@ describe("the whole dungeon", () => {
     expect(careful).toBeGreaterThan(150);
     expect(still).toBeLessThan(careful / 2);
   });
+
+  it("never starts a stage without a life", () => {
+    expect(livesIntoStage(0, {})).toBe(1);
+  });
 });
